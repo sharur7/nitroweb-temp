@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     // Disable TypeScript errors during production builds
     ignoreBuildErrors: true,
   },
+  // Enable standalone output for Docker
+  output: 'standalone',
 };
 
 export default nextConfig;

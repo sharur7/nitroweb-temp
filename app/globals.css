@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Brand Colors */
+  --nitrocloud-primary: 217 91% 60%;      /* #3B9FFF - Main brand blue */
+  --nitrocloud-primary-dark: 217 91% 50%; /* #1A8CFF - Darker variant */
+  --nitrocloud-gradient-start: 217 91% 60%;  /* Blue */
+  --nitrocloud-gradient-end: 221 83% 53%;    /* Deep Blue-Purple */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Light Mode Semantic Colors */
+  --background: 0 0% 100%;                 /* #FFFFFF */
+  --foreground: 222.2 84% 4.9%;            /* #020617 - Near black */
+  --primary: 221.2 83.2% 53.3%;            /* #3B82F6 - Primary blue */
+  --primary-foreground: 210 40% 98%;       /* #F8FAFC */
+  --secondary: 210 40% 96.1%;              /* #F1F5F9 */
+  --muted: 210 40% 96.1%;                  /* #F1F5F9 */
+  --muted-foreground: 215.4 16.3% 46.9%;   /* #64748B */
+  --border: 214.3 31.8% 91.4%;             /* #E2E8F0 */
+  --destructive: 0 84.2% 60.2%;            /* #EF4444 */
+  --radius: 0.75rem;                       /* 12px - Global default */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode Semantic Colors */
+    --background: 222.2 84% 4.9%;            /* #020617 - Deep dark blue */
+    --foreground: 210 40% 98%;               /* #F8FAFC */
+    --primary: 217 91% 60%;                  /* #3B9FFF - Brighter in dark */
+    --primary-foreground: 222.2 47.4% 11.2%; /* #0F172A */
+    --secondary: 217.2 32.6% 17.5%;          /* #1E293B */
+    --muted: 217.2 32.6% 17.5%;              /* #1E293B */
+    --muted-foreground: 215 20.2% 65.1%;     /* #94A3B8 */
+    --border: 217.2 32.6% 17.5%;             /* #1E293B */
+    --destructive: 0 62.8% 30.6%;            /* #991B1B */
   }
 }
 
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-destructive: hsl(var(--destructive));
+  --font-sans: var(--font-inter);
+}
+
+/* Brand Gradient Utilities */
+.nitrocloud-gradient {
+  background: linear-gradient(135deg, 
+    hsl(var(--nitrocloud-gradient-start)), 
+    hsl(var(--nitrocloud-gradient-end))
+  );
+}
+
+.nitrocloud-text-gradient {
+  background: linear-gradient(135deg, 
+    hsl(var(--nitrocloud-gradient-start)), 
+    hsl(var(--nitrocloud-gradient-end))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Mobile iOS Fix for h-screen */
+.h-screen {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Animation Delays */
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }

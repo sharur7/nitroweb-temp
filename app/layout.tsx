@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "NitroStack v3.0 - NestJS-Inspired MCP Server Framework",
-  description: "Build production-ready Model Context Protocol servers with decorator-based architecture. Features dependency injection, JWT/OAuth 2.1 authentication, UI widgets, caching, and more. Inspired by NestJS.",
-  keywords: ["MCP", "Model Context Protocol", "AI", "Framework", "TypeScript", "CLI", "NestJS", "Decorators", "Dependency Injection", "Authentication", "JWT", "OAuth"],
+  title: "NitroStack - Rapid Full-Stack MCP Development SDK | Nitrocloud",
+  description: "Build production-ready Model Context Protocol servers with decorator-based architecture. Part of the Nitrocloud ecosystem - everything you need to build and scale MCP applications.",
+  keywords: ["MCP", "Model Context Protocol", "AI", "Framework", "TypeScript", "CLI", "Decorators", "Dependency Injection", "Authentication", "JWT", "OAuth", "Nitrocloud", "NitroStack", "Gen AI", "SDK"],
   openGraph: {
-    title: "NitroStack v3.0 - NestJS-Inspired MCP Server Framework",
-    description: "Build production-ready Model Context Protocol servers with decorator-based architecture.",
+    title: "NitroStack - Rapid Full-Stack MCP Development SDK",
+    description: "Build production-ready Model Context Protocol servers with decorator-based architecture. Part of the Nitrocloud ecosystem.",
     url: "https://nitrostack.vercel.app",
     type: "website",
   },
@@ -22,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body className={inter.className}>{children}</body>
     </html>
   );
