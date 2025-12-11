@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body suppressHydrationWarning>{children}</body>
-      {/* <script src="http://localhost:3003/embed.js" async suppressHydrationWarning></script> */}
+      {/* <script src="https://nitrochat-pizzaz-chat-693ac0af.default.nitrocloud.ai/embed.js" async suppressHydrationWarning></script> */}
     </html>
   );
 }

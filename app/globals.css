@@ -2,36 +2,59 @@
 
 :root {
   /* Brand Colors */
-  --nitrocloud-primary: 217 91% 60%;      /* #3B9FFF - Main brand blue */
-  --nitrocloud-primary-dark: 217 91% 50%; /* #1A8CFF - Darker variant */
-  --nitrocloud-gradient-start: 217 91% 60%;  /* Blue */
-  --nitrocloud-gradient-end: 221 83% 53%;    /* Deep Blue-Purple */
+  --nitrocloud-primary: 217 91% 60%;
+  /* #3B9FFF - Main brand blue */
+  --nitrocloud-primary-dark: 217 91% 50%;
+  /* #1A8CFF - Darker variant */
+  --nitrocloud-gradient-start: 217 91% 60%;
+  /* Blue */
+  --nitrocloud-gradient-end: 221 83% 53%;
+  /* Deep Blue-Purple */
 
   /* Light Mode Semantic Colors */
-  --background: 0 0% 100%;                 /* #FFFFFF */
-  --foreground: 222.2 84% 4.9%;            /* #020617 - Near black */
-  --primary: 221.2 83.2% 53.3%;            /* #3B82F6 - Primary blue */
-  --primary-foreground: 210 40% 98%;       /* #F8FAFC */
-  --secondary: 210 40% 96.1%;              /* #F1F5F9 */
-  --muted: 210 40% 96.1%;                  /* #F1F5F9 */
-  --muted-foreground: 215.4 16.3% 46.9%;   /* #64748B */
-  --border: 214.3 31.8% 91.4%;             /* #E2E8F0 */
-  --destructive: 0 84.2% 60.2%;            /* #EF4444 */
-  --radius: 0.75rem;                       /* 12px - Global default */
+  --background: 0 0% 100%;
+  /* #FFFFFF */
+  --foreground: 222.2 84% 4.9%;
+  /* #020617 - Near black */
+  --primary: 221.2 83.2% 53.3%;
+  /* #3B82F6 - Primary blue */
+  --primary-foreground: 210 40% 98%;
+  /* #F8FAFC */
+  --secondary: 210 40% 96.1%;
+  /* #F1F5F9 */
+  --muted: 210 40% 96.1%;
+  /* #F1F5F9 */
+  --muted-foreground: 215.4 16.3% 46.9%;
+  /* #64748B */
+  --border: 214.3 31.8% 91.4%;
+  /* #E2E8F0 */
+  --destructive: 0 84.2% 60.2%;
+  /* #EF4444 */
+  --radius: 0.75rem;
+  /* 12px - Global default */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     /* Dark Mode Semantic Colors */
-    --background: 222.2 84% 4.9%;            /* #020617 - Deep dark blue */
-    --foreground: 210 40% 98%;               /* #F8FAFC */
-    --primary: 217 91% 60%;                  /* #3B9FFF - Brighter in dark */
-    --primary-foreground: 222.2 47.4% 11.2%; /* #0F172A */
-    --secondary: 217.2 32.6% 17.5%;          /* #1E293B */
-    --muted: 217.2 32.6% 17.5%;              /* #1E293B */
-    --muted-foreground: 215 20.2% 65.1%;     /* #94A3B8 */
-    --border: 217.2 32.6% 17.5%;             /* #1E293B */
-    --destructive: 0 62.8% 30.6%;            /* #991B1B */
+    --background: 222.2 84% 4.9%;
+    /* #020617 - Deep dark blue */
+    --foreground: 210 40% 98%;
+    /* #F8FAFC */
+    --primary: 217 91% 60%;
+    /* #3B9FFF - Brighter in dark */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    /* #0F172A */
+    --secondary: 217.2 32.6% 17.5%;
+    /* #1E293B */
+    --muted: 217.2 32.6% 17.5%;
+    /* #1E293B */
+    --muted-foreground: 215 20.2% 65.1%;
+    /* #94A3B8 */
+    --border: 217.2 32.6% 17.5%;
+    /* #1E293B */
+    --destructive: 0 62.8% 30.6%;
+    /* #991B1B */
   }
 }
 
@@ -49,21 +72,51 @@
 }
 
 /* Brand Gradient Utilities */
-.nitrocloud-gradient {
-  background: linear-gradient(135deg, 
-    hsl(var(--nitrocloud-gradient-start)), 
-    hsl(var(--nitrocloud-gradient-end))
-  );
-}
+@layer utilities {
+  .nitrocloud-gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  }
 
-.nitrocloud-text-gradient {
-  background: linear-gradient(135deg, 
-    hsl(var(--nitrocloud-gradient-start)), 
-    hsl(var(--nitrocloud-gradient-end))
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  .nitrocloud-text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shine {
+    animation: shine 3s linear infinite;
+  }
+
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
 }
 
 /* Custom Scrollbar */
@@ -88,7 +141,8 @@
 /* Mobile iOS Fix for h-screen */
 .h-screen {
   height: 100vh;
-  height: 100dvh; /* Dynamic viewport height for mobile */
+  height: 100dvh;
+  /* Dynamic viewport height for mobile */
 }
 
 /* Fade In Animation */
@@ -97,6 +151,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -118,6 +173,41 @@
 
 .delay-1000 {
   animation-delay: 1000ms;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(200%) skewX(-15deg);
+  }
 }
 
 body {
