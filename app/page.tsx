@@ -265,6 +265,87 @@ export default function Home() {
         </div>
       </section>
 
+      {/* What is MCP Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">
+              The <span className="text-purple-500">Missing Link</span> for AI
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              LLMs are brilliant but isolated. <span className="text-white font-semibold">MCP</span> gives them the hands to interact with your data, tools, and the real world.
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto bg-black/40 backdrop-blur-md border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden animate-fade-in-up delay-200">
+            {/* Background Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-blue-500/10 blur-3xl" />
+
+            <div className="relative z-10 grid md:grid-cols-3 items-center gap-8 md:gap-0">
+              {/* Left: LLM */}
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/20 animate-float">
+                  <Brain className="w-12 h-12 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-white">The Intelligence</h3>
+                <p className="text-sm text-gray-400">Claude, ChatGPT, etc.</p>
+              </div>
+
+              {/* Middle: Connection & CTA */}
+              <div className="flex flex-col items-center justify-center space-y-6 relative">
+                {/* Animated Connection Lines (Desktop) */}
+                <svg className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-24 hidden md:block pointer-events-none overflow-visible">
+                  <path
+                    d="M -100,50 L 500,50"
+                    stroke="url(#gradient-line)"
+                    strokeWidth="4"
+                    strokeDasharray="10 10"
+                    className="animate-dash"
+                    fill="none"
+                  />
+                  <defs>
+                    <linearGradient id="gradient-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="transparent" />
+                      <stop offset="20%" stopColor="#8b5cf6" />
+                      <stop offset="80%" stopColor="#3b82f6" />
+                      <stop offset="100%" stopColor="transparent" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div className="bg-[#1e1e1e] border border-white/20 rounded-full px-6 py-2 z-20 shadow-xl">
+                  <span className="text-xs font-mono text-purple-400">Model Context Protocol</span>
+                </div>
+
+                <div className="z-20 transform transition-transform hover:scale-105">
+                  <a
+                    href="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative flex items-center gap-3 bg-white text-black px-6 py-3 rounded-xl font-bold shadow-xl shadow-white/10 overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Sparkles className="w-5 h-5 text-purple-600 animate-pulse" />
+                    <span>Try FlyTicket.ai</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+                <p className="text-xs text-purple-300 animate-pulse">See a Full-Stack MCP App</p>
+              </div>
+
+              {/* Right: The App */}
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="w-24 h-24 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/20 animate-float delay-500">
+                  <Database className="w-12 h-12 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-white">The Capability</h3>
+                <p className="text-sm text-gray-400">Ticket Booking, Live Data, Actions</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pain Points Section */}
       <section className="container mx-auto px-4 py-24 relative">
         <div className="text-center mb-20 animate-fade-in-up">
@@ -481,7 +562,7 @@ export default function Home() {
             ctaLink="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
             ctaImage="https://i.ibb.co/k6BHdZvZ/Untitled-design-2.png"
             secondaryCtaText="Try Pizzaz.ai"
-            secondaryCtaLink="https://nitrochat-pizzaz-chat-693ac0af.default.nitrocloud.ai"
+            secondaryCtaLink="https://nitrochat-pizzaz-chat-693ac0af.default.nitrocloud.ai/ty-embed"
             secondaryCtaImage="https://i.ibb.co/hFb2YbDj/Untitled-design-1-2.png"
             align="right"
           >
