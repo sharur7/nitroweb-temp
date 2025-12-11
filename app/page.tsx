@@ -38,9 +38,11 @@ import { useEffect, useState } from 'react';
 export default function Home() {
   const [mounted, setMounted] = useState(false);
   const [particles, setParticles] = useState<Array<{ left: number; top: number; delay: number; duration: number }>>([]);
+  const [isStudioModalOpen, setIsStudioModalOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    // ... existing particle logic
     setParticles(
       Array.from({ length: 30 }, () => ({
         left: Math.random() * 100,
@@ -53,7 +55,73 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden font-sans">
+      {/* Studio Launch Modal */}
+      {isStudioModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setIsStudioModalOpen(false)}
+          />
+          <div className="relative bg-[#1e1e1e] border border-white/10 rounded-2xl p-8 max-w-lg w-full shadow-2xl animate-fade-in-up">
+            <button
+              onClick={() => setIsStudioModalOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+            >
+              ✕
+            </button>
+
+            <div className="flex items-center gap-4 mb-6">
+              <div className="p-3 bg-purple-500/20 rounded-xl">
+                <Terminal className="w-8 h-8 text-purple-400" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-white">Setup NitroStudio</h3>
+                <p className="text-gray-400">Run locally on your machine</p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-300">1. Install CLI globally</p>
+                <div className="bg-black/50 rounded-lg p-3 font-mono text-sm text-purple-300 flex items-center justify-between group">
+                  <span>npm i nitrostack -g</span>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-300">2. Initialize project</p>
+                <div className="bg-black/50 rounded-lg p-3 font-mono text-sm text-blue-300">
+                  nitrostack init
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-300">3. Start development server</p>
+                <div className="bg-black/50 rounded-lg p-3 font-mono text-sm text-green-300">
+                  npm run dev
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/10">
+                <a
+                  href="http://localhost:3000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-purple-500/25"
+                >
+                  Launch Studio <ArrowRight className="w-5 h-5" />
+                </a>
+                <p className="text-center text-xs text-gray-500 mt-3">
+                  Make sure your local server is running on port 3000
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Animated Background Grid */}
+
       <div className="fixed inset-0 -z-10 opacity-20">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
       </div>
@@ -303,6 +371,10 @@ export default function Home() {
             ]}
             ctaText="Launch Studio"
             ctaLink="#"
+            onCtaClick={(e: any) => {
+              e.preventDefault();
+              setIsStudioModalOpen(true);
+            }}
             align="right"
           >
             {/* Mock Studio UI */}
@@ -631,7 +703,7 @@ function PainPointCard({ icon, title, problem, description, delay }: { icon: Rea
   );
 }
 
-function SolutionBlock({ title, subtitle, description, icon, features, ctaText, ctaLink, ctaImage, secondaryCtaText, secondaryCtaLink, secondaryCtaImage, align, children }: any) {
+function SolutionBlock({ title, subtitle, description, icon, features, ctaText, ctaLink, ctaImage, secondaryCtaText, secondaryCtaLink, secondaryCtaImage, onCtaClick, align, children }: any) {
   return (
     <div className={`flex flex-col md:flex-row items-center gap-12 ${align === 'right' ? 'md:flex-row-reverse' : ''} animate-fade-in-up`}>
       <div className="flex-1 space-y-6">
@@ -656,8 +728,9 @@ function SolutionBlock({ title, subtitle, description, icon, features, ctaText, 
         <div className="flex flex-wrap gap-4 pt-4">
           <a
             href={ctaLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={onCtaClick}
+            target={onCtaClick ? undefined : "_blank"}
+            rel={onCtaClick ? undefined : "noopener noreferrer"}
             className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all flex items-center gap-2 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
           >
             {ctaImage && <img src={ctaImage} alt="" className="w-6 h-6 rounded object-cover" />}
