@@ -1,22 +1,60 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-heading",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "NitroStack - Rapid Full-Stack MCP Development SDK | Nitrocloud",
-  description: "Build production-ready Model Context Protocol servers with decorator-based architecture. Part of the Nitrocloud ecosystem - everything you need to build and scale MCP applications.",
-  keywords: ["MCP", "Model Context Protocol", "AI", "Framework", "TypeScript", "CLI", "Decorators", "Dependency Injection", "Authentication", "JWT", "OAuth", "Nitrocloud", "NitroStack", "Gen AI", "SDK"],
+  metadataBase: new URL("https://nitrostack.ai"),
+  title: "NitroStack - The Full-Stack MCP Platform | Build, Test, Deploy, Serve",
+  description:
+    "The only complete platform for Model Context Protocol development. Build production-ready MCP servers with decorator-based architecture. From local SDK to global production in minutes.",
+  keywords: [
+    "MCP",
+    "Model Context Protocol",
+    "AI",
+    "Framework",
+    "TypeScript",
+    "NitroStack",
+    "NitroCloud",
+    "Gen AI",
+    "SDK",
+    "Claude",
+    "ChatGPT",
+    "AI Development",
+    "Full-Stack AI",
+  ],
   openGraph: {
-    title: "NitroStack - Rapid Full-Stack MCP Development SDK",
-    description: "Build production-ready Model Context Protocol servers with decorator-based architecture. Part of the Nitrocloud ecosystem.",
-    url: "https://nitrostack.vercel.app",
+    title: "NitroStack - The Full-Stack MCP Platform",
+    description:
+      "Build, test, deploy, and serve Model Context Protocol applications. The complete platform for modern AI development.",
+    url: "https://nitrostack.ai",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "NitroStack Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NitroStack - The Full-Stack MCP Platform",
+    description: "Build, test, deploy, and serve Model Context Protocol applications.",
   },
 };
 
@@ -26,9 +64,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body suppressHydrationWarning>{children}</body>
-      {/* <script src="https://nitrochat-pizzaz-chat-693ac0af.default.nitrocloud.ai/embed.js" async suppressHydrationWarning></script> */}
+    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexSans.variable}`}>
+      <body className="antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
