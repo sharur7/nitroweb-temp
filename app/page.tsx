@@ -709,8 +709,10 @@ function PlatformSection() {
               "Real-time tool and resource inspection",
               "Integrated authentication testing"
             ]}
-            ctaText="Launch Studio"
-            ctaLink="https://docs.nitrostack.ai/studio"
+            ctaText="Download Studio"
+            ctaLink="/studio"
+            secondaryCtaText="Documentation"
+            secondaryCtaLink="https://docs.nitrostack.ai/studio"
             align="right"
           >
             <AnimatedStudioPreview />
@@ -984,7 +986,7 @@ function Footer() {
             <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider text-[#B4B4CC]">Platform</h3>
             <ul className="space-y-3 text-sm">
               <li><FooterLink href="https://docs.nitrostack.ai">NitroStack SDK</FooterLink></li>
-              <li><FooterLink href="https://docs.nitrostack.ai/studio">NitroStudio</FooterLink></li>
+              <li><FooterLink href="/studio">NitroStudio</FooterLink></li>
               <li><FooterLink href="https://nitrocloud.ai">NitroCloud</FooterLink></li>
               <li><FooterLink href="https://nitrocloud.ai/products/nitrochat">NitroChat</FooterLink></li>
             </ul>
@@ -1041,6 +1043,19 @@ function MobileNavLink({ href, children, onClick, external }: { href: string; ch
 
 // Component: Footer Link
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const isInternal = href.startsWith('/');
+  
+  if (isInternal) {
+    return (
+      <Link
+        href={href}
+        className="text-[#B4B4CC] hover:text-[#2AB5A5] transition-colors duration-300"
+      >
+        {children}
+      </Link>
+    );
+  }
+  
   return (
     <a
       href={href}
@@ -1144,20 +1159,35 @@ function ProductBlock({
         </ul>
 
         <div className="flex flex-wrap gap-4">
-          <a
-            href={ctaLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative px-6 py-3 gradient-action text-white font-medium rounded-[4px] overflow-hidden flex items-center gap-2 shadow-lg shadow-[#3B82F6]/10 hover:shadow-[#3B82F6]/30 transition-all duration-300"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              {ctaText}
-              <span className="group-hover:translate-x-1 transition-transform">
-                <Icons.ArrowRight />
+          {ctaLink.startsWith('/') ? (
+            <Link
+              href={ctaLink}
+              className="group relative px-6 py-3 gradient-action text-white font-medium rounded-[4px] overflow-hidden flex items-center gap-2 shadow-lg shadow-[#3B82F6]/10 hover:shadow-[#3B82F6]/30 transition-all duration-300"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                {ctaText}
+                <span className="group-hover:translate-x-1 transition-transform">
+                  <Icons.ArrowRight />
+                </span>
               </span>
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2AB5A5] to-[#5F5FFF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </a>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#2AB5A5] to-[#5F5FFF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </Link>
+          ) : (
+            <a
+              href={ctaLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative px-6 py-3 gradient-action text-white font-medium rounded-[4px] overflow-hidden flex items-center gap-2 shadow-lg shadow-[#3B82F6]/10 hover:shadow-[#3B82F6]/30 transition-all duration-300"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                {ctaText}
+                <span className="group-hover:translate-x-1 transition-transform">
+                  <Icons.ArrowRight />
+                </span>
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#2AB5A5] to-[#5F5FFF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </a>
+          )}
           {secondaryCtaText && secondaryCtaLink && (
             <a
               href={secondaryCtaLink}
