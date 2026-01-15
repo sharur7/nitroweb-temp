@@ -514,12 +514,12 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-r from-[#2AB5A5] to-[#5F5FFF] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </a>
             <a
-              href="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
+              href="https://nitrocloud.ai"
               target="_blank"
               rel="noopener noreferrer"
               className="group px-8 py-4 bg-[#1B1B20]/80 backdrop-blur-sm border border-[#2A2A35] text-white font-semibold rounded-[4px] hover:bg-[#252530] hover:border-[#2AB5A5]/50 transition-all duration-300 text-lg relative overflow-hidden"
             >
-              <span className="relative z-10">View Live Demo</span>
+              <span className="relative z-10">Get Started with Cloud</span>
               <div className="absolute inset-0 bg-gradient-to-r from-[#2AB5A5]/10 to-[#3B82F6]/10 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500" />
             </a>
           </div>
