@@ -712,7 +712,7 @@ function PlatformSection() {
             ctaText="Download Studio"
             ctaLink="/studio"
             secondaryCtaText="Documentation"
-            secondaryCtaLink="https://docs.nitrostack.ai/studio"
+            secondaryCtaLink="https://docs.nitrostack.ai/quick-start"
             align="right"
           >
             <AnimatedStudioPreview />

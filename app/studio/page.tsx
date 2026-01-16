@@ -400,7 +400,7 @@ export default function StudioPage() {
               </a>
               </div>
               <a
-                href="https://docs.nitrostack.ai/studio"
+                href="https://docs.nitrostack.ai/quick-start"
                 target="_blank"
                 rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
@@ -617,7 +617,7 @@ export default function StudioPage() {
                 Download NitroStudio
             </a>
             <a
-              href="https://docs.nitrostack.ai/studio"
+              href="https://docs.nitrostack.ai/quick-start"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
