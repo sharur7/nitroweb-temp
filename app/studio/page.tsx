@@ -438,7 +438,7 @@ export default function StudioPage() {
               )}
             </div>
             <a
-              href="/releases/NitroStudio_3.1.3_x64.exe"
+              href="/releases/NitroStudio-x64-windows.zip"
               download
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
             >
@@ -615,7 +615,7 @@ export default function StudioPage() {
                 <p className="text-xs text-[#52525B] mb-1">64-bit (x64)</p>
                 <p className="text-xs text-[#52525B] mb-4">v3.1.3</p>
                 <a
-                  href="/releases/NitroStudio_3.1.3_x64.exe"
+                  href="/releases/NitroStudio-x64-windows.zip"
                   download
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#3B82F6] rounded-md hover:bg-[#2563EB] transition-colors"
                 >
@@ -738,7 +738,7 @@ export default function StudioPage() {
               Mac (Intel)
             </a>
             <a
-              href="/releases/NitroStudio_3.1.3_x64.exe"
+              href="/releases/NitroStudio-x64-windows.zip"
               download
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#3B82F6] rounded-md hover:bg-[#2563EB] transition-colors"
             >
