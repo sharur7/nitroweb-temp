@@ -620,13 +620,13 @@ function MCPSection() {
                   <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#2AB5A5] to-transparent animate-pulse" />
                 </div>
                 <a
-                  href="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
+                  href="https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-2 px-6 py-3 bg-white text-[#121217] rounded-[4px] font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
                 >
                   <Icons.Zap />
-                  <span>Try FlyTicket.ai</span>
+                  <span>Try Pizzaz.ai</span>
                   <span className="group-hover:translate-x-1 transition-transform">
                     <Icons.ArrowRight />
                   </span>

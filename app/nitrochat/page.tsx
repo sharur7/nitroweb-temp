@@ -269,7 +269,7 @@ function AnimatedChatPreview() {
         <div className="flex gap-2 flex-row-reverse animate-fade-in-right" style={{ animationDelay: '800ms', animationFillMode: 'forwards', opacity: 0 }}>
           <div className="w-6 h-6 rounded-full bg-[#3B82F6] flex-shrink-0" />
           <div className="bg-gradient-to-r from-[#3B82F6] to-[#2AB5A5] text-white p-3 rounded-lg rounded-tr-none max-w-[80%] text-sm">
-            Book me a flight to Tokyo next week
+            I&apos;d like to order a large pepperoni pizza
           </div>
         </div>
         <div 
@@ -277,20 +277,20 @@ function AnimatedChatPreview() {
         >
           <div className="w-6 h-6 rounded-full bg-[#2A2A35] flex-shrink-0" />
           <div className="bg-[#1B1B20] border border-[#2A2A35] p-3 rounded-lg rounded-tl-none w-full">
-            <div className="text-sm text-[#B4B4CC] mb-2">Here are the available flights:</div>
+            <div className="text-sm text-[#B4B4CC] mb-2">Here&apos;s your order summary:</div>
             <div className="bg-[#0E0F14] rounded border border-[#2AB5A5]/30 p-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#2AB5A5] font-mono">FlightWidget</span>
+                <span className="text-xs text-[#2AB5A5] font-mono">PizzaWidget</span>
                 <span className="text-xs text-[#B4B4CC]">Interactive</span>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between items-center p-2 bg-[#1B1B20] rounded text-xs">
-                  <span>SFO → NRT</span>
-                  <span className="text-[#2AB5A5]">$892</span>
+                  <span>Large Pepperoni</span>
+                  <span className="text-[#2AB5A5]">$18.99</span>
                 </div>
                 <div className="flex justify-between items-center p-2 bg-[#1B1B20] rounded text-xs">
-                  <span>LAX → HND</span>
-                  <span className="text-[#2AB5A5]">$945</span>
+                  <span>Delivery (25 min)</span>
+                  <span className="text-[#2AB5A5]">$3.99</span>
                 </div>
               </div>
             </div>
@@ -511,7 +511,7 @@ export default function NitroChatPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
-                  href="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
+                  href="https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative px-8 py-4 gradient-action text-white font-semibold rounded-[4px] overflow-hidden flex items-center justify-center gap-2 text-lg shadow-lg shadow-[#3B82F6]/20 hover:shadow-[#3B82F6]/40 transition-shadow duration-300"
@@ -593,14 +593,14 @@ export default function NitroChatPage() {
 
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             <DemoCard
-              title="FlyTicket.ai"
-              description="A full-stack flight booking agent with interactive widgets, real-time search, and booking capabilities."
-              link="https://nitrochat-nitro-chat-5-693a4a06.default.nitrocloud.ai/"
+              title="Pizzaz.ai"
+              description="A full-stack pizza ordering agent with interactive widgets, real-time menu browsing, and ordering capabilities."
+              link="https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/"
             />
             <DemoCard
-              title="Pizzaz.ai"
+              title="Pizzaz.ai Embed"
               description="An embeddable pizza ordering assistant demonstrating NitroChat's widget embedding capabilities."
-              link="https://nitrochat-pizzaz-chat-693ac0af.default.nitrocloud.ai/ty-embed"
+              link="https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/try-embed"
               isEmbed
             />
           </div>
