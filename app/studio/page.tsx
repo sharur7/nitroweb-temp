@@ -247,10 +247,20 @@ export default function StudioPage() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (downloadDropdownOpen && !(event.target as HTMLElement).closest('.download-dropdown-container')) {
+        setDownloadDropdownOpen(false);
+      }
+    };
     
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [downloadDropdownOpen]);
 
   const copyCommand = () => {
     navigator.clipboard.writeText('xattr -cr /Applications/NitroStudio.app');
@@ -361,7 +371,7 @@ export default function StudioPage() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#18181B] border border-[#27272A] mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2AB5A5]" />
-            <span className="text-xs text-[#8A8F98]">v1.0 Available for macOS</span>
+            <span className="text-xs text-[#8A8F98]">v3.1.3 Available for macOS, Windows & Linux</span>
           </div>
 
           {/* Logo */}
@@ -389,39 +399,76 @@ export default function StudioPage() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <div className="relative">
-                <a
-                  href="/NitroStudio-1.0.0-macos-arm64.dmg"
-                  download
+            <div className="relative download-dropdown-container">
+              <button
+                onClick={() => setDownloadDropdownOpen(!downloadDropdownOpen)}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
-                >
-                    <Icons.Download />
-                    Download for Mac
-              </a>
-              </div>
-              <a
-                href="https://docs.nitrostack.ai/quick-start"
-                target="_blank"
-                rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
               >
-              Documentation
-              <Icons.ArrowRight />
-              </a>
+                <Icons.Download />
+                Download for Mac
+                <Icons.ChevronDown />
+              </button>
+              {downloadDropdownOpen && (
+                <div className="absolute top-full left-0 mt-2 w-56 bg-[#18181B] border border-[#27272A] rounded-md shadow-lg z-10">
+                  <a
+                    href="/releases/NitroStudio_3.1.3_aarch64.dmg"
+                    download
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-[#27272A] transition-colors"
+                    onClick={() => setDownloadDropdownOpen(false)}
+                  >
+                    <AppleIcon className="w-5 h-5 text-white" />
+                    <div>
+                      <div className="text-sm font-medium text-white">Apple Silicon</div>
+                      <div className="text-xs text-[#52525B]">M1/M2/M3 Macs</div>
+                    </div>
+                  </a>
+                  <a
+                    href="/releases/NitroStudio_3.1.3_x64_mac.dmg"
+                    download
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-[#27272A] transition-colors border-t border-[#27272A]"
+                    onClick={() => setDownloadDropdownOpen(false)}
+                  >
+                    <AppleIcon className="w-5 h-5 text-white" />
+                    <div>
+                      <div className="text-sm font-medium text-white">Intel</div>
+                      <div className="text-xs text-[#52525B]">Intel-based Macs</div>
+                    </div>
+                  </a>
+                </div>
+              )}
+            </div>
+            <a
+              href="/releases/NitroStudio_3.1.3_x64.exe"
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
+            >
+              <WindowsIcon className="w-4 h-4" />
+              Windows
+            </a>
+            <a
+              href="/releases/NitroStudio_3.1.3_amd64.deb"
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
+            >
+              <LinuxIcon className="w-4 h-4" />
+              Linux
+            </a>
           </div>
 
-          {/* Post-install command */}
-          <div className="mt-6 inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#18181B] border border-[#27272A]">
-            <code className="text-xs text-[#8A8F98] font-mono">xattr -cr /Applications/NitroStudio.app</code>
-            <button
-              onClick={copyCommand}
-              className="p-1 text-[#8A8F98] hover:text-white transition-colors"
-              title="Copy command"
-            >
-              {copied ? <Icons.Check /> : <Icons.Copy />}
-            </button>
-              </div>
-          <p className="text-xs text-[#52525B] mt-2">Run after installation to enable the app</p>
+          {/* Post-install command for macOS */}
+          <div className="mt-6">
+            <p className="text-xs text-[#8A8F98] mb-2">macOS users: Run this command after installation</p>
+            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#18181B] border border-[#27272A]">
+              <code className="text-xs text-[#8A8F98] font-mono">xattr -cr /Applications/NitroStudio.app</code>
+              <button
+                onClick={copyCommand}
+                className="p-1 text-[#8A8F98] hover:text-white transition-colors"
+                title="Copy command"
+              >
+                {copied ? <Icons.Check /> : <Icons.Copy />}
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -479,7 +526,7 @@ export default function StudioPage() {
                     <Icons.Zap />
       </div>
                   <div>
-                    <div className="text-sm font-medium">search_flights</div>
+                    <div className="text-sm font-medium">search_menu</div>
                     <div className="text-xs text-[#52525B]">MCP Tool</div>
           </div>
         </div>
@@ -497,7 +544,7 @@ export default function StudioPage() {
                     <Icons.MessageSquare />
           </div>
                   <div>
-                    <div className="text-sm font-medium">booking_assistant</div>
+                    <div className="text-sm font-medium">order_assistant</div>
                     <div className="text-xs text-[#52525B]">Prompt</div>
         </div>
           </div>
@@ -509,68 +556,117 @@ export default function StudioPage() {
 
       {/* Download Section */}
       <section className="py-20 px-6 border-t border-[#1F1F23]">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl font-semibold mb-3">Download NitroStudio</h2>
             <p className="text-[#8A8F98]">
-              Available now for macOS. Windows and Linux coming soon.
+              Available for macOS, Windows, and Linux.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4">
-            {/* macOS */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* macOS Apple Silicon */}
             <div className="p-6 rounded-lg border border-[#2AB5A5]/30 bg-[#0C0C0E]">
               <div className="flex flex-col items-center text-center">
                 <div className="w-12 h-12 rounded-lg bg-[#18181B] flex items-center justify-center mb-4">
                   <AppleIcon className="w-6 h-6 text-white" />
-                  </div>
+                </div>
                 <h3 className="text-[15px] font-medium mb-1">macOS</h3>
-                <p className="text-xs text-[#52525B] mb-1">Apple Silicon</p>
-                <p className="text-xs text-[#52525B] mb-4">v1.0.0 • 85 MB</p>
-                    <a
-                      href="/NitroStudio-1.0.0-macos-arm64.dmg"
-                      download
+                <p className="text-xs text-[#52525B] mb-1">Apple Silicon (M1/M2/M3)</p>
+                <p className="text-xs text-[#52525B] mb-4">v3.1.3</p>
+                <a
+                  href="/releases/NitroStudio_3.1.3_aarch64.dmg"
+                  download
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
-                    >
-                      <Icons.Download />
+                >
+                  <Icons.Download />
+                  Download
+                </a>
+              </div>
+            </div>
+
+            {/* macOS Intel */}
+            <div className="p-6 rounded-lg border border-[#2AB5A5]/30 bg-[#0C0C0E]">
+              <div className="flex flex-col items-center text-center">
+                <div className="w-12 h-12 rounded-lg bg-[#18181B] flex items-center justify-center mb-4">
+                  <AppleIcon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-[15px] font-medium mb-1">macOS</h3>
+                <p className="text-xs text-[#52525B] mb-1">Intel (x64)</p>
+                <p className="text-xs text-[#52525B] mb-4">v3.1.3</p>
+                <a
+                  href="/releases/NitroStudio_3.1.3_x64_mac.dmg"
+                  download
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
+                >
+                  <Icons.Download />
                   Download
                 </a>
               </div>
             </div>
 
             {/* Windows */}
-            <div className="p-6 rounded-lg border border-[#1F1F23] bg-[#0C0C0E] opacity-60">
+            <div className="p-6 rounded-lg border border-[#3B82F6]/30 bg-[#0C0C0E]">
               <div className="flex flex-col items-center text-center">
                 <div className="w-12 h-12 rounded-lg bg-[#18181B] flex items-center justify-center mb-4">
-                  <WindowsIcon className="w-6 h-6 text-[#52525B]" />
-                  </div>
-                <h3 className="text-[15px] font-medium text-[#8A8F98] mb-1">Windows</h3>
-                <p className="text-xs text-[#52525B] mb-1">64-bit</p>
-                <p className="text-xs text-[#52525B] mb-4">Coming Soon</p>
-                    <button
-                      disabled
-                  className="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-[#52525B] bg-[#18181B] border border-[#27272A] rounded-md cursor-not-allowed"
-                    >
-                      Coming Soon
-                    </button>
+                  <WindowsIcon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-[15px] font-medium mb-1">Windows</h3>
+                <p className="text-xs text-[#52525B] mb-1">64-bit (x64)</p>
+                <p className="text-xs text-[#52525B] mb-4">v3.1.3</p>
+                <a
+                  href="/releases/NitroStudio_3.1.3_x64.exe"
+                  download
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#3B82F6] rounded-md hover:bg-[#2563EB] transition-colors"
+                >
+                  <Icons.Download />
+                  Download
+                </a>
               </div>
             </div>
 
             {/* Linux */}
-            <div className="p-6 rounded-lg border border-[#1F1F23] bg-[#0C0C0E] opacity-60">
+            <div className="p-6 rounded-lg border border-[#F97316]/30 bg-[#0C0C0E]">
               <div className="flex flex-col items-center text-center">
                 <div className="w-12 h-12 rounded-lg bg-[#18181B] flex items-center justify-center mb-4">
-                  <LinuxIcon className="w-6 h-6 text-[#52525B]" />
-                  </div>
-                <h3 className="text-[15px] font-medium text-[#8A8F98] mb-1">Linux</h3>
-                <p className="text-xs text-[#52525B] mb-1">AppImage / .deb</p>
-                <p className="text-xs text-[#52525B] mb-4">Coming Soon</p>
-                    <button
-                      disabled
-                  className="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-[#52525B] bg-[#18181B] border border-[#27272A] rounded-md cursor-not-allowed"
-                    >
-                      Coming Soon
-                    </button>
+                  <LinuxIcon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-[15px] font-medium mb-1">Linux</h3>
+                <p className="text-xs text-[#52525B] mb-1">.deb (Debian/Ubuntu)</p>
+                <p className="text-xs text-[#52525B] mb-4">v3.1.3</p>
+                <a
+                  href="/releases/NitroStudio_3.1.3_amd64.deb"
+                  download
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#F97316] rounded-md hover:bg-[#EA580C] transition-colors"
+                >
+                  <Icons.Download />
+                  Download
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* macOS Post-install Note */}
+          <div className="mt-8 p-6 rounded-lg border border-[#2AB5A5]/30 bg-[#0C0C0E]">
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-lg bg-[#2AB5A5]/10 flex items-center justify-center flex-shrink-0">
+                <AppleIcon className="w-5 h-5 text-[#2AB5A5]" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-sm font-medium mb-2">macOS Users: Important Step After Installation</h3>
+                <p className="text-xs text-[#8A8F98] mb-3">
+                  After installing NitroStudio on macOS, run the following command in Terminal to enable the app:
+                </p>
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#18181B] border border-[#27272A]">
+                  <code className="text-xs text-[#8A8F98] font-mono">xattr -cr /Applications/NitroStudio.app</code>
+                  <button
+                    onClick={copyCommand}
+                    className="p-1 text-[#8A8F98] hover:text-white transition-colors"
+                    title="Copy command"
+                  >
+                    {copied ? <Icons.Check /> : <Icons.Copy />}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -578,26 +674,43 @@ export default function StudioPage() {
           {/* System Requirements */}
           <div className="mt-8 p-6 rounded-lg border border-[#1F1F23] bg-[#0C0C0E]">
             <h3 className="text-sm font-medium mb-4">System Requirements</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-                <div>
-                <p className="text-[#52525B] text-xs mb-1">OS</p>
-                <p className="text-[#A1A1AA]">macOS 12.0+</p>
+            <div className="grid md:grid-cols-3 gap-6 text-sm">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-[#2AB5A5]">
+                  <AppleIcon className="w-4 h-4" />
+                  <span className="font-medium text-white">macOS</span>
                 </div>
-                <div>
-                <p className="text-[#52525B] text-xs mb-1">Processor</p>
-                <p className="text-[#A1A1AA]">Apple Silicon</p>
+                <div className="pl-6 space-y-1">
+                  <p className="text-[#8A8F98]">macOS 12.0 (Monterey) or later</p>
+                  <p className="text-[#8A8F98]">Apple Silicon or Intel processor</p>
+                  <p className="text-[#8A8F98]">4 GB RAM minimum</p>
                 </div>
-                <div>
-                <p className="text-[#52525B] text-xs mb-1">Memory</p>
-                <p className="text-[#A1A1AA]">4 GB RAM</p>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-[#3B82F6]">
+                  <WindowsIcon className="w-4 h-4" />
+                  <span className="font-medium text-white">Windows</span>
                 </div>
-                <div>
-                <p className="text-[#52525B] text-xs mb-1">Storage</p>
-                <p className="text-[#A1A1AA]">200 MB</p>
+                <div className="pl-6 space-y-1">
+                  <p className="text-[#8A8F98]">Windows 10 or later (64-bit)</p>
+                  <p className="text-[#8A8F98]">x64 processor</p>
+                  <p className="text-[#8A8F98]">4 GB RAM minimum</p>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-[#F97316]">
+                  <LinuxIcon className="w-4 h-4" />
+                  <span className="font-medium text-white">Linux</span>
+                </div>
+                <div className="pl-6 space-y-1">
+                  <p className="text-[#8A8F98]">Debian 10+ / Ubuntu 20.04+</p>
+                  <p className="text-[#8A8F98]">x64 (amd64) processor</p>
+                  <p className="text-[#8A8F98]">4 GB RAM minimum</p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
       </section>
 
       {/* CTA Section */}
@@ -607,22 +720,49 @@ export default function StudioPage() {
           <p className="text-[#8A8F98] mb-8">
             Download NitroStudio and start building MCP servers today.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="/NitroStudio-1.0.0-macos-arm64.dmg"
+              href="/releases/NitroStudio_3.1.3_aarch64.dmg"
               download
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
             >
-                <Icons.Download />
-                Download NitroStudio
+              <AppleIcon className="w-4 h-4" />
+              Mac (Apple Silicon)
             </a>
+            <a
+              href="/releases/NitroStudio_3.1.3_x64_mac.dmg"
+              download
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#2AB5A5] rounded-md hover:bg-[#25A396] transition-colors"
+            >
+              <AppleIcon className="w-4 h-4" />
+              Mac (Intel)
+            </a>
+            <a
+              href="/releases/NitroStudio_3.1.3_x64.exe"
+              download
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#3B82F6] rounded-md hover:bg-[#2563EB] transition-colors"
+            >
+              <WindowsIcon className="w-4 h-4" />
+              Windows
+            </a>
+            <a
+              href="/releases/NitroStudio_3.1.3_amd64.deb"
+              download
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#F97316] rounded-md hover:bg-[#EA580C] transition-colors"
+            >
+              <LinuxIcon className="w-4 h-4" />
+              Linux
+            </a>
+          </div>
+          <div className="mt-6">
             <a
               href="https://docs.nitrostack.ai/quick-start"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAFAFA] bg-[#18181B] border border-[#27272A] rounded-md hover:bg-[#27272A] transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-[#8A8F98] hover:text-white transition-colors"
             >
               Read the Docs
+              <Icons.ArrowRight />
             </a>
           </div>
         </div>
