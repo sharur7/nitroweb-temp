@@ -21,7 +21,7 @@ export function TestimonialsSection({
     return (
         <section className={cn(
             "bg-black text-white",
-            "py-12 sm:py-16 md:py-20 px-0",
+            "py-10 sm:py-12 md:py-16 px-0",
             className
         )}>
             <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 text-center sm:gap-16">

@@ -5,7 +5,7 @@ import { CallToAction } from "@/components/ui/cta-3";
 
 const FinalCTA = () => {
     return (
-        <div className="w-full flex min-h-[50vh] items-center justify-center p-4">
+        <div className="w-full flex min-h-[40vh] items-center justify-center p-4">
             <CallToAction
                 title="Start Building Production MCP Servers"
                 description="Open source framework. Enterprise-ready platform. Free to get started."

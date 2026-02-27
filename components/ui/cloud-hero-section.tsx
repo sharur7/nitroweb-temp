@@ -115,7 +115,7 @@ export default function CloudHeroSection({
     previewVideo
 }: CloudHeroSectionProps) {
     return (
-        <div className="relative flex flex-col items-center justify-center w-full py-12 pt-48 bg-black overflow-hidden">
+        <div className="relative flex flex-col items-center justify-center w-full py-12 pt-48 bg-black overflow-hidden cloud-hero-font">
             {/* Mobile glow */}
             <div className="absolute flex lg:hidden size-40 rounded-full bg-signal-blue blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 
@@ -142,7 +142,7 @@ export default function CloudHeroSection({
 
                     {/* Headline */}
                     <h1
-                        className="text-4xl md:text-5xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto font-poppins"
+                        className="text-4xl md:text-5xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto"
                         style={{
                             background: 'linear-gradient(to bottom, #ffffff, #ffffff, rgba(255, 255, 255, 0.6))',
                             WebkitBackgroundClip: 'text',
@@ -155,7 +155,7 @@ export default function CloudHeroSection({
                     </h1>
 
                     {/* Subtext */}
-                    <p className="max-w-xl mx-auto mt-2 text-base lg:text-lg text-center text-white/50 font-poppins">
+                    <p className="max-w-xl mx-auto mt-2 text-base lg:text-lg text-center text-white/50">
                         {description}
                     </p>
 

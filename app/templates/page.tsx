@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
-import { TEMPLATES } from '@/lib/templates-data';
+import { getMcpmTemplates, type TemplateItemFromApi } from '@/lib/mcpm-api';
 import { cn } from '@/lib/utils';
-import { Search, LayoutGrid, List, Copy, ChevronRight } from 'lucide-react';
+import { Search, LayoutGrid, List, Copy, ChevronRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -16,17 +16,38 @@ export default function TemplatesPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [templates, setTemplates] = useState<TemplateItemFromApi[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const fromApi = await getMcpmTemplates();
+        if (cancelled) return;
+        setTemplates(fromApi);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : 'Failed to load servers');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const filtered = useMemo(() => {
-    if (!search.trim()) return TEMPLATES;
+    if (!search.trim()) return templates;
     const q = search.toLowerCase().trim();
-    return TEMPLATES.filter(
+    return templates.filter(
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.description.toLowerCase().includes(q) ||
         t.categories.some((c) => c.toLowerCase().includes(q))
     );
-  }, [search]);
+  }, [templates, search]);
 
   const copyUrl = (e: React.MouseEvent, url: string) => {
     e.preventDefault();
@@ -96,6 +117,13 @@ export default function TemplatesPage() {
             </div>
 
             {/* Template grid / list – Use Cases style cards (no glow) */}
+            {loading ? (
+              <div className="flex justify-center items-center py-24">
+                <Loader2 className="h-8 w-8 text-white/50 animate-spin" />
+              </div>
+            ) : error ? (
+              <p className="text-center text-amber-500/80 py-8">Failed to load servers. {error}</p>
+            ) : null}
             <div
               className={cn(
                 'max-w-7xl mx-auto',
@@ -103,6 +131,7 @@ export default function TemplatesPage() {
                   ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-4'
                   : 'flex flex-col gap-4'
               )}
+              style={loading ? { display: 'none' } : undefined}
             >
               {filtered.map((template) => (
                 <Link
@@ -212,8 +241,8 @@ export default function TemplatesPage() {
               ))}
             </div>
 
-            {filtered.length === 0 && (
-              <p className="text-center text-white/50 py-12">No templates match your search.</p>
+            {filtered.length === 0 && !loading && (
+              <p className="text-center text-white/50 py-12">No servers match your search.</p>
             )}
           </div>
         </section>

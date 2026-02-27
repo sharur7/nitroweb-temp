@@ -114,10 +114,9 @@
   --color-error: var(--status-error);
   --color-info: var(--status-info);
 
-  /* Fonts */
-  --font-heading: "Poppins", system-ui, sans-serif;
-  --font-body: "Poppins", system-ui, sans-serif;
-  --font-poppins: "Poppins", system-ui, sans-serif;
+  /* Fonts – Poppins as default (--font-poppins from layout); --font-space-grotesk for /cloud hero only */
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
 
   /* Background Images */
   --background-image-lines-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(0, 0%25, 100%25, 1.00)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'%3E%3C/line%3E%3Cline x1='400' y1='0' x2='800' y2='400'%3E%3C/line%3E%3Cline x1='800' y1='0' x2='1200' y2='400'%3E%3C/line%3E%3Cline x1='0' y1='400' x2='400' y2='800'%3E%3C/line%3E%3Cline x1='400' y1='400' x2='800' y2='800'%3E%3C/line%3E%3Cline x1='800' y1='400' x2='1200' y2='800'%3E%3C/line%3E%3Cline x1='0' y1='800' x2='400' y2='1200'%3E%3C/line%3E%3Cline x1='400' y1='800' x2='800' y2='1200'%3E%3C/line%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'%3E%3C/line%3E%3C/g%3E%3C/svg%3E");
@@ -274,6 +273,18 @@ body {
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Code blocks: keep monospace, do not inherit Poppins */
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* /cloud hero only: do NOT use Poppins; use Space Grotesk */
+.cloud-hero-font,
+.cloud-hero-font * {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif !important;
 }
 
 /* Heading styles following brand type scale */

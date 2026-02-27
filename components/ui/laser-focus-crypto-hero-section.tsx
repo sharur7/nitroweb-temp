@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { Bell, Check, ChevronDown, Copy, Search, Settings } from "lucide-react"
 import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
+import { RELEASE_DOWNLOADS } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 
 type LaserFlowProps = {
@@ -689,8 +690,9 @@ export function StudioLaserHero({
 
                                 {isMacMenuOpen && (
                                     <div className="absolute left-0 top-full z-20 mt-2 w-64 rounded-xl border border-white/15 bg-black/90 shadow-xl backdrop-blur-xl">
-                                        <button
-                                            type="button"
+                                        <a
+                                            href={RELEASE_DOWNLOADS.mac}
+                                            download
                                             className="flex w-full items-center justify-between gap-3 px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors"
                                         >
                                             <span className="flex items-center gap-2">
@@ -698,9 +700,10 @@ export function StudioLaserHero({
                                                 <span className="font-medium">Apple Silicon</span>
                                             </span>
                                             <span className="text-xs text-gray-400">M1 / M2 / M3</span>
-                                        </button>
-                                        <button
-                                            type="button"
+                                        </a>
+                                        <a
+                                            href={RELEASE_DOWNLOADS.mac}
+                                            download
                                             className="flex w-full items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors"
                                         >
                                             <span className="flex items-center gap-2">
@@ -708,20 +711,28 @@ export function StudioLaserHero({
                                                 <span className="font-medium">Intel</span>
                                             </span>
                                             <span className="text-xs text-gray-400">x64 Macs</span>
-                                        </button>
+                                        </a>
                                     </div>
                                 )}
                             </div>
 
-                            <button className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
+                            <a
+                                href={RELEASE_DOWNLOADS.windows}
+                                download
+                                className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider"
+                            >
                                 <WindowsIcon className="w-5 h-5" />
                                 Windows
-                            </button>
+                            </a>
 
-                            <button className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
+                            <a
+                                href={RELEASE_DOWNLOADS.linux}
+                                download
+                                className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider"
+                            >
                                 <LinuxIcon className="w-5 h-5" />
                                 Linux
-                            </button>
+                            </a>
                         </div>
 
                         {/* macOS Command Snippet */}

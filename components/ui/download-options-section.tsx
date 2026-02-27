@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
-
+import { NITROSTUDIO_VERSION, RELEASE_DOWNLOADS } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
@@ -9,6 +9,7 @@ interface CardButton {
     icon?: React.ReactNode
     variant?: "default" | "secondary" | "ghost" | "outline" | "link"
     onClick?: () => void
+    href?: string
 }
 
 interface DownloadCardProps {
@@ -35,9 +36,19 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
                             button.variant === "default" && "bg-white text-black group-hover:bg-signal-blue shadow-sm border-0",
                         )}
                         onClick={button.onClick}
+                        asChild={!!button.href}
                     >
-                        {button.icon && <span className="mr-2 h-4 w-4 shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0">{button.icon}</span>}
-                        {button.text}
+                        {button.href ? (
+                            <a href={button.href} download>
+                                {button.icon && <span className="mr-2 h-4 w-4 shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0">{button.icon}</span>}
+                                {button.text}
+                            </a>
+                        ) : (
+                            <>
+                                {button.icon && <span className="mr-2 h-4 w-4 shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0">{button.icon}</span>}
+                                {button.text}
+                            </>
+                        )}
                     </Button>
                 ))}
             </div>
@@ -46,48 +57,53 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
 }
 
 export const DownloadShowcase = () => {
+    const v = NITROSTUDIO_VERSION
     const downloadOptions: DownloadCardProps[] = [
         {
             title: "macOS",
-            description: "Apple Silicon (M1/M2/M3) · v3.1.3",
+            description: "Apple Silicon (M1/M2/M3) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
+                    href: RELEASE_DOWNLOADS.mac,
                 },
             ],
         },
         {
             title: "macOS",
-            description: "Intel (x64) · v3.1.3",
+            description: "Intel (x64) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
+                    href: RELEASE_DOWNLOADS.mac,
                 },
             ],
         },
         {
             title: "Windows",
-            description: "64-bit (x64) · v3.1.3",
+            description: "64-bit (x64) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <WindowsIcon className="h-4 w-4" />,
                     variant: "default",
+                    href: RELEASE_DOWNLOADS.windows,
                 },
             ],
         },
         {
             title: "Linux",
-            description: ".deb (Debian / Ubuntu) · v3.1.3",
+            description: ".deb (Debian / Ubuntu) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <LinuxIcon className="h-4 w-4" />,
                     variant: "default",
+                    href: RELEASE_DOWNLOADS.linux,
                 },
             ],
         },

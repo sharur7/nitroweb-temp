@@ -1,32 +1,80 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { getTemplateBySlug } from '@/lib/templates-data';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ContactModal from '@/components/ContactModal';
+import { getMcpmTemplateBySlug, type TemplateItemFromApi } from '@/lib/mcpm-api';
 import { cn } from '@/lib/utils';
-import { ArrowLeft, Rocket, Copy, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, Rocket, Copy, Maximize2, X, Loader2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+
+function isHttpTransport(transport: string): boolean {
+  const t = transport?.toLowerCase();
+  return t === 'http' || t === 'https' || t === 'auto';
+}
 
 export default function TemplateDetailPage() {
   const params = useParams();
   const slug = typeof params.slug === 'string' ? params.slug : '';
-  const template = getTemplateBySlug(slug);
+  const [template, setTemplate] = useState<TemplateItemFromApi | null>(null);
+  const [loading, setLoading] = useState(true);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedConfig, setCopiedConfig] = useState(false);
   const [codeExpanded, setCodeExpanded] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const fromApi = await getMcpmTemplateBySlug(slug);
+        if (!cancelled) setTemplate(fromApi);
+      } catch {
+        if (!cancelled) setTemplate(null);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
+        <Navbar onContactClick={() => setIsContactOpen(true)} />
+        <div className="min-h-screen flex items-center justify-center pt-24">
+          <div className="flex flex-col items-center gap-4">
+            <Loader2 className="h-8 w-8 animate-spin text-white/50" />
+            <p className="text-white/70">Loading...</p>
+          </div>
+        </div>
+        <Footer />
+        <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+        <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      </div>
+    );
+  }
 
   if (!template) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Template not found</h1>
-          <Link href="/templates" className="text-white/70 hover:text-white underline">
-            ← Back to Templates
-          </Link>
+      <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
+        <Navbar onContactClick={() => setIsContactOpen(true)} />
+        <div className="min-h-screen flex items-center justify-center pt-24">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold mb-4">Template not found</h1>
+            <Link href="/templates" className="text-white/70 hover:text-white underline">
+              ← Back to Templates
+            </Link>
+          </div>
         </div>
+        <Footer />
+        <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+        <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
       </div>
     );
   }
@@ -56,7 +104,10 @@ export default function TemplateDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
+      <Navbar onContactClick={() => setIsContactOpen(true)} />
+
+      <main className="pt-24 pb-16">
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12">
         {/* Back */}
         <Link
@@ -120,15 +171,26 @@ export default function TemplateDetailPage() {
                 ))}
               </div>
             </div>
-            {/* Spacer so CTA sits at bottom, vertically aligned with code snippet */}
+            {/* Spacer so CTAs sit at bottom, vertically aligned with code snippet */}
             <div className="flex-1 min-h-4" />
-            <Link
-              href="/cloud"
-              className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold text-black bg-white hover:bg-white/90 border border-white/20 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.08)] hover:shadow-[0_0_28px_rgba(255,255,255,0.15)] text-lg"
-            >
-              <Rocket className="h-5 w-5" />
-              Host on Nitro Cloud
-            </Link>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/studio"
+                className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold text-black bg-white hover:bg-white/90 border border-white/20 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.08)] hover:shadow-[0_0_28px_rgba(255,255,255,0.15)] text-lg"
+              >
+                <ExternalLink className="h-5 w-5" />
+                Open in NitroStudio
+              </Link>
+              {isHttpTransport(template.config.transport) && (
+                <Link
+                  href="/cloud"
+                  className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold border border-white/20 bg-white/5 text-white hover:bg-white/10 transition-all duration-300 text-lg"
+                >
+                  <Rocket className="h-5 w-5" />
+                  Host on Nitro Cloud
+                </Link>
+              )}
+            </div>
           </div>
 
           {/* Right: MCP Configuration */}
@@ -202,6 +264,11 @@ export default function TemplateDetailPage() {
           </div>
         </div>
       </div>
+      </main>
+
+      <Footer />
+      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
       {/* Expanded code overlay */}
       {codeExpanded && (

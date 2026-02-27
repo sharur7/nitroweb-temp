@@ -111,18 +111,22 @@ const Hero = () => {
                                 transition={{ delay: 0.3 }}
                                 className="flex items-center gap-4 relative z-50 mb-16"
                             >
-                                <button
-                                    type="button"
-                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-gradient-to-b from-white via-white/95 to-white/60 text-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins"
+                                <a
+                                    href="https://docs.nitrostack.ai/quick-start"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-gradient-to-b from-white via-white/95 to-white/60 text-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins inline-flex items-center justify-center"
                                 >
                                     Get started
-                                </button>
-                                <button
-                                    type="button"
-                                    className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-white/5 transition-all font-poppins"
+                                </a>
+                                <a
+                                    href="https://www.youtube.com/@nitrostackai"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-white/5 transition-all font-poppins inline-flex items-center justify-center"
                                 >
                                     Watch Demo
-                                </button>
+                                </a>
                             </motion.div>
 
                             {/* Glow at dashboard top edge — moves with scroll for the parallax effect */}

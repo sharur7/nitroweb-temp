@@ -198,7 +198,7 @@ export function FeatureShowcase({
 
     return (
         <section className={cn("w-full bg-background text-foreground", className)}>
-            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-[50px] md:grid-cols-12 md:py-[58px] lg:gap-12">
+            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-12 md:grid-cols-12 md:py-16 lg:gap-12">
                 {reverse ? (
                     <>
                         {visualColumn}

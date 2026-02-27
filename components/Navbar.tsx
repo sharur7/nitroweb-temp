@@ -80,10 +80,10 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                     <div className="h-4 w-[1px] bg-white/10 mx-2" />
 
                     <Link
-                        href="https://cloud.nitrostack.ai/contact"
+                        href="/cloud"
                         className={cn(buttonVariants({ variant: 'outline', className: 'text-sm font-bold h-10 px-5 rounded-full border-white/20 hover:bg-white/10' }))}
                     >
-                        Contact us
+                        Cloud
                     </Link>
                     <Link
                         href="https://github.com/nitrostack/nitrostack"
@@ -132,8 +132,8 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                     </div>
                     <div className="flex flex-col gap-3">
                         <Button asChild variant="outline" className="w-full text-lg font-bold py-6 rounded-full">
-                            <Link href="https://cloud.nitrostack.ai/contact" onClick={() => setOpen(false)}>
-                                Contact us
+                            <Link href="/cloud" onClick={() => setOpen(false)}>
+                                Cloud
                             </Link>
                         </Button>
                         <Button asChild className="w-full text-lg font-bold py-6 rounded-full">

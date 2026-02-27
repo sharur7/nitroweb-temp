@@ -16,6 +16,7 @@ import StudioLaserHero from '@/components/ui/laser-focus-crypto-hero-section';
 import { StudioBentoFeatures } from '@/components/ui/studio-bento-features';
 import { CallToAction } from '@/components/ui/cta-3';
 import { cn } from '@/lib/utils';
+import { RELEASE_DOWNLOADS } from '@/lib/releases';
 
 /* ─── WHY CHOOSE NITROSTUDIO (UseCases grid style) ─── */
 const whyUseData = [
@@ -156,10 +157,10 @@ export default function StudioPage() {
               title="See your MCP server clearly."
               description="Free for macOS, Windows, and Linux."
               buttons={[
-                { text: "macOS (Silicon)", href: "#", icon: <AppleIcon className="size-4" />, variant: "default" },
-                { text: "macOS (Intel)", href: "#", icon: <AppleIcon className="size-4" />, variant: "outline" },
-                { text: "Windows (x64)", href: "#", icon: <WindowsIcon className="size-4" />, variant: "outline" },
-                { text: "Linux (.deb)", href: "#", icon: <LinuxIcon className="size-4" />, variant: "outline" }
+                { text: "macOS (Silicon)", href: RELEASE_DOWNLOADS.mac, icon: <AppleIcon className="size-4" />, variant: "default" },
+                { text: "macOS (Intel)", href: RELEASE_DOWNLOADS.mac, icon: <AppleIcon className="size-4" />, variant: "outline" },
+                { text: "Windows (x64)", href: RELEASE_DOWNLOADS.windows, icon: <WindowsIcon className="size-4" />, variant: "outline" },
+                { text: "Linux (.deb)", href: RELEASE_DOWNLOADS.linux, icon: <LinuxIcon className="size-4" />, variant: "outline" }
               ]}
             />
           </div>

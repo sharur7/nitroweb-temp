@@ -47,7 +47,7 @@ const useCaseData = [
 
 const UseCases = () => {
     return (
-        <section className="w-full py-16 lg:py-24 bg-black" id="use-cases">
+        <section className="w-full py-12 lg:py-20 bg-black" id="use-cases">
             <div className="container mx-auto px-4">
                 <div className="flex flex-col items-center text-center gap-8 mb-12">
                     <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">

@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, IBM_Plex_Sans, Poppins } from "next/font/google";
+import { Space_Grotesk, Poppins } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-space-grotesk",
   display: "swap",
   weight: ["400", "500", "600", "700"],
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-  weight: ["400", "500", "600"],
 });
 
 const poppins = Poppins({
@@ -71,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${spaceGrotesk.variable}`}>
       <body className="antialiased font-body" suppressHydrationWarning>
         {children}
       </body>

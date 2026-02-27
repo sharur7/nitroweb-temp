@@ -31,7 +31,7 @@ const Community = ({ title, description }: CommunityProps) => {
     );
 
     return (
-        <section className="py-16 bg-black overflow-hidden" id="community">
+        <section className="py-12 bg-black overflow-hidden" id="community">
             <div className="mx-auto px-4 w-full max-w-[1400px]">
                 <LinesPatternCard className="rounded-[2.5rem] border-white/10 bg-[#0E0F14]">
                     <LinesPatternCardBody className="py-12 md:py-16">

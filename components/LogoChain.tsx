@@ -40,7 +40,7 @@ const logos = [
 
 const LogoChain = () => {
     return (
-        <section className="relative py-10 bg-black border-y border-white/5">
+        <section className="relative py-8 bg-black border-y border-white/5">
             <div className="max-w-7xl mx-auto px-4 mb-8 text-center">
                 <h2 className="text-base md:text-lg font-medium text-white/30 tracking-tight">
                     Trusted by <span className="text-white/60">engineers at top companies</span>
