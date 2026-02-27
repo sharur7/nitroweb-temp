@@ -47,16 +47,16 @@ const useCaseData = [
 
 const UseCases = () => {
     return (
-        <section className="w-full py-20 lg:py-32 bg-black" id="use-cases">
+        <section className="w-full py-16 lg:py-24 bg-black" id="use-cases">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col items-center text-center gap-8 mb-20">
-                    <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+                <div className="flex flex-col items-center text-center gap-8 mb-12">
+                    <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
                         Use Cases
                     </Badge>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
                         Powering AI Applications Across Industries
                     </h2>
-                    <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+                    <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
                         From autonomous agents to customer-facing AI—production MCP applications running at enterprise scale.
                     </p>
                 </div>
@@ -97,7 +97,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
                     borderWidth={3}
                 />
                 <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
-                    <div className="relative flex flex-1 flex-col justify-between gap-3">
+                    <div className="relative flex flex-1 flex-col justify-between gap-3 font-poppins">
                         <div className="w-fit rounded-lg border-[0.75px] border-white/20 bg-white/5 p-2">
                             {icon}
                         </div>
@@ -105,7 +105,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
                             <h3 className="pt-0.5 text-xl leading-[1.375rem] font-bold tracking-tight md:text-2xl text-white">
                                 {title}
                             </h3>
-                            <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-white/50">
+                            <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-white/50 font-medium">
                                 {description}
                             </p>
                         </div>

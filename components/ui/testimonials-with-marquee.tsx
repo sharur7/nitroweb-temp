@@ -21,15 +21,15 @@ export function TestimonialsSection({
     return (
         <section className={cn(
             "bg-black text-white",
-            "py-12 sm:py-24 md:py-32 px-0",
+            "py-12 sm:py-16 md:py-20 px-0",
             className
         )}>
             <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 text-center sm:gap-16">
-                <div className="flex flex-col items-center gap-4 px-4 sm:gap-8">
-                    <h2 className="max-w-[720px] text-4xl font-bold leading-tight sm:text-6xl sm:leading-tight tracking-tight text-white">
+                <div className="flex flex-col items-center gap-4 px-4 sm:gap-6 font-poppins">
+                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
                         {title}
                     </h2>
-                    <p className="text-lg max-w-[600px] font-medium text-white/50 sm:text-xl">
+                    <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
                         {description}
                     </p>
                 </div>

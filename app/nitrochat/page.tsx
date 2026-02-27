@@ -109,7 +109,6 @@ export default function NitroChatLandingPage() {
             { value: "Zero", label: "Setup" },
             { value: "SSE", label: "Streaming" },
             { value: "Any", label: "Browser" },
-            { value: "11", label: "Colors" },
           ]}
           imageUrl="/assets/nitrochat.png"
         />

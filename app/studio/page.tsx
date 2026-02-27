@@ -7,7 +7,8 @@ import Footer from '@/components/Footer';
 import Testimonials from '@/components/Testimonials';
 import ContactModal from '@/components/ContactModal';
 import { motion } from 'framer-motion';
-import { Monitor, Mic, Bug, BarChart3, Apple, Terminal } from 'lucide-react';
+import { Monitor, Mic, Bug, BarChart3 } from 'lucide-react';
+import { AppleIcon, WindowsIcon, LinuxIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/badge';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
@@ -109,7 +110,7 @@ export default function StudioPage() {
         </section>
 
         {/* ══════════════════════════════════════ WHY CHOOSE NITROSTUDIO ══════════════════════════════════════ */}
-        <section className="w-full py-20 lg:py-32 bg-black" id="why-use">
+        <section className="w-full py-16 lg:py-24 bg-black" id="why-use">
           <div className="container mx-auto px-4">
             <div className="flex flex-col items-center text-center gap-8 mb-20">
               <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
@@ -150,15 +151,15 @@ export default function StudioPage() {
         <section id="download">
           <DownloadShowcase />
 
-          <div className="py-20">
+          <div className="py-12">
             <CallToAction
               title="See your MCP server clearly."
               description="Free for macOS, Windows, and Linux."
               buttons={[
-                { text: "macOS (Silicon)", href: "#", icon: <Apple className="size-4" />, variant: "default" },
-                { text: "macOS (Intel)", href: "#", icon: <Apple className="size-4" />, variant: "outline" },
-                { text: "Windows (x64)", href: "#", icon: <Monitor className="size-4" />, variant: "outline" },
-                { text: "Linux (.deb)", href: "#", icon: <Terminal className="size-4" />, variant: "outline" }
+                { text: "macOS (Silicon)", href: "#", icon: <AppleIcon className="size-4" />, variant: "default" },
+                { text: "macOS (Intel)", href: "#", icon: <AppleIcon className="size-4" />, variant: "outline" },
+                { text: "Windows (x64)", href: "#", icon: <WindowsIcon className="size-4" />, variant: "outline" },
+                { text: "Linux (.deb)", href: "#", icon: <LinuxIcon className="size-4" />, variant: "outline" }
               ]}
             />
           </div>

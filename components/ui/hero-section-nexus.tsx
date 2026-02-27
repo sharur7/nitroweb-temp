@@ -297,7 +297,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     description = "The batteries-included TypeScript framework for the Model Context Protocol. Decorator-based architecture, built-in auth, and enterprise tooling — from zero to production in minutes.",
     badgeText = "NitroStack SDK — Open Source",
     ctaPrimary = { text: "Get Started", href: "https://docs.nitrostack.ai" },
-    ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrostack" },
+    ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrostackai" },
     installSnippet = "npx @nitrostack/cli init my-server",
     preview = 'dashboard',
     previewImage
@@ -529,7 +529,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 >
                     <ShinyText
                         text={badgeText}
-                        className="bg-white/5 border border-white/10 text-white/70 px-4 py-1 rounded-full text-xs sm:text-sm font-medium cursor-pointer hover:border-white/30 transition-colors"
+                        className="bg-white/5 border border-white/10 text-white/70 px-4 py-1 rounded-full text-xs sm:text-sm font-medium cursor-pointer hover:border-white/30 transition-colors font-poppins"
                     />
                 </motion.div>
 
@@ -538,7 +538,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={headlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-white leading-tight max-w-4xl mb-4 font-heading tracking-tight"
+                    className="text-balance text-4xl font-bold leading-[0.95] sm:text-5xl md:text-[64px] font-poppins text-white max-w-4xl mb-4 tracking-tight"
                 >
                     {titlePrefix}<br />{' '}
                     <span className="inline-block h-[1.2em] sm:h-[1.2em] lg:h-[1.2em] overflow-hidden align-bottom">
@@ -564,7 +564,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={subHeadlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-base sm:text-lg lg:text-xl text-white/40 max-w-2xl mx-auto mb-8 font-body"
+                    className="mt-5 max-w-xl mx-auto mb-8 text-sm text-muted-foreground font-poppins"
                 >
                     {description}
                 </motion.p>
@@ -578,7 +578,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 >
                     <motion.a
                         href={ctaPrimary.href}
-                        className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/90 transition-colors duration-200 whitespace-nowrap shadow-lg shadow-white/10"
+                        className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/90 transition-colors duration-200 whitespace-nowrap shadow-lg shadow-white/10 font-poppins"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -587,7 +587,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     </motion.a>
                     <motion.a
                         href={ctaSecondary.href}
-                        className="w-full sm:w-auto border border-white/15 text-white px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/5 transition-colors duration-200 whitespace-nowrap"
+                        className="w-full sm:w-auto border border-white/15 text-white px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/5 transition-colors duration-200 whitespace-nowrap font-poppins"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}

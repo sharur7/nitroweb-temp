@@ -53,7 +53,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                     <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
                         <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
                     </div>
-                    <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroCloud</span>
+                    <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroStack</span>
                 </Link>
 
                 {/* Desktop Links (Center) */}

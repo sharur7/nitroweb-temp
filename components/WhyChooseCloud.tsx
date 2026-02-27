@@ -92,7 +92,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
 
 const WhyChooseCloud = () => {
     return (
-        <section className="w-full py-20 lg:py-32 bg-black" id="why-nitrocloud">
+        <section className="w-full py-16 lg:py-24 bg-black" id="why-nitrocloud">
             <div className="container mx-auto px-4">
                 <div className="flex flex-col items-center text-center gap-8 mb-20">
                     <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">

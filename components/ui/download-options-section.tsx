@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Apple, Grid2x2, Monitor, Terminal } from "lucide-react"
+import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -19,7 +19,7 @@ interface DownloadCardProps {
 
 const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons }) => {
     return (
-        <div className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border border-white/10 bg-transparent p-6 transition-all duration-300 hover:border-white/20">
+        <div className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border border-white/10 bg-transparent p-6 transition-all duration-300 hover:border-white/20 cursor-pointer">
             <div className="flex flex-col gap-2">
                 <h3 className="mb-1 text-lg font-medium text-foreground font-heading">{title}</h3>
                 <p className="text-sm text-muted-foreground font-body">{description}</p>
@@ -30,8 +30,9 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
                         key={index}
                         variant={button.variant === "default" ? "secondary" : (button.variant || "secondary")}
                         className={cn(
-                            "w-full justify-center font-body text-sm font-medium",
-                            button.variant === "default" && "bg-white text-black hover:bg-gray-100 shadow-sm border-0",
+                            "w-full justify-center font-body text-sm font-medium transition-all duration-300",
+                            "group-hover:bg-signal-blue group-hover:text-white",
+                            button.variant === "default" && "bg-white text-black group-hover:bg-signal-blue shadow-sm border-0",
                         )}
                         onClick={button.onClick}
                     >
@@ -52,7 +53,7 @@ export const DownloadShowcase = () => {
             buttons: [
                 {
                     text: "Download",
-                    icon: <Apple className="h-4 w-4" />,
+                    icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
                 },
             ],
@@ -63,7 +64,7 @@ export const DownloadShowcase = () => {
             buttons: [
                 {
                     text: "Download",
-                    icon: <Apple className="h-4 w-4" />,
+                    icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
                 },
             ],
@@ -74,7 +75,7 @@ export const DownloadShowcase = () => {
             buttons: [
                 {
                     text: "Download",
-                    icon: <Monitor className="h-4 w-4" />,
+                    icon: <WindowsIcon className="h-4 w-4" />,
                     variant: "default",
                 },
             ],
@@ -85,7 +86,7 @@ export const DownloadShowcase = () => {
             buttons: [
                 {
                     text: "Download",
-                    icon: <Terminal className="h-4 w-4" />,
+                    icon: <LinuxIcon className="h-4 w-4" />,
                     variant: "default",
                 },
             ],
@@ -119,7 +120,7 @@ export const DownloadShowcase = () => {
                     <div className="grid gap-6 text-sm text-gray-300 font-body md:grid-cols-3">
                         <div>
                             <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <Apple className="h-4 w-4 text-white" />
+                                <AppleIcon className="h-4 w-4 text-white" />
                                 <span>macOS</span>
                             </div>
                             <p className="text-xs text-gray-400">
@@ -132,7 +133,7 @@ export const DownloadShowcase = () => {
                         </div>
                         <div>
                             <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <Monitor className="h-4 w-4 text-white" />
+                                <WindowsIcon className="h-4 w-4 text-white" />
                                 <span>Windows</span>
                             </div>
                             <p className="text-xs text-gray-400">
@@ -145,7 +146,7 @@ export const DownloadShowcase = () => {
                         </div>
                         <div>
                             <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <Terminal className="h-4 w-4 text-white" />
+                                <LinuxIcon className="h-4 w-4 text-white" />
                                 <span>Linux</span>
                             </div>
                             <p className="text-xs text-gray-400">

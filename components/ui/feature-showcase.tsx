@@ -42,6 +42,12 @@ export type FeatureShowcaseProps = {
     className?: string;
     /** Custom href for the "Get started" CTA button */
     ctaHref?: string;
+    /** Custom label for the primary CTA button */
+    ctaLabel?: string;
+    /** Custom label for the secondary CTA button */
+    secondaryCtaLabel?: string;
+    /** Custom href for the secondary CTA button */
+    secondaryCtaHref?: string;
     /** If true, the visual card has no border (e.g. for Studio, Cloud) */
     hideCardBorder?: boolean;
 };
@@ -62,6 +68,9 @@ export function FeatureShowcase({
     reverse = false,
     className,
     ctaHref = "#start",
+    ctaLabel = "Get started",
+    secondaryCtaLabel,
+    secondaryCtaHref = "#examples",
     hideCardBorder = false,
 }: FeatureShowcaseProps) {
     const initial = defaultTab ?? (tabs[0]?.value ?? "tab-0");
@@ -114,8 +123,18 @@ export function FeatureShowcase({
 
                 <div className="mt-6 flex flex-wrap gap-3 font-poppins">
                     <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-white/90">
-                        <Link href={ctaHref}>Get started</Link>
+                        <Link href={ctaHref}>{ctaLabel}</Link>
                     </Button>
+                    {secondaryCtaLabel && (
+                        <Button
+                            asChild
+                            size="default"
+                            variant="outline"
+                            className="rounded-full border border-white/10 bg-transparent text-white hover:bg-white/5"
+                        >
+                            <Link href={secondaryCtaHref}>{secondaryCtaLabel}</Link>
+                        </Button>
+                    )}
                 </div>
             </div>
         </div>
@@ -179,7 +198,7 @@ export function FeatureShowcase({
 
     return (
         <section className={cn("w-full bg-background text-foreground", className)}>
-            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-14 md:grid-cols-12 md:py-16 lg:gap-12">
+            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-[50px] md:grid-cols-12 md:py-[58px] lg:gap-12">
                 {reverse ? (
                     <>
                         {visualColumn}

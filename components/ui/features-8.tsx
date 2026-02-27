@@ -19,8 +19,8 @@ export function Features() {
                                     </svg>
                                     <span className="mx-auto block w-fit text-5xl font-semibold text-white">100%</span>
                                 </div>
-                                <h2 className="mt-6 text-center text-3xl font-semibold text-white">100% Type-Safe</h2>
-                                <p className="mt-2 text-center text-sm text-white/50 max-w-xs mx-auto">Zod schemas and full TypeScript inference. Define your tool's input once—types, validation, and JSON schemas are generated for you.</p>
+                                <h2 className="mt-6 text-center text-3xl font-bold leading-[0.95] text-white font-poppins">100% Type-Safe</h2>
+                                <p className="mt-4 text-center text-sm text-muted-foreground font-poppins max-w-xs mx-auto leading-relaxed">Zod schemas and full TypeScript inference. Define your tool's input once—types, validation, and JSON schemas are generated for you.</p>
                             </CardContent>
                         </Card>
 
@@ -44,8 +44,8 @@ export function Features() {
                                     </svg>
                                 </div>
                                 <div className="relative z-10 mt-6 space-y-2 text-center">
-                                    <h2 className="text-lg font-medium transition text-white">Secure by Default</h2>
-                                    <p className="text-white/50">JWT, OAuth 2.1, and API Key modules that drop in with one import. Guards and pipes handle the rest. Your security team will love this.</p>
+                                    <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Secure by Default</h2>
+                                    <p className="text-sm text-muted-foreground font-poppins leading-relaxed">JWT, OAuth 2.1, and API Key modules that drop in with one import. Guards and pipes handle the rest. Your security team will love this.</p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -85,8 +85,8 @@ export function Features() {
                                     </svg>
                                 </div>
                                 <div className="relative z-10 mt-14 space-y-2 text-center">
-                                    <h2 className="text-lg font-medium transition text-white">Blazing Fast DX</h2>
-                                    <p className="text-white/50">Hot reload, CLI generators, starter templates. Change a decorator, see it live. The same speed you expect from modern web development.</p>
+                                    <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Blazing Fast DX</h2>
+                                    <p className="text-sm text-muted-foreground font-poppins leading-relaxed">Hot reload, CLI generators, starter templates. Change a decorator, see it live. The same speed you expect from modern web development.</p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -99,8 +99,8 @@ export function Features() {
                                         <Layers className="m-auto size-5 text-white" strokeWidth={1} />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="text-lg font-medium text-white transition">Modular Architecture</h2>
-                                        <p className="text-white/50">NestJS-inspired modules with dependency injection. Organize tools, resources, and providers the way you already think about backend architecture.</p>
+                                        <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Modular Architecture</h2>
+                                        <p className="text-sm text-muted-foreground font-poppins leading-relaxed">NestJS-inspired modules with dependency injection. Organize tools, resources, and providers the way you already think about backend architecture.</p>
                                     </div>
                                 </div>
                                 <div className="rounded-tl-xl relative -mb-6 -mr-6 mt-6 h-fit border-l border-t border-white/10 p-6 py-6 sm:ml-6">
@@ -133,14 +133,14 @@ export class AppModule {}`}
                                         <Users className="m-auto size-6 text-white" strokeWidth={1} />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="text-lg font-medium transition text-white">Built for Teams</h2>
-                                        <p className="text-white/50">MCP Tasks for long-running ops, caching, rate limiting, health checks. Production-grade reliability that's built in, not bolted on.</p>
+                                        <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Built for Teams</h2>
+                                        <p className="text-sm text-muted-foreground font-poppins leading-relaxed">MCP Tasks for long-running ops, caching, rate limiting, health checks. Production-grade reliability that's built in, not bolted on.</p>
                                     </div>
                                 </div>
                                 <div className="relative mt-6 before:absolute before:inset-0 before:mx-auto before:w-px before:border-l before:border-dashed before:border-white/10 sm:-my-6 sm:-mr-6">
                                     <div className="relative flex h-full flex-col justify-center space-y-6 py-6">
                                         <div className="relative flex w-[calc(50%+0.875rem)] items-center justify-end gap-2">
-                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm">@Tool</span>
+                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm font-poppins">@Tool</span>
                                             <div className="ring-black size-7 ring-4">
                                                 <div className="size-full rounded-full bg-gradient-to-br from-white/30 to-white/10 flex items-center justify-center">
                                                     <Terminal size={12} className="text-white/70" />
@@ -153,10 +153,10 @@ export class AppModule {}`}
                                                     <Shield size={14} className="text-white/70" />
                                                 </div>
                                             </div>
-                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm">@Guard</span>
+                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm font-poppins">@Guard</span>
                                         </div>
                                         <div className="relative flex w-[calc(50%+0.875rem)] items-center justify-end gap-2">
-                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm">@Module</span>
+                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm font-poppins">@Module</span>
                                             <div className="ring-black size-7 ring-4">
                                                 <div className="size-full rounded-full bg-gradient-to-br from-white/30 to-white/10 flex items-center justify-center">
                                                     <Layers size={12} className="text-white/70" />

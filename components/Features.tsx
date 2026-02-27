@@ -53,16 +53,16 @@ const features = [
 
 export default function Features() {
     return (
-        <section className="w-full py-20 lg:py-32 bg-black" id="features">
+        <section className="w-full py-16 lg:py-24 bg-black" id="features">
             <div className="container mx-auto px-4 max-w-7xl">
-                <div className="flex flex-col items-center text-center gap-8 mb-20">
-                    <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+                <div className="flex flex-col items-center text-center gap-8 mb-12">
+                    <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
                         Features
                     </Badge>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight font-heading">
+                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
                         Everything You Need for MCP Development
                     </h2>
-                    <p className="text-lg text-white/50 max-w-3xl leading-relaxed font-body">
+                    <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
                         A complete, integrated platform from TypeScript framework to serverless cloud. Built for developer speed and enterprise reliability.
                     </p>
                 </div>
@@ -71,24 +71,24 @@ export default function Features() {
                     {features.map((feature, idx) => (
                         <div
                             key={idx}
-                            className="group border border-white/[0.1] bg-black flex flex-col items-start relative h-full rounded-3xl overflow-hidden transition-all duration-300 hover:border-white/20"
+                            className="group border border-white/[0.1] bg-black flex flex-col items-start relative h-full rounded-[2rem] overflow-hidden transition-all duration-300 hover:border-white/20"
                         >
                             <div className="relative w-full aspect-[4/3] overflow-hidden">
                                 {feature.visual}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent pointer-events-none" />
                             </div>
 
-                            <div className="p-6 space-y-2">
-                                <h3 className="text-white text-xl font-bold font-heading">
+                            <div className="p-8 space-y-3">
+                                <h3 className="text-white text-xl font-bold font-poppins">
                                     {feature.title}
                                 </h3>
-                                <p className="text-white/50 text-sm font-light leading-relaxed font-body">
+                                <p className="text-white/50 text-sm font-medium leading-relaxed font-poppins">
                                     {feature.description}
                                 </p>
                             </div>
 
-                            <div className="px-6 pb-6 mt-auto">
-                                <p className="text-xs border font-light border-white/[0.1] rounded-full text-white px-3 py-1 bg-white/5 uppercase tracking-widest">
+                            <div className="px-8 pb-8 mt-auto">
+                                <p className="text-[10px] border font-bold border-white/[0.1] rounded-full text-white px-3 py-1 bg-white/5 uppercase tracking-widest font-poppins">
                                     {feature.tag}
                                 </p>
                             </div>

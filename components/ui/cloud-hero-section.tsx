@@ -115,7 +115,7 @@ export default function CloudHeroSection({
     previewVideo
 }: CloudHeroSectionProps) {
     return (
-        <div className="relative flex flex-col items-center justify-center w-full py-20 pt-28 bg-black overflow-hidden">
+        <div className="relative flex flex-col items-center justify-center w-full py-12 pt-48 bg-black overflow-hidden">
             {/* Mobile glow */}
             <div className="absolute flex lg:hidden size-40 rounded-full bg-signal-blue blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 

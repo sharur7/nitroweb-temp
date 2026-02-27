@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
 
 const PARTICLES = [
     { left: 12, xStart: 80, xEnd: -20, dur: 6.2 },
@@ -15,46 +14,120 @@ const PARTICLES = [
     { left: 35, xStart: -30, xEnd: 70, dur: 7.5 },
     { left: 55, xStart: 50, xEnd: -30, dur: 5.2 },
     { left: 70, xStart: -70, xEnd: 40, dur: 6.1 },
-    { left: 22, xStart: 20, xEnd: -50, dur: 7.8 },
-    { left: 50, xStart: -50, xEnd: 80, dur: 5.9 },
-    { left: 38, xStart: 70, xEnd: -20, dur: 6.4 },
-    { left: 82, xStart: -90, xEnd: 60, dur: 7.2 },
-    { left: 15, xStart: 30, xEnd: -40, dur: 5.6 },
-    { left: 60, xStart: -20, xEnd: 90, dur: 6.9 },
-    { left: 42, xStart: 50, xEnd: -70, dur: 7.0 },
-    { left: 75, xStart: -60, xEnd: 20, dur: 5.3 },
-    { left: 18, xStart: 80, xEnd: -30, dur: 6.6 },
-    { left: 88, xStart: -40, xEnd: 50, dur: 7.4 },
 ];
 
+type Message = {
+    sender: "ai" | "user";
+    text: string;
+    showFlights?: boolean;
+};
+
+const FULL_SEQUENCE: Message[] = [
+    { sender: "ai", text: "Hi, welcome to Airline Chat! How can I help you today?" },
+    { sender: "user", text: "Show me flights from LA to New York for today" },
+    { sender: "ai", text: "Here are all flights from LA to New York:", showFlights: true },
+];
+
+const FLIGHTS = [
+    { id: 1, time: "08:15 AM", flight: "AA-204", price: "$342", type: "Non-stop" },
+    { id: 2, time: "11:30 AM", flight: "DL-452", price: "$289", type: "1 Stop" },
+    { id: 3, time: "02:45 PM", flight: "UA-112", price: "$415", type: "Non-stop" },
+    { id: 4, time: "05:10 PM", flight: "B6-891", price: "$275", type: "Non-stop" },
+    { id: 5, time: "09:20 PM", flight: "AS-334", price: "$310", type: "1 Stop" },
+];
+
+// 9.66px × 1.15 = 11.109px
+const HEADER_FONT_SIZE = "11.1px";
+const POWERED_FONT_SIZE = "7.9px";
+
 export default function ChatPreview() {
-    const [messages, setMessages] = useState<{ sender: "ai" | "user"; text: string }[]>([
-        { sender: "ai", text: "Hey, welcome to NitroStack! How can I help you today?" },
-    ]);
-    const [input, setInput] = useState("");
+    const [messages, setMessages] = useState<Message[]>([]);
     const [isTyping, setIsTyping] = useState(false);
+    const [isVisible, setIsVisible] = useState(false);
 
-    const handleSend = () => {
-        const trimmed = input.trim();
-        if (!trimmed) return;
-        setMessages((prev) => [...prev, { sender: "user", text: trimmed }]);
-        setInput("");
-        setIsTyping(true);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const cancelRef = useRef(false);
+    const runningRef = useRef(false);
 
-        setTimeout(() => {
-            setMessages((prev) => [
-                ...prev,
-                { sender: "ai", text: "If you'd like to connect your MCP apps, you can install NitroStudio to visually test and debug them, or create a new server and deploy it to NitroCloud in one click!" },
-            ]);
+    /* ── Intersection Observer: start / stop based on viewport visibility ── */
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsVisible(entry.isIntersecting),
+            { threshold: 0.3 }   // trigger when 30 % of the card is visible
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
+    /* ── Chat animation loop — runs only while section is visible ── */
+    useEffect(() => {
+        if (!isVisible) {
+            // Section left viewport → cancel any running sequence
+            cancelRef.current = true;
+            runningRef.current = false;
+            setMessages([]);
             setIsTyping(false);
-        }, 1200);
-    };
+            return;
+        }
+
+        if (runningRef.current) return;   // already running, don't double-start
+        runningRef.current = true;
+        cancelRef.current = false;
+
+        const delay = (ms: number) =>
+            new Promise<void>((resolve, reject) => {
+                const id = setTimeout(() => {
+                    if (cancelRef.current) reject(new Error("cancelled"));
+                    else resolve();
+                }, ms);
+                // store so we could clear — not strictly needed with the flag
+                return id;
+            });
+
+        const run = async () => {
+            while (!cancelRef.current) {
+                try {
+                    setMessages([]);
+                    setIsTyping(false);
+
+                    await delay(600);
+                    setMessages([FULL_SEQUENCE[0]]);
+
+                    await delay(1400);
+                    setMessages((p) => [...p, FULL_SEQUENCE[1]]);
+
+                    await delay(1000);
+                    setIsTyping(true);
+
+                    await delay(1600);
+                    setIsTyping(false);
+                    setMessages((p) => [...p, FULL_SEQUENCE[2]]);
+
+                    // pause showing the full result before restarting
+                    await delay(14000);
+                } catch {
+                    break;   // cancelled
+                }
+            }
+            runningRef.current = false;
+        };
+
+        run();
+
+        return () => {
+            cancelRef.current = true;
+            runningRef.current = false;
+        };
+    }, [isVisible]);
 
     return (
-        <div className="relative w-full h-full overflow-hidden p-[2px]">
+        <div ref={containerRef} className="relative w-full h-full overflow-hidden p-[2px]">
             {/* Animated outer border */}
             <motion.div
-                className="absolute inset-0 rounded-2xl border-2 border-white/20"
+                className="absolute inset-0 rounded-2xl border-2 border-[#187CF4]/20"
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
             />
@@ -63,7 +136,7 @@ export default function ChatPreview() {
             <div className="relative flex flex-col w-full h-full rounded-xl border border-white/10 overflow-hidden bg-black/90 backdrop-blur-xl">
                 {/* Animated background */}
                 <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-gray-800 via-black to-gray-900"
+                    className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800"
                     animate={{ backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                     style={{ backgroundSize: "200% 200%" }}
@@ -73,76 +146,84 @@ export default function ChatPreview() {
                 {PARTICLES.map((p, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-1 h-1 rounded-full bg-white/10"
-                        animate={{
-                            y: ["0%", "-140%"],
-                            x: [p.xStart, p.xEnd],
-                            opacity: [0, 1, 0],
-                        }}
-                        transition={{
-                            duration: p.dur,
-                            repeat: Infinity,
-                            delay: i * 0.5,
-                            ease: "easeInOut",
-                        }}
+                        className="absolute w-1 h-1 rounded-full bg-white/5"
+                        animate={{ y: ["0%", "-140%"], x: [p.xStart, p.xEnd], opacity: [0, 1, 0] }}
+                        transition={{ duration: p.dur, repeat: Infinity, delay: i * 0.5, ease: "easeInOut" }}
                         style={{ left: `${p.left}%`, bottom: "-10%" }}
                     />
                 ))}
 
                 {/* Header */}
-                <div className="px-4 py-3 border-b border-white/10 relative z-10 flex items-center gap-2">
-                    <div className="size-2 rounded-full bg-[#187CF4] animate-pulse" />
-                    <h2 className="text-sm font-semibold text-white">NitroChat</h2>
-                    <span className="text-[10px] text-white/30 ml-auto font-mono">White-Label</span>
+                <div className="px-4 py-2 border-b border-white/10 relative z-10 flex items-center gap-2 bg-black/40">
+                    <div className="size-1.5 rounded-full bg-[#187CF4] animate-pulse" />
+                    <h2 style={{ fontSize: HEADER_FONT_SIZE }} className="font-semibold text-white uppercase tracking-wider">
+                        Airline Chat
+                    </h2>
+                    <span style={{ fontSize: POWERED_FONT_SIZE }} className="text-white/30 ml-auto font-mono">
+                        powered by NitroStack
+                    </span>
                 </div>
 
                 {/* Messages */}
-                <div className="flex-1 px-4 py-3 overflow-y-auto space-y-3 text-sm flex flex-col relative z-10">
+                <div className="flex-1 px-4 py-4 overflow-y-auto space-y-3 text-sm flex flex-col relative z-10">
                     {messages.map((msg, i) => (
                         <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4 }}
-                            className={`px-3 py-2 rounded-xl max-w-[80%] ${
-                                msg.sender === "ai"
-                                    ? "bg-black text-white self-start border border-white/[0.06]"
-                                    : "bg-[#187CF4]/30 text-white font-semibold self-end shadow-md backdrop-blur-md"
-                            }`}
+                            key={`${i}-${msg.sender}-${msg.text.slice(0, 8)}`}
+                            initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{ duration: 0.35, ease: "easeOut" }}
+                            className={`px-4 py-2.5 rounded-2xl shadow-sm ${msg.sender === "ai"
+                                    ? "bg-white/5 text-white/90 self-start border border-white/10 backdrop-blur-sm rounded-tl-sm"
+                                    : "bg-[#187CF4] text-white font-medium self-end rounded-tr-sm"
+                                }`}
+                            style={{ maxWidth: "85%" }}
                         >
                             {msg.text}
+
+                            {/* Flight list — keyed to message data, not array index */}
+                            {msg.showFlights && (
+                                <div className="mt-3 space-y-2 overflow-y-auto max-h-[160px] pr-1">
+                                    {FLIGHTS.map((f) => (
+                                        <motion.div
+                                            key={f.id}
+                                            initial={{ opacity: 0, x: -8 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{ duration: 0.3, delay: f.id * 0.08 }}
+                                            className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between gap-3"
+                                        >
+                                            <div className="flex flex-col">
+                                                <span className="text-xs font-bold text-white">{f.time}</span>
+                                                <span className="text-[10px] text-white/40">{f.flight}</span>
+                                            </div>
+                                            <div className="text-right">
+                                                <span className="text-xs font-bold text-[#187CF4]">{f.price}</span>
+                                                <div className="text-[8px] text-white/30 uppercase tracking-wider">{f.type}</div>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            )}
                         </motion.div>
                     ))}
 
                     {isTyping && (
                         <motion.div
-                            className="flex items-center gap-1 px-3 py-2 rounded-xl max-w-[30%] bg-black border border-white/[0.06] self-start"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: [0, 1, 0.6, 1] }}
-                            transition={{ repeat: Infinity, duration: 1.2 }}
+                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 self-start rounded-tl-sm"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
                         >
-                            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                            <span className="w-2 h-2 rounded-full bg-white animate-pulse delay-200" />
-                            <span className="w-2 h-2 rounded-full bg-white animate-pulse delay-400" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce [animation-delay:-0.3s]" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce [animation-delay:-0.15s]" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" />
                         </motion.div>
                     )}
                 </div>
 
-                {/* Input */}
-                <div className="flex items-center gap-2 p-3 border-t border-white/10 relative z-10">
-                    <input
-                        className="flex-1 px-3 py-2 text-sm bg-black/50 rounded-lg border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#187CF4]/50"
-                        placeholder="Type a message..."
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                    />
-                    <button
-                        onClick={handleSend}
-                        className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <Send className="w-4 h-4 text-white" />
-                    </button>
+                {/* Input placeholder (visual only) */}
+                <div className="p-3 border-t border-white/10 relative z-10 bg-black/20 mt-auto">
+                    <div className="w-full h-9 rounded-xl bg-white/5 border border-white/10 flex items-center px-4">
+                        <span className="text-xs text-white/20 font-sans">NitroChat is active...</span>
+                    </div>
                 </div>
             </div>
         </div>

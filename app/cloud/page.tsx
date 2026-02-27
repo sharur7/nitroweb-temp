@@ -110,7 +110,7 @@ export default function CloudPage() {
                 />
 
                 {/* ─── FINAL CTA ─── */}
-                <section className="relative py-24 md:py-32 flex items-center justify-center border-t border-white/5 overflow-hidden" id="early-access">
+                <section className="relative py-16 md:py-24 flex items-center justify-center border-t border-white/5 overflow-hidden" id="early-access">
                     <CallToAction
                         title="Your MCP server, running in seconds."
                         description="Scale-to-zero, auto SSL, custom domains. Zero DevOps."

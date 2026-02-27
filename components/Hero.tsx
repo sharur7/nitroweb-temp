@@ -17,7 +17,7 @@ const BEAMS = [
 
 const Hero = () => {
     return (
-        <section className="relative min-h-screen bg-black overflow-hidden flex flex-col items-center">
+        <section className="relative min-h-[85vh] bg-black overflow-hidden flex flex-col items-center">
             {/* LASER BEAMS */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 {BEAMS.map((beam, i) => (
@@ -66,16 +66,13 @@ const Hero = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 className="mb-8 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border border-gray-700 bg-gray-800/50 backdrop-blur-sm max-w-full font-poppins"
                             >
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                                </span>
                                 <span className="text-xs text-[#9ca3af] whitespace-nowrap">
                                     New version of NitroStack is out!
                                 </span>
-                                <a
-                                    href="#new-version"
-                                    className="flex items-center gap-1 text-xs text-[#9ca3af] hover:text-white transition-all active:scale-95 whitespace-nowrap"
-                                >
-                                    Read more
-                                    <ArrowRight size={12} />
-                                </a>
                             </motion.aside>
 
                             {/* Headline with SaaS template gradient */}

@@ -39,16 +39,16 @@ export function TestimonialCard({
                 <Avatar className="h-10 w-10 border border-white/10">
                     <AvatarImage src={author.avatar} alt={author.name} />
                 </Avatar>
-                <div className="flex flex-col items-start gap-1">
-                    <h3 className="text-sm font-bold leading-none text-white">
+                <div className="flex flex-col items-start gap-1 font-poppins">
+                    <h3 className="text-sm font-bold leading-none text-white tracking-tight">
                         {author.name}
                     </h3>
-                    <p className="text-xs font-medium text-white/40">
+                    <p className="text-[11px] font-medium text-white/40 uppercase tracking-wider">
                         {author.handle}
                     </p>
                 </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/70">
+            <p className="mt-5 text-sm leading-relaxed text-white/70 font-normal font-poppins">
                 &quot;{text}&quot;
             </p>
         </Card>

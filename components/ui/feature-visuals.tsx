@@ -1,265 +1,295 @@
 'use client';
 
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
+const brandBlue = '#187CF4';
+const brandSky = '#05A3FD';
 const white = '#ffffff';
-const whiteMuted = 'rgba(255,255,255,0.55)';
+const whiteMuted = 'rgba(255,255,255,0.4)';
 
-// Strokes reduced by ~30%: 1→0.7, 1.2→0.85, 0.8→0.55, 0.5→0.35
-const stroke = { main: 0.7, accent: 0.85, thin: 0.55, hair: 0.35 };
-
-// BRANDING_GUIDE.md §5.2: linear-gradient(135deg, #187CF4 0%, #05A3FD 100%)
-function Defs({ id }: { id: string }) {
+// Helper for brand gradients and glows
+function GlowDefs({ id, color = brandBlue }: { id: string; color?: string }) {
     return (
         <defs>
-            <linearGradient id={id} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#187CF4" />
-                <stop offset="100%" stopColor="#05A3FD" />
+            <linearGradient id={`${id}-grad`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={brandBlue} />
+                <stop offset="100%" stopColor={brandSky} />
             </linearGradient>
+            <filter id={`${id}-glow`} x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            <filter id={`${id}-neon`} x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feFlood floodColor={color} floodOpacity="0.3" result="flood" />
+                <feComposite in="flood" in2="blur" operator="in" result="neon" />
+                <feMerge>
+                    <feMergeNode in="neon" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
         </defs>
     );
 }
 
 export function SDKVisual() {
-    const g = 'brandBlue-sdk';
+    const id = 'sdk-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <rect x="52" y="36" width="216" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="72" y="64" fill={`url(#${g})`} fontSize="17" fontWeight="600" fontFamily="monospace">@Tool</text>
-                <circle cx="250" cy="56" r="3.5" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.85;1;0.85" dur="2.5s" repeatCount="indefinite" />
-                </circle>
+                <GlowDefs id={id} />
 
-                <rect x="52" y="96" width="216" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="72" y="124" fill={`url(#${g})`} fontSize="17" fontWeight="600" fontFamily="monospace">@Resource</text>
-                <circle cx="250" cy="116" r="3.5" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.85;1;0.85" dur="2.5s" begin="0.4s" repeatCount="indefinite" />
-                </circle>
+                {/* Code Window Outline */}
+                <rect x="40" y="30" width="240" height="160" rx="12" stroke="white" strokeOpacity="0.05" strokeWidth="1" />
+                <line x1="40" y1="55" x2="280" y2="55" stroke="white" strokeOpacity="0.05" strokeWidth="1" />
+                <circle cx="55" cy="42" r="2.5" fill="#ff5f56" fillOpacity="0.5" />
+                <circle cx="65" cy="42" r="2.5" fill="#ffbd2e" fillOpacity="0.5" />
+                <circle cx="75" cy="42" r="2.5" fill="#27c93f" fillOpacity="0.5" />
 
-                <rect x="52" y="156" width="216" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="72" y="184" fill={`url(#${g})`} fontSize="17" fontWeight="600" fontFamily="monospace">@Prompt</text>
-                <circle cx="250" cy="176" r="3.5" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.85;1;0.85" dur="2.5s" begin="0.8s" repeatCount="indefinite" />
-                </circle>
+                <motion.g
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.8 }}
+                >
+                    {/* Decorable code blocks - communicating @Tool, @Resource */}
+                    <g transform="translate(60, 80)">
+                        <motion.rect x="0" y="0" width="60" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
+                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Tool</text>
+                        <rect x="70" y="4" width="120" height="14" rx="3" fill="white" fillOpacity="0.05" />
+                    </g>
 
-                <text x="160" y="228" textAnchor="middle" fill={whiteMuted} fontSize="10" fontFamily="monospace">TypeScript</text>
+                    <g transform="translate(60, 115)">
+                        <motion.rect x="0" y="0" width="85" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
+                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Resource</text>
+                        <rect x="95" y="4" width="95" height="14" rx="3" fill="white" fillOpacity="0.05" />
+                    </g>
+
+                    <g transform="translate(60, 150)">
+                        <motion.rect x="0" y="0" width="70" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
+                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Prompt</text>
+                        <rect x="80" y="4" width="110" height="14" rx="3" fill="white" fillOpacity="0.05" />
+                    </g>
+                </motion.g>
+
+                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">DECLARATIVE TYPESCRIPT SDK</text>
             </svg>
         </div>
     );
 }
 
 export function AuthVisual() {
-    const g = 'brandBlue-auth';
+    const id = 'auth-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <path d="M160 26 L224 50 L224 120 Q224 172 160 196 Q96 172 96 120 L96 50 Z"
-                    fill="none" stroke={`url(#${g})`} strokeWidth={stroke.accent} />
+                <GlowDefs id={id} />
 
-                <rect x="149" y="90" width="22" height="18" rx="4" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.accent} />
-                <path d="M154 90 L154 82 Q154 75 160 75 Q166 75 166 82 L166 90" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.accent} strokeLinecap="round" />
-                <circle cx="160" cy="101" r="2.5" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.9;1;0.9" dur="2.5s" repeatCount="indefinite" />
-                </circle>
+                {/* Shield background with neon pulse */}
+                <motion.path
+                    d="M160 30 L230 55 L230 130 Q230 185 160 210 Q90 185 90 130 L90 55 Z"
+                    stroke={`url(#${id}-grad)`} strokeWidth="1.5" strokeOpacity="0.2"
+                />
 
-                <text x="44" y="72" fill={white} fontSize="13" fontWeight="600" fontFamily="monospace">JWT</text>
-                <text x="44" y="120" fill={white} fontSize="13" fontWeight="600" fontFamily="monospace">OAuth</text>
-                <text x="44" y="168" fill={white} fontSize="13" fontWeight="600" fontFamily="monospace">API Key</text>
+                {/* Central Identity Module */}
+                <motion.g
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                >
+                    <circle cx="160" cy="110" r="22" fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="2" style={{ filter: `url(#${id}-neon)` }} />
+                    <rect x="150" y="105" width="20" height="16" rx="3" fill="white" />
+                    <path d="M153 105 L153 98 Q153 92 160 92 Q167 92 167 98 L167 105" stroke="white" strokeWidth="2" strokeLinecap="round" />
+                </motion.g>
 
-                <line x1="76" y1="68" x2="96" y2="92" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" repeatCount="indefinite" />
-                </line>
-                <line x1="76" y1="116" x2="96" y2="108" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" begin="0.5s" repeatCount="indefinite" />
-                </line>
-                <line x1="76" y1="164" x2="96" y2="138" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" begin="1s" repeatCount="indefinite" />
-                </line>
+                {/* Status Labels - Communicating JWT, OAuth */}
+                <g opacity="0.8">
+                    <text x="65" y="65" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">JWT</text>
+                    <text x="235" y="85" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">PKCE</text>
+                    <text x="45" y="130" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">OAuth 2.1</text>
+                    <text x="245" y="150" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">RBAC</text>
+                </g>
 
-                <text x="252" y="72" textAnchor="middle" fill={white} fontSize="11" fontFamily="monospace">Guard</text>
-                <text x="252" y="120" textAnchor="middle" fill={white} fontSize="11" fontFamily="monospace">Pipe</text>
-                <text x="252" y="168" textAnchor="middle" fill={white} fontSize="11" fontFamily="monospace">Filter</text>
+                {/* Security Beams */}
+                {[0, 120, 240].map((angle, i) => {
+                    const x2 = 160 + Math.cos((angle * Math.PI) / 180) * 80;
+                    const y2 = 110 + Math.sin((angle * Math.PI) / 180) * 80;
+                    return (
+                        <motion.line
+                            key={i}
+                            x1="160" y1="110"
+                            x2={Number(x2.toFixed(3))}
+                            y2={Number(y2.toFixed(3))}
+                            stroke="white" strokeOpacity="0.1" strokeDasharray="4 4"
+                        />
+                    );
+                })}
 
-                <line x1="224" y1="92" x2="244" y2="68" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" repeatCount="indefinite" />
-                </line>
-                <line x1="224" y1="108" x2="244" y2="116" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" begin="0.5s" repeatCount="indefinite" />
-                </line>
-                <line x1="224" y1="138" x2="244" y2="164" stroke={white} strokeWidth={stroke.thin} opacity="0.65">
-                    <animate attributeName="opacity" values="0.45;0.75;0.45" dur="3s" begin="1s" repeatCount="indefinite" />
-                </line>
-
-                <text x="160" y="224" textAnchor="middle" fill={whiteMuted} fontSize="9" fontFamily="sans-serif">Compliant</text>
+                <text x="160" y="228" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">ENTERPRISE COMPLIANCE</text>
             </svg>
         </div>
     );
 }
 
 export function StudioVisual() {
-    const g = 'brandBlue-studio';
+    const id = 'studio-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <rect x="100" y="28" width="120" height="52" rx="12" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.accent} />
-                <text x="160" y="52" textAnchor="middle" fill={`url(#${g})`} fontSize="11" fontWeight="500" fontFamily="monospace">AGENT</text>
-                <text x="160" y="72" textAnchor="middle" fill={white} fontSize="14" fontWeight="600" fontFamily="sans-serif">MCP Server</text>
+                <GlowDefs id={id} />
 
-                <rect x="20" y="148" width="84" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="62" y="176" textAnchor="middle" fill={white} fontSize="13" fontWeight="500" fontFamily="monospace">get_data</text>
+                {/* Node-based visualization - communicating architecture */}
+                <motion.rect
+                    x="100" y="40" width="120" height="50" rx="12"
+                    fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="1.5" style={{ filter: `url(#${id}-neon)` }}
+                />
+                <text x="160" y="72" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">AGENT</text>
 
-                <rect x="118" y="148" width="84" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="160" y="176" textAnchor="middle" fill={white} fontSize="13" fontWeight="500" fontFamily="monospace">run_query</text>
+                {/* Floating tool nodes */}
+                {[
+                    { x: 60, y: 160, label: 'search' },
+                    { x: 160, y: 160, label: 'query' },
+                    { x: 260, y: 160, label: 'notify' }
+                ].map((node, i) => (
+                    <g key={i}>
+                        <motion.line
+                            x1="160" y1="90" x2={node.x} y2="145"
+                            stroke="white" strokeOpacity="0.1" strokeWidth="1.5"
+                            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: i * 0.2 }}
+                        />
+                        <rect x={node.x - 35} y="145" width="70" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="white" strokeOpacity="0.1" />
+                        <text x={node.x} y="165" textAnchor="middle" fill="white" fontSize="9" fontWeight="600" fontFamily="monospace">{node.label}</text>
 
-                <rect x="216" y="148" width="84" height="44" rx="10" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="258" y="176" textAnchor="middle" fill={white} fontSize="13" fontWeight="500" fontFamily="monospace">send_msg</text>
+                        <motion.circle
+                            cx={node.x} cy="145" r="3" fill={brandSky}
+                            animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
+                            transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
+                        />
+                    </g>
+                ))}
 
-                <line x1="130" y1="80" x2="62" y2="148" stroke={white} strokeWidth={stroke.thin} opacity="0.6" strokeDasharray="5 5">
-                    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="4s" repeatCount="indefinite" />
-                </line>
-                <line x1="160" y1="80" x2="160" y2="148" stroke={white} strokeWidth={stroke.thin} opacity="0.6" strokeDasharray="5 5">
-                    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="4s" begin="0.3s" repeatCount="indefinite" />
-                </line>
-                <line x1="190" y1="80" x2="258" y2="148" stroke={white} strokeWidth={stroke.thin} opacity="0.6" strokeDasharray="5 5">
-                    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="4s" begin="0.6s" repeatCount="indefinite" />
-                </line>
-
-                <circle cx="62" cy="144" r="2.5" fill={white}>
-                    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="160" cy="144" r="2.5" fill={white}>
-                    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" begin="0.3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="258" cy="144" r="2.5" fill={white}>
-                    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" begin="0.6s" repeatCount="indefinite" />
-                </circle>
-
-                <text x="160" y="218" textAnchor="middle" fill={whiteMuted} fontSize="10" fontFamily="sans-serif">Ops Canvas</text>
+                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">VISUAL OPS CANVAS</text>
             </svg>
         </div>
     );
 }
 
 export function ChatVisual() {
-    const g = 'brandBlue-chat';
+    const id = 'chat-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-8">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <rect x="48" y="26" width="224" height="34" rx="12" fill="none" stroke={white} strokeWidth={stroke.thin} />
-                <text x="68" y="50" fill={`url(#${g})`} fontSize="13" fontWeight="700" fontFamily="sans-serif">N</text>
-                <text x="94" y="49" fill={white} fontSize="12" fontWeight="600" fontFamily="sans-serif">Your Brand</text>
-                <circle cx="224" cy="42" r="4" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.85;1;0.85" dur="2.5s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="244" cy="42" r="4" fill={white} opacity="0.65" />
-                <circle cx="264" cy="42" r="4" fill={white} opacity="0.65" />
+                <GlowDefs id={id} />
 
-                <rect x="128" y="78" width="144" height="34" rx="12" fill="none" stroke={white} strokeWidth={stroke.thin} />
-                <text x="148" y="100" fill={white} fontSize="10" fontFamily="sans-serif">Show quarterly revenue</text>
+                {/* Abstract Chat Bubbles with Neon Glow */}
+                <motion.g
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8 }}
+                >
+                    {/* Left Bubble (AI) */}
+                    <motion.rect
+                        x="40" y="60" width="160" height="45" rx="16"
+                        fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="1.5"
+                        style={{ filter: `url(#${id}-neon)` }}
+                        animate={{ x: [0, 5, 0] }}
+                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <rect x="60" y="78" width="80" height="4" rx="2" fill="white" fillOpacity="0.1" />
+                    <rect x="60" y="88" width="50" height="4" rx="2" fill="white" fillOpacity="0.1" />
 
-                <rect x="48" y="126" width="184" height="34" rx="12" fill="none" stroke={white} strokeWidth={stroke.thin} />
-                <text x="68" y="149" fill={white} fontSize="10" fontFamily="sans-serif">Revenue is up 23% in Q4.</text>
+                    {/* Right Bubble (User) */}
+                    <motion.rect
+                        x="120" y="120" width="160" height="45" rx="16"
+                        stroke="white" strokeOpacity="0.15" strokeWidth="1"
+                        animate={{ x: [0, -5, 0] }}
+                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                    />
+                    <rect x="140" y="138" width="70" height="4" rx="2" fill="white" fillOpacity="0.05" />
+                    <rect x="140" y="148" width="100" height="4" rx="2" fill="white" fillOpacity="0.05" />
 
-                <rect x="48" y="174" width="184" height="46" rx="10" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.thin} />
-                <rect x="66" y="196" width="18" height="14" rx="4" fill={`url(#${g})`} opacity="0.85">
-                    <animate attributeName="opacity" values="0.7;0.9;0.7" dur="2.5s" repeatCount="indefinite" />
-                </rect>
-                <rect x="92" y="190" width="18" height="20" rx="4" fill={`url(#${g})`} opacity="0.9">
-                    <animate attributeName="opacity" values="0.75;1;0.75" dur="2.5s" begin="0.3s" repeatCount="indefinite" />
-                </rect>
-                <rect x="118" y="184" width="18" height="26" rx="4" fill={`url(#${g})`} opacity="0.95">
-                    <animate attributeName="opacity" values="0.8;1;0.8" dur="2.5s" begin="0.6s" repeatCount="indefinite" />
-                </rect>
-                <rect x="144" y="176" width="18" height="34" rx="4" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.9;1;0.9" dur="2.5s" begin="0.9s" repeatCount="indefinite" />
-                </rect>
-                <text x="192" y="204" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">Q1  Q2  Q3  Q4</text>
+                    {/* Typing Indicator / Activity Dots */}
+                    <g transform="translate(60, 115)">
+                        {[0, 12, 24].map((x, i) => (
+                            <motion.circle
+                                key={i}
+                                cx={x} cy="0" r="2.5"
+                                fill={brandSky}
+                                animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.1, 0.8] }}
+                                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
+                            />
+                        ))}
+                    </g>
+                </motion.g>
+
+                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">WHITE-LABEL MESSAGING</text>
             </svg>
         </div>
     );
 }
 
 export function CloudVisual() {
-    const g = 'brandBlue-cloud';
-    // Text sizes reduced ~30% for spacious fit: 16→11, 10→7, 22→15
+    const id = 'cloud-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <rect x="28" y="52" width="76" height="68" rx="12" fill="none" stroke={white} strokeWidth={stroke.thin} />
-                <text x="66" y="82" textAnchor="middle" fill={white} fontSize="11" fontWeight="600" fontFamily="monospace">git push</text>
-                <text x="66" y="98" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Source</text>
+                <GlowDefs id={id} />
 
-                <rect x="120" y="52" width="80" height="68" rx="12" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.main} />
-                <text x="160" y="82" textAnchor="middle" fill={`url(#${g})`} fontSize="11" fontWeight="600" fontFamily="monospace">Build</text>
-                <text x="160" y="98" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Container</text>
+                {/* Platform Base */}
+                <ellipse cx="160" cy="185" rx="90" ry="25" fill="rgba(255,255,255,0.02)" stroke="white" strokeOpacity="0.05" />
 
-                <rect x="216" y="52" width="76" height="68" rx="12" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.main} />
-                <text x="254" y="82" textAnchor="middle" fill={`url(#${g})`} fontSize="11" fontWeight="600" fontFamily="monospace">Live</text>
-                <text x="254" y="98" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Edge</text>
+                {/* Cloud Infrastructure visualization - communicating scale-to-zero */}
+                {[
+                    { x: 160, y: 100, label: 'API-A', active: true },
+                    { x: 90, y: 140, label: 'DB-1', active: false },
+                    { x: 230, y: 140, label: 'WEB-X', active: true }
+                ].map((pod, i) => (
+                    <motion.g
+                        key={i}
+                        animate={{ y: [0, -6, 0] }}
+                        transition={{ duration: 4, repeat: Infinity, delay: i * 0.8, ease: "easeInOut" }}
+                    >
+                        <rect x={pod.x - 30} y={pod.y - 20} width="60" height="40" rx="10" fill="rgba(255,255,255,0.02)" stroke={pod.active ? `url(#${id}-grad)` : 'white'} strokeOpacity={pod.active ? 0.6 : 0.1} strokeWidth="1" />
+                        <text x={pod.x} y={pod.y + 2} textAnchor="middle" fill="white" fillOpacity={pod.active ? 0.9 : 0.3} fontSize="9" fontWeight="700" fontFamily="monospace">{pod.label}</text>
 
-                <line x1="104" y1="88" x2="118" y2="88" stroke={white} strokeWidth={stroke.thin} opacity="0.7">
-                    <animate attributeName="opacity" values="0.5;0.85;0.5" dur="2.5s" repeatCount="indefinite" />
-                </line>
-                <polygon points="116,84 123,88 116,92" fill={white} opacity="0.9" />
-                <line x1="200" y1="88" x2="214" y2="88" stroke={white} strokeWidth={stroke.thin} opacity="0.7">
-                    <animate attributeName="opacity" values="0.5;0.85;0.5" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
-                </line>
-                <polygon points="212,84 219,88 212,92" fill={white} opacity="0.9" />
+                        {pod.active && (
+                            <motion.circle cx={pod.x + 22} cy={pod.y - 12} r="2.5" fill={brandSky} animate={{ opacity: [0, 1, 0] }} transition={{ duration: 1.5, repeat: Infinity }} />
+                        )}
 
-                <text x="66" y="164" textAnchor="middle" fill={`url(#${g})`} fontSize="15" fontWeight="700" fontFamily="monospace">&lt;2s</text>
-                <text x="66" y="182" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Boot</text>
+                        <line x1={pod.x} y1={pod.y + 20} x2={pod.x} y2="175" stroke="white" strokeOpacity="0.05" strokeWidth="1" strokeDasharray="4 2" />
+                    </motion.g>
+                ))}
 
-                <text x="160" y="164" textAnchor="middle" fill={`url(#${g})`} fontSize="15" fontWeight="700" fontFamily="monospace">0→∞</text>
-                <text x="160" y="182" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Scale</text>
-
-                <text x="254" y="164" textAnchor="middle" fill={`url(#${g})`} fontSize="15" fontWeight="700" fontFamily="monospace">SSL</text>
-                <text x="254" y="182" textAnchor="middle" fill={whiteMuted} fontSize="7" fontFamily="sans-serif">Certs</text>
+                <text x="160" y="228" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">SCALE-TO-ZERO SERVERLESS</text>
             </svg>
         </div>
     );
 }
 
 export function WidgetsVisual() {
-    const g = 'brandBlue-widgets';
+    const id = 'widgets-drawing';
     return (
-        <div className="w-full h-full bg-black flex items-center justify-center">
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
             <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <Defs id={g} />
-                <rect x="44" y="22" width="232" height="36" rx="12" fill="none" stroke={white} strokeWidth={stroke.thin} />
-                <text x="64" y="45" fill={white} fontSize="11" fontFamily="sans-serif">Show me the sales dashboard</text>
+                <GlowDefs id={id} />
 
-                <rect x="44" y="72" width="108" height="140" rx="12" fill="none" stroke={`url(#${g})`} strokeWidth={stroke.main} />
-                <text x="58" y="95" fill={`url(#${g})`} fontSize="11" fontWeight="600" fontFamily="sans-serif">Revenue</text>
-                <rect x="58" y="164" width="18" height="30" rx="4" fill={`url(#${g})`} opacity="0.6">
-                    <animate attributeName="opacity" values="0.45;0.7;0.45" dur="2.5s" repeatCount="indefinite" />
-                </rect>
-                <rect x="84" y="150" width="18" height="44" rx="4" fill={`url(#${g})`} opacity="0.8">
-                    <animate attributeName="opacity" values="0.65;0.95;0.65" dur="2.5s" begin="0.3s" repeatCount="indefinite" />
-                </rect>
-                <rect x="110" y="134" width="18" height="60" rx="4" fill={`url(#${g})`}>
-                    <animate attributeName="opacity" values="0.85;1;0.85" dur="2.5s" begin="0.6s" repeatCount="indefinite" />
-                </rect>
-                <text x="66" y="208" textAnchor="middle" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">Q1</text>
-                <text x="92" y="208" textAnchor="middle" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">Q2</text>
-                <text x="118" y="208" textAnchor="middle" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">Q3</text>
-                <text x="92" y="220" textAnchor="middle" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">Q4</text>
+                {/* Visualizing "Actionable Components" */}
+                <g transform="translate(40, 50)">
+                    <rect x="0" y="0" width="110" height="120" rx="14" fill="rgba(255,255,255,0.02)" stroke="white" strokeOpacity="0.1" />
+                    <text x="12" y="20" fill="white" fillOpacity="0.4" fontSize="9" fontWeight="700">TELEMETRY</text>
+                    <path d="M15 90 L35 70 L55 85 L75 55 L95 65" stroke={brandBlue} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <motion.circle cx="75" cy="55" r="3" fill={brandSky} style={{ filter: `url(#${id}-glow)` }} animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 2, repeat: Infinity }} />
+                </g>
 
-                <rect x="164" y="72" width="108" height="140" rx="12" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="180" y="95" fill={white} fontSize="11" fontWeight="600" fontFamily="sans-serif">Action</text>
-                <rect x="180" y="108" width="76" height="22" rx="8" fill="none" stroke={white} strokeWidth={stroke.hair} />
-                <text x="190" y="123" fill={whiteMuted} fontSize="9" fontFamily="sans-serif">Customer</text>
-                <rect x="180" y="138" width="76" height="22" rx="8" fill="none" stroke={white} strokeWidth={stroke.hair} />
-                <text x="190" y="153" fill={whiteMuted} fontSize="9" fontFamily="sans-serif">Amount</text>
-                <rect x="180" y="174" width="76" height="26" rx="13" fill="none" stroke={white} strokeWidth={stroke.main} />
-                <text x="218" y="191" textAnchor="middle" fill={white} fontSize="10" fontWeight="500" fontFamily="sans-serif">Submit</text>
+                <g transform="translate(170, 50)">
+                    <rect x="0" y="0" width="110" height="120" rx="14" fill="rgba(255,255,255,0.02)" stroke={`url(#${id}-grad)`} strokeOpacity="0.3" style={{ filter: `url(#${id}-glow)` }} />
+                    <text x="12" y="20" fill="white" fillOpacity="0.4" fontSize="9" fontWeight="700">ACTION</text>
+                    <rect x="15" y="40" width="80" height="12" rx="4" fill="white" fillOpacity="0.05" />
+                    <rect x="15" y="60" width="80" height="12" rx="4" fill="white" fillOpacity="0.05" />
+                    <motion.rect x="15" y="85" width="80" height="24" rx="12" fill={`url(#${id}-grad)`} style={{ filter: `url(#${id}-neon)` }} />
+                    <text x="55" y="101" textAnchor="middle" fill="white" fontSize="9" fontWeight="700">APPROVE</text>
+                </g>
 
-                <text x="160" y="230" textAnchor="middle" fill={whiteMuted} fontSize="8" fontFamily="sans-serif">React widgets in AI chat</text>
+                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">RICH REACT WIDGETS</text>
             </svg>
         </div>
     );

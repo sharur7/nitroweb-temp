@@ -3,7 +3,8 @@
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
-import { Apple, Bell, Check, ChevronDown, Copy, Monitor, Search, Settings, Terminal } from "lucide-react"
+import { Bell, Check, ChevronDown, Copy, Search, Settings } from "lucide-react"
+import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 
 type LaserFlowProps = {
@@ -633,9 +634,9 @@ export function StudioLaserHero({
                 <LaserFlow
                     color="#187CF4"
                     horizontalBeamOffset={0.23}
-                    verticalBeamOffset={0.0}
+                    verticalBeamOffset={0.01}
                     flowSpeed={0.35}
-                    verticalSizing={33.8}
+                    verticalSizing={28.7}
                     horizontalSizing={0.5}
                     fogIntensity={1}
                     fogScale={0.25}
@@ -653,7 +654,7 @@ export function StudioLaserHero({
             <div className="absolute top-4 left-2 h-40 w-40 rounded-full bg-[#187CF4]/80 blur-[200px]"></div>
 
             {/* Hero Content */}
-            <div className="relative z-10 flex-1 flex flex-col justify-center pt-24 pb-16">
+            <div className="relative z-10 flex-1 flex flex-col justify-center pt-40 pb-6">
                 <div className="xl:max-w-7xl max-w-6xl w-full mx-auto lg:px-0 px-6">
                     <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-stone-800/50 pr-3 backdrop-blur-sm border border-stone-600/30 mb-8 font-body">
                         <span className="px-2 py-0.5 bg-signal-blue text-white text-xs font-bold rounded-full">v1.2</span>
@@ -672,10 +673,6 @@ export function StudioLaserHero({
                     </p>
 
                     <div className="flex flex-col gap-6 mb-16">
-                        <div className="flex flex-col gap-2">
-                            <span className="text-sm text-signal-blue font-bold uppercase tracking-widest font-body">{getStartedLabel}</span>
-                            <h2 className="text-2xl font-bold text-white font-heading">{getStartedTitle}</h2>
-                        </div>
                         {/* Download CTAs */}
                         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
                             {/* Download for Mac with dropdown */}
@@ -683,9 +680,9 @@ export function StudioLaserHero({
                                 <button
                                     type="button"
                                     onClick={() => setIsMacMenuOpen((open) => !open)}
-                                    className="bg-white text-black hover:bg-gray-100 px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body shadow-xl shadow-white/10 uppercase tracking-wider"
+                                    className="bg-white text-black hover:bg-signal-blue hover:text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body shadow-xl shadow-white/10 uppercase tracking-wider"
                                 >
-                                    <Apple className="w-5 h-5" />
+                                    <AppleIcon className="w-5 h-5" />
                                     Download for Mac
                                     <ChevronDown className="w-4 h-4" />
                                 </button>
@@ -697,7 +694,7 @@ export function StudioLaserHero({
                                             className="flex w-full items-center justify-between gap-3 px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors"
                                         >
                                             <span className="flex items-center gap-2">
-                                                <Apple className="w-4 h-4" />
+                                                <AppleIcon className="w-4 h-4" />
                                                 <span className="font-medium">Apple Silicon</span>
                                             </span>
                                             <span className="text-xs text-gray-400">M1 / M2 / M3</span>
@@ -707,7 +704,7 @@ export function StudioLaserHero({
                                             className="flex w-full items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors"
                                         >
                                             <span className="flex items-center gap-2">
-                                                <Apple className="w-4 h-4" />
+                                                <AppleIcon className="w-4 h-4" />
                                                 <span className="font-medium">Intel</span>
                                             </span>
                                             <span className="text-xs text-gray-400">x64 Macs</span>
@@ -716,15 +713,13 @@ export function StudioLaserHero({
                                 )}
                             </div>
 
-                            {/* Windows download */}
-                            <button className="border border-white/15 bg-transparent hover:bg-white/5 text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
-                                <Monitor className="w-5 h-5" />
+                            <button className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
+                                <WindowsIcon className="w-5 h-5" />
                                 Windows
                             </button>
 
-                            {/* Linux download */}
-                            <button className="border border-white/15 bg-transparent hover:bg-white/5 text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
-                                <Terminal className="w-5 h-5" />
+                            <button className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider">
+                                <LinuxIcon className="w-5 h-5" />
                                 Linux
                             </button>
                         </div>
@@ -741,6 +736,20 @@ export function StudioLaserHero({
                                 >
                                     {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
                                 </button>
+
+                                {/* ── Copied! toast ── */}
+                                <div
+                                    className={cn(
+                                        "absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full z-20",
+                                        "bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-semibold whitespace-nowrap font-poppins",
+                                        "transition-all duration-300 pointer-events-none select-none",
+                                        copied ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
+                                    )}
+                                    style={{ top: "calc(100% + 8px)" }}
+                                >
+                                    <Check className="w-3 h-3" />
+                                    Copied to clipboard!
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -749,7 +758,7 @@ export function StudioLaserHero({
 
 
             {/* Dashboard block — prompt-style layout: header bar + content (animation drops at top edge) */}
-            <div className="relative z-10 lg:px-0 px-6 pb-8">
+            <div className="relative z-10 lg:px-0 px-6 pb-8 pt-6">
                 <div className="xl:max-w-7xl max-w-6xl mx-auto w-full">
                     <div className="bg-black/90 backdrop-blur-xl rounded-xl border border-white/10 overflow-hidden">
                         {/* Dashboard header — same structure as prompt */}
@@ -802,7 +811,7 @@ export function StudioLaserHero({
             {/* Gradient Overlay */}
             <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/60 via-transparent to-black/40 pointer-events-none" />
         </section>
-    )
+    );
 }
 
 

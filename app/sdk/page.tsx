@@ -48,10 +48,10 @@ const timelineData = [
         title: 'Step 1',
         content: (
             <div>
-                <p className="text-white/80 text-xs md:text-sm font-normal mb-4 font-poppins">
-                    Initialize Your Project
+                <p className="font-bold text-sm text-white font-poppins mb-2">
+                    Initialize your project
                 </p>
-                <p className="text-white/50 text-xs md:text-sm font-normal mb-6">
+                <p className="mt-1 max-w-xl text-sm text-muted-foreground font-poppins mb-5">
                     Scaffold a production-ready MCP server with one command. Node.js 18+ and npm 9+; starter templates get you to a runnable server in seconds.
                 </p>
                 <div className="bg-[#0E0F14] border border-white/10 rounded-xl p-4 font-mono text-sm overflow-x-auto">
@@ -64,10 +64,10 @@ const timelineData = [
         title: 'Step 2',
         content: (
             <div>
-                <p className="text-white/80 text-xs md:text-sm font-normal mb-4 font-poppins">
-                    Define Tools, Resources & Prompts
+                <p className="font-bold text-sm text-white font-poppins mb-2">
+                    Define tools, resources & Prompts
                 </p>
-                <p className="text-white/50 text-xs md:text-sm font-normal mb-6">
+                <p className="mt-1 max-w-xl text-sm text-muted-foreground font-poppins mb-5">
                     Use @Tool, @Resource, and @Prompt decorators with Zod schemas and optional task support. Type-safe, declarative APIs with automatic JSON schema generation.
                 </p>
                 <div className="bg-[#0E0F14] border border-white/10 rounded-xl p-4 font-mono text-sm overflow-x-auto">
@@ -90,10 +90,10 @@ const timelineData = [
         title: 'Step 3',
         content: (
             <div>
-                <p className="text-white/80 text-xs md:text-sm font-normal mb-4 font-poppins">
-                    Add Authentication & Guards
+                <p className="font-bold text-sm text-white font-poppins mb-2">
+                    Add authentication & guards
                 </p>
-                <p className="text-white/50 text-xs md:text-sm font-normal mb-6">
+                <p className="mt-1 max-w-xl text-sm text-muted-foreground font-poppins mb-5">
                     Drop in JWT, OAuth 2.1, or API Key modules and apply guards to tools, resources, and prompts. Enterprise-grade auth with minimal configuration.
                 </p>
                 <div className="bg-[#0E0F14] border border-white/10 rounded-xl p-4 font-mono text-sm overflow-x-auto">
@@ -117,10 +117,10 @@ const timelineData = [
         title: 'Step 4',
         content: (
             <div>
-                <p className="text-white/80 text-xs md:text-sm font-normal mb-4 font-poppins">
-                    Launch, Test & Deploy
+                <p className="font-bold text-sm text-white font-poppins mb-2">
+                    Launch, test & deploy
                 </p>
-                <p className="text-white/50 text-xs md:text-sm font-normal mb-6">
+                <p className="mt-1 max-w-xl text-sm text-muted-foreground font-poppins mb-5">
                     Run the dev server with hot reload, test tools and tasks in NitroStudio, and deploy to NitroCloud. From local development to production in one flow.
                 </p>
                 <div className="bg-[#0E0F14] border border-white/10 rounded-xl p-4 font-mono text-sm overflow-x-auto">
@@ -160,10 +160,10 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
                             {icon}
                         </div>
                         <div className="space-y-3">
-                            <h3 className="pt-0.5 text-xl leading-[1.375rem] font-bold tracking-tight md:text-2xl text-white">
+                            <h3 className="pt-0.5 text-xl leading-[1.375rem] font-bold leading-[0.95] md:text-2xl text-white font-poppins">
                                 {title}
                             </h3>
-                            <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-white/50">
+                            <p className="text-sm leading-relaxed text-muted-foreground font-poppins">
                                 {description}
                             </p>
                         </div>
@@ -178,7 +178,7 @@ export default function SDKPage() {
     const [isContactOpen, setIsContactOpen] = useState(false);
 
     return (
-        <div className="bg-black text-white selection:bg-signal-blue selection:text-white">
+        <div className="bg-black text-white selection:bg-signal-blue selection:text-white font-poppins">
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
@@ -190,7 +190,7 @@ export default function SDKPage() {
                     description="The TypeScript framework that makes MCP development feel like building a web app. Decorators, Zod schemas, hot reload, and auth modules that just work."
                     badgeText="NitroStack SDK — Open Source"
                     ctaPrimary={{ text: "Get Started", href: "https://docs.nitrostack.ai" }}
-                    ctaSecondary={{ text: "View on GitHub", href: "https://github.com/nitrostack" }}
+                    ctaSecondary={{ text: "View on GitHub", href: "https://github.com/nitrostackai" }}
                     installSnippet="npx @nitrostack/cli init my-mcp-server"
                 />
 
@@ -198,16 +198,16 @@ export default function SDKPage() {
                 <Features />
 
                 {/* ══════════════════════════════════════ WHY CHOOSE NITROSTACK SDK ══════════════════════════════════════ */}
-                <section className="w-full py-20 lg:py-32 bg-black" id="why-use">
+                <section className="w-full py-12 lg:py-16 bg-black" id="why-use">
                     <div className="container mx-auto px-4">
-                        <div className="flex flex-col items-center text-center gap-8 mb-20">
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+                        <div className="flex flex-col items-center text-center gap-6 mb-10">
+                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 Why NitroStack SDK
                             </Badge>
-                            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
                                 Why Developers Pick NitroStack
                             </h2>
-                            <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+                            <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
                                 The patterns you already know, the production features you shouldn't have to build, and the DX you deserve.
                             </p>
                         </div>
@@ -228,15 +228,15 @@ export default function SDKPage() {
 
                 {/* ══════════════════════════════════════ STEPS TO USE NITROSTACK SDK ══════════════════════════════════════ */}
                 <section className="w-full bg-black border-t border-white/5" id="steps">
-                    <div className="max-w-7xl mx-auto py-20 px-4 md:px-8 lg:px-10">
-                        <div className="flex flex-col items-center text-center gap-8 mb-8">
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+                    <div className="max-w-7xl mx-auto py-12 px-4 md:px-8 lg:px-10">
+                        <div className="flex flex-col items-center text-center gap-6 mb-6">
+                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 Getting Started
                             </Badge>
-                            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
                                 From npx init to Production
                             </h2>
-                            <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+                            <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
                                 Every step is real. No hand-waving, no "exercise for the reader."
                             </p>
                         </div>
@@ -246,7 +246,7 @@ export default function SDKPage() {
 
                 {/* ══════════════════════════════════════ JOIN US (Community) + FINAL CTA ══════════════════════════════════════ */}
                 <Community
-                    title="Built by Developers, for Developers"
+                    title="Built by developers, for developers"
                     description="Join the community building MCP servers with NitroStack. Early access, shared patterns, and a roadmap shaped by real usage."
                 />
                 <div className="w-full flex min-h-[50vh] items-center justify-center p-4">

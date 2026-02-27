@@ -3,78 +3,43 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-    Github,
-    Twitter,
-    Youtube,
-    Linkedin,
-    Mail,
-    MapPin,
-    Phone,
-} from 'lucide-react';
+import { Github, Mail, MapPin, Phone } from 'lucide-react';
+import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
 
 const data = {
-    twitterLink: 'https://twitter.com/nitrostack',
-    githubLink: 'https://github.com/nitrostack',
-    youtubeLink: 'https://youtube.com/@nitrostack',
-    linkedinLink: 'https://linkedin.com/company/nitrostack',
-    product: {
-        sdk: '#products',
-        studio: '#products',
-        cloud: '#products',
-        chat: '#products',
-    },
-    resources: {
-        docs: 'https://docs.nitrostack.ai',
-        templates: '#templates',
-        api: '#',
-        github: 'https://github.com/nitrostack',
-    },
-    company: {
-        about: '#',
-        blog: '/blogs',
-        careers: '#',
-        contact: '#',
-    },
-    contact: {
-        email: 'hello@nitrostack.ai',
-        phone: '+1 (800) NITRO',
-        address: 'San Francisco, CA',
-    },
     brand: {
         name: 'NitroStack',
         description:
             'The declarative framework for production Model Context Protocol servers. Build, test, deploy, and serve AI-native tools with confidence.',
         logo: '/assets/white_logo.png',
     },
+    contact: {
+        email: 'hello@nitrostack.ai',
+        phone: '+1 (800) NITRO',
+        address: 'San Francisco, CA',
+    },
 };
 
 const socialLinks = [
-    { icon: Twitter, label: 'Twitter', href: data.twitterLink },
-    { icon: Github, label: 'GitHub', href: data.githubLink },
-    { icon: Youtube, label: 'YouTube', href: data.youtubeLink },
-    { icon: Linkedin, label: 'LinkedIn', href: data.linkedinLink },
+    { icon: XIcon, label: 'X', href: 'https://x.com/nitrostackai' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/nitrostackai' },
+    { icon: DiscordIcon, label: 'Discord', href: '#' },
+    { icon: YoutubeIcon, label: 'YouTube', href: 'https://www.youtube.com/@nitrostackai' },
+    { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
 ];
 
 const productLinks = [
-    { text: 'SDK', href: data.product.sdk },
-    { text: 'Studio', href: data.product.studio },
-    { text: 'Cloud', href: data.product.cloud },
-    { text: 'Chat', href: data.product.chat },
+    { text: 'NitroStack SDK', href: '/sdk' },
+    { text: 'NitroStudio', href: '/studio' },
+    { text: 'NitroCloud', href: '/cloud' },
+    { text: 'NitroChat', href: '/nitrochat' },
 ];
 
 const resourceLinks = [
-    { text: 'Documentation', href: data.resources.docs },
-    { text: 'Templates', href: data.resources.templates },
-    { text: 'API Reference', href: data.resources.api },
-    { text: 'GitHub', href: data.resources.github },
-];
-
-const companyLinks = [
-    { text: 'About', href: data.company.about },
-    { text: 'Blog', href: data.company.blog },
-    { text: 'Careers', href: data.company.careers },
-    { text: 'Contact', href: data.company.contact },
+    { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
+    { text: 'Templates', href: '/templates' },
+    { text: 'API Reference', href: '#' },
+    { text: 'GitHub', href: 'https://github.com/nitrostackai' },
 ];
 
 const contactInfo = [
@@ -85,8 +50,8 @@ const contactInfo = [
 
 export default function Footer() {
     return (
-        <footer className="bg-secondary dark:bg-secondary/20 mt-16 w-full place-self-end rounded-t-xl">
-            <div className="mx-auto max-w-screen-xl px-4 pt-16 pb-6 sm:px-6 lg:px-8 lg:pt-24">
+        <footer className="bg-secondary dark:bg-secondary/20 mt-8 w-full place-self-end rounded-t-xl">
+            <div className="mx-auto max-w-screen-xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                     {/* Brand Column */}
                     <div>
@@ -105,19 +70,21 @@ export default function Footer() {
                             </span>
                         </div>
 
-                        <p className="text-foreground/50 mt-6 max-w-md text-center leading-relaxed sm:max-w-xs sm:text-left">
+                        <p className="text-foreground/50 mt-6 max-w-md text-center leading-relaxed sm:max-w-xs sm:text-left text-sm">
                             {data.brand.description}
                         </p>
 
-                        <ul className="mt-8 flex justify-center gap-6 sm:justify-start md:gap-8">
+                        <ul className="mt-8 flex justify-center gap-6 sm:justify-start md:gap-8 flex-wrap">
                             {socialLinks.map(({ icon: Icon, label, href }) => (
                                 <li key={label}>
                                     <Link
                                         href={href}
-                                        className="text-primary hover:text-primary/80 transition"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-white hover:text-white/70 transition"
                                     >
                                         <span className="sr-only">{label}</span>
-                                        <Icon className="size-6" />
+                                        <Icon className="size-5" />
                                     </Link>
                                 </li>
                             ))}
@@ -125,10 +92,10 @@ export default function Footer() {
                     </div>
 
                     {/* Link Columns */}
-                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2">
+                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-2">
                         <div className="text-center sm:text-left">
-                            <p className="text-lg font-medium">Product</p>
-                            <ul className="mt-8 space-y-4 text-sm">
+                            <p className="text-sm font-medium text-foreground">Product</p>
+                            <ul className="mt-6 space-y-4 text-sm">
                                 {productLinks.map(({ text, href }) => (
                                     <li key={text}>
                                         <Link
@@ -143,8 +110,8 @@ export default function Footer() {
                         </div>
 
                         <div className="text-center sm:text-left">
-                            <p className="text-lg font-medium">Resources</p>
-                            <ul className="mt-8 space-y-4 text-sm">
+                            <p className="text-sm font-medium text-foreground">Resources</p>
+                            <ul className="mt-6 space-y-4 text-sm">
                                 {resourceLinks.map(({ text, href }) => (
                                     <li key={text}>
                                         <Link
@@ -159,31 +126,15 @@ export default function Footer() {
                         </div>
 
                         <div className="text-center sm:text-left">
-                            <p className="text-lg font-medium">Company</p>
-                            <ul className="mt-8 space-y-4 text-sm">
-                                {companyLinks.map(({ text, href }) => (
-                                    <li key={text}>
-                                        <Link
-                                            className="text-secondary-foreground/70 hover:text-foreground transition"
-                                            href={href}
-                                        >
-                                            {text}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className="text-center sm:text-left">
-                            <p className="text-lg font-medium">Contact Us</p>
-                            <ul className="mt-8 space-y-4 text-sm">
+                            <p className="text-sm font-medium text-foreground">Contact Us</p>
+                            <ul className="mt-6 space-y-4 text-sm">
                                 {contactInfo.map(({ icon: Icon, text, isAddress }) => (
                                     <li key={text}>
                                         <a
                                             className="flex items-center justify-center gap-1.5 sm:justify-start"
                                             href="#"
                                         >
-                                            <Icon className="text-primary size-5 shrink-0 shadow-sm" />
+                                            <Icon className="text-white size-4 shrink-0" />
                                             {isAddress ? (
                                                 <address className="text-secondary-foreground/70 -mt-0.5 flex-1 not-italic transition">
                                                     {text}
@@ -204,10 +155,9 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="mt-12 border-t pt-6">
                     <div className="text-center sm:flex sm:justify-between sm:text-left">
-                        <p className="text-sm">
-                            <span className="block sm:inline">All rights reserved.</span>
+                        <p className="text-sm text-secondary-foreground/70">
+                            All rights reserved.
                         </p>
-
                         <p className="text-secondary-foreground/70 mt-4 text-sm transition sm:order-first sm:mt-0">
                             &copy; 2026 {data.brand.name}
                         </p>

@@ -49,6 +49,8 @@ const Products = () => {
                 ]}
                 className="border-t border-white/5"
                 ctaHref="/sdk"
+                secondaryCtaLabel="Read docs"
+                secondaryCtaHref="https://docs.nitrostack.ai/sdk"
             />
 
             {/* NitroStudio — visual left, text right — standalone visual */}
@@ -122,6 +124,8 @@ const Products = () => {
                 panelMinHeight={686}
                 className="border-t border-white/5"
                 ctaHref="/cloud"
+                secondaryCtaLabel="Sign up"
+                secondaryCtaHref="https://app.nitrocloud.ai/signup"
                 hideCardBorder
             />
 
@@ -158,6 +162,7 @@ const Products = () => {
                 ]}
                 className="bg-black/40 border-t border-y border-white/5"
                 ctaHref="/nitrochat"
+                ctaLabel="Learn more"
             />
         </div>
     );

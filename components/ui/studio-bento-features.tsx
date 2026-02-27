@@ -36,17 +36,7 @@ const IntegrationCard = () => (
                 Connect to multiple MCP servers at once. Tabs, project switcher, and 'All' mode aggregate tools across your stack. Debug everything without switching windows.
             </CardDescription>
         </CardHeader>
-        <CardFooter className="mt-auto flex items-center justify-between">
-            <Button variant="outline" size="sm" className="border-white/10 hover:bg-white/5">
-                <Settings2 className="mr-2 h-4 w-4" />
-                Manage Projects
-            </Button>
-            <Switch
-                className="data-[state=checked]:bg-signal-blue"
-                aria-label="Toggle auto-connect"
-                defaultChecked
-            />
-        </CardFooter>
+
     </Card>
 );
 
@@ -148,7 +138,7 @@ const ShortcutsCard = () => (
 
 export function StudioBentoFeatures() {
     return (
-        <div className="w-full max-w-7xl mx-auto px-6 py-20 lg:py-32">
+        <div className="w-full max-w-7xl mx-auto px-6 py-16 lg:py-24">
             <div className="mb-16 text-center space-y-4">
                 <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
                     Features
