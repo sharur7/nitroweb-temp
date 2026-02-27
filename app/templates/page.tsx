@@ -1,0 +1,256 @@
+'use client';
+
+import React, { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ContactModal from '@/components/ContactModal';
+import { getMcpmTemplates, type TemplateItemFromApi } from '@/lib/mcpm-api';
+import { cn } from '@/lib/utils';
+import { Search, LayoutGrid, List, Copy, ChevronRight, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+
+export default function TemplatesPage() {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [templates, setTemplates] = useState<TemplateItemFromApi[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const fromApi = await getMcpmTemplates();
+        if (cancelled) return;
+        setTemplates(fromApi);
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : 'Failed to load servers');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const filtered = useMemo(() => {
+    if (!search.trim()) return templates;
+    const q = search.toLowerCase().trim();
+    return templates.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.description.toLowerCase().includes(q) ||
+        t.categories.some((c) => c.toLowerCase().includes(q))
+    );
+  }, [templates, search]);
+
+  const copyUrl = (e: React.MouseEvent, url: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(url);
+  };
+
+  return (
+    <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
+      <Navbar onContactClick={() => setIsContactOpen(true)} />
+
+      <main className="pt-24 pb-16">
+        {/* Use Cases–style section container (no glowing animation) */}
+        <section className="w-full py-20 lg:py-32 bg-black" id="templates">
+          <div className="container mx-auto px-4">
+            {/* Headline + subtext */}
+            <div className="flex flex-col items-center text-center gap-8 mb-12">
+              <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+                Templates
+              </Badge>
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                Templates
+              </h1>
+              <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+                Get started quickly by cloning an mcp-use template as a starting point to build your own application.
+              </p>
+            </div>
+
+            {/* Search + view toggles */}
+            <div className="flex flex-col sm:flex-row gap-4 mb-10 max-w-4xl mx-auto">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+            <Input
+              type="search"
+              placeholder="Search servers..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 h-11 rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+            />
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setViewMode('list')}
+              className={cn(
+                'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
+                viewMode === 'list' && 'bg-white/10 text-white'
+              )}
+              aria-label="List view"
+            >
+              <List className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setViewMode('grid')}
+              className={cn(
+                'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
+                viewMode === 'grid' && 'bg-white/10 text-white'
+              )}
+              aria-label="Grid view"
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </Button>
+          </div>
+            </div>
+
+            {/* Template grid / list – Use Cases style cards (no glow) */}
+            {loading ? (
+              <div className="flex justify-center items-center py-24">
+                <Loader2 className="h-8 w-8 text-white/50 animate-spin" />
+              </div>
+            ) : error ? (
+              <p className="text-center text-amber-500/80 py-8">Failed to load servers. {error}</p>
+            ) : null}
+            <div
+              className={cn(
+                'max-w-7xl mx-auto',
+                viewMode === 'grid'
+                  ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-4'
+                  : 'flex flex-col gap-4'
+              )}
+              style={loading ? { display: 'none' } : undefined}
+            >
+              {filtered.map((template) => (
+                <Link
+                  key={template.slug}
+                  href={`/templates/${template.slug}`}
+                  className={cn(
+                    'group block min-h-[14rem] list-none',
+                    viewMode === 'list' && 'flex flex-row items-center gap-6 min-h-0'
+                  )}
+                >
+                  {/* Use Cases–style container: outer + inner, no GlowingEffect. List view: no semi-filled grey. */}
+                  <div className={cn(
+                    'relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3 transition-all hover:border-white/20',
+                    viewMode === 'list' && 'flex flex-1'
+                  )}>
+                    <div className={cn(
+                      'relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 p-6 md:p-8',
+                      viewMode === 'grid' && 'bg-[#0a0a0a] shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)]',
+                      viewMode === 'list' && 'flex-row items-center gap-6 bg-transparent shadow-none'
+                    )}>
+                      {viewMode === 'grid' ? (
+                        <>
+                          <div className="flex justify-between items-start">
+                            <h3 className="text-xl font-bold tracking-tight text-white md:text-2xl">{template.name}</h3>
+                            <div
+                              className={cn(
+                                'h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold shrink-0 border-[0.75px] border-white/20 bg-white/5',
+                                template.logoColor,
+                                template.logoColor === 'bg-white' && 'text-black'
+                              )}
+                            >
+                              {template.logoLetter}
+                            </div>
+                          </div>
+                          <p className="text-sm leading-relaxed text-white/50 md:text-base line-clamp-2">{template.description}</p>
+                          <div className="flex items-center justify-between gap-2 mt-auto">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-xs text-white/50 truncate">{template.url.replace(/^https?:\/\//, '')}</span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8 shrink-0 text-white/50 hover:text-white hover:bg-white/10"
+                                onClick={(e) => copyUrl(e, template.url)}
+                                aria-label="Copy URL"
+                              >
+                                <Copy className="h-3.5 w-3.5" />
+                              </Button>
+                            </div>
+                            <ChevronRight className="h-5 w-5 text-white/40 group-hover:text-white shrink-0" />
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {template.categories.map((cat) => (
+                              <span
+                                key={cat}
+                                className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-white/70"
+                              >
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div
+                            className={cn(
+                              'h-12 w-12 rounded-xl flex items-center justify-center text-white font-bold shrink-0 border-[0.75px] border-white/20 bg-white/5',
+                              template.logoColor,
+                              template.logoColor === 'bg-white' && 'text-black'
+                            )}
+                          >
+                            {template.logoLetter}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-xl font-bold tracking-tight text-white">{template.name}</h3>
+                            <p className="text-sm text-white/50 truncate">{template.description}</p>
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className="text-xs text-white/50 truncate">{template.url.replace(/^https?:\/\//, '')}</span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="h-7 w-7 shrink-0 text-white/50 hover:text-white"
+                                onClick={(e) => copyUrl(e, template.url)}
+                                aria-label="Copy URL"
+                              >
+                                <Copy className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 shrink-0">
+                            {template.categories.map((cat) => (
+                              <span
+                                key={cat}
+                                className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-white/70"
+                              >
+                                {cat}
+                              </span>
+                            ))}
+                          </div>
+                          <ChevronRight className="h-5 w-5 text-white/40 group-hover:text-white shrink-0" />
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {filtered.length === 0 && !loading && (
+              <p className="text-center text-white/50 py-12">No servers match your search.</p>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
+      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+    </div>
+  );
+}

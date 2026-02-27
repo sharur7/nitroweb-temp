@@ -1,0 +1,170 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Github, Mail, MapPin, Phone } from 'lucide-react';
+import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
+
+const data = {
+    brand: {
+        name: 'NitroStack',
+        description:
+            'The declarative framework for production Model Context Protocol servers. Build, test, deploy, and serve AI-native tools with confidence.',
+        logo: '/assets/white_logo.png',
+    },
+    contact: {
+        email: 'hello@nitrostack.ai',
+        phone: '+1 (800) NITRO',
+        address: 'San Francisco, CA',
+    },
+};
+
+const socialLinks = [
+    { icon: XIcon, label: 'X', href: 'https://x.com/nitrostackai' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/nitrostackai' },
+    { icon: DiscordIcon, label: 'Discord', href: '#' },
+    { icon: YoutubeIcon, label: 'YouTube', href: 'https://www.youtube.com/@nitrostackai' },
+    { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
+];
+
+const productLinks = [
+    { text: 'NitroStack SDK', href: '/sdk' },
+    { text: 'NitroStudio', href: '/studio' },
+    { text: 'NitroCloud', href: '/cloud' },
+    { text: 'NitroChat', href: '/nitrochat' },
+];
+
+const resourceLinks = [
+    { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
+    { text: 'Templates', href: '/templates' },
+    { text: 'API Reference', href: '#' },
+    { text: 'Contact us', href: 'https://cloud.nitrostack.ai/contact' },
+    { text: 'GitHub', href: 'https://github.com/nitrostackai' },
+];
+
+const contactInfo = [
+    { icon: Mail, text: data.contact.email },
+    { icon: Phone, text: data.contact.phone },
+    { icon: MapPin, text: data.contact.address, isAddress: true },
+];
+
+export default function Footer() {
+    return (
+        <footer className="bg-secondary dark:bg-secondary/20 mt-8 w-full place-self-end rounded-t-xl">
+            <div className="mx-auto max-w-screen-xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                    {/* Brand Column */}
+                    <div>
+                        <div className="text-primary flex justify-center gap-2 sm:justify-start items-center">
+                            <div className="relative w-8 h-8">
+                                <Image
+                                    src={data.brand.logo}
+                                    alt="NitroStack Logo"
+                                    fill
+                                    sizes="32px"
+                                    className="object-contain rounded-full"
+                                />
+                            </div>
+                            <span className="text-2xl font-semibold text-foreground">
+                                {data.brand.name}
+                            </span>
+                        </div>
+
+                        <p className="text-foreground/50 mt-6 max-w-md text-center leading-relaxed sm:max-w-xs sm:text-left text-sm">
+                            {data.brand.description}
+                        </p>
+
+                        <ul className="mt-8 flex justify-center gap-6 sm:justify-start md:gap-8 flex-wrap">
+                            {socialLinks.map(({ icon: Icon, label, href }) => (
+                                <li key={label}>
+                                    <Link
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-white hover:text-white/70 transition"
+                                    >
+                                        <span className="sr-only">{label}</span>
+                                        <Icon className="size-5" />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Link Columns */}
+                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-2">
+                        <div className="text-center sm:text-left">
+                            <p className="text-sm font-medium text-foreground">Product</p>
+                            <ul className="mt-6 space-y-4 text-sm">
+                                {productLinks.map(({ text, href }) => (
+                                    <li key={text}>
+                                        <Link
+                                            className="text-secondary-foreground/70 hover:text-foreground transition"
+                                            href={href}
+                                        >
+                                            {text}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="text-center sm:text-left">
+                            <p className="text-sm font-medium text-foreground">Resources</p>
+                            <ul className="mt-6 space-y-4 text-sm">
+                                {resourceLinks.map(({ text, href }) => (
+                                    <li key={text}>
+                                        <Link
+                                            className="text-secondary-foreground/70 hover:text-foreground transition"
+                                            href={href}
+                                        >
+                                            {text}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="text-center sm:text-left">
+                            <p className="text-sm font-medium text-foreground">Contact Us</p>
+                            <ul className="mt-6 space-y-4 text-sm">
+                                {contactInfo.map(({ icon: Icon, text, isAddress }) => (
+                                    <li key={text}>
+                                        <a
+                                            className="flex items-center justify-center gap-1.5 sm:justify-start"
+                                            href="#"
+                                        >
+                                            <Icon className="text-white size-4 shrink-0" />
+                                            {isAddress ? (
+                                                <address className="text-secondary-foreground/70 -mt-0.5 flex-1 not-italic transition">
+                                                    {text}
+                                                </address>
+                                            ) : (
+                                                <span className="text-secondary-foreground/70 flex-1 transition">
+                                                    {text}
+                                                </span>
+                                            )}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Bottom Bar */}
+                <div className="mt-12 border-t pt-6">
+                    <div className="text-center sm:flex sm:justify-between sm:text-left">
+                        <p className="text-sm text-secondary-foreground/70">
+                            All rights reserved.
+                        </p>
+                        <p className="text-secondary-foreground/70 mt-4 text-sm transition sm:order-first sm:mt-0">
+                            &copy; 2026 {data.brand.name}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}
