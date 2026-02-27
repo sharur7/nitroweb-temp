@@ -111,7 +111,7 @@ export default function NitroChatLandingPage() {
             { value: "Any", label: "Browser" },
             { value: "11", label: "Colors" },
           ]}
-          imageUrl="/assets/chat.png"
+          imageUrl="/assets/nitrochat.png"
         />
 
         {/* ══════════════════════════════════════ FEATURES ══════════════════════════════════════ */}

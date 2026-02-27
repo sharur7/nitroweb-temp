@@ -142,7 +142,7 @@ const Hero = () => {
                 >
                     <div className="w-full h-full overflow-hidden rounded-xl bg-black flex items-center justify-center">
                         <video
-                            src="/assets/nitrostudio_video.mov"
+                            src="/assets/main_page.mp4"
                             autoPlay
                             loop
                             muted
@@ -150,7 +150,7 @@ const Hero = () => {
                             preload="auto"
                             className="w-full h-full object-cover"
                         >
-                            <source src="/assets/nitrostudio_video.mov" type="video/quicktime" />
+                            <source src="/assets/main_page.mp4" type="video/mp4" />
                             Your browser does not support the video tag.
                         </video>
                     </div>

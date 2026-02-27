@@ -4,6 +4,7 @@ import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { Apple, Bell, Check, ChevronDown, Copy, Monitor, Search, Settings, Terminal } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 type LaserFlowProps = {
     className?: string
@@ -608,6 +609,16 @@ export function StudioLaserHero({
 }: StudioLaserHeroProps = {}) {
     const [isMacMenuOpen, setIsMacMenuOpen] = useState(false)
     const [copied, setCopied] = useState(false)
+    const [activeTab, setActiveTab] = useState('App')
+
+    const tabs = [
+        { name: 'App', video: '/assets/studio_canvas.mp4' },
+        { name: 'Tools', video: '/assets/studio_tools.mp4' },
+        { name: 'Chat', video: '/assets/studio_chat.mp4' },
+        { name: 'Test Cases', video: '/assets/studio_test_cases.mp4' }
+    ]
+
+    const activeVideo = tabs.find(tab => tab.name === activeTab)?.video || tabs[0].video
 
     const copyCommand = () => {
         navigator.clipboard.writeText("xattr -cr /Applications/NitroStudio.app")
@@ -746,11 +757,19 @@ export function StudioLaserHero({
                             <div className="flex items-center gap-8">
                                 <span className="text-xl font-bold text-white font-heading">Studio</span>
                                 <div className="hidden sm:flex items-center gap-6 font-body">
-                                    <button type="button" className="text-white font-medium">App</button>
-                                    <button type="button" className="text-gray-400 hover:text-white transition-colors">Tools</button>
-                                    <button type="button" className="text-gray-400 hover:text-white transition-colors">Resources</button>
-                                    <button type="button" className="text-gray-400 hover:text-white transition-colors">Prompts</button>
-                                    <button type="button" className="text-gray-400 hover:text-white transition-colors">Tasks</button>
+                                    {tabs.map((tab) => (
+                                        <button
+                                            key={tab.name}
+                                            type="button"
+                                            onClick={() => setActiveTab(tab.name)}
+                                            className={cn(
+                                                "transition-colors",
+                                                activeTab === tab.name ? "text-white font-medium" : "text-gray-400 hover:text-white"
+                                            )}
+                                        >
+                                            {tab.name}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
                             <div className="flex items-center gap-4">
@@ -761,17 +780,18 @@ export function StudioLaserHero({
                         </div>
 
                         {/* Video content */}
-                        <div className="rounded-b-xl bg-[#0a0a0a] overflow-hidden">
+                        <div className="rounded-b-xl bg-[#0a0a0a] overflow-hidden aspect-video relative">
                             <video
-                                src="/assets/nitrostudio_video.mov"
+                                key={activeVideo}
+                                src={activeVideo}
                                 autoPlay
                                 loop
                                 muted
                                 playsInline
                                 preload="auto"
-                                className="w-full h-auto object-cover"
+                                className="w-full h-full object-cover"
                             >
-                                <source src="/assets/nitrostudio_video.mov" type="video/quicktime" />
+                                <source src={activeVideo} type="video/mp4" />
                                 Your browser does not support the video tag.
                             </video>
                         </div>
