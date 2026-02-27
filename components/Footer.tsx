@@ -14,10 +14,11 @@ import {
 } from 'lucide-react';
 
 const data = {
-    twitterLink: 'https://twitter.com/nitrostack',
-    githubLink: 'https://github.com/nitrostack',
-    youtubeLink: 'https://youtube.com/@nitrostack',
-    linkedinLink: 'https://linkedin.com/company/nitrostack',
+    twitterLink: 'https://x.com/nitrostackai',
+    githubLink: 'https://github.com/nitrostackai',
+    youtubeLink: 'https://www.youtube.com/@nitrostackai',
+    linkedinLink: 'https://linkedin.com/company/nitrostack-ai',
+    discordLink: 'https://discord.com/users/1454065732751986851',
     product: {
         sdk: '#products',
         studio: '#products',
@@ -28,7 +29,7 @@ const data = {
         docs: 'https://docs.nitrostack.ai',
         templates: '#templates',
         api: '#',
-        github: 'https://github.com/nitrostack',
+        github: 'https://github.com/nitrostackai',
     },
     company: {
         about: '#',
@@ -50,7 +51,7 @@ const data = {
 };
 
 const socialLinks = [
-    { icon: Twitter, label: 'Twitter', href: data.twitterLink },
+    { icon: Twitter, label: 'X / Twitter', href: data.twitterLink },
     { icon: Github, label: 'GitHub', href: data.githubLink },
     { icon: Youtube, label: 'YouTube', href: data.youtubeLink },
     { icon: Linkedin, label: 'LinkedIn', href: data.linkedinLink },

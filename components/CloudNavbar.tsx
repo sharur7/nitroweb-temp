@@ -20,8 +20,8 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
         { name: 'Products', href: '/#products' },
         { name: 'Pricing', href: '/cloud/pricing' },
         { name: 'Documents', href: 'https://docs.nitrostack.ai' },
-        { name: 'Blogs', href: '/blog' },
-        { name: 'Early Access', href: '/cloud/early-access' },
+        { name: 'Blogs', href: 'https://blog.nitrostack.ai' },
+        { name: 'Early Access', href: 'https://cloud.nitrostack.ai/early-access' },
     ];
 
     React.useEffect(() => {
@@ -71,15 +71,14 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
 
                 {/* Desktop CTAs (Right) */}
                 <div className="hidden items-center gap-3 md:flex">
-                    <Button
-                        variant="ghost"
-                        onClick={onContactClick}
-                        className="text-sm font-bold text-white/70 hover:text-white px-3 transition-colors bg-transparent hover:bg-white/5"
+                    <Link
+                        href="https://cloud.nitrostack.ai/contact"
+                        className={cn(buttonVariants({ variant: 'ghost' }), "text-sm font-bold text-white/70 hover:text-white px-3 transition-colors bg-transparent hover:bg-white/5")}
                     >
                         Contact Us
-                    </Button>
+                    </Link>
                     <Link
-                        href="/cloud/auth"
+                        href="https://cloud.nitrostack.ai/auth/signup"
                         className={cn(buttonVariants({ variant: 'default' }), "text-sm font-bold h-9 px-6 rounded-full bg-white text-black hover:bg-white/90")}
                     >
                         Sign up
@@ -113,18 +112,11 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         ))}
                     </div>
                     <div className="flex flex-col gap-3 mb-10">
-                        <Button
-                            variant="outline"
-                            className="w-full text-lg font-bold py-6 rounded-2xl border-white/10"
-                            onClick={() => {
-                                onContactClick();
-                                setOpen(false);
-                            }}
-                        >
+                        <Link href="https://cloud.nitrostack.ai/contact" className="text-2xl font-bold text-white/80 hover:text-white" onClick={() => setOpen(false)}>
                             Contact Us
-                        </Button>
+                        </Link>
                         <Button asChild className="w-full text-lg font-bold py-6 rounded-2xl bg-white text-black hover:bg-white/90">
-                            <Link href="/cloud/auth" onClick={() => setOpen(false)}>
+                            <Link href="https://cloud.nitrostack.ai/auth/signup" onClick={() => setOpen(false)}>
                                 Sign up
                             </Link>
                         </Button>
