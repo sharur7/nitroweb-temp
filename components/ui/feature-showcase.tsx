@@ -1,0 +1,197 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+    Accordion,
+    AccordionItem,
+    AccordionTrigger,
+    AccordionContent,
+} from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
+
+export type TabMedia = {
+    value: string;
+    label: string;
+    src?: string;
+    alt?: string;
+    component?: React.ReactNode;
+};
+
+export type ShowcaseStep = {
+    id: string;
+    title: string;
+    text: string;
+};
+
+export type FeatureShowcaseProps = {
+    eyebrow?: string;
+    title: string;
+    description?: string;
+    stats?: string[];
+    steps?: ShowcaseStep[];
+    tabs: TabMedia[];
+    defaultTab?: string;
+    panelMinHeight?: number;
+    /** If true, visual goes left and text goes right */
+    reverse?: boolean;
+    className?: string;
+    /** Custom href for the "Get started" CTA button */
+    ctaHref?: string;
+    /** If true, the visual card has no border (e.g. for Studio, Cloud) */
+    hideCardBorder?: boolean;
+};
+
+export function FeatureShowcase({
+    eyebrow = "Discover",
+    title,
+    description,
+    stats = ["1 reference", "30s setup", "Share‑ready"],
+    steps = [
+        { id: "step-1", title: "Drop a reference", text: "Upload a single image. We read it like a brief and extract palette, texture and cues." },
+        { id: "step-2", title: "Pick the vibe", text: "Switch between mockup, screen, or abstract views and tune the mood instantly." },
+        { id: "step-3", title: "Export & share", text: "Get a moodboard ready for your team with consistent visuals and notes." },
+    ],
+    tabs,
+    defaultTab,
+    panelMinHeight = 490,
+    reverse = false,
+    className,
+    ctaHref = "#start",
+    hideCardBorder = false,
+}: FeatureShowcaseProps) {
+    const initial = defaultTab ?? (tabs[0]?.value ?? "tab-0");
+
+    const textColumn = (
+        <div className="md:col-span-6">
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+                .font-poppins { font-family: 'Poppins', sans-serif; }
+            `}</style>
+            <Badge variant="outline" className="mb-5 font-poppins">
+                {eyebrow}
+            </Badge>
+
+            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins">
+                {title}
+            </h2>
+
+            {description ? (
+                <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">{description}</p>
+            ) : null}
+
+            {stats.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                    {stats.map((s, i) => (
+                        <Badge
+                            key={i}
+                            variant="secondary"
+                            className="bg-white/5 text-foreground border-white/10 text-xs"
+                        >
+                            {s}
+                        </Badge>
+                    ))}
+                </div>
+            )}
+
+            <div className="mt-8 max-w-xl">
+                <Accordion type="single" collapsible className="w-full">
+                    {steps.map((step) => (
+                        <AccordionItem key={step.id} value={step.id}>
+                            <AccordionTrigger className="text-left text-sm font-medium font-poppins">
+                                {step.title}
+                            </AccordionTrigger>
+                            <AccordionContent className="text-xs text-muted-foreground font-poppins">
+                                {step.text}
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+
+                <div className="mt-6 flex flex-wrap gap-3 font-poppins">
+                    <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-white/90">
+                        <Link href={ctaHref}>Get started</Link>
+                    </Button>
+                </div>
+            </div>
+        </div>
+    );
+
+    const visualColumn = (
+        <div className="md:col-span-6">
+            <Card
+                className={cn(
+                    "relative overflow-hidden rounded-2xl bg-white/[0.02] p-0 shadow-sm",
+                    hideCardBorder ? "border-0" : "border border-white/10"
+                )}
+                style={{ height: panelMinHeight, minHeight: panelMinHeight }}
+            >
+                <Tabs defaultValue={initial} className="relative h-full w-full">
+                    <div className="relative h-full w-full">
+                        {tabs.map((t, idx) => (
+                            <TabsContent
+                                key={t.value}
+                                value={t.value}
+                                className={cn(
+                                    "absolute inset-0 m-0 h-full w-full",
+                                    "data-[state=inactive]:hidden"
+                                )}
+                            >
+                                {t.component ? (
+                                    <div className="h-full w-full">
+                                        {t.component}
+                                    </div>
+                                ) : (
+                                    <img
+                                        src={t.src}
+                                        alt={t.alt ?? t.label}
+                                        className="h-full w-full object-cover"
+                                        loading={idx === 0 ? "eager" : "lazy"}
+                                    />
+                                )}
+                            </TabsContent>
+                        ))}
+                    </div>
+
+                    {tabs.length > 1 && (
+                        <div className="pointer-events-auto absolute inset-x-0 bottom-4 z-10 flex w-full justify-center">
+                            <TabsList className="flex gap-2 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
+                                {tabs.map((t) => (
+                                    <TabsTrigger
+                                        key={t.value}
+                                        value={t.value}
+                                        className="rounded-lg px-3 py-1.5 text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
+                                    >
+                                        {t.label}
+                                    </TabsTrigger>
+                                ))}
+                            </TabsList>
+                        </div>
+                    )}
+                </Tabs>
+            </Card>
+        </div>
+    );
+
+    return (
+        <section className={cn("w-full bg-background text-foreground", className)}>
+            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-14 md:grid-cols-12 md:py-16 lg:gap-12">
+                {reverse ? (
+                    <>
+                        {visualColumn}
+                        {textColumn}
+                    </>
+                ) : (
+                    <>
+                        {textColumn}
+                        {visualColumn}
+                    </>
+                )}
+            </div>
+        </section>
+    );
+}

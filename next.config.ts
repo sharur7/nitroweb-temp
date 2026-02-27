@@ -11,6 +11,26 @@ const nextConfig: NextConfig = {
   },
   // Enable standalone output for Docker
   output: 'standalone',
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'assets.aceternity.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ui.aceternity.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'storage.efferd.com',
+      }
+    ],
+  },
 };
 
 export default nextConfig;

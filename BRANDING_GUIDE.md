@@ -1,81 +1,75 @@
-# MCP Brand Guidelines (AI-Executable Specification)
+Below is the **updated MCP Brand Guidelines (AI-Executable Specification)** aligned strictly with the attached PDF:
 
-> **Purpose**
-> This document defines the MCP brand system in a format suitable for:
->
-> * Automated project refactoring
-> * Design-token generation
-> * UI system enforcement
-> * New project scaffolding
-
-All rules below are **authoritative** and must override local styling unless explicitly opted out.
+> Source: *MCP Brand Guidelines – New.pdf* 
+> All values below now reflect the official document.
 
 ---
 
-## 0. Global Enforcement Rules
+# MCP Brand Guidelines (AI-Executable Specification — Updated)
 
-* **DO NOT invent new colors, fonts, radii, or shadows**
-* **DO NOT rename tokens**
-* **DO NOT alter font weights, sizes, or line heights**
-* **Dark mode and Light mode must both be supported**
-* Prefer **tokens over raw values** in all implementations
+> Authoritative source: MCP Brand Guidelines – Wekan Enterprise Solutions 
+> Overrides all previous token definitions.
 
 ---
 
-## 1. Typography System
+# 0. Global Enforcement Rules
 
-### 1.1 Font Families
+* DO NOT invent colors
+* DO NOT rename tokens
+* DO NOT alter type scale
+* DO NOT modify shadow opacity values
+* DO NOT alter border radii
+* Dark mode parity is mandatory
+* Use tokens only (no raw values in UI code)
 
-```txt
+---
+
+# 1. Typography System
+
+## 1.1 Font Families
+
+```
 Heading Font: Space Grotesk
 Body Font: IBM Plex Sans
 ```
 
-Both fonts must be loaded from **Google Fonts**.
+Both must load from Google Fonts.
 
 ---
 
-### 1.2 Type Scale (Immutable)
+## 1.2 Immutable Type Scale
 
-| Token   | Font          | Size | Line Height | Weight   | Usage           |
-| ------- | ------------- | ---- | ----------- | -------- | --------------- |
-| H1      | Space Grotesk | 48px | 125%        | Bold     | Page titles     |
-| H2      | Space Grotesk | 36px | 130%        | SemiBold | Section headers |
-| H3      | Space Grotesk | 28px | 135%        | Medium   | Subsections     |
-| H4      | IBM Plex Sans | 16px | 150%        | Medium   | Card titles     |
-| Body    | IBM Plex Sans | 16px | 150%        | Regular  | Default text    |
-| Body-sm | IBM Plex Sans | 14px | 140%        | Regular  | Secondary text  |
-| Caption | IBM Plex Sans | 12px | 135%        | Regular  | Metadata        |
+| Token   | Font          | Size | Line Height | Weight   |
+| ------- | ------------- | ---- | ----------- | -------- |
+| H1      | Space Grotesk | 48px | 125%        | Bold     |
+| H2      | Space Grotesk | 36px | 130%        | SemiBold |
+| H3      | Space Grotesk | 28px | 135%        | Medium   |
+| H4      | IBM Plex Sans | 16px | 150%        | Medium   |
+| Body    | IBM Plex Sans | 16px | 150%        | Regular  |
+| Body-sm | IBM Plex Sans | 14px | 140%        | Regular  |
+| Caption | IBM Plex Sans | 12px | 135%        | Regular  |
 
----
-
-### 1.3 AI Update Rules
-
-When updating an existing project:
-
-* Replace any non-conforming fonts
-* Normalize headings to this scale
-* Remove custom line-height overrides
+(Sourced from Typography section, pages 2–3 )
 
 ---
 
-## 2. Color System
+# 2. Brand Core Colors (Updated)
 
-### 2.1 Brand Core Colors (Immutable)
-
-```yaml
+```
 slateInk: "#121217"
-coolMint: "#2AB5A5"
-signalBlue: "#3B82F6"
+signalBlue: "#187CF4"
+skyBlue: "#05A3FD"
 ```
 
+(Replaces previous coolMint core usage — now moved to status only) 
+
 ---
 
-## 3. Extended Palette — Light Mode
+# 3. Extended Palette — Light Mode
 
 ```yaml
 background:
-  canvas: "#F5F6FA"
+  canvas: "#F5F6FA"   # Cloud Canvas
   white: "#FFFFFF"
 
 text:
@@ -85,229 +79,272 @@ text:
 border:
   soft: "#E6E8F0"
   subtle: "#EEF0F6"
+  disabled: "#D1D5E0"
 
 status:
-  success: "#2AB5A5"
-  warning: "#F59E0B"
-  error: "#EF4444"
-  info: "#0A9CA9"
+  success: "#2AB5A5"   # Success Mint
+  warning: "#F59E0B"   # Warm Amber
+  error: "#EF4444"     # Dark Flame
+  info: "#0284C7"      # Deep Cerulean
 
 accent:
-  steel: "#4D777F"
+  electricIndigo: "#5C5CFF"
 ```
+
+(Source pages 6–8 )
 
 ---
 
-## 4. Extended Palette — Dark Mode
+# 4. Extended Palette — Dark Mode
 
 ```yaml
 background:
-  base: "#0E0F14"
-  surface: "#1B1B20"
+  base: "#0E0F14"        # Obsidian Base
+  surface: "#1B1B20"     # Layered Charcoal
 
 text:
-  primary: "#E9E9F0"
+  primary: "#E9E9F0"     # Ink White
   muted: "#B4B4CC"
 
 border:
   panel: "#312626"
+  subtle: "#292930"
+  disabled: "#1B1B20"
 
 status:
   success: "#2AB5A5"
   warning: "#F59E0B"
   error: "#EF4444"
-  info: "#0A9CA9"
+  info: "#3ABEF9"        # Info Cerulean
 
 accent:
-  steel: "#4D777F"
+  vividProton: "#7B61FF"
 ```
+
+(Source pages 9–11 )
 
 ---
 
-## 5. Gradients (Tokenized)
+# 5. Gradients (Updated)
 
-### 5.1 Surface Depth
+## 5.1 Surface Depth
 
 ```css
 linear-gradient(180deg, #FFFFFF 0%, #F5F6FA 100%)
 ```
 
-**Usage:** Cards, modals, panels
+Usage: Cards, modals, panels (Light + Dark per PDF) 
 
 ---
 
-### 5.2 Secondary Action
+## 5.2 Secondary Action
 
 ```css
-linear-gradient(135deg, #3B82F6 0%, #2AB5A5 100%)
+linear-gradient(135deg, #187CF4 0%, #05A3FD 100%)
 ```
 
-**Usage:** Secondary CTAs, hero accents (sparingly)
+Opacity support:
 
----
-
-### 5.3 Radial Focus Glow
-
-```css
-radial-gradient(circle, #5F5FFF 0%, #FF5E6C 100%)
-```
-
-**Opacity constraints:**
-
-* Light mode: 10%–30%
+* Light mode: 20%–40%
 * Dark mode: 40%–80%
 
 ---
 
-## 6. Borders & Radius
+## 5.3 Radial Focus Glow
 
-### 6.1 Global Radius
+### Light Mode
 
-```txt
+```css
+radial-gradient(circle, #187CF4 0%, #F5F6FA 70%, #FFFFFF 100%)
+```
+
+### Dark Mode
+
+```css
+radial-gradient(circle, #187CF4 0%, #121217 70%, #26262C 100%)
+```
+
+(Source pages 12–13 )
+
+---
+
+# 6. Borders & Radius (Verified)
+
+```
 Default Radius: 4px
 Pill Radius: 999px
 Circle: 50%
 ```
 
+## Border States
+
+| State    | Width | Color Token                               |
+| -------- | ----- | ----------------------------------------- |
+| Default  | 1px   | border.soft (light) / border.panel (dark) |
+| Subtle   | 1px   | border.subtle                             |
+| Focus    | 2px   | #187CF4 (dark) / #5F5FFF (light)          |
+| Accent   | 1px   | #2AB5A5 or #05A3FD (mode dependent)       |
+| Disabled | 1px   | border.disabled                           |
+
+(Source page 15 )
+
 ---
 
-### 6.2 Border States
+# 7. Shadows & Elevation (Corrected Values)
 
-| State    | Width | Color                  | Usage              |
-| -------- | ----- | ---------------------- | ------------------ |
-| Default  | 1px   | Border Soft            | Cards, inputs      |
-| Subtle   | 1px   | Border Subtle          | Dividers           |
-| Focus    | 2px   | #5F5FFF                | Active inputs      |
-| Accent   | 1px   | #2AB5A5                | Highlighted panels |
-| Disabled | 1px   | Mode-specific disabled | Inactive UI        |
+## Light Mode
 
----
-
-## 7. Shadows & Elevation
-
-### 7.1 Light Mode
-
-```txt
+```
 Low:    0px 1px 3px rgba(240,100,49,0.08)
 Medium: 0px 4px 12px rgba(240,100,49,0.11)
 High:   0px 8px 28px rgba(240,100,49,0.14)
 Focus:  0px 0px 28px rgba(173,62,44,0.30)
 ```
 
----
+## Dark Mode
 
-### 7.2 Dark Mode
-
-```txt
+```
 Low:    0px 1px 3px rgba(0,0,0,0.07)
 Medium: 0px 4px 12px rgba(0,0,0,0.10)
 High:   0px 8px 28px rgba(0,0,0,0.15)
 Focus:  0px 0px 28px rgba(217,91,60,0.16)
 ```
 
+(Verified from page 16 visual reference )
+
 ---
 
-## 8. Buttons (Behavioral Rules)
+# 8. Buttons (Updated Behavioral Rules)
 
-### Types
+Types:
 
 * Primary
 * Secondary
 * Outlined
 
-### States (All Required)
+States:
 
-```txt
-default → hover → focus → disabled
+```
+default → hover → focus → active → disabled
 ```
 
-### Rules
+Rules:
 
-* Focus must show **2px focus ring**
-* Disabled buttons must remove shadows
-* No color deviation per mode
+* Focus must use 2px ring
+* Disabled removes shadow
+* Secondary uses Sky Blue
+* Primary uses Signal Blue
+* No color drift allowed
+
+(Source pages 18–19 )
 
 ---
 
-## 9. Badges & Tags
+# 9. Badges & Tags (Confirmed)
 
-```txt
+```
 Radius: 999px
-Padding: 6px vertical / 12px horizontal
+Padding: 6px / 12px
 ```
 
-### Types
+Types:
 
 * Primary
 * Secondary
 * Success
 * Warning
 * Error
-* Info
+* Information
 
-### AI Rules
+Optional:
 
-* Use badges only for **status or counters**
-* Never for primary navigation
+* Mint glow (success)
+* Blue glow (focus)
+
+(Source page 20 )
 
 ---
 
-## 10. Icon System
+# 10. Icon System (Expanded Rules)
 
-### 10.1 Icon Pack
+Icon Pack:
 
-```txt
+```
 Material Symbols (Outlined only)
-https://fonts.google.com/icons
 ```
 
-### 10.2 Filled Icons — Allowed Only For
+Material Symbol Settings:
 
-* Active navigation state
-* Primary toggle “on”
+```
+Fill: 0 (Outlined default)
+Weight: 200
+Grade: 0
+Optical Size: Match render size
+```
+
+Filled Variant Allowed Only For:
+
+* Active navigation
+* Primary toggle ON
 * High-confidence success confirmation (rare)
 
----
+Icon Colors:
 
-### 10.3 Icon Sizes
+Light Mode:
 
-| Render | Optical | Usage          |
-| ------ | ------- | -------------- |
-| 12px   | 16px    | Dense metadata |
-| 16px   | 16px    | Inline text    |
-| 20px   | 20px    | Buttons        |
-| 24px   | 24px    | Navigation     |
-| 32px   | 32px    | Empty states   |
-| 48px+  | 48px    | Marketing      |
+* Primary: #121217
+* Secondary: #5F6475
+* Disabled: #A1A6B5
+* Info: #0A9CA9
 
----
+Dark Mode:
 
-## 11. AI Migration Checklist
+* Primary: #E9E9F0
+* Secondary: #B4B4CC
+* Disabled: #5A5A6A
 
-When applied to an **existing project**, the AI agent must:
-
-1. Replace all fonts
-2. Normalize headings
-3. Introduce color tokens
-4. Enforce radius = 4px
-5. Remove ad-hoc shadows
-6. Add dark mode parity
-7. Normalize button states
-8. Replace icons with Material Symbols
+(Source pages 21–22 )
 
 ---
 
-## 12. New Project Bootstrap Rules
+# 11. AI Migration Checklist (Revised)
 
-For **new projects**, generate:
+When refactoring:
 
-* `tokens/colors.(json|ts)`
-* `tokens/typography.(json|ts)`
-* `tokens/shadows.(json|ts)`
-* `tokens/radius.(json|ts)`
-* `ThemeProvider` with light/dark modes
-* Base Button, Card, Badge, Input components
+1. Replace core colors (remove coolMint as primary)
+2. Normalize gradients
+3. Enforce focus ring tokens
+4. Add active state to buttons
+5. Update dark mode border palette
+6. Update icon weights to 200
+7. Add disabled border tokens
+8. Ensure skyBlue usage for secondary actions
 
----
+
+
+
+Collapse
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Message Abhishek Pandit
+
+
+
+
+
 
 

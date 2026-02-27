@@ -1,0 +1,165 @@
+import * as React from "react"
+import { Apple, Grid2x2, Monitor, Terminal } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+
+interface CardButton {
+    text: string
+    icon?: React.ReactNode
+    variant?: "default" | "secondary" | "ghost" | "outline" | "link"
+    onClick?: () => void
+}
+
+interface DownloadCardProps {
+    title: string
+    description: string
+    buttons: CardButton[]
+}
+
+const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons }) => {
+    return (
+        <div className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border border-white/10 bg-transparent p-6 transition-all duration-300 hover:border-white/20">
+            <div className="flex flex-col gap-2">
+                <h3 className="mb-1 text-lg font-medium text-foreground font-heading">{title}</h3>
+                <p className="text-sm text-muted-foreground font-body">{description}</p>
+            </div>
+            <div className="relative z-10 mt-4 flex w-full flex-col gap-2">
+                {buttons.map((button, index) => (
+                    <Button
+                        key={index}
+                        variant={button.variant === "default" ? "secondary" : (button.variant || "secondary")}
+                        className={cn(
+                            "w-full justify-center font-body text-sm font-medium",
+                            button.variant === "default" && "bg-white text-black hover:bg-gray-100 shadow-sm border-0",
+                        )}
+                        onClick={button.onClick}
+                    >
+                        {button.icon && <span className="mr-2 h-4 w-4 shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0">{button.icon}</span>}
+                        {button.text}
+                    </Button>
+                ))}
+            </div>
+        </div>
+    )
+}
+
+export const DownloadShowcase = () => {
+    const downloadOptions: DownloadCardProps[] = [
+        {
+            title: "macOS",
+            description: "Apple Silicon (M1/M2/M3) · v3.1.3",
+            buttons: [
+                {
+                    text: "Download",
+                    icon: <Apple className="h-4 w-4" />,
+                    variant: "default",
+                },
+            ],
+        },
+        {
+            title: "macOS",
+            description: "Intel (x64) · v3.1.3",
+            buttons: [
+                {
+                    text: "Download",
+                    icon: <Apple className="h-4 w-4" />,
+                    variant: "default",
+                },
+            ],
+        },
+        {
+            title: "Windows",
+            description: "64-bit (x64) · v3.1.3",
+            buttons: [
+                {
+                    text: "Download",
+                    icon: <Monitor className="h-4 w-4" />,
+                    variant: "default",
+                },
+            ],
+        },
+        {
+            title: "Linux",
+            description: ".deb (Debian / Ubuntu) · v3.1.3",
+            buttons: [
+                {
+                    text: "Download",
+                    icon: <Terminal className="h-4 w-4" />,
+                    variant: "default",
+                },
+            ],
+        },
+    ]
+
+    return (
+        <section className="w-full bg-black py-16">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 lg:px-0">
+                <div className="flex flex-col items-center text-center gap-4">
+                    <h2 className="text-3xl md:text-4xl font-bold text-white font-heading">
+                        Download Studio
+                    </h2>
+                    <p className="text-gray-400 font-body max-w-2xl">
+                        NitroStudio is available for macOS, Windows, and Linux. Choose your platform to get started.
+                    </p>
+                </div>
+
+                {/* Download Cards */}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    {downloadOptions.map((card, index) => (
+                        <DownloadCard key={index} {...card} />
+                    ))}
+                </div>
+
+                {/* System Requirements */}
+                <div className="rounded-2xl border border-white/10 bg-[#050608] p-6 shadow-brand-low">
+                    <h3 className="mb-4 text-lg font-semibold text-white font-heading">
+                        System Requirements
+                    </h3>
+                    <div className="grid gap-6 text-sm text-gray-300 font-body md:grid-cols-3">
+                        <div>
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
+                                <Apple className="h-4 w-4 text-white" />
+                                <span>macOS</span>
+                            </div>
+                            <p className="text-xs text-gray-400">
+                                macOS 12.0 (Monterey) or later
+                                <br />
+                                Apple Silicon or Intel processor
+                                <br />
+                                4 GB RAM minimum
+                            </p>
+                        </div>
+                        <div>
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
+                                <Monitor className="h-4 w-4 text-white" />
+                                <span>Windows</span>
+                            </div>
+                            <p className="text-xs text-gray-400">
+                                Windows 10 or later (64-bit)
+                                <br />
+                                x64 processor
+                                <br />
+                                4 GB RAM minimum
+                            </p>
+                        </div>
+                        <div>
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
+                                <Terminal className="h-4 w-4 text-white" />
+                                <span>Linux</span>
+                            </div>
+                            <p className="text-xs text-gray-400">
+                                Debian 10+ / Ubuntu 20.04+
+                                <br />
+                                x64 (amd64) processor
+                                <br />
+                                4 GB RAM minimum
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+

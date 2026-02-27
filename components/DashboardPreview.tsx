@@ -1,0 +1,248 @@
+'use client';
+
+import React from 'react';
+import {
+    LayoutDashboard, FolderGit2, Server, Rocket,
+    BarChart2, FileText, Bell, Plus, Send,
+    Settings, Wifi, TrendingUp
+} from 'lucide-react';
+
+const BAR_DATA = [
+    { month: 'Jan', value: 45, active: false },
+    { month: 'Feb', value: 55, active: false },
+    { month: 'Mar', value: 50, active: false },
+    { month: 'Apr', value: 85, active: true },
+    { month: 'May', value: 60, active: false },
+    { month: 'Jun', value: 70, active: false },
+];
+
+const TOP_TOOLS = [
+    { name: '@Tool get_stock', amount: '18.2K', color: '#187CF4', progress: 75 },
+    { name: '@Resource inventory', amount: '14.1K', color: '#05A3FD', progress: 58 },
+    { name: '@Prompt assistant', amount: '10.2K', color: '#A855F7', progress: 40 },
+];
+
+const DashboardPreview = () => {
+    return (
+        <div className="bg-[#13131A] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+            <div className="flex min-h-[560px]">
+                {/* === SIDEBAR === */}
+                <div className="hidden md:flex flex-col w-[220px] border-r border-white/[0.06] bg-[#111118] shrink-0">
+                    {/* Logo */}
+                    <div className="px-5 py-5 border-b border-white/[0.06]">
+                        <span className="text-white font-bold font-heading text-base tracking-tight">NitroStack</span>
+                    </div>
+
+                    {/* Nav */}
+                    <div className="flex-1 px-3 py-4 space-y-1">
+                        <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.15em] px-3 mb-2">Platform</p>
+                        <div className="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-signal-blue/10 text-signal-blue">
+                            <LayoutDashboard size={16} />
+                            <span className="text-sm font-medium">Dashboard</span>
+                        </div>
+                        {[
+                            { icon: FolderGit2, label: 'Projects' },
+                            { icon: Server, label: 'Servers' },
+                            { icon: Rocket, label: 'Deployments' },
+                        ].map(item => (
+                            <div key={item.label} className="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-white/40 hover:text-white/60 transition-colors">
+                                <item.icon size={16} />
+                                <span className="text-sm">{item.label}</span>
+                            </div>
+                        ))}
+
+                        <p className="text-[10px] font-bold text-white/30 uppercase tracking-[0.15em] px-3 mb-2 mt-6 pt-4">Tools</p>
+                        {[
+                            { icon: BarChart2, label: 'Analytics' },
+                            { icon: FileText, label: 'Logs' },
+                        ].map(item => (
+                            <div key={item.label} className="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-white/40 hover:text-white/60 transition-colors">
+                                <item.icon size={16} />
+                                <span className="text-sm">{item.label}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* User */}
+                    <div className="px-4 py-4 border-t border-white/[0.06] flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-signal-blue to-purple-500 flex items-center justify-center text-[11px] font-bold text-white">AM</div>
+                            <div>
+                                <div className="text-xs font-bold text-white/80">Alex Morgan</div>
+                                <div className="text-[10px] text-white/30">Pro Plan</div>
+                            </div>
+                        </div>
+                        <Settings size={14} className="text-white/20" />
+                    </div>
+                </div>
+
+                {/* === MAIN CONTENT === */}
+                <div className="flex-1 flex flex-col min-w-0">
+                    {/* Header */}
+                    <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
+                        <div>
+                            <p className="text-[10px] text-white/30 font-medium uppercase tracking-widest">Overview</p>
+                            <p className="text-sm font-bold text-white font-heading">Dashboard</p>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                            <div className="flex items-center space-x-1.5 bg-white/5 border border-white/[0.08] rounded-full px-3 py-1.5">
+                                <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                                <span className="text-[11px] font-medium text-white/60">Live Updates</span>
+                            </div>
+                            <button className="p-2 bg-white/5 border border-white/[0.08] rounded-lg text-white/40">
+                                <Bell size={14} />
+                            </button>
+                            <button className="flex items-center space-x-1.5 bg-white/5 border border-white/[0.08] rounded-lg px-3 py-1.5 text-white/70 text-[11px] font-medium">
+                                <Plus size={12} />
+                                <span>New Server</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Stats Row */}
+                    <div className="grid grid-cols-3 gap-4 p-6">
+                        {/* Stat 1 */}
+                        <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
+                            <div className="flex items-center justify-between mb-3">
+                                <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.15em]">Active Servers</p>
+                                <div className="w-8 h-6 flex items-end space-x-[2px]">
+                                    {[40, 60, 45, 80, 70].map((h, i) => (
+                                        <div key={i} className="w-1 bg-signal-blue/40 rounded-full" style={{ height: `${h}%` }} />
+                                    ))}
+                                </div>
+                            </div>
+                            <p className="text-2xl font-bold text-white font-heading">24</p>
+                            <div className="flex items-center space-x-1.5 mt-1">
+                                <TrendingUp size={10} className="text-green-400" />
+                                <span className="text-[10px] text-green-400 font-medium">12.5%</span>
+                                <span className="text-[10px] text-white/20">vs last month</span>
+                            </div>
+                        </div>
+                        {/* Stat 2 */}
+                        <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
+                            <div className="flex items-center justify-between mb-3">
+                                <p className="text-[9px] font-bold text-white/30 uppercase tracking-[0.15em]">Total Requests</p>
+                                <div className="w-8 h-6 flex items-end space-x-[2px]">
+                                    {[30, 50, 65, 55, 75].map((h, i) => (
+                                        <div key={i} className="w-1 bg-signal-blue/40 rounded-full" style={{ height: `${h}%` }} />
+                                    ))}
+                                </div>
+                            </div>
+                            <p className="text-2xl font-bold text-white font-heading">1.2M</p>
+                            <div className="flex items-center space-x-1.5 mt-1">
+                                <span className="text-[10px] text-green-400 font-medium">+2.1%</span>
+                                <span className="text-[10px] text-white/20">vs last month</span>
+                            </div>
+                        </div>
+                        {/* Stat 3 - Purple Card */}
+                        <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-xl p-4 relative overflow-hidden">
+                            <div className="absolute top-3 right-3">
+                                <Wifi size={18} className="text-white/30" />
+                            </div>
+                            <p className="text-[9px] font-bold text-white/50 uppercase tracking-[0.15em] mb-3">Current Plan</p>
+                            <p className="text-xl font-bold text-white font-heading">Pro</p>
+                            <p className="text-[11px] text-white/50 mt-0.5">•••• Enterprise</p>
+                            <div className="mt-2">
+                                <span className="text-[9px] bg-white/20 px-2 py-0.5 rounded-full font-bold text-white">Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Charts Row */}
+                    <div className="grid grid-cols-5 gap-4 px-6 pb-4">
+                        {/* Bar Chart - Request Volume */}
+                        <div className="col-span-3 bg-white/[0.03] border border-white/[0.06] rounded-xl p-5">
+                            <div className="flex items-center justify-between mb-1">
+                                <h3 className="text-sm font-bold text-white font-heading">Request Volume</h3>
+                                <div className="flex items-center space-x-1.5 bg-green-400/10 border border-green-400/20 rounded-full px-2.5 py-0.5">
+                                    <span className="text-[10px] text-green-400 font-medium">+24% vs last month</span>
+                                </div>
+                            </div>
+                            <p className="text-[10px] text-white/30 mb-6">Last 6 months</p>
+                            <div className="flex items-end justify-between h-[140px] px-2">
+                                {BAR_DATA.map((bar) => (
+                                    <div key={bar.month} className="flex flex-col items-center flex-1 px-1">
+                                        <div className="relative w-full flex justify-center">
+                                            {bar.active && (
+                                                <span className="absolute -top-6 text-[10px] font-bold text-white bg-white/10 px-2 py-0.5 rounded">32K</span>
+                                            )}
+                                            <div
+                                                className={`w-8 rounded-md transition-all ${bar.active ? 'bg-purple-500' : 'bg-white/[0.06]'}`}
+                                                style={{ height: `${bar.value * 1.4}px` }}
+                                            />
+                                        </div>
+                                        <span className={`text-[10px] mt-2 ${bar.active ? 'text-purple-400 font-bold' : 'text-white/25'}`}>
+                                            {bar.month}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Top Tools */}
+                        <div className="col-span-2 bg-white/[0.03] border border-white/[0.06] rounded-xl p-5">
+                            <div className="flex items-center justify-between mb-1">
+                                <h3 className="text-sm font-bold text-white font-heading">Top Tools</h3>
+                                <span className="text-white/20 text-lg leading-none">···</span>
+                            </div>
+                            <p className="text-[10px] text-white/30 mb-4">Last 14 days</p>
+                            <div className="flex items-baseline space-x-2 mb-5">
+                                <span className="text-2xl font-bold text-white font-heading">42.5K</span>
+                                <span className="text-[10px] text-green-400 font-medium flex items-center">
+                                    <TrendingUp size={10} className="mr-0.5" /> 12%
+                                </span>
+                            </div>
+                            <div className="space-y-4">
+                                {TOP_TOOLS.map((tool) => (
+                                    <div key={tool.name}>
+                                        <div className="flex items-center justify-between mb-1.5">
+                                            <div className="flex items-center space-x-2">
+                                                <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tool.color}20` }}>
+                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: tool.color }} />
+                                                </div>
+                                                <span className="text-[11px] text-white/70 font-medium">{tool.name}</span>
+                                            </div>
+                                            <span className="text-[11px] text-white/50 font-medium">{tool.amount}</span>
+                                        </div>
+                                        <div className="h-1 bg-white/[0.04] rounded-full overflow-hidden">
+                                            <div className="h-full rounded-full" style={{ width: `${tool.progress}%`, backgroundColor: tool.color }} />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Bottom Bar - Quick Deploy */}
+                    <div className="mx-6 mb-4 bg-white/[0.03] border border-white/[0.06] rounded-xl px-5 py-3 flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                            <div className="w-8 h-8 rounded-full bg-signal-blue/10 flex items-center justify-center text-signal-blue">
+                                <Send size={14} />
+                            </div>
+                            <div>
+                                <p className="text-xs font-bold text-white">Quick Deploy</p>
+                                <p className="text-[10px] text-white/30">Deploy to NitroCloud instantly</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                            <div className="flex -space-x-2">
+                                {['#3B82F6', '#8B5CF6', '#EC4899', '#F59E0B'].map((c, i) => (
+                                    <div key={i} className="w-7 h-7 rounded-full border-2 border-[#13131A]" style={{ backgroundColor: c }} />
+                                ))}
+                                <div className="w-7 h-7 rounded-full border-2 border-[#13131A] bg-white/10 flex items-center justify-center text-[9px] text-white/40 font-bold">+4</div>
+                            </div>
+                            <div className="bg-white/5 border border-white/[0.08] rounded-lg px-3 py-1.5 text-[11px] text-white/30 w-24">
+                                main
+                            </div>
+                            <button className="bg-white text-[#13131A] text-[11px] font-bold px-4 py-1.5 rounded-lg hover:bg-white/90 transition-colors">
+                                Deploy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default DashboardPreview;
