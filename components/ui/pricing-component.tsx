@@ -99,7 +99,7 @@ const Pricing = () => {
               className={cn(
                 'relative rounded-2xl border p-6 transition-all duration-300',
                 plan.highlighted
-                  ? 'border-white/10 bg-white/[0.02] scale-[1.02] shadow-xl shadow-black/20'
+                  ? 'border-white/10 bg-white/[0.02] md:scale-[1.02] shadow-xl shadow-black/20'
                   : 'border-white/[0.08] hover:border-white/10'
               )}
             >

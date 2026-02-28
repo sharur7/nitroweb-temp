@@ -60,7 +60,7 @@ export default function MinimalModernHero({
 
             {/* Floating Accent Circle */}
             <motion.div
-                className="absolute rounded-full"
+                className="absolute rounded-full hidden lg:block"
                 style={{
                     top: "10%",
                     right: "5%",
@@ -102,7 +102,7 @@ export default function MinimalModernHero({
             />
 
             {/* Content Container */}
-            <div className="relative z-10 w-full px-6 py-32">
+            <div className="relative z-10 w-full px-6 pt-28 pb-16 md:py-32">
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
                     <div className="flex-1 max-w-3xl">
                         {/* Logo */}
@@ -155,7 +155,7 @@ export default function MinimalModernHero({
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3 }}
-                            className="text-5xl md:text-6xl lg:text-8xl font-black leading-[0.9] mb-8 font-heading text-[#E9E9F0] tracking-tighter"
+                            className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black leading-[0.9] mb-8 font-heading text-[#E9E9F0] tracking-tighter"
                         >
                             {title.split(" ").map((word, index) => (
                                 <React.Fragment key={index}>
@@ -280,7 +280,7 @@ export default function MinimalModernHero({
 
             {/* Decorative Elements */}
             <motion.div
-                className="absolute"
+                className="absolute hidden lg:block"
                 style={{
                     bottom: "10%",
                     right: "5%",
@@ -302,7 +302,7 @@ export default function MinimalModernHero({
 
             {/* Bottom Accent Line */}
             <motion.div
-                className="absolute bottom-0 right-0 h-1"
+                className="absolute bottom-0 right-0 h-1 hidden sm:block"
                 style={{
                     background: `linear-gradient(270deg, ${accentColor}, transparent)`,
                 }}

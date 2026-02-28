@@ -96,7 +96,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-white/60">My need * (Select all that apply)</label>
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {['NitroStack SDK', 'NitroStudio', 'NitroCloud', 'NitroChat'].map((item) => (
                                     <label key={item} className="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-lg px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors hover:border-signal-blue/50">
                                         <input type="checkbox" className="w-4 h-4 rounded border-white/10 bg-white/5 text-signal-blue focus:ring-signal-blue cursor-pointer" />

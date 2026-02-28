@@ -147,51 +147,98 @@ export function FeatureShowcase({
                     "relative overflow-hidden rounded-2xl bg-white/[0.02] p-0 shadow-sm",
                     hideCardBorder ? "border-0" : "border border-white/10"
                 )}
-                style={{ height: panelMinHeight, minHeight: panelMinHeight }}
+                style={{ minHeight: undefined }}
             >
-                <Tabs defaultValue={initial} className="relative h-full w-full">
-                    <div className="relative h-full w-full">
-                        {tabs.map((t, idx) => (
-                            <TabsContent
-                                key={t.value}
-                                value={t.value}
-                                className={cn(
-                                    "absolute inset-0 m-0 h-full w-full",
-                                    "data-[state=inactive]:hidden"
-                                )}
-                            >
-                                {t.component ? (
-                                    <div className="h-full w-full">
-                                        {t.component}
-                                    </div>
-                                ) : (
-                                    <img
-                                        src={t.src}
-                                        alt={t.alt ?? t.label}
-                                        className="h-full w-full object-cover"
-                                        loading={idx === 0 ? "eager" : "lazy"}
-                                    />
-                                )}
-                            </TabsContent>
-                        ))}
-                    </div>
-
-                    {tabs.length > 1 && (
-                        <div className="pointer-events-auto absolute inset-x-0 bottom-4 z-10 flex w-full justify-center">
-                            <TabsList className="flex gap-2 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
-                                {tabs.map((t) => (
-                                    <TabsTrigger
-                                        key={t.value}
-                                        value={t.value}
-                                        className="rounded-lg px-3 py-1.5 text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
-                                    >
-                                        {t.label}
-                                    </TabsTrigger>
-                                ))}
-                            </TabsList>
+                <div className="hidden md:block" style={{ height: panelMinHeight, minHeight: panelMinHeight }}>
+                    <Tabs defaultValue={initial} className="relative h-full w-full">
+                        <div className="relative h-full w-full">
+                            {tabs.map((t, idx) => (
+                                <TabsContent
+                                    key={t.value}
+                                    value={t.value}
+                                    className={cn(
+                                        "absolute inset-0 m-0 h-full w-full",
+                                        "data-[state=inactive]:hidden"
+                                    )}
+                                >
+                                    {t.component ? (
+                                        <div className="h-full w-full">
+                                            {t.component}
+                                        </div>
+                                    ) : (
+                                        <img
+                                            src={t.src}
+                                            alt={t.alt ?? t.label}
+                                            className="h-full w-full object-cover"
+                                            loading={idx === 0 ? "eager" : "lazy"}
+                                        />
+                                    )}
+                                </TabsContent>
+                            ))}
                         </div>
-                    )}
-                </Tabs>
+
+                        {tabs.length > 1 && (
+                            <div className="pointer-events-auto absolute inset-x-0 bottom-4 z-10 flex w-full justify-center">
+                                <TabsList className="flex gap-2 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
+                                    {tabs.map((t) => (
+                                        <TabsTrigger
+                                            key={t.value}
+                                            value={t.value}
+                                            className="rounded-lg px-3 py-1.5 text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
+                                        >
+                                            {t.label}
+                                        </TabsTrigger>
+                                    ))}
+                                </TabsList>
+                            </div>
+                        )}
+                    </Tabs>
+                </div>
+                <div className="block md:hidden">
+                    <Tabs defaultValue={initial} className="relative w-full">
+                        <div className="relative w-full aspect-[4/3]">
+                            {tabs.map((t, idx) => (
+                                <TabsContent
+                                    key={t.value}
+                                    value={t.value}
+                                    className={cn(
+                                        "absolute inset-0 m-0 h-full w-full",
+                                        "data-[state=inactive]:hidden"
+                                    )}
+                                >
+                                    {t.component ? (
+                                        <div className="h-full w-full">
+                                            {t.component}
+                                        </div>
+                                    ) : (
+                                        <img
+                                            src={t.src}
+                                            alt={t.alt ?? t.label}
+                                            className="h-full w-full object-cover"
+                                            loading={idx === 0 ? "eager" : "lazy"}
+                                        />
+                                    )}
+                                </TabsContent>
+                            ))}
+                        </div>
+
+                        {tabs.length > 1 && (
+                            <div className="pointer-events-auto absolute inset-x-0 bottom-3 z-10 flex w-full justify-center">
+                                <TabsList className="flex gap-1 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
+                                    {tabs.map((t) => (
+                                        <TabsTrigger
+                                            key={t.value}
+                                            value={t.value}
+                                            className="rounded-lg px-2 py-1 text-xs data-[state=active]:bg-primary data-[state=active]:text-white"
+                                        >
+                                            {t.label}
+                                        </TabsTrigger>
+                                    ))}
+                                </TabsList>
+                            </div>
+                        )}
+                    </Tabs>
+                </div>
             </Card>
         </div>
     );

@@ -538,7 +538,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={headlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-balance text-4xl font-bold leading-[0.95] sm:text-5xl md:text-[64px] font-poppins text-white max-w-4xl mb-4 tracking-tight"
+                    className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl lg:text-[64px] font-poppins text-white max-w-4xl mb-4 tracking-tight"
                 >
                     {titlePrefix}<br />{' '}
                     <span className="inline-block h-[1.2em] sm:h-[1.2em] lg:h-[1.2em] overflow-hidden align-bottom">

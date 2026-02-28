@@ -115,15 +115,17 @@ export default function CloudHeroSection({
     previewVideo
 }: CloudHeroSectionProps) {
     return (
-        <div className="relative flex flex-col items-center justify-center w-full py-12 pt-48 bg-black overflow-hidden cloud-hero-font">
+        <div className="relative flex flex-col items-center justify-center w-full py-12 pt-32 md:pt-48 bg-black overflow-hidden cloud-hero-font">
             {/* Mobile glow */}
             <div className="absolute flex lg:hidden size-40 rounded-full bg-signal-blue blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 
             <div className="flex flex-col items-center justify-center gap-y-8 relative">
-                {/* Orbiting Circles */}
-                <OrbitingCircles speed={0.5} radius={300} />
-                <OrbitingCircles speed={0.25} radius={400} />
-                <OrbitingCircles speed={0.1} radius={500} />
+                {/* Orbiting Circles - hidden on mobile */}
+                <div className="hidden md:block">
+                    <OrbitingCircles speed={0.5} radius={300} />
+                    <OrbitingCircles speed={0.25} radius={400} />
+                    <OrbitingCircles speed={0.1} radius={500} />
+                </div>
 
                 <div className="flex flex-col items-center justify-center text-center gap-y-4">
                     {/* Spark Badge */}
@@ -142,7 +144,7 @@ export default function CloudHeroSection({
 
                     {/* Headline */}
                     <h1
-                        className="text-4xl md:text-5xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto px-4"
                         style={{
                             background: 'linear-gradient(to bottom, #ffffff, #ffffff, rgba(255, 255, 255, 0.6))',
                             WebkitBackgroundClip: 'text',
@@ -160,15 +162,15 @@ export default function CloudHeroSection({
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex items-center justify-center mt-6 gap-x-4 z-20">
-                        <Link href={ctaPrimary.href} className="flex items-center gap-2 group">
-                            <Button size="lg" className="rounded-xl bg-white text-black font-bold hover:bg-white/90 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10 h-12 px-8">
+                    <div className="flex flex-col sm:flex-row items-center justify-center mt-6 gap-4 z-20 px-4 w-full sm:w-auto">
+                        <Link href={ctaPrimary.href} className="flex items-center gap-2 group w-full sm:w-auto">
+                            <Button size="lg" className="rounded-xl bg-white text-black font-bold hover:bg-white/90 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10 h-12 px-8 w-full sm:w-auto">
                                 {ctaPrimary.text}
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group">
-                            <Button size="lg" variant="outline" className="rounded-xl border-white/20 text-white hover:bg-white/5 font-bold h-12 px-8">
+                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group w-full sm:w-auto">
+                            <Button size="lg" variant="outline" className="rounded-xl border-white/20 text-white hover:bg-white/5 font-bold h-12 px-8 w-full sm:w-auto">
                                 {ctaSecondary.text}
                             </Button>
                         </Link>

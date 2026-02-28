@@ -655,7 +655,7 @@ export function StudioLaserHero({
             <div className="absolute top-4 left-2 h-40 w-40 rounded-full bg-[#187CF4]/80 blur-[200px]"></div>
 
             {/* Hero Content */}
-            <div className="relative z-10 flex-1 flex flex-col justify-center pt-40 pb-6">
+            <div className="relative z-10 flex-1 flex flex-col justify-center pt-28 md:pt-40 pb-6">
                 <div className="xl:max-w-7xl max-w-6xl w-full mx-auto lg:px-0 px-6">
                     <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-stone-800/50 pr-3 backdrop-blur-sm border border-stone-600/30 mb-8 font-body">
                         <span className="px-2 py-0.5 bg-signal-blue text-white text-xs font-bold rounded-full">v1.2</span>
@@ -663,13 +663,13 @@ export function StudioLaserHero({
                     </div>
 
                     {/* Main Headline */}
-                    <h1 className="text-5xl md:text-7xl font-bold text-balance mb-6 text-white leading-tight font-heading">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-balance mb-6 text-white leading-tight font-heading">
                         {headlinePrefix}<br />
                         <span className="text-gray-300">{headlineSuffix}</span>
                     </h1>
 
                     {/* Subheadline */}
-                    <p className="text-xl text-gray-400 text-balance mb-12 max-w-2xl leading-relaxed font-body">
+                    <p className="text-base sm:text-lg md:text-xl text-gray-400 text-balance mb-8 md:mb-12 max-w-2xl leading-relaxed font-body">
                         {subheadline}
                     </p>
 
@@ -784,6 +784,22 @@ export function StudioLaserHero({
                                             onClick={() => setActiveTab(tab.name)}
                                             className={cn(
                                                 "transition-colors",
+                                                activeTab === tab.name ? "text-white font-medium" : "text-gray-400 hover:text-white"
+                                            )}
+                                        >
+                                            {tab.name}
+                                        </button>
+                                    ))}
+                                </div>
+                                {/* Mobile tabs - shown only on small */}
+                                <div className="flex sm:hidden items-center gap-3 overflow-x-auto font-body">
+                                    {tabs.map((tab) => (
+                                        <button
+                                            key={tab.name}
+                                            type="button"
+                                            onClick={() => setActiveTab(tab.name)}
+                                            className={cn(
+                                                "whitespace-nowrap text-sm transition-colors",
                                                 activeTab === tab.name ? "text-white font-medium" : "text-gray-400 hover:text-white"
                                             )}
                                         >

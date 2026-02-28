@@ -98,7 +98,7 @@ const WhyChooseCloud = () => {
                     <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
                         Why NitroCloud
                     </Badge>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
                         Why Teams Deploy on NitroCloud
                     </h2>
                     <p className="text-lg text-white/50 max-w-2xl leading-relaxed">

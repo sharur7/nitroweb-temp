@@ -23,7 +23,7 @@ export default function ContactPage() {
                         {/* Left Column: Info */}
                         <div className="mx-auto flex max-w-md flex-col justify-between gap-12 lg:mx-0">
                             <div className="text-center lg:text-left">
-                                <h1 className="mb-4 text-5xl font-black tracking-tighter lg:text-7xl font-poppins uppercase text-white">
+                                <h1 className="mb-4 text-3xl sm:text-5xl font-black tracking-tighter lg:text-7xl font-poppins uppercase text-white">
                                     Contact Us
                                 </h1>
                                 <p className="text-white/50 text-lg leading-relaxed">
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
                         {/* Right Column: Form */}
                         <div className="mx-auto flex w-full max-w-screen-md flex-col gap-6 rounded-[2rem] border border-white/10 bg-[#0A0A0A] p-8 md:p-12">
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-4">
                                 <div className="grid w-full items-center gap-2">
                                     <Label htmlFor="firstname" className="text-white/60 text-sm font-bold">First Name *</Label>
                                     <Input type="text" id="firstname" placeholder="John" className="bg-white/5 border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus-visible:ring-signal-blue" />
@@ -97,7 +97,7 @@ export default function ContactPage() {
                                 <Input type="email" id="email" placeholder="john@company.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus-visible:ring-signal-blue" />
                             </div>
 
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-4">
                                 <div className="grid w-full items-center gap-2">
                                     <Label htmlFor="company" className="text-white/60 text-sm font-bold">Company Name *</Label>
                                     <Input type="text" id="company" placeholder="Acme Inc." className="bg-white/5 border-white/10 text-white placeholder:text-white/30 h-12 rounded-xl focus-visible:ring-signal-blue" />
@@ -108,7 +108,7 @@ export default function ContactPage() {
                                 </div>
                             </div>
 
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-4">
                                 <div className="grid w-full items-center gap-2">
                                     <Label htmlFor="role" className="text-white/60 text-sm font-bold">Your Role *</Label>
                                     <select id="role" className="flex h-12 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-blue">
@@ -137,7 +137,7 @@ export default function ContactPage() {
 
                             <div className="grid w-full items-center gap-2">
                                 <Label htmlFor="interest" className="text-white/60 text-sm font-bold">Interested In *</Label>
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     {['NitroStack SDK', 'NitroStudio', 'NitroCloud', 'NitroChat', 'Enterprise Support', 'Partnership'].map((item) => (
                                         <label key={item} className="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors hover:border-white/20">
                                             <input type="checkbox" className="w-4 h-4 rounded border-white/10 bg-white/5 text-signal-blue focus:ring-signal-blue cursor-pointer" />

@@ -78,42 +78,42 @@ export default function TemplatesPage() {
 
             {/* Search + view toggles */}
             <div className="flex flex-col sm:flex-row gap-4 mb-10 max-w-4xl mx-auto">
-          <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
-            <Input
-              type="search"
-              placeholder="Search servers..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-10 h-11 rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
-            />
-          </div>
-          <div className="flex items-center gap-1 shrink-0">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setViewMode('list')}
-              className={cn(
-                'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
-                viewMode === 'list' && 'bg-white/10 text-white'
-              )}
-              aria-label="List view"
-            >
-              <List className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setViewMode('grid')}
-              className={cn(
-                'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
-                viewMode === 'grid' && 'bg-white/10 text-white'
-              )}
-              aria-label="Grid view"
-            >
-              <LayoutGrid className="h-4 w-4" />
-            </Button>
-          </div>
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                <Input
+                  type="search"
+                  placeholder="Search servers..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-10 h-11 rounded-xl border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                />
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setViewMode('list')}
+                  className={cn(
+                    'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
+                    viewMode === 'list' && 'bg-white/10 text-white'
+                  )}
+                  aria-label="List view"
+                >
+                  <List className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setViewMode('grid')}
+                  className={cn(
+                    'h-11 w-11 rounded-lg text-white/60 hover:text-white hover:bg-white/10',
+                    viewMode === 'grid' && 'bg-white/10 text-white'
+                  )}
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
 
             {/* Template grid / list – Use Cases style cards (no glow) */}
@@ -150,7 +150,7 @@ export default function TemplatesPage() {
                     <div className={cn(
                       'relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 p-6 md:p-8',
                       viewMode === 'grid' && 'bg-[#0a0a0a] shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)]',
-                      viewMode === 'list' && 'flex-row items-center gap-6 bg-transparent shadow-none'
+                      viewMode === 'list' && 'flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 bg-transparent shadow-none'
                     )}>
                       {viewMode === 'grid' ? (
                         <>

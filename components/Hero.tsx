@@ -53,7 +53,7 @@ const Hero = () => {
             <div className="relative z-10 w-full">
                 <ContainerScroll
                     titleComponent={
-                        <div className="flex flex-col items-center justify-center text-center px-4 pt-10">
+                        <div className="flex flex-col items-center justify-center text-center px-4 pt-20 md:pt-10">
                             {/* Poppins font injected via style for this section as requested */}
                             <style>{`
                                 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
@@ -80,7 +80,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 }}
-                                className="text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-6 leading-[1.1] mb-6 font-poppins"
+                                className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-6 leading-[1.1] mb-6 font-poppins"
                                 style={{
                                     background: "linear-gradient(to bottom, #ffffff, #ffffff, rgba(255, 255, 255, 0.6))",
                                     WebkitBackgroundClip: "text",
@@ -109,7 +109,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="flex items-center gap-4 relative z-50 mb-16"
+                                className="flex flex-col sm:flex-row items-center gap-4 relative z-50 mb-16"
                             >
                                 <a
                                     href="https://docs.nitrostack.ai/quick-start"

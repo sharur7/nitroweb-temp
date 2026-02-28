@@ -74,12 +74,12 @@ export function NitroChatFeatures() {
                     </div>
                 </div>
 
-                <div className="col-span-full border-y border-[var(--border-panel)] p-12 bg-[var(--bg-surface)]/30 text-center relative overflow-hidden backdrop-blur-sm">
+                <div className="col-span-full border-y border-[var(--border-panel)] p-6 sm:p-12 bg-[var(--bg-surface)]/30 text-center relative overflow-hidden backdrop-blur-sm">
                     <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,var(--signal-blue)10,transparent_70%)] pointer-events-none opacity-20" />
-                    <h2 className="text-4xl font-bold lg:text-7xl text-[var(--text-primary)] font-heading tracking-tighter">
+                    <h2 className="text-3xl sm:text-4xl font-bold lg:text-7xl text-[var(--text-primary)] font-heading tracking-tighter">
                         99.99% <span className="text-[var(--signal-blue)]">Uptime</span>
                     </h2>
-                    <p className="text-[var(--text-muted)] mt-4 font-body text-lg max-w-2xl mx-auto">
+                    <p className="text-[var(--text-muted)] mt-4 font-body text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
                         Deployed on NitroCloud with <span className="text-[var(--sky-blue)] font-medium font-heading">auto-scaling Knative</span>—HTTPS, custom domains, and the reliability your customers expect.
                     </p>
                 </div>
