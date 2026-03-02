@@ -18,10 +18,10 @@ pnpm-debug.log*
 *.tsbuildinfo
 
 # --- Environment files ---
-.env
-.env.*
-**/.env
-**/.env.*
+# .env
+# # .env.*
+# **/.env
+# **/.env.*
 
 # --- TypeScript ---
 *.tsbuildinfo
@@ -53,8 +53,8 @@ Thumbs.db
 .next/cache/
 
 # --- Local development files ---
-*.local
-*.env.local
+# *.local
+# *.env.local
 .env.development.local
 .env.test.local
 .env.production.local
