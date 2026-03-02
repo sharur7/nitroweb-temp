@@ -3,6 +3,7 @@ import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
 import { NITROSTUDIO_VERSION, RELEASE_DOWNLOADS } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { track } from "@/lib/posthog"
 
 interface CardButton {
     text: string
@@ -39,7 +40,7 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
                         asChild={!!button.href}
                     >
                         {button.href ? (
-                            <a href={button.href} download>
+                            <a href={button.href} download onClick={button.onClick}>
                                 {button.icon && <span className="mr-2 h-4 w-4 shrink-0 [&_svg]:pointer-events-none [&_svg]:shrink-0">{button.icon}</span>}
                                 {button.text}
                             </a>
@@ -68,6 +69,7 @@ export const DownloadShowcase = () => {
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
                     href: RELEASE_DOWNLOADS.mac,
+                    onClick: () => track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'download', source_page: '/studio' }),
                 },
             ],
         },
@@ -80,6 +82,7 @@ export const DownloadShowcase = () => {
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
                     href: RELEASE_DOWNLOADS.mac,
+                    onClick: () => track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'download', source_page: '/studio' }),
                 },
             ],
         },
@@ -92,6 +95,7 @@ export const DownloadShowcase = () => {
                     icon: <WindowsIcon className="h-4 w-4" />,
                     variant: "default",
                     href: RELEASE_DOWNLOADS.windows,
+                    onClick: () => track('activation_studio_download_clicked', { platform: 'windows', format: 'exe', source_section: 'download', source_page: '/studio' }),
                 },
             ],
         },
@@ -104,6 +108,7 @@ export const DownloadShowcase = () => {
                     icon: <LinuxIcon className="h-4 w-4" />,
                     variant: "default",
                     href: RELEASE_DOWNLOADS.linux,
+                    onClick: () => track('activation_studio_download_clicked', { platform: 'linux', format: 'deb', source_section: 'download', source_page: '/studio' }),
                 },
             ],
         },

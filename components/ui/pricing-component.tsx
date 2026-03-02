@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { track } from '@/lib/posthog';
 
 const Pricing = () => {
   const [isAnnual, setIsAnnual] = useState(false);
@@ -157,6 +158,7 @@ const Pricing = () => {
                     ? 'bg-white text-black hover:bg-white/90'
                     : 'border border-white/10 text-white hover:bg-white/[0.03]'
                 )}
+                onClick={() => track('biz_pricing_cta_clicked', { plan: plan.name.toLowerCase(), cta_label: plan.cta, destination: plan.cta === 'Contact' ? 'internal_contact' : 'external_signup', billing_period: isAnnual ? 'annual' : 'monthly' })}
               >
                 {plan.cta}
               </a>

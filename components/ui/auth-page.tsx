@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FallingPattern } from '@/components/ui/falling-pattern';
+import { track } from '@/lib/posthog';
 
 export function AuthPage() {
   const [mode, setMode] = useState<'signup' | 'signin'>('signup');
@@ -96,7 +97,7 @@ export function AuthPage() {
                 </p>
               </div>
 
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); track('core_auth_form_submitted', { flow: 'signup', method: 'email' }); }}>
                 <div>
                   <label className="font-body text-base font-medium text-foreground block mb-2">
                     First Name
@@ -181,6 +182,7 @@ export function AuthPage() {
                 size="lg"
                 variant="outline"
                 className="w-full border-white/20 bg-transparent text-foreground hover:bg-white/10"
+                onClick={() => track('core_auth_form_submitted', { flow: 'signup', method: 'github' })}
               >
                 <Github className="size-4 mr-2" />
                 Sign Up with GitHub
@@ -208,7 +210,7 @@ export function AuthPage() {
                 </p>
               </div>
 
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); track('core_auth_form_submitted', { flow: 'signin', method: 'email' }); }}>
                 <div>
                   <label className="font-body text-base font-medium text-foreground block mb-2">
                     Email Address
@@ -260,6 +262,7 @@ export function AuthPage() {
                 size="lg"
                 variant="outline"
                 className="w-full border-white/20 bg-transparent text-foreground hover:bg-white/10"
+                onClick={() => track('core_auth_form_submitted', { flow: 'signin', method: 'github' })}
               >
                 <Github className="size-4 mr-2" />
                 GitHub Login

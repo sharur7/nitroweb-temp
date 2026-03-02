@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { ArrowLeft, Rocket, Copy, Maximize2, X, Loader2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { track } from '@/lib/posthog';
 
 function isHttpTransport(transport: string): boolean {
   const t = transport?.toLowerCase();
@@ -33,9 +34,18 @@ export default function TemplateDetailPage() {
     (async () => {
       try {
         const fromApi = await getMcpmTemplateBySlug(slug);
-        if (!cancelled) setTemplate(fromApi);
+        if (cancelled) return;
+        setTemplate(fromApi);
+        if (fromApi) {
+          track('core_template_detail_viewed', { template_slug: slug, template_name: fromApi.name, categories: fromApi.categories });
+        } else {
+          track('validation_template_detail_failed', { template_slug: slug, reason: 'not_found' });
+        }
       } catch {
-        if (!cancelled) setTemplate(null);
+        if (!cancelled) {
+          setTemplate(null);
+          track('validation_template_detail_failed', { template_slug: slug, reason: 'network' });
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -92,6 +102,7 @@ export default function TemplateDetailPage() {
   const copyUrl = () => {
     navigator.clipboard.writeText(template.url);
     setCopiedUrl(true);
+    track('core_template_config_copied', { template_slug: slug, content_type: 'url' });
     setTimeout(() => setCopiedUrl(false), 2000);
   };
 
@@ -99,6 +110,7 @@ export default function TemplateDetailPage() {
     navigator.clipboard.writeText(configJson);
     setCopiedConfig(true);
     setShowCopiedToast(true);
+    track('core_template_config_copied', { template_slug: slug, content_type: 'full_config' });
     setTimeout(() => setCopiedConfig(false), 2000);
     setTimeout(() => setShowCopiedToast(false), 2500);
   };
@@ -177,6 +189,7 @@ export default function TemplateDetailPage() {
                 <Link
                   href="/studio"
                   className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold text-black bg-white hover:bg-white/90 border border-white/20 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.08)] hover:shadow-[0_0_28px_rgba(255,255,255,0.15)] text-lg"
+                  onClick={() => track('core_template_cta_clicked', { template_slug: slug, cta: 'studio' })}
                 >
                   <ExternalLink className="h-5 w-5" />
                   Open in NitroStudio
@@ -185,6 +198,7 @@ export default function TemplateDetailPage() {
                   <Link
                     href="/cloud"
                     className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold border border-white/20 bg-white/5 text-white hover:bg-white/10 transition-all duration-300 text-lg"
+                    onClick={() => track('core_template_cta_clicked', { template_slug: slug, cta: 'cloud' })}
                   >
                     <Rocket className="h-5 w-5" />
                     Host on Nitro Cloud

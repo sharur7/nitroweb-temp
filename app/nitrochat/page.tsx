@@ -15,6 +15,7 @@ import { NitroChatFeatures } from '@/components/ui/nitrochat-features';
 import MinimalModernHero from '@/components/ui/minimal';
 import NextImage from 'next/image';
 import { cn } from '@/lib/utils';
+import { track } from '@/lib/posthog';
 
 /* ─── WHY CHOOSE NITROCHAT (UseCases grid style) ─── */
 const whyUseData = [
@@ -99,11 +100,17 @@ export default function NitroChatLandingPage() {
           description="Your MCP server needs a frontend. NitroChat is the production-ready, white-label chat client that connects via SSE—deploy it, brand it, ship it."
           primaryButton={{
             label: "Try Live Demo",
-            onClick: () => window.location.href = "https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/"
+            onClick: () => {
+              track('activation_live_demo_clicked', { source_page: '/nitrochat', source_section: 'hero', demo_url: 'https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/' });
+              window.location.href = "https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/";
+            }
           }}
           secondaryButton={{
             label: "View Docs",
-            onClick: () => window.location.href = "https://docs.nitrostack.ai/nitrochat"
+            onClick: () => {
+              track('activation_docs_link_clicked', { source_page: '/nitrochat', source_section: 'hero', source_product: 'nitrochat', link_text: 'View Docs' });
+              window.location.href = "https://docs.nitrostack.ai/nitrochat";
+            }
           }}
           stats={[
             { value: "Zero", label: "Setup" },
@@ -158,8 +165,8 @@ export default function NitroChatLandingPage() {
             title="Give your MCP server a frontend."
             description="White-label, production-ready, deployed in minutes."
             buttons={[
-              { text: "View Docs", href: "https://docs.nitrostack.ai/nitrochat", variant: "outline" },
-              { text: "Try Live Demo", href: "https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/", variant: "default" },
+              { text: "View Docs", href: "https://docs.nitrostack.ai/nitrochat", variant: "outline", onClick: () => track('activation_docs_link_clicked', { source_page: '/nitrochat', source_section: 'final_cta', source_product: 'nitrochat', link_text: 'View Docs' }) },
+              { text: "Try Live Demo", href: "https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/", variant: "default", onClick: () => track('activation_live_demo_clicked', { source_page: '/nitrochat', source_section: 'final_cta', demo_url: 'https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/' }) },
             ]}
           />
         </div>

@@ -11,6 +11,7 @@ import { Search, LayoutGrid, List, Copy, ChevronRight, Loader2 } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { track } from '@/lib/posthog';
 
 export default function TemplatesPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -23,13 +24,21 @@ export default function TemplatesPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const start = performance.now();
       try {
         const fromApi = await getMcpmTemplates();
+        const duration_ms = Math.round(performance.now() - start);
         if (cancelled) return;
         setTemplates(fromApi);
+        track('core_template_list_viewed', { template_count: fromApi.length });
+        track('perf_templates_api_latency', { duration_ms, success: true });
       } catch (e) {
+        const duration_ms = Math.round(performance.now() - start);
         if (!cancelled) {
-          setError(e instanceof Error ? e.message : 'Failed to load servers');
+          const message = e instanceof Error ? e.message : 'Failed to load servers';
+          setError(message);
+          track('perf_templates_api_latency', { duration_ms, success: false });
+          track('validation_templates_load_failed', { error_message_hash: message?.substring(0, 50) });
         }
       } finally {
         if (!cancelled) setLoading(false);

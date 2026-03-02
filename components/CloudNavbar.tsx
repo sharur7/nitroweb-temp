@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
 import { useScroll } from '@/components/ui/use-scroll';
+import { track, trackOutbound } from '@/lib/posthog';
 
 interface CloudNavbarProps {
     onContactClick: () => void;
@@ -63,6 +64,11 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                             key={i}
                             href={link.href}
                             className={cn(buttonVariants({ variant: 'ghost' }), "text-sm font-bold text-white/70 hover:text-white px-3")}
+                            onClick={() => {
+                                if (link.href === 'https://docs.nitrostack.ai') {
+                                    track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'navbar', link_text: link.name });
+                                }
+                            }}
                         >
                             {link.name}
                         </Link>
@@ -80,6 +86,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                     <Link
                         href="https://cloud.nitrostack.ai/auth/signup"
                         className={cn(buttonVariants({ variant: 'default' }), "text-sm font-bold h-9 px-6 rounded-full bg-white text-black hover:bg-white/90")}
+                        onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: 'https://cloud.nitrostack.ai/auth/signup', source_page: window.location.pathname, source_section: 'navbar', cta_label: 'Sign up' })}
                     >
                         Sign up
                     </Link>
@@ -105,7 +112,12 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                                 key={link.name}
                                 href={link.href}
                                 className="text-2xl font-bold text-white/80 hover:text-white"
-                                onClick={() => setOpen(false)}
+                                onClick={() => {
+                                    if (link.href === 'https://docs.nitrostack.ai') {
+                                        track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'navbar', link_text: link.name });
+                                    }
+                                    setOpen(false);
+                                }}
                             >
                                 {link.name}
                             </Link>
@@ -116,7 +128,13 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                             Contact Us
                         </Link>
                         <Button asChild className="w-full text-lg font-bold py-6 rounded-2xl bg-white text-black hover:bg-white/90">
-                            <Link href="https://cloud.nitrostack.ai/auth/signup" onClick={() => setOpen(false)}>
+                            <Link
+                                href="https://cloud.nitrostack.ai/auth/signup"
+                                onClick={() => {
+                                    trackOutbound('activation_external_signup_clicked', { destination_url: 'https://cloud.nitrostack.ai/auth/signup', source_page: window.location.pathname, source_section: 'navbar', cta_label: 'Sign up' });
+                                    setOpen(false);
+                                }}
+                            >
                                 Sign up
                             </Link>
                         </Button>

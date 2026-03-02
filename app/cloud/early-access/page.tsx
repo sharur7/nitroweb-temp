@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Headphones, Lightbulb, BadgeDollarSign, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
+import { track } from '@/lib/posthog';
 
 export default function EarlyAccessPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -112,7 +113,7 @@ export default function EarlyAccessPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <form className="space-y-5">
+                  <form className="space-y-5" onSubmit={() => track('core_early_access_submitted', { role: (document.getElementById('role') as HTMLInputElement)?.value || 'unknown' })}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
                         <Label htmlFor="firstName" className="text-white/90">

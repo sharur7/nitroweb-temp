@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import {
     AccordionContent,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
+import { track, trackOutbound } from "@/lib/posthog";
 
 export type TabMedia = {
     value: string;
@@ -74,6 +76,17 @@ export function FeatureShowcase({
     hideCardBorder = false,
 }: FeatureShowcaseProps) {
     const initial = defaultTab ?? (tabs[0]?.value ?? "tab-0");
+    const pathname = usePathname();
+
+    const handleCtaClick = (href: string, label: string) => {
+        if (href.startsWith('https://docs')) {
+            track('activation_docs_link_clicked', { source_page: pathname, source_section: 'products', link_text: label });
+        } else if (href.startsWith('/')) {
+            track('core_product_cta_clicked', { product: title.toLowerCase().replace('nitro', '').trim(), cta_label: label, cta_href: href, section: 'products' });
+        } else if (href.includes('signup')) {
+            trackOutbound('activation_external_signup_clicked', { destination_url: href, source_page: pathname, source_section: 'products', cta_label: label });
+        }
+    };
 
     const textColumn = (
         <div className="md:col-span-6">
@@ -123,7 +136,7 @@ export function FeatureShowcase({
 
                 <div className="mt-6 flex flex-wrap gap-3 font-poppins">
                     <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-white/90">
-                        <Link href={ctaHref}>{ctaLabel}</Link>
+                        <Link href={ctaHref} onClick={() => handleCtaClick(ctaHref, ctaLabel)}>{ctaLabel}</Link>
                     </Button>
                     {secondaryCtaLabel && (
                         <Button
@@ -132,7 +145,7 @@ export function FeatureShowcase({
                             variant="outline"
                             className="rounded-full border border-white/10 bg-transparent text-white hover:bg-white/5"
                         >
-                            <Link href={secondaryCtaHref}>{secondaryCtaLabel}</Link>
+                            <Link href={secondaryCtaHref} onClick={() => handleCtaClick(secondaryCtaHref, secondaryCtaLabel)}>{secondaryCtaLabel}</Link>
                         </Button>
                     )}
                 </div>

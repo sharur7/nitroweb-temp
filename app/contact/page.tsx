@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Mail, Phone, Globe, MapPin } from 'lucide-react';
+import { track } from '@/lib/posthog';
 
 export default function ContactPage() {
     const [isContactOpen, setIsContactOpen] = useState(false);
@@ -157,7 +158,10 @@ export default function ContactPage() {
                                 <Textarea placeholder="Tell us about your project and requirements..." id="message" className="bg-white/5 border-white/10 text-white placeholder:text-white/30 min-h-[120px] rounded-xl focus-visible:ring-signal-blue resize-none" />
                             </div>
 
-                            <Button className="w-full h-14 text-base font-black rounded-xl bg-white text-black hover:bg-white/90 transition-all uppercase tracking-widest mt-2">
+                            <Button
+                                className="w-full h-14 text-base font-black rounded-xl bg-white text-black hover:bg-white/90 transition-all uppercase tracking-widest mt-2"
+                                onClick={() => track('core_contact_form_submitted', { form_type: 'page', source_page: '/contact' })}
+                            >
                                 Send Message
                             </Button>
                         </div>

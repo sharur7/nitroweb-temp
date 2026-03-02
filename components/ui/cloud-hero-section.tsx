@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import DashboardPreview from '@/components/DashboardPreview';
+import { trackOutbound } from '@/lib/posthog';
 
 /* ─── OrbitingCircles Component ─── */
 export interface OrbitingCirclesProps
@@ -169,7 +170,11 @@ export default function CloudHeroSection({
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group w-full sm:w-auto">
+                        <Link
+                            href={ctaSecondary.href}
+                            className="flex items-center gap-2 group w-full sm:w-auto"
+                            onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: 'https://app.nitrostack.ai/signup', source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}
+                        >
                             <Button size="lg" variant="outline" className="rounded-xl border-white/20 text-white hover:bg-white/5 font-bold h-12 px-8 w-full sm:w-auto">
                                 {ctaSecondary.text}
                             </Button>
