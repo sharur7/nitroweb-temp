@@ -84,7 +84,7 @@ export default function CloudPage() {
                     }
                     description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS—you write the logic, NitroCloud runs it. Zero DevOps."
                     ctaPrimary={{ text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access" }}
-                    ctaSecondary={{ text: "Sign up", href: "https://app.nitrostack.ai/signup" }}
+                    ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/signup" }}
                 />
 
                 {/* ─── CLIENT LOCO CHAIN ─── */}

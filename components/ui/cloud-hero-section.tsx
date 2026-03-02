@@ -111,7 +111,7 @@ export default function CloudHeroSection({
     ),
     description = "Deploy production-ready MCP servers to the edge in seconds. Global availability, managed security, and scale-to-zero serverless runtimes.",
     ctaPrimary = { text: "Apply for Early Access", href: "#early-access" },
-    ctaSecondary = { text: "Sign up", href: "https://app.nitrostack.ai/signup" },
+    ctaSecondary = { text: "Sign up", href: "https://cloud.nitrostack.ai/signup" },
     previewImage,
     previewVideo
 }: CloudHeroSectionProps) {
@@ -173,7 +173,7 @@ export default function CloudHeroSection({
                         <Link
                             href={ctaSecondary.href}
                             className="flex items-center gap-2 group w-full sm:w-auto"
-                            onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: 'https://app.nitrostack.ai/signup', source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}
+                            onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: 'https://cloud.nitrostack.ai/signup', source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}
                         >
                             <Button size="lg" variant="outline" className="rounded-xl border-white/20 text-white hover:bg-white/5 font-bold h-12 px-8 w-full sm:w-auto">
                                 {ctaSecondary.text}
