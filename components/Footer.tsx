@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Github, Mail, MapPin } from 'lucide-react';
 import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
+import { track } from '@/lib/posthog';
 
 const data = {
     brand: {
@@ -81,6 +82,11 @@ export default function Footer() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-white hover:text-white/70 transition"
+                                        onClick={() => {
+                                            if (label === 'GitHub') {
+                                                track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'footer' });
+                                            }
+                                        }}
                                     >
                                         <span className="sr-only">{label}</span>
                                         <Icon className="size-5" />
@@ -116,6 +122,13 @@ export default function Footer() {
                                         <Link
                                             className="text-secondary-foreground/70 hover:text-foreground transition"
                                             href={href}
+                                            onClick={() => {
+                                                if (text === 'Documentation') {
+                                                    track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'footer', link_text: 'Documentation' });
+                                                } else if (text === 'GitHub') {
+                                                    track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'footer' });
+                                                }
+                                            }}
                                         >
                                             {text}
                                         </Link>

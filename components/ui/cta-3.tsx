@@ -77,7 +77,7 @@ export function CallToAction({
                                 : "border-white/10 text-white hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white font-semibold"
                         )}
                     >
-                        <a href={btn.href}>
+                        <a href={btn.href} onClick={btn.onClick}>
                             {btn.icon && <span className="mr-2">{btn.icon}</span>}
                             {btn.text}
                             {!btn.icon && idx === displayButtons.length - 1 && <ArrowRightIcon className="size-4 ml-1" />}

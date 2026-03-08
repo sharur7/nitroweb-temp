@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import { track } from '@/lib/posthog';
 
 interface ContactModalProps {
     isOpen: boolean;
@@ -10,6 +11,12 @@ interface ContactModalProps {
 }
 
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
+    useEffect(() => {
+        if (isOpen) {
+            track('core_contact_modal_opened', { source_page: window.location.pathname });
+        }
+    }, [isOpen]);
+
     if (!isOpen) return null;
 
     return (
@@ -38,7 +45,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                         </button>
                     </div>
 
-                    <form className="p-8 space-y-6 overflow-y-auto max-h-[80vh] font-body">
+                    <form
+                        className="p-8 space-y-6 overflow-y-auto max-h-[80vh] font-body"
+                        onSubmit={() => track('core_contact_form_submitted', { form_type: 'modal', source_page: window.location.pathname })}
+                    >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-white/60">Company email *</label>

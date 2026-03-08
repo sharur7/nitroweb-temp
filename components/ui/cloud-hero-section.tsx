@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import DashboardPreview from '@/components/DashboardPreview';
+import { trackOutbound } from '@/lib/posthog';
 
 /* ─── OrbitingCircles Component ─── */
 export interface OrbitingCirclesProps
@@ -164,7 +165,7 @@ export default function CloudHeroSection({
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group border rounded-xl">
+                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group border rounded-xl" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
                             <Button size="lg" className="rounded-xl bg-white dark:bg-black text-black dark:text-white hover:text-white cursor-pointer">
                                 {ctaSecondary.text}
                             </Button>

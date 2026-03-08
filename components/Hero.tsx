@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { ContainerScroll } from './ui/container-scroll-animation';
 import { AnimatedShinyText } from './ui/animated-shiny-text';
 import { Snippet } from './ui/snippet-1';
+import { track } from '@/lib/posthog';
 
 /* Concentrated laser beams */
 const BEAMS = [
@@ -126,6 +127,7 @@ const Hero = () => {
                                     href="https://docs.nitrostack.ai/quick-start"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={() => track('activation_docs_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
                                     className="h-12 px-8 text-base font-semibold rounded-lg bg-white text-black hover:bg-[#187CF4] hover:text-white active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get started
@@ -134,6 +136,7 @@ const Hero = () => {
                                     href="https://www.youtube.com/@nitrostackai"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    onClick={() => track('activation_demo_clicked', { source_page: '/', source_section: 'hero' })}
                                     className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Watch Demo

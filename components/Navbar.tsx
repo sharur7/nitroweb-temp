@@ -8,6 +8,7 @@ import { Box, ChevronDown, Cloud, Github, MessageSquare, Wrench } from 'lucide-r
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
+import { track } from '@/lib/posthog';
 
 interface NavbarProps {
     onContactClick: () => void;
@@ -155,6 +156,9 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                                 })}
                                 onClick={() => {
                                     if (link.href.startsWith('#')) setCurrentHash(link.href);
+                                    if (link.href === 'https://docs.nitrostack.ai') {
+                                        track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'navbar', link_text: link.name });
+                                    }
                                 }}
                             >
                                 {link.name}
@@ -183,6 +187,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center space-x-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all group"
+                        onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
                     >
                         <Github size={16} className="text-white/80 group-hover:text-white" />
                         <span className="text-sm font-bold text-white/80 group-hover:text-white">GitHub</span>
@@ -263,6 +268,9 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                                 onClick={() => {
                                     if (link.href.startsWith('#')) setCurrentHash(link.href);
                                     if (link.href.startsWith('/#')) setCurrentHash(link.href.replace('/', ''));
+                                    if (link.href === 'https://docs.nitrostack.ai') {
+                                        track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'navbar', link_text: link.name });
+                                    }
                                     setOpen(false);
                                 }}
                             >
@@ -277,7 +285,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                             </Link>
                         </Button>
                         <Button asChild className="w-full text-lg font-bold py-6 rounded-full">
-                            <Link href="https://github.com/nitrocloudofficial/nitrostack" target="_blank" rel="noopener noreferrer">
+                            <Link href="https://github.com/nitrocloudofficial/nitrostack" target="_blank" rel="noopener noreferrer" onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}>
                                 <Github size={20} className="mr-2" /> GitHub
                             </Link>
                         </Button>

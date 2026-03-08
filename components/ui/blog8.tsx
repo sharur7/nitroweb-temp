@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
+import { track } from "@/lib/posthog";
 
 interface Post {
     id: string;
@@ -55,6 +56,15 @@ const Blog8 = ({
                                             href={post.url}
                                             target="_blank"
                                             className="hover:text-sky-blue transition-colors"
+                                            onClick={() => track('blog_post_clicked', {
+                                                post_id: post.id,
+                                                post_title: post.title,
+                                                post_label: post.label,
+                                                post_tags: post.tags,
+                                                post_author: post.author,
+                                                destination_url: post.url,
+                                                click_target: 'title',
+                                            })}
                                         >
                                             {post.title}
                                         </a>
@@ -72,6 +82,15 @@ const Blog8 = ({
                                             href={post.url}
                                             target="_blank"
                                             className="inline-flex items-center font-bold text-white hover:text-sky-blue transition-colors md:text-base"
+                                            onClick={() => track('blog_post_clicked', {
+                                                post_id: post.id,
+                                                post_title: post.title,
+                                                post_label: post.label,
+                                                post_tags: post.tags,
+                                                post_author: post.author,
+                                                destination_url: post.url,
+                                                click_target: 'read_more',
+                                            })}
                                         >
                                             <span>Read more</span>
                                             <ArrowRight className="ml-2 size-4 transition-transform" />
@@ -79,7 +98,20 @@ const Blog8 = ({
                                     </div>
                                 </div>
                                 <div className="order-first sm:order-last sm:col-span-5">
-                                    <a href={post.url} target="_blank" className="block group">
+                                    <a
+                                        href={post.url}
+                                        target="_blank"
+                                        className="block group"
+                                        onClick={() => track('blog_post_clicked', {
+                                            post_id: post.id,
+                                            post_title: post.title,
+                                            post_label: post.label,
+                                            post_tags: post.tags,
+                                            post_author: post.author,
+                                            destination_url: post.url,
+                                            click_target: 'image',
+                                        })}
+                                    >
                                         <div className="aspect-[16/9] overflow-clip rounded-xl border border-white/10">
                                             <img
                                                 src={post.image}

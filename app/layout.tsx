@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Poppins } from "next/font/google";
+import { PostHogProvider } from "@/components/PostHogProvider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -66,7 +67,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} ${spaceGrotesk.variable}`}>
       <body className="antialiased font-body" suppressHydrationWarning>
-        {children}
+        <PostHogProvider>
+          {children}
+        </PostHogProvider>
       </body>
     </html>
   );

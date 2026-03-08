@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
@@ -8,6 +8,7 @@ import { Blog8 } from '@/components/ui/blog8';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Search, X } from 'lucide-react';
+import { track } from '@/lib/posthog';
 
 /* ─── ALL BLOG POSTS DATA ─── */
 const allPosts = [
@@ -105,6 +106,9 @@ export default function BlogPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
 
+    const previousFilterRef = useRef<string | null>(null);
+    const emptyStateFiredRef = useRef(false);
+
     const filteredPosts = useMemo(() => {
         let posts = allPosts;
 
@@ -124,6 +128,61 @@ export default function BlogPage() {
 
         return posts;
     }, [searchQuery, activeFilter]);
+
+    useEffect(() => {
+        if (!searchQuery.trim()) return;
+        const timer = setTimeout(() => {
+            track('blog_search_used', {
+                query_length: searchQuery.length,
+                results_count: filteredPosts.length,
+                has_active_tag_filter: activeFilter !== null,
+            });
+        }, 1000);
+        return () => clearTimeout(timer);
+    }, [searchQuery, filteredPosts.length, activeFilter]);
+
+    useEffect(() => {
+        if (filteredPosts.length === 0) {
+            if (!emptyStateFiredRef.current) {
+                track('blog_empty_state_reached', {
+                    search_query_length: searchQuery.length,
+                    active_tag: activeFilter || null,
+                    total_posts_available: allPosts.length,
+                });
+                emptyStateFiredRef.current = true;
+            }
+        } else {
+            emptyStateFiredRef.current = false;
+        }
+    }, [filteredPosts.length, searchQuery, activeFilter]);
+
+    const handleTagClick = (clickedTag: string | null) => {
+        const previousTag = activeFilter;
+        const newFilter = clickedTag === null ? null : (activeFilter === clickedTag ? null : clickedTag);
+
+        let posts = allPosts;
+        if (newFilter) {
+            posts = posts.filter(p => p.tags?.includes(newFilter));
+        }
+        if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase();
+            posts = posts.filter(p =>
+                p.title.toLowerCase().includes(q) ||
+                p.summary.toLowerCase().includes(q) ||
+                p.author.toLowerCase().includes(q) ||
+                p.tags?.some(t => t.toLowerCase().includes(q))
+            );
+        }
+
+        track('blog_tag_filter_clicked', {
+            tag: clickedTag || 'all',
+            results_count: posts.length,
+            previous_tag: previousTag || null,
+        });
+
+        previousFilterRef.current = activeFilter;
+        setActiveFilter(newFilter);
+    };
 
     return (
         <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
@@ -177,7 +236,7 @@ export default function BlogPage() {
                     {/* Filter Tags */}
                     <div className="flex flex-wrap items-center gap-3">
                         <button
-                            onClick={() => setActiveFilter(null)}
+                            onClick={() => handleTagClick(null)}
                             className={`px-4 py-2 rounded-full text-sm font-bold transition-all border ${activeFilter === null
                                     ? 'bg-white text-black border-white'
                                     : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
@@ -188,7 +247,7 @@ export default function BlogPage() {
                         {allTags.map((tag) => (
                             <button
                                 key={tag}
-                                onClick={() => setActiveFilter(activeFilter === tag ? null : tag)}
+                                onClick={() => handleTagClick(tag)}
                                 className={`px-4 py-2 rounded-full text-sm font-bold transition-all border ${activeFilter === tag
                                         ? 'bg-white text-black border-white'
                                         : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
