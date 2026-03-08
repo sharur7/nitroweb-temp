@@ -71,8 +71,9 @@ export default function Features() {
                     {features.map((feature, idx) => (
                         <div
                             key={idx}
-                            className="group border border-white/[0.1] bg-black flex flex-col items-start relative h-full rounded-[2rem] overflow-hidden transition-all duration-300 hover:border-white/20"
+                            className="group relative flex h-full flex-col items-start overflow-hidden rounded-[2rem] border border-white/[0.1] bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] transition-all duration-300 hover:border-white/[0.1] hover:shadow-[0_16px_40px_rgba(255,255,255,0.04)]"
                         >
+                            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_40%)]" />
                             <div className="relative w-full aspect-[4/3] overflow-hidden">
                                 {feature.visual}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent pointer-events-none" />
@@ -88,7 +89,7 @@ export default function Features() {
                             </div>
 
                             <div className="px-8 pb-8 mt-auto">
-                                <p className="text-[10px] border font-bold border-white/[0.1] rounded-full text-white px-3 py-1 bg-white/5 uppercase tracking-widest font-poppins">
+                                <p className="text-[10px] border font-bold border-[#187CF4]/20 rounded-full text-white px-3 py-1 bg-[#187CF4]/10 uppercase tracking-widest font-poppins">
                                     {feature.tag}
                                 </p>
                             </div>

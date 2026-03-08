@@ -9,7 +9,7 @@ interface GlowingEffectProps {
     inactiveZone?: number;
     proximity?: number;
     spread?: number;
-    variant?: "default" | "white";
+    variant?: "default" | "white" | "blue";
     glow?: boolean;
     className?: string;
     disabled?: boolean;
@@ -124,6 +124,7 @@ const GlowingEffect = memo(
                         "pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity",
                         glow && "opacity-100",
                         variant === "white" && "border-white",
+                        variant === "blue" && "border-[#187CF4]",
                         disabled && "!block"
                     )}
                 />
@@ -143,6 +144,16 @@ const GlowingEffect = memo(
                   from 236.84deg at 50% 50%,
                   var(--black),
                   var(--black) calc(25% / var(--repeating-conic-gradient-times))
+                )`
+                                    : variant === "blue"
+                                        ? `radial-gradient(circle, rgba(24,124,244,0.22) 10%, rgba(24,124,244,0) 22%),
+                radial-gradient(circle at 40% 40%, rgba(24,124,244,0.12) 6%, rgba(24,124,244,0) 16%),
+                radial-gradient(circle at 60% 60%, rgba(24,124,244,0.18) 10%, rgba(24,124,244,0) 20%),
+                repeating-conic-gradient(
+                  from 236.84deg at 50% 50%,
+                  rgba(24,124,244,0.85) 0%,
+                  rgba(24,124,244,0.35) calc(50% / var(--repeating-conic-gradient-times)),
+                  rgba(24,124,244,0.85) calc(100% / var(--repeating-conic-gradient-times))
                 )`
                                     : `radial-gradient(circle, #3B82F6 10%, #3B82F600 20%),
                 radial-gradient(circle at 40% 40%, #8B5CF6 5%, #8B5CF600 15%),

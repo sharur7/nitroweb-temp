@@ -26,7 +26,7 @@ const Blog8 = ({
     posts = [],
 }: Blog8Props) => {
     return (
-        <section className="py-16">
+        <section className="py-16 bg-black">
             <div className="container mx-auto px-4 flex flex-col items-center gap-16">
                 <div className="text-center">
                     <h2 className="mx-auto mb-6 text-pretty text-3xl font-bold md:text-4xl lg:max-w-3xl font-poppins text-white">

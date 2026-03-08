@@ -1,296 +1,433 @@
 'use client';
 
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const brandBlue = '#187CF4';
-const brandSky = '#05A3FD';
-const white = '#ffffff';
-const whiteMuted = 'rgba(255,255,255,0.4)';
 
-// Helper for brand gradients and glows
-function GlowDefs({ id, color = brandBlue }: { id: string; color?: string }) {
-    return (
-        <defs>
-            <linearGradient id={`${id}-grad`} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor={brandBlue} />
-                <stop offset="100%" stopColor={brandSky} />
-            </linearGradient>
-            <filter id={`${id}-glow`} x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2.5" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <filter id={`${id}-neon`} x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feFlood floodColor={color} floodOpacity="0.3" result="flood" />
-                <feComposite in="flood" in2="blur" operator="in" result="neon" />
-                <feMerge>
-                    <feMergeNode in="neon" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
-        </defs>
-    );
-}
+const stagger = (i: number, base = 0.12) => ({ delay: base + i * 0.1, duration: 0.45, ease: "easeOut" as const });
+
+const BlueDot = ({ className = "" }: { className?: string }) => (
+    <div className={`h-2.5 w-2.5 rounded-full bg-[#187CF4]/80 shadow-[0_0_8px_rgba(24,124,244,0.22)] shrink-0 ${className}`} />
+);
+
+const Tag = ({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) => (
+    <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${
+        blue
+            ? 'border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/80'
+            : 'border-white/10 bg-white/[0.03] text-white/50'
+    }`}>
+        {children}
+    </span>
+);
 
 export function SDKVisual() {
-    const id = 'sdk-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.06),transparent_28%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Decorators</span>
+                        <Tag blue>type-safe</Tag>
+                    </div>
 
-                {/* Code Window Outline */}
-                <rect x="40" y="30" width="240" height="160" rx="12" stroke="white" strokeOpacity="0.05" strokeWidth="1" />
-                <line x1="40" y1="55" x2="280" y2="55" stroke="white" strokeOpacity="0.05" strokeWidth="1" />
-                <circle cx="55" cy="42" r="2.5" fill="#ff5f56" fillOpacity="0.5" />
-                <circle cx="65" cy="42" r="2.5" fill="#ffbd2e" fillOpacity="0.5" />
-                <circle cx="75" cy="42" r="2.5" fill="#27c93f" fillOpacity="0.5" />
+                    <div className="relative mt-4 space-y-2.5">
+                        {[
+                            { decorator: "@Tool", desc: "Zod schemas" },
+                            { decorator: "@Resource", desc: "data access" },
+                            { decorator: "@Prompt", desc: "templates" },
+                        ].map((item, i) => (
+                            <motion.div
+                                key={item.decorator}
+                                initial={{ opacity: 0, x: -14 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={stagger(i)}
+                                viewport={{ once: true }}
+                                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
+                            >
+                                <BlueDot />
+                                <span className="font-mono text-sm font-bold text-white">{item.decorator}</span>
+                                <motion.div className="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"
+                                    initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }}
+                                    transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                                    viewport={{ once: true }} style={{ transformOrigin: "left" }} />
+                                <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">{item.desc}</span>
+                            </motion.div>
+                        ))}
+                    </div>
 
-                <motion.g
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    {/* Decorable code blocks - communicating @Tool, @Resource */}
-                    <g transform="translate(60, 80)">
-                        <motion.rect x="0" y="0" width="60" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
-                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Tool</text>
-                        <rect x="70" y="4" width="120" height="14" rx="3" fill="white" fillOpacity="0.05" />
-                    </g>
-
-                    <g transform="translate(60, 115)">
-                        <motion.rect x="0" y="0" width="85" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
-                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Resource</text>
-                        <rect x="95" y="4" width="95" height="14" rx="3" fill="white" fillOpacity="0.05" />
-                    </g>
-
-                    <g transform="translate(60, 150)">
-                        <motion.rect x="0" y="0" width="70" height="22" rx="6" fill={`url(#${id}-grad)`} fillOpacity="0.15" stroke={`url(#${id}-grad)`} strokeWidth="1" style={{ filter: `url(#${id}-glow)` }} />
-                        <text x="10" y="15" fill="white" fontSize="11" fontWeight="600" fontFamily="monospace">@Prompt</text>
-                        <rect x="80" y="4" width="110" height="14" rx="3" fill="white" fillOpacity="0.05" />
-                    </g>
-                </motion.g>
-
-                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">DECLARATIVE TYPESCRIPT SDK</text>
-            </svg>
+                    <div className="mt-3 flex gap-2">
+                        {["NestJS-style", "auto-schema", "modular"].map((item, i) => (
+                            <motion.div key={item}
+                                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.4)}
+                                viewport={{ once: true }}>
+                                <Tag>{item}</Tag>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
 export function AuthVisual() {
-    const id = 'auth-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(24,124,244,0.05),transparent_32%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Security</span>
+                        <Tag blue>compliant</Tag>
+                    </div>
 
-                {/* Shield background with neon pulse */}
-                <motion.path
-                    d="M160 30 L230 55 L230 130 Q230 185 160 210 Q90 185 90 130 L90 55 Z"
-                    stroke={`url(#${id}-grad)`} strokeWidth="1.5" strokeOpacity="0.2"
-                />
+                    <div className="relative mt-4 flex items-center justify-center">
+                        <motion.div
+                            className="relative flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_24px_rgba(24,124,244,0.08)]"
+                            animate={{ scale: [1, 1.04, 1] }}
+                            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                        >
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round">
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <path d="M7 11V7a5 5 0 0110 0v4" />
+                            </svg>
+                        </motion.div>
 
-                {/* Central Identity Module */}
-                <motion.g
-                    animate={{ y: [0, -4, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    <circle cx="160" cy="110" r="22" fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="2" style={{ filter: `url(#${id}-neon)` }} />
-                    <rect x="150" y="105" width="20" height="16" rx="3" fill="white" />
-                    <path d="M153 105 L153 98 Q153 92 160 92 Q167 92 167 98 L167 105" stroke="white" strokeWidth="2" strokeLinecap="round" />
-                </motion.g>
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                            {[
+                                { x: "18%", y: "30%" },
+                                { x: "82%", y: "30%" },
+                                { x: "18%", y: "75%" },
+                                { x: "82%", y: "75%" },
+                            ].map((pos, i) => (
+                                <motion.line key={i}
+                                    x1="50%" y1="50%" x2={pos.x} y2={pos.y}
+                                    stroke="white" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 4"
+                                    initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
+                                    transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
+                                    viewport={{ once: true }}
+                                />
+                            ))}
+                        </svg>
+                    </div>
 
-                {/* Status Labels - Communicating JWT, OAuth */}
-                <g opacity="0.8">
-                    <text x="65" y="65" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">JWT</text>
-                    <text x="235" y="85" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">PKCE</text>
-                    <text x="45" y="130" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">OAuth 2.1</text>
-                    <text x="245" y="150" fill="white" fontSize="10" fontWeight="600" fontFamily="monospace">RBAC</text>
-                </g>
-
-                {/* Security Beams */}
-                {[0, 120, 240].map((angle, i) => {
-                    const x2 = 160 + Math.cos((angle * Math.PI) / 180) * 80;
-                    const y2 = 110 + Math.sin((angle * Math.PI) / 180) * 80;
-                    return (
-                        <motion.line
-                            key={i}
-                            x1="160" y1="110"
-                            x2={Number(x2.toFixed(3))}
-                            y2={Number(y2.toFixed(3))}
-                            stroke="white" strokeOpacity="0.1" strokeDasharray="4 4"
-                        />
-                    );
-                })}
-
-                <text x="160" y="228" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">ENTERPRISE COMPLIANCE</text>
-            </svg>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                        {[
+                            { label: "JWT", tag: "auth" },
+                            { label: "OAuth 2.1", tag: "PKCE" },
+                            { label: "RBAC", tag: "roles" },
+                            { label: "API Key", tag: "guard" },
+                        ].map((item, i) => (
+                            <motion.div key={item.label}
+                                initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+                                transition={stagger(i, 0.25)} viewport={{ once: true }}
+                                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
+                            >
+                                <div className="flex items-center gap-2">
+                                    <BlueDot />
+                                    <span className="font-mono text-xs font-bold text-white">{item.label}</span>
+                                </div>
+                                <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-white/40">{item.tag}</span>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
 export function StudioVisual() {
-    const id = 'studio-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.06),transparent_30%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Ops Canvas</span>
+                        <Tag blue>visual</Tag>
+                    </div>
 
-                {/* Node-based visualization - communicating architecture */}
-                <motion.rect
-                    x="100" y="40" width="120" height="50" rx="12"
-                    fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="1.5" style={{ filter: `url(#${id}-neon)` }}
-                />
-                <text x="160" y="72" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">AGENT</text>
+                    <div className="relative mt-4 flex-1">
+                        <motion.div
+                            className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.1)]"
+                            initial={{ scale: 0.7, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.4 }} viewport={{ once: true }}
+                        >
+                            <span className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#187CF4]/80">MCP</span>
+                        </motion.div>
 
-                {/* Floating tool nodes */}
-                {[
-                    { x: 60, y: 160, label: 'search' },
-                    { x: 160, y: 160, label: 'query' },
-                    { x: 260, y: 160, label: 'notify' }
-                ].map((node, i) => (
-                    <g key={i}>
-                        <motion.line
-                            x1="160" y1="90" x2={node.x} y2="145"
-                            stroke="white" strokeOpacity="0.1" strokeWidth="1.5"
-                            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: i * 0.2 }}
-                        />
-                        <rect x={node.x - 35} y="145" width="70" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="white" strokeOpacity="0.1" />
-                        <text x={node.x} y="165" textAnchor="middle" fill="white" fontSize="9" fontWeight="600" fontFamily="monospace">{node.label}</text>
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ top: 0, left: 0 }}>
+                            {[
+                                { x2: "22%", y2: "68%" },
+                                { x2: "78%", y2: "68%" },
+                                { x2: "50%", y2: "82%" },
+                            ].map((line, i) => (
+                                <motion.line key={i}
+                                    x1="50%" y1="38%" x2={line.x2} y2={line.y2}
+                                    stroke="white" strokeOpacity="0.15" strokeWidth="1.5"
+                                    initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
+                                    transition={{ delay: 0.18 + i * 0.1, duration: 0.5 }}
+                                    viewport={{ once: true }}
+                                />
+                            ))}
+                        </svg>
 
-                        <motion.circle
-                            cx={node.x} cy="145" r="3" fill={brandSky}
-                            animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-                            transition={{ duration: 2, repeat: Infinity, delay: i * 0.4 }}
-                        />
-                    </g>
-                ))}
+                        <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
+                            {[
+                                { label: "search", tag: "tool" },
+                                { label: "query", tag: "resource" },
+                                { label: "notify", tag: "prompt" },
+                            ].map((node, i) => (
+                                <motion.div key={node.label}
+                                    initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
+                                    transition={stagger(i, 0.3)} viewport={{ once: true }}
+                                    className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                                >
+                                    <div className="flex items-center gap-1.5 mb-1">
+                                        <motion.div
+                                            className="h-2 w-2 rounded-full bg-white/80"
+                                            animate={{ scale: [1, 1.4, 1], opacity: [0.4, 1, 0.4] }}
+                                            transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                                        />
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                                            {node.tag}
+                                        </span>
+                                    </div>
+                                    <span className="font-mono text-xs font-bold text-white">{node.label}</span>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
 
-                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">VISUAL OPS CANVAS</text>
-            </svg>
+                    <div className="mt-3 flex gap-2">
+                        {["inspector", "voice", "canvas"].map((item, i) => (
+                            <motion.div key={item}
+                                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.45)}
+                                viewport={{ once: true }}>
+                                <Tag>{item}</Tag>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
 export function ChatVisual() {
-    const id = 'chat-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-8">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_80%,rgba(255,255,255,0.05),transparent_28%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Chat UI</span>
+                        <Tag blue>white-label</Tag>
+                    </div>
 
-                {/* Abstract Chat Bubbles with Neon Glow */}
-                <motion.g
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    {/* Left Bubble (AI) */}
-                    <motion.rect
-                        x="40" y="60" width="160" height="45" rx="16"
-                        fill="rgba(24, 124, 244, 0.05)" stroke={`url(#${id}-grad)`} strokeWidth="1.5"
-                        style={{ filter: `url(#${id}-neon)` }}
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <rect x="60" y="78" width="80" height="4" rx="2" fill="white" fillOpacity="0.1" />
-                    <rect x="60" y="88" width="50" height="4" rx="2" fill="white" fillOpacity="0.1" />
+                    <div className="relative mt-4 flex-1 space-y-3">
+                        {/* AI message */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
+                            transition={stagger(0)} viewport={{ once: true }}
+                            className="w-[75%] rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.2)]"
+                        >
+                            <div className="flex items-center gap-2 mb-2">
+                                <BlueDot />
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#187CF4]/70">assistant</span>
+                            </div>
+                            <div className="space-y-1.5">
+                                <div className="h-2 w-[90%] rounded bg-white/8" />
+                                <div className="h-2 w-[60%] rounded bg-white/6" />
+                            </div>
+                        </motion.div>
 
-                    {/* Right Bubble (User) */}
-                    <motion.rect
-                        x="120" y="120" width="160" height="45" rx="16"
-                        stroke="white" strokeOpacity="0.15" strokeWidth="1"
-                        animate={{ x: [0, -5, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                    />
-                    <rect x="140" y="138" width="70" height="4" rx="2" fill="white" fillOpacity="0.05" />
-                    <rect x="140" y="148" width="100" height="4" rx="2" fill="white" fillOpacity="0.05" />
+                        {/* User message */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }}
+                            transition={stagger(1)} viewport={{ once: true }}
+                            className="ml-auto w-[65%] rounded-2xl rounded-tr-md border border-white/8 bg-white/[0.02] px-4 py-3"
+                        >
+                            <div className="space-y-1.5">
+                                <div className="h-2 w-[80%] rounded bg-white/5" />
+                                <div className="h-2 w-[95%] rounded bg-white/4" />
+                            </div>
+                        </motion.div>
 
-                    {/* Typing Indicator / Activity Dots */}
-                    <g transform="translate(60, 115)">
-                        {[0, 12, 24].map((x, i) => (
-                            <motion.circle
-                                key={i}
-                                cx={x} cy="0" r="2.5"
-                                fill={brandSky}
-                                animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.1, 0.8] }}
-                                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
-                            />
+                        {/* Tool call indicator */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={stagger(2, 0.3)} viewport={{ once: true }}
+                            className="w-[75%] rounded-xl border border-[#187CF4]/12 bg-[#187CF4]/[0.03] px-4 py-2.5"
+                        >
+                            <div className="flex items-center gap-2">
+                                <motion.div className="h-2 w-2 rounded-full bg-[#187CF4]/70"
+                                    animate={{ opacity: [0.4, 1, 0.4] }}
+                                    transition={{ duration: 1.5, repeat: Infinity }} />
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#187CF4]/60">tool: fetch_data</span>
+                            </div>
+                        </motion.div>
+                    </div>
+
+                    <div className="mt-3 flex gap-2">
+                        {["streaming", "multi-provider", "branded"].map((item, i) => (
+                            <motion.div key={item}
+                                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.45)}
+                                viewport={{ once: true }}>
+                                <Tag>{item}</Tag>
+                            </motion.div>
                         ))}
-                    </g>
-                </motion.g>
-
-                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">WHITE-LABEL MESSAGING</text>
-            </svg>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
 export function CloudVisual() {
-    const id = 'cloud-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(255,255,255,0.06),transparent_28%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Deploy</span>
+                        <Tag blue>serverless</Tag>
+                    </div>
 
-                {/* Platform Base */}
-                <ellipse cx="160" cy="185" rx="90" ry="25" fill="rgba(255,255,255,0.02)" stroke="white" strokeOpacity="0.05" />
+                    <div className="relative mt-4 grid grid-cols-3 gap-2.5">
+                        {[
+                            { label: "API-A", status: "live", active: true },
+                            { label: "DB-1", status: "idle", active: false },
+                            { label: "WEB-X", status: "live", active: true },
+                        ].map((pod, i) => (
+                            <motion.div key={pod.label}
+                                initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
+                                transition={stagger(i)} viewport={{ once: true }}
+                                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
+                            >
+                                <div className="flex items-center gap-2 mb-1.5">
+                                    <div className={`h-2 w-2 rounded-full ${pod.active ? 'bg-[#187CF4]/80 shadow-[0_0_6px_rgba(24,124,244,0.3)]' : 'bg-white/25'}`} />
+                                    <span className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                                        {pod.status}
+                                    </span>
+                                </div>
+                                <span className="font-mono text-xs font-bold text-white">{pod.label}</span>
+                            </motion.div>
+                        ))}
+                    </div>
 
-                {/* Cloud Infrastructure visualization - communicating scale-to-zero */}
-                {[
-                    { x: 160, y: 100, label: 'API-A', active: true },
-                    { x: 90, y: 140, label: 'DB-1', active: false },
-                    { x: 230, y: 140, label: 'WEB-X', active: true }
-                ].map((pod, i) => (
-                    <motion.g
-                        key={i}
-                        animate={{ y: [0, -6, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, delay: i * 0.8, ease: "easeInOut" }}
-                    >
-                        <rect x={pod.x - 30} y={pod.y - 20} width="60" height="40" rx="10" fill="rgba(255,255,255,0.02)" stroke={pod.active ? `url(#${id}-grad)` : 'white'} strokeOpacity={pod.active ? 0.6 : 0.1} strokeWidth="1" />
-                        <text x={pod.x} y={pod.y + 2} textAnchor="middle" fill="white" fillOpacity={pod.active ? 0.9 : 0.3} fontSize="9" fontWeight="700" fontFamily="monospace">{pod.label}</text>
+                    <div className="mt-3 rounded-xl border border-white/8 bg-black/35 p-3 font-mono text-[10px] leading-relaxed text-white/45 space-y-0.5">
+                        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.3 }} viewport={{ once: true }}>
+                            <span className="text-[#27C93F]">✓</span> git push origin main
+                        </motion.div>
+                        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.4 }} viewport={{ once: true }}>
+                            <span className="text-[#27C93F]">✓</span> Container built — 1.2s
+                        </motion.div>
+                        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.5 }} viewport={{ once: true }}>
+                            <span className="text-[#187CF4]">→</span> https://api.nitro.cloud/v1
+                        </motion.div>
+                    </div>
 
-                        {pod.active && (
-                            <motion.circle cx={pod.x + 22} cy={pod.y - 12} r="2.5" fill={brandSky} animate={{ opacity: [0, 1, 0] }} transition={{ duration: 1.5, repeat: Infinity }} />
-                        )}
-
-                        <line x1={pod.x} y1={pod.y + 20} x2={pod.x} y2="175" stroke="white" strokeOpacity="0.05" strokeWidth="1" strokeDasharray="4 2" />
-                    </motion.g>
-                ))}
-
-                <text x="160" y="228" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.1em">SCALE-TO-ZERO SERVERLESS</text>
-            </svg>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                        {[
+                            { value: "<2s", label: "cold start" },
+                            { value: "∞", label: "auto-scale" },
+                        ].map((stat, i) => (
+                            <motion.div key={stat.label}
+                                initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
+                                transition={stagger(i, 0.5)} viewport={{ once: true }}
+                                className="rounded-xl border border-white/10 bg-black/35 px-3 py-2"
+                            >
+                                <div className="font-mono text-sm font-bold text-[#187CF4]">{stat.value}</div>
+                                <div className="font-mono text-[9px] uppercase tracking-widest text-white/40">{stat.label}</div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
 export function WidgetsVisual() {
-    const id = 'widgets-drawing';
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-6">
-            <svg viewBox="0 0 320 240" className="w-full h-full" fill="none">
-                <GlowDefs id={id} />
+        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.05),transparent_28%)]" />
+                <div className="relative flex h-full flex-col justify-between">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Widgets</span>
+                        <Tag blue>react</Tag>
+                    </div>
 
-                {/* Visualizing "Actionable Components" */}
-                <g transform="translate(40, 50)">
-                    <rect x="0" y="0" width="110" height="120" rx="14" fill="rgba(255,255,255,0.02)" stroke="white" strokeOpacity="0.1" />
-                    <text x="12" y="20" fill="white" fillOpacity="0.4" fontSize="9" fontWeight="700">TELEMETRY</text>
-                    <path d="M15 90 L35 70 L55 85 L75 55 L95 65" stroke={brandBlue} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <motion.circle cx="75" cy="55" r="3" fill={brandSky} style={{ filter: `url(#${id}-glow)` }} animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 2, repeat: Infinity }} />
-                </g>
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                        {/* Telemetry card */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={stagger(0)} viewport={{ once: true }}
+                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                        >
+                            <div className="flex items-center gap-2 mb-3">
+                                <BlueDot />
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">telemetry</span>
+                            </div>
+                            <svg viewBox="0 0 100 40" className="w-full" fill="none">
+                                <path d="M5 35 L25 22 L45 28 L65 12 L85 18 L95 8"
+                                    stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.5" />
+                                <motion.circle cx="65" cy="12" r="3" fill={brandBlue} fillOpacity="0.7"
+                                    animate={{ scale: [1, 1.5, 1], opacity: [0.4, 1, 0.4] }}
+                                    transition={{ duration: 2, repeat: Infinity }} />
+                            </svg>
+                        </motion.div>
 
-                <g transform="translate(170, 50)">
-                    <rect x="0" y="0" width="110" height="120" rx="14" fill="rgba(255,255,255,0.02)" stroke={`url(#${id}-grad)`} strokeOpacity="0.3" style={{ filter: `url(#${id}-glow)` }} />
-                    <text x="12" y="20" fill="white" fillOpacity="0.4" fontSize="9" fontWeight="700">ACTION</text>
-                    <rect x="15" y="40" width="80" height="12" rx="4" fill="white" fillOpacity="0.05" />
-                    <rect x="15" y="60" width="80" height="12" rx="4" fill="white" fillOpacity="0.05" />
-                    <motion.rect x="15" y="85" width="80" height="24" rx="12" fill={`url(#${id}-grad)`} style={{ filter: `url(#${id}-neon)` }} />
-                    <text x="55" y="101" textAnchor="middle" fill="white" fontSize="9" fontWeight="700">APPROVE</text>
-                </g>
+                        {/* Action card */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
+                            transition={stagger(1)} viewport={{ once: true }}
+                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                        >
+                            <div className="flex items-center gap-2 mb-3">
+                                <div className="h-2.5 w-2.5 rounded-full bg-white/70 shrink-0" />
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">action</span>
+                            </div>
+                            <div className="space-y-2">
+                                <div className="h-3 rounded bg-white/5" />
+                                <div className="h-3 rounded bg-white/5" />
+                                <div className="flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] py-1.5">
+                                    <span className="font-mono text-[10px] font-bold text-white/75 uppercase tracking-widest">approve</span>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
 
-                <text x="160" y="215" textAnchor="middle" fill={whiteMuted} fontSize="10" fontWeight="500" letterSpacing="0.15em">RICH REACT WIDGETS</text>
-            </svg>
+                    <motion.div
+                        className="mt-3 rounded-xl border border-[#187CF4]/12 bg-[#187CF4]/[0.03] px-4 py-2.5"
+                        initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.4 }}
+                        viewport={{ once: true }}
+                    >
+                        <div className="flex items-center gap-2">
+                            <motion.div className="h-2 w-2 rounded-full bg-[#187CF4]/70"
+                                animate={{ opacity: [0.4, 1, 0.4] }}
+                                transition={{ duration: 1.5, repeat: Infinity }} />
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#187CF4]/60">rendering chart widget...</span>
+                        </div>
+                    </motion.div>
+
+                    <div className="mt-3 flex gap-2">
+                        {["charts", "forms", "dashboards"].map((item, i) => (
+                            <motion.div key={item}
+                                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.5)}
+                                viewport={{ once: true }}>
+                                <Tag>{item}</Tag>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }

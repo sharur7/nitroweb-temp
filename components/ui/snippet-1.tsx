@@ -12,6 +12,7 @@ interface SnippetProps {
     prompt?: boolean;
     dark?: boolean;
     type?: TSnippetType;
+    transparent?: boolean;
 }
 
 const variant = {
@@ -64,7 +65,8 @@ export const Snippet = ({
     onCopy,
     prompt = true,
     dark = false,
-    type
+    type,
+    transparent = false,
 }: SnippetProps) => {
     const [animation, setAnimation] = useState<boolean>(false);
     const animationTimeout = useRef<NodeJS.Timeout>(null);
@@ -90,7 +92,7 @@ export const Snippet = ({
             <div
                 className={clsx(
                     "flex px-3 py-2.5 rounded-md border border-gray-alpha-400",
-                    colors.background
+                    transparent ? "bg-transparent border-white/15" : colors.background
                 )}
             >
                 <div className="mr-3">

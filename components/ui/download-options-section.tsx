@@ -32,8 +32,8 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
                         variant={button.variant === "default" ? "secondary" : (button.variant || "secondary")}
                         className={cn(
                             "w-full justify-center font-body text-sm font-medium transition-all duration-300",
-                            "group-hover:bg-signal-blue group-hover:text-white",
-                            button.variant === "default" && "bg-white text-black group-hover:bg-signal-blue shadow-sm border-0",
+                            "hover:!bg-[#187CF4] hover:!text-white group-hover:bg-[#187CF4] group-hover:text-white",
+                            button.variant === "default" && "bg-white text-black hover:!bg-[#187CF4] hover:!text-white shadow-sm border-0",
                         )}
                         onClick={button.onClick}
                         asChild={!!button.href}

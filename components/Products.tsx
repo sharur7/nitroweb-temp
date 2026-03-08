@@ -7,6 +7,46 @@ import SDKWidgetCode from '@/components/ui/sdk-widget-code';
 import StudioDiagram from '@/components/ui/studio-diagram';
 import CloudPin from '@/components/ui/cloud-pin';
 import ChatPreview from '@/components/ui/chat-preview';
+import { Snippet } from '@/components/ui/snippet-1';
+
+const CLIVisual = () => (
+    <div className="flex h-full w-full items-center justify-center bg-[#050505] p-6">
+        <div className="w-full max-w-[420px] space-y-5 rounded-2xl border border-white/10 bg-white/[0.02] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_24px_60px_rgba(0,0,0,0.35)]">
+            <Snippet text="npx @nitrostack/cli init my-mcp-server" dark />
+            <div className="grid grid-cols-2 gap-3">
+                {[
+                    ['dev', 'Hot reload'],
+                    ['generate', 'Codegen'],
+                    ['install', 'Widgets + deps'],
+                    ['upgrade', 'Package sync'],
+                ].map(([cmd, label]) => (
+                    <div key={cmd} className="rounded-xl border border-white/10 bg-black/35 px-3 py-3">
+                        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/85">
+                            {cmd}
+                        </div>
+                        <div className="mt-1 text-[11px] text-white/45">
+                            {label}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+                {['typescript-starter', 'typescript-oauth', 'typescript-pizzaz'].map((template, i) => (
+                    <div
+                        key={template}
+                        className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${
+                            i === 0
+                                ? 'border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/85'
+                                : 'border-white/10 bg-white/[0.03] text-white/50'
+                        }`}
+                    >
+                        {template}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+);
 
 const Products = () => {
     return (
@@ -40,6 +80,11 @@ const Products = () => {
                         value: "sdk-code",
                         label: "Core SDK",
                         component: <MacCodeWindow />
+                    },
+                    {
+                        value: "sdk-cli",
+                        label: "CLI",
+                        component: <CLIVisual />
                     },
                     {
                         value: "sdk-widgets",
@@ -86,6 +131,7 @@ const Products = () => {
                 ]}
                 panelMinHeight={588}
                 className="bg-black/40 border-t border-white/5"
+                containerClassName="pb-2 md:pb-4"
                 ctaHref="/studio"
                 hideCardBorder
             />
@@ -123,9 +169,10 @@ const Products = () => {
                 ]}
                 panelMinHeight={686}
                 className="border-t border-white/5"
+                containerClassName="pt-2 md:pt-4"
                 ctaHref="/cloud"
                 secondaryCtaLabel="Sign up"
-                secondaryCtaHref="https://app.nitrocloud.ai/signup"
+                secondaryCtaHref="https://cloud.nitrostack.ai/auth/login"
                 hideCardBorder
             />
 

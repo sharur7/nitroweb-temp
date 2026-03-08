@@ -12,6 +12,18 @@ import { Search, X } from 'lucide-react';
 /* ─── ALL BLOG POSTS DATA ─── */
 const allPosts = [
     {
+        id: "post-introducing-nitrostack",
+        title: "Introducing NitroStack: The Complete Platform for Production-Ready MCP Servers",
+        summary:
+            "Today we're publicly launching NitroStack — an end-to-end platform purpose-built for the Model Context Protocol. Build, test, deploy, and ship MCP servers with a unified developer experience.",
+        label: "Announcement",
+        author: "NitroStack Team",
+        published: "7 Mar 2026",
+        url: "/blog/introducing-nitrostack",
+        image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2232&auto=format&fit=crop",
+        tags: ["Announcement", "Product"],
+    },
+    {
         id: "post-1",
         title: "Getting Started with NitroStack SDK: Your First MCP Server",
         summary:

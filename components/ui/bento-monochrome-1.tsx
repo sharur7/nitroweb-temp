@@ -87,31 +87,25 @@ const flows: Flow[] = [
   },
 ];
 
-const metrics = [
-  { label: "Mean cold boot", value: "< 2s" },
-  { label: "Uptime SLA", value: "99.9%" },
-  { label: "Cloud Regions", value: "Global" },
-];
-
 const palettes: Record<string, Palette> = {
   dark: {
     surface: "bg-black text-white",
     heading: "text-white font-heading",
     muted: "text-[#B4B4CC] font-body",
-    capsule: "bg-white/5 border-white/10 text-white/80 font-body",
-    card: "bg-[#1B1B20]/55",
+    capsule: "bg-[#187CF4]/5 border-[#187CF4]/20 text-white/80 font-body",
+    card: "bg-black",
     cardBorder: "border-white/10",
-    metric: "bg-white/5 border-white/10 text-white/70 font-body",
-    headingAccent: "bg-white/10",
+    metric: "bg-black border-[#187CF4]/15 text-white/70 font-body",
+    headingAccent: "bg-[#187CF4]/30",
     toggleSurface: "bg-white/10",
     toggle: "border-white/15 text-white font-body",
-    button: "border-white/15 text-white hover:border-white/40 hover:bg-white/10 font-body",
-    gridColor: "rgba(255, 255, 255, 0.03)",
+    button: "border-[#187CF4]/30 text-white hover:border-[#187CF4] hover:bg-[#187CF4]/10 font-body",
+    gridColor: "rgba(24, 124, 244, 0.03)",
     overlay:
       "linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.95) 100%)",
-    focusGlow: "rgba(255, 255, 255, 0.08)",
+    focusGlow: "rgba(24, 124, 244, 0.08)",
     iconStroke: "#FFFFFF",
-    iconTrail: "rgba(255, 255, 255, 0.15)",
+    iconTrail: "rgba(24, 124, 244, 0.2)",
   },
   light: {
     surface: "bg-slate-100 text-[#121217]",
@@ -544,21 +538,6 @@ function Bento3Section() {
           ))}
         </div>
 
-        <div className={cn("bento3-metrics grid grid-cols-1 gap-4 rounded-[28px] border p-6 sm:grid-cols-2 md:grid-cols-3", palette.cardBorder, palette.card)}>
-          {metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className={cn("rounded-[22px] border px-5 py-6 text-xs uppercase tracking-[0.22em] text-center sm:text-sm sm:tracking-[0.25em]", palette.metric)}
-            >
-              <span className="block text-[10px] opacity-60 sm:text-[11px]">{metric.label}</span>
-              <span className="mt-2 block text-base font-bold tracking-[0.08em] sm:text-lg sm:tracking-[0.12em]">
-                {metric.value}
-              </span>
-            </div>
-          ))}
-        </div>
-
-
       </section>
     </div>
   );
@@ -608,7 +587,7 @@ function FlowCard({ flow, palette, index, visible }: { flow: Flow; palette: Pale
       </div>
       <div className="mt-8 flex flex-col gap-3 text-[0.65rem] uppercase tracking-[0.25em] opacity-70 sm:text-xs sm:tracking-[0.35em] sm:flex-row sm:items-center sm:justify-between font-body">
         <span className="text-center sm:text-left">{flow.statLabel}</span>
-        <span className={cn("text-center font-bold sm:text-right", palette.iconStroke === "#FFFFFF" ? "text-white" : "text-black")}>{flow.statValue}</span>
+        <span className={cn("text-center font-bold sm:text-right", palette.iconStroke === "#FFFFFF" ? "text-[#187CF4]" : "text-black")}>{flow.statValue}</span>
       </div>
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"

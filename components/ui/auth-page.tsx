@@ -180,7 +180,7 @@ export function AuthPage() {
                 type="button"
                 size="lg"
                 variant="outline"
-                className="w-full border-white/20 bg-transparent text-foreground hover:bg-white/10"
+                className="w-full border-white/20 bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white"
               >
                 <Github className="size-4 mr-2" />
                 Sign Up with GitHub
@@ -248,7 +248,7 @@ export function AuthPage() {
                   </div>
                 </div>
 
-                <Button type="submit" className="w-full bg-white text-black hover:bg-white/90 font-semibold">
+                <Button type="submit" className="w-full bg-white text-black hover:bg-[#187CF4] hover:text-white font-semibold">
                   Sign In
                 </Button>
               </form>
@@ -259,7 +259,7 @@ export function AuthPage() {
                 type="button"
                 size="lg"
                 variant="outline"
-                className="w-full border-white/20 bg-transparent text-foreground hover:bg-white/10"
+                className="w-full border-white/20 bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white"
               >
                 <Github className="size-4 mr-2" />
                 GitHub Login

@@ -153,6 +153,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
                     proximity={64}
                     inactiveZone={0.01}
                     borderWidth={3}
+                    variant="blue"
                 />
                 <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
                     <div className="relative flex flex-1 flex-col justify-between gap-3">
@@ -190,7 +191,7 @@ export default function SDKPage() {
                     description="The TypeScript framework that makes MCP development feel like building a web app. Decorators, Zod schemas, hot reload, and auth modules that just work."
                     badgeText="NitroStack SDK — Open Source"
                     ctaPrimary={{ text: "Get Started", href: "https://docs.nitrostack.ai" }}
-                    ctaSecondary={{ text: "View on GitHub", href: "https://github.com/nitrostackai" }}
+                    ctaSecondary={{ text: "View on GitHub", href: "https://github.com/nitrocloudofficial/nitrostack" }}
                     installSnippet="npx @nitrostack/cli init my-mcp-server"
                 />
 

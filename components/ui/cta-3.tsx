@@ -71,7 +71,7 @@ export function CallToAction({
                         variant={btn.variant || (idx === displayButtons.length - 1 ? "default" : "outline")}
                         asChild
                         className={cn(
-                            "w-full sm:w-auto font-poppins px-8 py-6 rounded-full transition-all duration-300",
+                            "w-full sm:w-auto font-poppins px-8 py-6 rounded-full transition-all duration-300 cursor-pointer",
                             (btn.variant === "default" || (!btn.variant && idx === displayButtons.length - 1))
                                 ? "bg-white text-black hover:bg-[#187CF4] hover:text-white font-bold shadow-brand-medium"
                                 : "border-white/10 text-white hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white font-semibold"

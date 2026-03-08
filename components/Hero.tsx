@@ -4,6 +4,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { ContainerScroll } from './ui/container-scroll-animation';
+import { AnimatedShinyText } from './ui/animated-shiny-text';
+import { Snippet } from './ui/snippet-1';
 
 /* Concentrated laser beams */
 const BEAMS = [
@@ -40,10 +42,10 @@ const Hero = () => {
                 ))}
             </div>
 
-            {/* ─── STATIC GLOW — always visible on page load at dashboard edge ─── */}
-            <div className="absolute top-[48%] left-1/2 -translate-x-1/2 w-[80%] md:w-[60%] h-[300px] pointer-events-none z-20">
+            {/* ─── STATIC GLOW — behind the dashboard, not on top ─── */}
+            <div className="absolute top-[52%] left-1/2 -translate-x-1/2 w-[80%] md:w-[60%] h-[300px] pointer-events-none z-[5]">
                 <div
-                    className="w-full h-full opacity-25 blur-[120px]"
+                    className="w-full h-full opacity-20 blur-[120px]"
                     style={{
                         background: 'radial-gradient(circle at center, #187CF4 0%, #05A3FD 30%, transparent 70%)',
                     }}
@@ -61,19 +63,28 @@ const Hero = () => {
                             `}</style>
 
                             {/* Badge */}
-                            <motion.aside
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="mb-8 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border border-gray-700 bg-gray-800/50 backdrop-blur-sm max-w-full font-poppins"
-                            >
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-                                </span>
-                                <span className="text-xs text-[#9ca3af] whitespace-nowrap">
-                                    New version of NitroStack is out!
-                                </span>
-                            </motion.aside>
+                            <a href="/hackathon">
+                                <motion.aside
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="group mb-8 inline-flex max-w-full cursor-pointer flex-wrap items-center justify-center gap-2 rounded-full border border-gray-800 bg-[#111111]/80 px-4 py-2 backdrop-blur-sm transition-all hover:border-white/15 hover:bg-[#151515] hover:shadow-[0_0_22px_rgba(255,255,255,0.08),0_0_32px_rgba(24,124,244,0.1)]"
+                                >
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-blue opacity-75" />
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-blue" />
+                                    </span>
+                                    <AnimatedShinyText
+                                        shimmerWidth={140}
+                                        className="inline-flex items-center justify-center whitespace-nowrap text-xs text-white"
+                                    >
+                                        <span className="text-white">NitroStack Hackathon is Live.</span>
+                                    </AnimatedShinyText>
+                                    <span className="text-xs whitespace-nowrap text-[#187CF4] transition-colors duration-300 group-hover:text-[#05A3FD]">
+                                        Join now
+                                    </span>
+                                    <ArrowRight className="size-3 text-sky-blue transition-transform duration-300 group-hover:translate-x-0.5" />
+                                </motion.aside>
+                            </a>
 
                             {/* Headline with SaaS template gradient */}
                             <motion.h1
@@ -98,7 +109,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="text-sm md:text-base text-center max-w-2xl px-6 mb-10 text-[#9ca3af] font-poppins"
+                                className="text-sm md:text-base text-center max-w-2xl px-6 mb-5 text-[#9ca3af] font-poppins"
                             >
                                 TypeScript framework, visual IDE, serverless cloud, and white-label chat. <br className="hidden md:block" />
                                 Build MCP servers with enterprise security and deploy to production in seconds.
@@ -109,13 +120,13 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="flex flex-col sm:flex-row items-center gap-4 relative z-50 mb-16"
+                                className="relative z-50 mb-5 flex flex-col items-center gap-4 sm:flex-row"
                             >
                                 <a
                                     href="https://docs.nitrostack.ai/quick-start"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-gradient-to-b from-white via-white/95 to-white/60 text-black hover:scale-105 active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins inline-flex items-center justify-center"
+                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-white text-black hover:bg-[#187CF4] hover:text-white active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get started
                                 </a>
@@ -123,25 +134,40 @@ const Hero = () => {
                                     href="https://www.youtube.com/@nitrostackai"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-white/5 transition-all font-poppins inline-flex items-center justify-center"
+                                    className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Watch Demo
                                 </a>
                             </motion.div>
 
+                            <motion.div
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.38 }}
+                                className="mb-20 w-full max-w-[22.5rem]"
+                            >
+                                <Snippet text="npx @nitrostack/cli init my-mcp-server" dark transparent />
+                            </motion.div>
+
                             {/* Glow at dashboard top edge — moves with scroll for the parallax effect */}
-                            <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[140%] h-[360px] pointer-events-none z-0">
+                            <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[130%] h-[220px] pointer-events-none z-0">
                                 <div
-                                    className="w-full h-full opacity-25 blur-[120px]"
+                                    className="w-full h-full opacity-35 blur-[96px]"
                                     style={{
-                                        background: 'radial-gradient(circle at center, #187CF4 0%, #05A3FD 30%, transparent 70%)',
+                                        background: 'radial-gradient(circle at center, #187CF4 0%, rgba(24,124,244,0.55) 38%, transparent 72%)',
                                     }}
                                 />
                             </div>
                         </div>
                     }
                 >
-                    <div className="w-full h-full overflow-hidden rounded-xl bg-black flex items-center justify-center">
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-black">
+                        <div
+                            className="pointer-events-none absolute inset-x-[12%] bottom-[-6%] z-0 h-[18%] opacity-60 blur-[46px]"
+                            style={{
+                                background: 'radial-gradient(circle at center, rgba(24,124,244,0.55) 0%, rgba(5,163,253,0.25) 35%, transparent 72%)',
+                            }}
+                        />
                         <video
                             src="/assets/main_page.mp4"
                             autoPlay
@@ -149,7 +175,7 @@ const Hero = () => {
                             muted
                             playsInline
                             preload="auto"
-                            className="w-full h-full object-cover"
+                            className="relative z-[1] h-full w-full object-cover"
                         >
                             <source src="/assets/main_page.mp4" type="video/mp4" />
                             Your browser does not support the video tag.

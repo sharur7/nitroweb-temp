@@ -297,7 +297,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     description = "The batteries-included TypeScript framework for the Model Context Protocol. Decorator-based architecture, built-in auth, and enterprise tooling — from zero to production in minutes.",
     badgeText = "NitroStack SDK — Open Source",
     ctaPrimary = { text: "Get Started", href: "https://docs.nitrostack.ai" },
-    ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrostackai" },
+    ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrocloudofficial/nitrostack" },
     installSnippet = "npx @nitrostack/cli init my-server",
     preview = 'dashboard',
     previewImage
@@ -578,7 +578,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 >
                     <motion.a
                         href={ctaPrimary.href}
-                        className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/90 transition-colors duration-200 whitespace-nowrap shadow-lg shadow-white/10 font-poppins"
+                        className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:text-white transition-colors duration-200 whitespace-nowrap shadow-lg shadow-white/10 font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -587,7 +587,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     </motion.a>
                     <motion.a
                         href={ctaSecondary.href}
-                        className="w-full sm:w-auto border border-white/15 text-white px-8 py-3 rounded-lg text-sm font-bold hover:bg-white/5 transition-colors duration-200 whitespace-nowrap font-poppins"
+                        className="w-full sm:w-auto border border-white/15 text-white px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-colors duration-200 whitespace-nowrap font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}

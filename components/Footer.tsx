@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Github, Mail, MapPin, Phone } from 'lucide-react';
+import { Github, Mail, MapPin } from 'lucide-react';
 import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
 
 const data = {
@@ -14,16 +14,15 @@ const data = {
         logo: '/assets/white_logo.png',
     },
     contact: {
-        email: 'hello@nitrostack.ai',
-        phone: '+1 (800) NITRO',
+        email: 'contact@nitrostack.ai',
         address: 'San Francisco, CA',
     },
 };
 
 const socialLinks = [
     { icon: XIcon, label: 'X', href: 'https://x.com/nitrostackai' },
-    { icon: Github, label: 'GitHub', href: 'https://github.com/nitrostackai' },
-    { icon: DiscordIcon, label: 'Discord', href: '#' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
+    { icon: DiscordIcon, label: 'Discord', href: 'https://discord.com/invite/5fMj9FUA' },
     { icon: YoutubeIcon, label: 'YouTube', href: 'https://www.youtube.com/@nitrostackai' },
     { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
 ];
@@ -39,13 +38,12 @@ const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
     { text: 'API Reference', href: '#' },
-    { text: 'Contact us', href: 'https://cloud.nitrostack.ai/contact' },
-    { text: 'GitHub', href: 'https://github.com/nitrostackai' },
+    { text: 'Contact us', href: '/contact' },
+    { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
 const contactInfo = [
     { icon: Mail, text: data.contact.email },
-    { icon: Phone, text: data.contact.phone },
     { icon: MapPin, text: data.contact.address, isAddress: true },
 ];
 

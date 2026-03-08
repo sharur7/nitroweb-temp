@@ -8,15 +8,12 @@ import Testimonials from '@/components/Testimonials';
 import ContactModal from '@/components/ContactModal';
 import { motion } from 'framer-motion';
 import { Monitor, Mic, Bug, BarChart3 } from 'lucide-react';
-import { AppleIcon, WindowsIcon, LinuxIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/badge';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 import { DownloadShowcase } from '@/components/ui/download-options-section';
-import StudioLaserHero from '@/components/ui/laser-focus-crypto-hero-section';
+import BoltStyleChat from '@/components/ui/bolt-style-chat';
 import { StudioBentoFeatures } from '@/components/ui/studio-bento-features';
-import { CallToAction } from '@/components/ui/cta-3';
 import { cn } from '@/lib/utils';
-import { RELEASE_DOWNLOADS } from '@/lib/releases';
 
 /* ─── WHY CHOOSE NITROSTUDIO (UseCases grid style) ─── */
 const whyUseData = [
@@ -65,6 +62,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
           proximity={64}
           inactiveZone={0.01}
           borderWidth={3}
+          variant="blue"
         />
         <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
           <div className="relative flex flex-1 flex-col justify-between gap-3">
@@ -95,13 +93,11 @@ export default function StudioPage() {
 
       <main>
         {/* ─── STUDIO HERO: Headline + Subtext ─── */}
-        <StudioLaserHero
+        <BoltStyleChat
           headlinePrefix="The IDE That Understands"
           headlineSuffix="MCP"
           subheadline="Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode—start seeing it."
-          badgeText="NitroStudio v1.2 is now available."
-          getStartedLabel="Get Started"
-          getStartedTitle="Download NitroStudio"
+          announcementText="NitroStudio v1.2 is now available."
         />
 
 
@@ -151,19 +147,6 @@ export default function StudioPage() {
         {/* ══════════════════════════════════════ DOWNLOAD CTA (Platform cards + requirements) ══════════════════════════════════════ */}
         <section id="download">
           <DownloadShowcase />
-
-          <div className="py-12">
-            <CallToAction
-              title="See your MCP server clearly."
-              description="Free for macOS, Windows, and Linux."
-              buttons={[
-                { text: "macOS (Silicon)", href: RELEASE_DOWNLOADS.mac, icon: <AppleIcon className="size-4" />, variant: "default" },
-                { text: "macOS (Intel)", href: RELEASE_DOWNLOADS.mac, icon: <AppleIcon className="size-4" />, variant: "outline" },
-                { text: "Windows (x64)", href: RELEASE_DOWNLOADS.windows, icon: <WindowsIcon className="size-4" />, variant: "outline" },
-                { text: "Linux (.deb)", href: RELEASE_DOWNLOADS.linux, icon: <LinuxIcon className="size-4" />, variant: "outline" }
-              ]}
-            />
-          </div>
         </section>
       </main>
 

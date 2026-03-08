@@ -150,7 +150,7 @@ const Pricing = () => {
               </div>
 
               <a
-                href={plan.cta === 'Contact' ? '/contact' : 'https://app.nitrostack.ai/signup'}
+                href={plan.cta === 'Contact' ? 'https://cloud.nitrostack.ai/contact' : 'https://cloud.nitrostack.ai/auth/login'}
                 className={cn(
                   'block w-full py-2.5 px-4 rounded-xl text-sm font-medium font-body text-center transition-colors',
                   plan.highlighted

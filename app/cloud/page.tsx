@@ -71,6 +71,7 @@ export default function CloudPage() {
                         <>
                             The Serverless Platform for{' '}
                             <span
+                                className="whitespace-nowrap"
                                 style={{
                                     background: 'linear-gradient(135deg, #187CF4, #05A3FD)',
                                     WebkitBackgroundClip: 'text',
@@ -78,20 +79,22 @@ export default function CloudPage() {
                                     backgroundClip: 'text',
                                 }}
                             >
-                                MCP at Scale
+                                MCP&nbsp;at&nbsp;Scale
                             </span>
                         </>
                     }
                     description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS—you write the logic, NitroCloud runs it. Zero DevOps."
                     ctaPrimary={{ text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access" }}
-                    ctaSecondary={{ text: "Sign up", href: "https://app.nitrostack.ai/signup" }}
+                    ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/auth/login" }}
                 />
 
                 {/* ─── CLIENT LOCO CHAIN ─── */}
                 <LogoChain />
 
                 {/* ─── FEATURES & WHY NITRO CLOUD (BENTO) ─── */}
-                <Bento3Section />
+                <section id="features">
+                    <Bento3Section />
+                </section>
 
                 {/* ─── WHY CHOOSE NITROCLOUD ─── */}
                 <WhyChooseCloud />

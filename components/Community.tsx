@@ -8,11 +8,11 @@ import { LinesPatternCard, LinesPatternCardBody } from '@/components/ui/card-wit
 import { Button } from '@/components/ui/button';
 
 const socialLinks = [
-    { name: 'Discord', href: '#' },
+    { name: 'Discord', href: 'https://discord.com/invite/5fMj9FUA' },
     { name: 'X', href: 'https://x.com/nitrostackai' },
     { name: 'YouTube', href: 'https://www.youtube.com/@nitrostackai' },
     { name: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
-    { name: 'GitHub', href: 'https://github.com/nitrostackai' },
+    { name: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
 interface CommunityProps {
@@ -58,9 +58,9 @@ const Community = ({ title, description }: CommunityProps) => {
                                         <Button
                                             variant="secondary"
                                             size="lg"
-                                            className="px-8 py-6 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins"
+                                            className="px-8 py-6 rounded-full border border-white/10 hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-all font-bold font-poppins cursor-pointer"
                                         >
-                                            <span className="group-hover/btn:text-black transition-colors">{social.name}</span>
+                                            <span className="group-hover/btn:text-white transition-colors">{social.name}</span>
                                         </Button>
                                     </a>
                                 ))}

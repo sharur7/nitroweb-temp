@@ -17,7 +17,7 @@ export default function CloudPin() {
 
     return (
         <div
-            className="relative group/pin z-50 cursor-pointer h-full w-full bg-black overflow-hidden"
+            className="relative group/pin z-50 h-full w-full cursor-default overflow-hidden bg-black"
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
@@ -31,7 +31,7 @@ export default function CloudPin() {
             >
                 <div
                     style={{ transform }}
-                    className="absolute left-1/2 p-4 top-1/2 flex justify-start items-start rounded-2xl shadow-[0_8px_16px_rgb(0_0_0/0.4)] bg-black border border-white/[0.1] group-hover/pin:border-white/[0.2] transition duration-700 overflow-hidden"
+                    className="absolute left-1/2 top-1/2 flex items-start justify-start overflow-hidden rounded-2xl border-2 border-white/30 bg-black p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_0_34px_rgba(255,255,255,0.08),0_8px_16px_rgb(0_0_0/0.4)] transition duration-700 group-hover/pin:border-white/50 group-hover/pin:shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_0_42px_rgba(255,255,255,0.12),0_8px_16px_rgb(0_0_0/0.4)]"
                 >
                     <div className="relative z-50">
                         <div className="flex flex-col p-4 tracking-tight text-slate-100/50 w-[28rem] h-[28rem]">
@@ -126,8 +126,8 @@ export default function CloudPin() {
                         />
                     </div>
 
-                    <motion.div className="absolute right-1/2 bottom-1/2 bg-gradient-to-b from-transparent to-[#187CF4] translate-y-[14px] w-px h-20 group-hover/pin:h-40 blur-[2px]" />
-                    <motion.div className="absolute right-1/2 bottom-1/2 bg-gradient-to-b from-transparent to-[#187CF4] translate-y-[14px] w-px h-20 group-hover/pin:h-40" />
+                    <motion.div className="absolute right-1/2 bottom-1/2 h-20 w-[2px] translate-y-[14px] bg-gradient-to-b from-transparent to-white/90 blur-[3px] group-hover/pin:h-40" />
+                    <motion.div className="absolute right-1/2 bottom-1/2 h-20 w-[2px] translate-y-[14px] bg-gradient-to-b from-transparent to-white/90 group-hover/pin:h-40" />
                     <motion.div className="absolute right-1/2 translate-x-[1.5px] bottom-1/2 bg-[#187CF4] translate-y-[14px] w-[4px] h-[4px] rounded-full z-40 blur-[3px]" />
                     <motion.div className="absolute right-1/2 translate-x-[0.5px] bottom-1/2 bg-[#05A3FD] translate-y-[14px] w-[2px] h-[2px] rounded-full z-40" />
                 </div>

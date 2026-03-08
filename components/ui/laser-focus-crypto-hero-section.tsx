@@ -681,7 +681,7 @@ export function StudioLaserHero({
                                 <button
                                     type="button"
                                     onClick={() => setIsMacMenuOpen((open) => !open)}
-                                    className="bg-white text-black hover:bg-signal-blue hover:text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body shadow-xl shadow-white/10 uppercase tracking-wider"
+                                    className="bg-white text-black hover:bg-[#187CF4] hover:text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body shadow-xl shadow-white/10 uppercase tracking-wider cursor-pointer"
                                 >
                                     <AppleIcon className="w-5 h-5" />
                                     Download for Mac
@@ -719,7 +719,7 @@ export function StudioLaserHero({
                             <a
                                 href={RELEASE_DOWNLOADS.windows}
                                 download
-                                className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider"
+                                className="border border-white/15 bg-transparent hover:bg-[#187CF4] hover:border-[#187CF4] text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider cursor-pointer"
                             >
                                 <WindowsIcon className="w-5 h-5" />
                                 Windows
@@ -728,7 +728,7 @@ export function StudioLaserHero({
                             <a
                                 href={RELEASE_DOWNLOADS.linux}
                                 download
-                                className="border border-white/15 bg-transparent hover:bg-signal-blue hover:border-signal-blue text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider"
+                                className="border border-white/15 bg-transparent hover:bg-[#187CF4] hover:border-[#187CF4] text-white px-6 sm:px-8 py-4 text-base font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 font-body uppercase tracking-wider cursor-pointer"
                             >
                                 <LinuxIcon className="w-5 h-5" />
                                 Linux
@@ -742,7 +742,7 @@ export function StudioLaserHero({
                                 <code className="text-sm text-white font-mono break-all">xattr -cr /Applications/NitroStudio.app</code>
                                 <button
                                     onClick={copyCommand}
-                                    className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all ml-auto"
+                                    className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all ml-auto cursor-pointer"
                                     aria-label="Copy to clipboard"
                                 >
                                     {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
@@ -769,14 +769,14 @@ export function StudioLaserHero({
 
 
             {/* Dashboard block — prompt-style layout: header bar + content (animation drops at top edge) */}
-            <div className="relative z-10 lg:px-0 px-6 pb-8 pt-6">
-                <div className="xl:max-w-7xl max-w-6xl mx-auto w-full">
+            <div className="relative z-10 lg:px-0 px-6 pb-8 pt-28">
+                <div className="xl:max-w-[50rem] max-w-[45rem] mx-auto w-full">
                     <div className="bg-black/90 backdrop-blur-xl rounded-xl border border-white/10 overflow-hidden">
-                        {/* Dashboard header — same structure as prompt */}
-                        <div className="flex items-center justify-between p-6 border-b border-white/10">
-                            <div className="flex items-center gap-8">
-                                <span className="text-xl font-bold text-white font-heading">Studio</span>
-                                <div className="hidden sm:flex items-center gap-6 font-body">
+                        {/* Dashboard header — ~30% smaller */}
+                        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                            <div className="flex items-center gap-4">
+                                <span className="text-sm font-bold text-white font-heading">Studio</span>
+                                <div className="hidden sm:flex items-center gap-4 font-body text-sm">
                                     {tabs.map((tab) => (
                                         <button
                                             key={tab.name}
@@ -792,14 +792,14 @@ export function StudioLaserHero({
                                     ))}
                                 </div>
                                 {/* Mobile tabs - shown only on small */}
-                                <div className="flex sm:hidden items-center gap-3 overflow-x-auto font-body">
+                                <div className="flex sm:hidden items-center gap-2 overflow-x-auto font-body text-xs">
                                     {tabs.map((tab) => (
                                         <button
                                             key={tab.name}
                                             type="button"
                                             onClick={() => setActiveTab(tab.name)}
                                             className={cn(
-                                                "whitespace-nowrap text-sm transition-colors",
+                                                "whitespace-nowrap transition-colors",
                                                 activeTab === tab.name ? "text-white font-medium" : "text-gray-400 hover:text-white"
                                             )}
                                         >
@@ -808,10 +808,10 @@ export function StudioLaserHero({
                                     ))}
                                 </div>
                             </div>
-                            <div className="flex items-center gap-4">
-                                <Search className="w-5 h-5 text-gray-400" aria-hidden />
-                                <Bell className="w-5 h-5 text-gray-400" aria-hidden />
-                                <Settings className="w-5 h-5 text-gray-400" aria-hidden />
+                            <div className="flex items-center gap-2">
+                                <Search className="w-4 h-4 text-gray-400" aria-hidden />
+                                <Bell className="w-4 h-4 text-gray-400" aria-hidden />
+                                <Settings className="w-4 h-4 text-gray-400" aria-hidden />
                             </div>
                         </div>
 

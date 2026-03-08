@@ -3,10 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { Box, ChevronDown, Cloud, Github, MessageSquare, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
-import { useScroll } from '@/components/ui/use-scroll';
 
 interface CloudNavbarProps {
     onContactClick: () => void;
@@ -14,15 +15,41 @@ interface CloudNavbarProps {
 
 export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
     const [open, setOpen] = React.useState(false);
-    const scrolled = useScroll(10);
+    const [productOpen, setProductOpen] = React.useState(false);
+    const [mobileProductOpen, setMobileProductOpen] = React.useState(false);
+    const [currentHash, setCurrentHash] = React.useState('');
+    const pathname = usePathname();
+    const productMenuRef = React.useRef<HTMLDivElement>(null);
+
+    const productItems = React.useMemo(
+        () => [
+            { name: 'SDK', href: '/sdk', description: 'Build and ship MCP servers quickly.', icon: Wrench },
+            { name: 'Studio', href: '/studio', description: 'Visual IDE for testing and observability.', icon: Box },
+            { name: 'Cloud', href: '/cloud', description: 'Deploy MCP infrastructure at scale.', icon: Cloud },
+            { name: 'Chat', href: '/nitrochat', description: 'White-label AI chat frontend for MCP.', icon: MessageSquare },
+        ],
+        []
+    );
 
     const links = [
-        { name: 'Products', href: '/#products' },
         { name: 'Pricing', href: '/cloud/pricing' },
         { name: 'Documents', href: 'https://docs.nitrostack.ai' },
         { name: 'Blogs', href: 'https://blog.nitrostack.ai' },
-        { name: 'Early Access', href: 'https://cloud.nitrostack.ai/early-access' },
     ];
+
+    React.useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (productMenuRef.current && !productMenuRef.current.contains(event.target as Node)) {
+                setProductOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    React.useEffect(() => {
+        setProductOpen(false);
+    }, [pathname]);
 
     React.useEffect(() => {
         if (open) {
@@ -35,53 +62,116 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
         };
     }, [open]);
 
+    React.useEffect(() => {
+        const updateHash = () => setCurrentHash(window.location.hash || '');
+        updateHash();
+        window.addEventListener('hashchange', updateHash);
+        return () => window.removeEventListener('hashchange', updateHash);
+    }, []);
+
+    const isActiveLink = (href: string) => {
+        if (href.startsWith('http')) return false;
+        if (href.startsWith('/#')) {
+            const sectionHash = href.replace('/', '');
+            return pathname === '/' && currentHash === sectionHash;
+        }
+        if (href.startsWith('#')) {
+            return currentHash === href;
+        }
+        return pathname === href || pathname.startsWith(`${href}/`);
+    };
+
     return (
         <header
             className={cn(
-                'fixed top-0 left-0 right-0 z-[60] mx-auto w-full max-w-7xl border-b border-transparent transition-all duration-300 md:transition-all md:ease-out',
-                'bg-transparent',
-                {
-                    'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-white/10 backdrop-blur-lg md:top-4 md:max-w-5xl md:shadow md:rounded-full md:border':
-                        scrolled && !open,
-                    'bg-background/90 top-0 max-w-full rounded-none': open,
-                },
+                'fixed top-0 left-0 right-0 z-[60] w-full border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 backdrop-blur-lg',
+                open && 'bg-background/90',
             )}
         >
-            <nav className="flex h-16 w-full items-center justify-between px-6 max-w-7xl mx-auto md:h-14">
+            <nav className="flex h-16 w-full max-w-7xl mx-auto items-center justify-between px-6 md:h-14">
                 {/* Brand */}
-                <Link href="/" className="flex items-center space-x-2 group shrink-0">
-                    <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
-                        <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
-                    </div>
-                    <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroStack</span>
-                </Link>
+                <div className="w-[220px]">
+                    <Link href="/" className="flex items-center space-x-2 group shrink-0">
+                        <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
+                            <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
+                        </div>
+                        <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroStack</span>
+                    </Link>
+                </div>
 
-                {/* Desktop Links (Center) */}
-                <div className="hidden items-center gap-1 lg:flex">
-                    {links.map((link, i) => (
-                        <Link
-                            key={i}
-                            href={link.href}
-                            className={cn(buttonVariants({ variant: 'ghost' }), "text-sm font-bold text-white/70 hover:text-white px-3")}
+                {/* Desktop Nav + CTA (center aligned) */}
+                <div className="hidden lg:flex flex-1 items-center justify-center">
+                    <div className="flex items-center gap-2" ref={productMenuRef}>
+                        <button
+                            type="button"
+                            onClick={() => setProductOpen((prev) => !prev)}
+                            className={buttonVariants({
+                                variant: 'ghost',
+                                className: 'text-sm font-bold px-4 text-white/90 hover:text-white',
+                            })}
                         >
-                            {link.name}
-                        </Link>
-                    ))}
+                            <span className="inline-flex items-center gap-1">
+                                Product
+                                <ChevronDown className={cn('h-4 w-4 transition-transform', productOpen && 'rotate-180')} />
+                            </span>
+                        </button>
+
+                        {productOpen && (
+                            <div className="absolute top-14 left-1/2 z-[70] w-[360px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/95 p-3 shadow-2xl backdrop-blur-xl">
+                                {productItems.map((item) => (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        className="mb-1 block rounded-xl px-3 py-3 transition-colors hover:bg-white/5 last:mb-0"
+                                        onClick={() => setProductOpen(false)}
+                                    >
+                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
+                                            <item.icon className="h-4 w-4 text-[#187CF4]" />
+                                            {item.name}
+                                        </div>
+                                        <div className="text-xs text-white/55">{item.description}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+
+                        {links.map((link, i) => (
+                            <Link
+                                key={i}
+                                href={link.href}
+                                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                className={cn(
+                                    buttonVariants({ variant: 'ghost' }),
+                                    isActiveLink(link.href)
+                                        ? 'text-sm font-bold text-[#187CF4] bg-[#187CF4]/10 px-4'
+                                        : 'text-sm font-bold text-white/90 hover:text-white px-4'
+                                )}
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
+
+                    </div>
                 </div>
 
                 {/* Desktop CTAs (Right) */}
-                <div className="hidden items-center gap-3 md:flex">
+                <div className="hidden md:flex w-[220px] items-center justify-end gap-2">
                     <Link
                         href="https://cloud.nitrostack.ai/contact"
-                        className={cn(buttonVariants({ variant: 'ghost' }), "text-sm font-bold text-white/70 hover:text-white px-3 transition-colors bg-transparent hover:bg-white/5")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(buttonVariants({ variant: 'outline' }), 'text-sm font-bold h-9 px-5 rounded-full border-white/20 hover:bg-white/10')}
                     >
                         Contact Us
                     </Link>
                     <Link
-                        href="https://cloud.nitrostack.ai/auth/signup"
-                        className={cn(buttonVariants({ variant: 'default' }), "text-sm font-bold h-9 px-6 rounded-full bg-white text-black hover:bg-white/90")}
+                        href="https://github.com/nitrocloudofficial/nitrostack"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center space-x-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all group"
                     >
-                        Sign up
+                        <Github size={16} className="text-white/80 group-hover:text-white" />
+                        <span className="text-sm font-bold text-white/80 group-hover:text-white">GitHub</span>
                     </Link>
                 </div>
 
@@ -100,24 +190,75 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
             >
                 <div className="flex h-full w-full flex-col justify-between p-6">
                     <div className="grid gap-y-4">
+                        <button
+                            type="button"
+                            onClick={() => setMobileProductOpen((prev) => !prev)}
+                            className={buttonVariants({
+                                variant: 'ghost',
+                                className: 'justify-start text-lg font-bold text-white/80',
+                            })}
+                        >
+                            <span className="inline-flex items-center gap-2">
+                                Product
+                                <ChevronDown className={cn('h-4 w-4 transition-transform', mobileProductOpen && 'rotate-180')} />
+                            </span>
+                        </button>
+
+                        {mobileProductOpen && (
+                            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                                {productItems.map((item) => (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        className="mb-1 block rounded-lg px-3 py-3 hover:bg-white/5 last:mb-0"
+                                        onClick={() => {
+                                            setOpen(false);
+                                            setMobileProductOpen(false);
+                                        }}
+                                    >
+                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
+                                            <item.icon className="h-4 w-4 text-[#187CF4]" />
+                                            {item.name}
+                                        </div>
+                                        <div className="text-xs text-white/55">{item.description}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+
                         {links.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="text-2xl font-bold text-white/80 hover:text-white"
-                                onClick={() => setOpen(false)}
+                                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                className={buttonVariants({
+                                    variant: 'ghost',
+                                    className: cn(
+                                        'justify-start text-lg font-bold',
+                                        isActiveLink(link.href)
+                                            ? 'text-[#187CF4] bg-[#187CF4]/10'
+                                            : 'text-white/80'
+                                    ),
+                                })}
+                                onClick={() => {
+                                    if (link.href.startsWith('#')) setCurrentHash(link.href);
+                                    if (link.href.startsWith('/#')) setCurrentHash(link.href.replace('/', ''));
+                                    setOpen(false);
+                                }}
                             >
                                 {link.name}
                             </Link>
                         ))}
                     </div>
                     <div className="flex flex-col gap-3 mb-10">
-                        <Link href="https://cloud.nitrostack.ai/contact" className="text-2xl font-bold text-white/80 hover:text-white" onClick={() => setOpen(false)}>
-                            Contact Us
-                        </Link>
-                        <Button asChild className="w-full text-lg font-bold py-6 rounded-2xl bg-white text-black hover:bg-white/90">
-                            <Link href="https://cloud.nitrostack.ai/auth/signup" onClick={() => setOpen(false)}>
-                                Sign up
+                        <Button asChild variant="ghost" className="justify-start text-lg font-bold text-white/80">
+                            <Link href="https://cloud.nitrostack.ai/contact" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                                Contact Us
+                            </Link>
+                        </Button>
+                        <Button asChild className="w-full text-lg font-bold py-6 rounded-2xl">
+                            <Link href="https://github.com/nitrocloudofficial/nitrostack" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                                <Github size={20} className="mr-2" /> GitHub
                             </Link>
                         </Button>
                     </div>

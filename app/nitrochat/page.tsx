@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 import { NitroChatFeatures } from '@/components/ui/nitrochat-features';
 import MinimalModernHero from '@/components/ui/minimal';
+import { AnimatedAIChat } from '@/components/ui/animated-ai-chat';
 import NextImage from 'next/image';
 import { cn } from '@/lib/utils';
 
@@ -63,6 +64,7 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
           proximity={64}
           inactiveZone={0.01}
           borderWidth={3}
+          variant="blue"
         />
         <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
           <div className="relative flex flex-1 flex-col justify-between gap-3">
@@ -99,18 +101,14 @@ export default function NitroChatLandingPage() {
           description="Your MCP server needs a frontend. NitroChat is the production-ready, white-label chat client that connects via SSE—deploy it, brand it, ship it."
           primaryButton={{
             label: "Try Live Demo",
-            onClick: () => window.location.href = "https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/"
-          }}
-          secondaryButton={{
-            label: "View Docs",
-            onClick: () => window.location.href = "https://docs.nitrostack.ai/nitrochat"
+            onClick: () => window.open("https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/", "_blank")
           }}
           stats={[
             { value: "Zero", label: "Setup" },
             { value: "SSE", label: "Streaming" },
             { value: "Any", label: "Browser" },
           ]}
-          imageUrl="/assets/nitrochat.png"
+          heroContent={<AnimatedAIChat />}
         />
 
         {/* ══════════════════════════════════════ FEATURES ══════════════════════════════════════ */}

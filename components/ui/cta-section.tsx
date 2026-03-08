@@ -45,12 +45,12 @@ export function CallToAction({
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 {secondaryButton && (
-                    <Button variant="outline" asChild className="w-full sm:w-auto border-white/10 hover:bg-white/5 font-body">
+                    <Button variant="outline" asChild className="w-full sm:w-auto border-white/10 hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white font-body cursor-pointer">
                         <a href={secondaryButton.href}>{secondaryButton.text}</a>
                     </Button>
                 )}
                 {primaryButton && (
-                    <Button asChild className="w-full sm:w-auto bg-white text-black hover:bg-white/90 font-bold font-body">
+                    <Button asChild className="w-full sm:w-auto bg-white text-black hover:bg-[#187CF4] hover:text-white font-bold font-body cursor-pointer">
                         <a href={primaryButton.href}>
                             {primaryButton.text} <ArrowRightIcon className="size-4 ml-1" />
                         </a>

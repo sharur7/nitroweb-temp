@@ -51,7 +51,7 @@ export default function ContactPage() {
                                         <div>
                                             <span className="text-xs font-bold text-white/30 uppercase tracking-widest">Email</span>
                                             <p className="text-white/80 font-medium">
-                                                <a href="mailto:hello@nitrostack.ai" className="underline hover:text-white transition-colors">hello@nitrostack.ai</a>
+                                                <a href="mailto:contact@nitrostack.ai" className="underline hover:text-white transition-colors">contact@nitrostack.ai</a>
                                             </p>
                                         </div>
                                     </li>

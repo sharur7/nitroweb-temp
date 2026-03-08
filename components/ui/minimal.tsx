@@ -23,6 +23,7 @@ interface MinimalModernHeroProps {
     }>;
     accentColor?: string;
     imageUrl?: string;
+    heroContent?: React.ReactNode;
     className?: string;
 }
 
@@ -37,6 +38,7 @@ export default function MinimalModernHero({
     stats = [],
     accentColor = "#187CF4", // Signal Blue
     imageUrl,
+    heroContent,
     className = "",
 }: MinimalModernHeroProps) {
     return (
@@ -193,7 +195,7 @@ export default function MinimalModernHero({
                                     }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={primaryButton.onClick}
-                                    className="px-10 py-5 rounded-2xl font-bold text-lg font-body transition-colors"
+                                    className="px-10 py-5 rounded-2xl font-bold text-lg font-body transition-colors cursor-pointer"
                                     style={{
                                         background: accentColor,
                                         color: "#FFFFFF",
@@ -261,8 +263,8 @@ export default function MinimalModernHero({
                         )}
                     </div>
 
-                    {/* Image Section */}
-                    {imageUrl && (
+                    {/* Image / Custom Hero Content Section */}
+                    {(imageUrl || heroContent) && (
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9, x: 50 }}
                             animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -270,9 +272,15 @@ export default function MinimalModernHero({
                             className="flex-1 relative w-full h-full max-w-3xl"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-signal-blue to-sky-blue blur-[100px] opacity-20" />
-                            <div className="relative rounded-3xl border border-white/10 p-2 overflow-hidden bg-black/50 backdrop-blur-xl">
-                                <img src={imageUrl} alt="Chat interface preview" className="w-full h-auto rounded-2xl object-cover shadow-2xl" />
-                            </div>
+                            {heroContent ? (
+                                <div className="relative h-[420px] md:h-[500px] lg:h-[540px]">
+                                    {heroContent}
+                                </div>
+                            ) : (
+                                <div className="relative rounded-3xl border border-white/10 p-2 overflow-hidden bg-black/50 backdrop-blur-xl">
+                                    <img src={imageUrl} alt="Chat interface preview" className="w-full h-auto rounded-2xl object-cover shadow-2xl" />
+                                </div>
+                            )}
                         </motion.div>
                     )}
                 </div>

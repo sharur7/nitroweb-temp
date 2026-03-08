@@ -50,6 +50,7 @@ export type FeatureShowcaseProps = {
     secondaryCtaHref?: string;
     /** If true, the visual card has no border (e.g. for Studio, Cloud) */
     hideCardBorder?: boolean;
+    containerClassName?: string;
 };
 
 export function FeatureShowcase({
@@ -72,6 +73,7 @@ export function FeatureShowcase({
     secondaryCtaLabel,
     secondaryCtaHref = "#examples",
     hideCardBorder = false,
+    containerClassName,
 }: FeatureShowcaseProps) {
     const initial = defaultTab ?? (tabs[0]?.value ?? "tab-0");
 
@@ -122,7 +124,7 @@ export function FeatureShowcase({
                 </Accordion>
 
                 <div className="mt-6 flex flex-wrap gap-3 font-poppins">
-                    <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-white/90">
+                    <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-[#187CF4] hover:text-white">
                         <Link href={ctaHref}>{ctaLabel}</Link>
                     </Button>
                     {secondaryCtaLabel && (
@@ -130,7 +132,7 @@ export function FeatureShowcase({
                             asChild
                             size="default"
                             variant="outline"
-                            className="rounded-full border border-white/10 bg-transparent text-white hover:bg-white/5"
+                            className="rounded-full border border-white/10 bg-transparent text-white hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white"
                         >
                             <Link href={secondaryCtaHref}>{secondaryCtaLabel}</Link>
                         </Button>
@@ -184,7 +186,7 @@ export function FeatureShowcase({
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-lg px-3 py-1.5 text-sm data-[state=active]:bg-primary data-[state=active]:text-white"
+                                            className="rounded-lg px-3 py-1.5 text-sm cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
                                         >
                                             {t.label}
                                         </TabsTrigger>
@@ -229,7 +231,7 @@ export function FeatureShowcase({
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-lg px-2 py-1 text-xs data-[state=active]:bg-primary data-[state=active]:text-white"
+                                            className="rounded-lg px-2 py-1 text-xs cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
                                         >
                                             {t.label}
                                         </TabsTrigger>
@@ -245,7 +247,7 @@ export function FeatureShowcase({
 
     return (
         <section className={cn("w-full bg-background text-foreground", className)}>
-            <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-12 md:grid-cols-12 md:py-16 lg:gap-12">
+            <div className={cn("container mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-12 md:grid-cols-12 md:py-16 lg:gap-12", containerClassName)}>
                 {reverse ? (
                     <>
                         {visualColumn}

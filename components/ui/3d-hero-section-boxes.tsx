@@ -78,9 +78,14 @@ function HeroContent() {
                         </svg>
                         Get Started
                     </button>
-                    <button className="border border-white/20 text-white font-black py-4 px-10 rounded-2xl transition duration-300 w-full sm:w-auto hover:bg-white hover:text-black uppercase tracking-widest text-sm">
+                    <a
+                        href="https://cloud.nitrostack.ai/contact"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border border-white/20 text-white font-black py-4 px-10 rounded-2xl transition duration-300 w-full sm:w-auto hover:bg-white hover:text-black uppercase tracking-widest text-sm text-center"
+                    >
                         Contact Us
-                    </button>
+                    </a>
                 </div>
             </div>
 
