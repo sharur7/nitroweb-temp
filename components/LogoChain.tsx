@@ -3,42 +3,24 @@
 import React from 'react';
 import { InfiniteSlider } from '@/components/ui/infinite-slider';
 
-const logos = [
-    {
-        src: 'https://storage.efferd.com/logo/nvidia-wordmark.svg',
-        alt: 'Nvidia',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/supabase-wordmark.svg',
-        alt: 'Supabase',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/openai-wordmark.svg',
-        alt: 'OpenAI',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/vercel-wordmark.svg',
-        alt: 'Vercel',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/github-wordmark.svg',
-        alt: 'GitHub',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/claude-wordmark.svg',
-        alt: 'Claude AI',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/clerk-wordmark.svg',
-        alt: 'Clerk',
-    },
-    {
-        src: 'https://storage.efferd.com/logo/turso-wordmark.svg',
-        alt: 'Turso',
-    },
+const fallbackLogos = [
+    { src: 'https://storage.efferd.com/logo/nvidia-wordmark.svg', alt: 'Nvidia' },
+    { src: 'https://storage.efferd.com/logo/supabase-wordmark.svg', alt: 'Supabase' },
+    { src: 'https://storage.efferd.com/logo/openai-wordmark.svg', alt: 'OpenAI' },
+    { src: 'https://storage.efferd.com/logo/vercel-wordmark.svg', alt: 'Vercel' },
+    { src: 'https://storage.efferd.com/logo/github-wordmark.svg', alt: 'GitHub' },
+    { src: 'https://storage.efferd.com/logo/claude-wordmark.svg', alt: 'Claude AI' },
+    { src: 'https://storage.efferd.com/logo/clerk-wordmark.svg', alt: 'Clerk' },
+    { src: 'https://storage.efferd.com/logo/turso-wordmark.svg', alt: 'Turso' },
 ];
 
-const LogoChain = () => {
+interface LogoChainProps {
+    logos?: Array<{ src: string; alt: string }>;
+}
+
+const LogoChain = ({ logos }: LogoChainProps) => {
+    const displayLogos = logos && logos.length > 0 ? logos : fallbackLogos;
+
     return (
         <section className="relative py-8 bg-black border-y border-white/5">
             <div className="max-w-7xl mx-auto px-4 mb-8 text-center">
@@ -49,7 +31,7 @@ const LogoChain = () => {
 
             <div className="relative z-10 mx-auto max-w-5xl overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
                 <InfiniteSlider gap={56} reverse speed={60} speedOnHover={20}>
-                    {logos.map((logo) => (
+                    {displayLogos.map((logo) => (
                         <img
                             key={logo.alt}
                             src={logo.src}

@@ -1,7 +1,5 @@
-'use client';
-
-import React, { useState } from 'react';
-import Navbar from '@/components/Navbar';
+import React from 'react';
+import PageShell from '@/components/PageShell';
 import Hero from '@/components/Hero';
 import LogoChain from '@/components/LogoChain';
 import Products from '@/components/Products';
@@ -10,37 +8,33 @@ import UseCases from '@/components/UseCases';
 import Testimonials from '@/components/Testimonials';
 import Community from '@/components/Community';
 import FinalCTA from '@/components/FinalCTA';
-import Footer from '@/components/Footer';
-import ContactModal from '@/components/ContactModal';
+import { client } from '@/sanity/lib/client';
+import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
+import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
 
-export default function Home() {
-  const [isContactOpen, setIsContactOpen] = useState(false);
+export const revalidate = 60;
+
+export default async function Home() {
+  const [sanityTestimonials, sanityLogos] = await Promise.all([
+    client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
+    client.fetch(clientLogosQuery).catch(() => []),
+  ]);
+
+  const testimonials = transformTestimonials(sanityTestimonials);
+  const logos = transformLogos(sanityLogos);
 
   return (
-    <div className="bg-black text-white selection:bg-signal-blue selection:text-white">
-      <Navbar onContactClick={() => setIsContactOpen(true)} />
-
+    <PageShell>
       <main>
         <Hero />
-        <LogoChain />
+        <LogoChain logos={logos} />
         <Products />
         <Features />
         <UseCases />
         <Community />
-        <Testimonials />
+        <Testimonials testimonials={testimonials} />
         <FinalCTA />
       </main>
-
-      <Footer />
-
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
-
-      {/* Global background noise / texture */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-    </div>
+    </PageShell>
   );
 }
-

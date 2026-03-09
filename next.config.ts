@@ -28,7 +28,11 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'storage.efferd.com',
-      }
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+      },
     ],
   },
 };

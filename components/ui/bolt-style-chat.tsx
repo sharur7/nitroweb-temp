@@ -4,15 +4,15 @@ import React, { useEffect, useRef, useState } from 'react'
 import {
   Bolt,
   Bell,
-  Check,
   ChevronDown,
-  Copy,
   Search,
   Settings,
 } from 'lucide-react'
 import { AppleIcon, LinuxIcon, WindowsIcon } from '@/components/ui/icons'
 import { RELEASE_DOWNLOADS } from '@/lib/releases'
 import { cn } from '@/lib/utils'
+import { track } from '@/lib/posthog'
+import { MacDownloadModal } from '@/components/ui/mac-download-modal'
 
 function RayBackground() {
   return (
@@ -60,7 +60,8 @@ export function BoltStyleChat({
   announcementText = 'NitroStudio v1.2 is now available.',
 }: BoltStyleChatProps) {
   const [isMacMenuOpen, setIsMacMenuOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [macModalOpen, setMacModalOpen] = useState(false)
+  const [macPlatform, setMacPlatform] = useState('mac')
   const [activeTab, setActiveTab] = useState('App')
   const macMenuRef = useRef<HTMLDivElement>(null)
 
@@ -73,10 +74,11 @@ export function BoltStyleChat({
 
   const activeVideo = tabs.find((tab) => tab.name === activeTab)?.video || tabs[0].video
 
-  const copyCommand = () => {
-    navigator.clipboard.writeText('xattr -cr /Applications/NitroStudio.app')
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const handleMacDownload = (platform: string) => {
+    track('activation_studio_download_clicked', { platform, format: 'dmg', source_section: 'hero', source_page: '/studio' })
+    setMacPlatform(platform)
+    setIsMacMenuOpen(false)
+    setMacModalOpen(true)
   }
 
   useEffect(() => {
@@ -127,9 +129,9 @@ export function BoltStyleChat({
 
               {isMacMenuOpen && (
                 <div className="absolute top-full left-0 z-20 mt-2 w-64 rounded-xl border border-white/15 bg-black/90 shadow-xl backdrop-blur-xl">
-                  <a
-                    href={RELEASE_DOWNLOADS.mac}
-                    download
+                  <button
+                    type="button"
+                    onClick={() => handleMacDownload('mac-silicon')}
                     className="flex w-full items-center justify-between gap-3 px-4 py-3 text-sm text-white transition-colors hover:bg-[#187CF4]"
                   >
                     <span className="flex items-center gap-2">
@@ -137,10 +139,10 @@ export function BoltStyleChat({
                       <span className="font-medium">Apple Silicon</span>
                     </span>
                     <span className="text-xs text-gray-400">M1 / M2 / M3</span>
-                  </a>
-                  <a
-                    href={RELEASE_DOWNLOADS.mac}
-                    download
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMacDownload('mac-intel')}
                     className="flex w-full items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-white transition-colors hover:bg-[#187CF4]"
                   >
                     <span className="flex items-center gap-2">
@@ -148,7 +150,7 @@ export function BoltStyleChat({
                       <span className="font-medium">Intel</span>
                     </span>
                     <span className="text-xs text-gray-400">x64 Macs</span>
-                  </a>
+                  </button>
                 </div>
               )}
             </div>
@@ -172,34 +174,6 @@ export function BoltStyleChat({
             </a>
           </div>
 
-          <div className="mx-auto flex w-full max-w-md flex-col gap-3">
-            <span className="text-xs font-bold tracking-widest text-gray-500 uppercase">
-              Run after install (macOS)
-            </span>
-            <div className="group relative flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-1.5 pl-4 transition-colors hover:border-white/20">
-              <code className="break-all font-mono text-sm text-white">
-                xattr -cr /Applications/NitroStudio.app
-              </code>
-              <button
-                onClick={copyCommand}
-                className="ml-auto cursor-pointer rounded-lg bg-white/5 p-2.5 text-gray-400 transition-all hover:bg-[#187CF4] hover:text-white"
-                aria-label="Copy to clipboard"
-              >
-                {copied ? <Check className="h-4 w-4 text-green-400" /> : <Copy className="h-4 w-4" />}
-              </button>
-
-              <div
-                className={cn(
-                  'pointer-events-none absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1.5 text-xs font-semibold text-green-400 transition-all duration-300',
-                  copied ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
-                )}
-                style={{ top: 'calc(100% + 8px)' }}
-              >
-                <Check className="h-3 w-3" />
-                Copied to clipboard!
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="relative z-10 w-full pb-0 pt-6">
@@ -279,6 +253,13 @@ export function BoltStyleChat({
           </div>
         </div>
       </div>
+
+      <MacDownloadModal
+        open={macModalOpen}
+        onOpenChange={setMacModalOpen}
+        downloadUrl={RELEASE_DOWNLOADS.mac}
+        platform={macPlatform}
+      />
     </section>
   )
 }
