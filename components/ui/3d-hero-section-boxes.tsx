@@ -100,7 +100,7 @@ function MiniNavbar() {
                 {/* Logo or placeholder if needed */}
                 <div />
                 <div className="pointer-events-auto">
-                    <a href="/contact" className="border border-white/20 text-white px-6 py-2 rounded-full text-sm font-bold backdrop-blur-md hover:bg-white hover:text-black transition duration-300">
+                    <a href="https://cloud.nitrostack.ai/contact" className="border border-white/20 text-white px-6 py-2 rounded-full text-sm font-bold backdrop-blur-md hover:bg-white hover:text-black transition duration-300">
                         Let's Talk!
                     </a>
                 </div>

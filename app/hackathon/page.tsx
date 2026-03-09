@@ -584,7 +584,7 @@ export default function HackathonPage() {
                         title="Frequently Asked Questions"
                         description="Only the essentials developers ask before they register and ship."
                         questions={faqQuestions}
-                        supportHref="/contact"
+                        supportHref="https://cloud.nitrostack.ai/contact"
                         supportLabel="team"
                     />
                     </div>

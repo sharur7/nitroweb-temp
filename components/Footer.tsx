@@ -39,7 +39,7 @@ const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
     { text: 'API Reference', href: '#' },
-    { text: 'Contact us', href: '/contact' },
+    { text: 'Contact us', href: 'https://cloud.nitrostack.ai/contact' },
     { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
