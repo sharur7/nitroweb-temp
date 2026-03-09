@@ -14,10 +14,9 @@ const Pricing = () => {
       price: 'Free',
       description: 'Perfect for getting started with NitroCloud',
       features: [
-        '1 Team Members',
-        '1 Projects',
-        '1,000 NitroApp Requests/month',
-        '0 NitroChat Requests/month',
+        '1 Team member',
+        '1 Project',
+        '50,000 Requests/month',
         'Usage-based pricing available',
       ],
       cta: 'Get Started',
@@ -28,10 +27,9 @@ const Pricing = () => {
       price: '$30',
       description: 'For growing teams with advanced features',
       features: [
-        '1 Team Members',
+        'Unlimited team members',
         '5 Projects',
-        '10,000 NitroApp Requests/month',
-        '5,000 NitroChat Requests/month',
+        '100,000 Requests/month',
         'Usage-based pricing available',
       ],
       cta: 'Upgrade to Pro',
@@ -128,9 +126,9 @@ const Pricing = () => {
                   <span className="font-heading text-4xl font-bold text-foreground">
                     {plan.price}
                   </span>
-                  {plan.price !== 'Custom' && (
+                  {plan.price !== 'Custom' && plan.price !== 'Free' && (
                     <span className="font-body text-sm text-muted-foreground">
-                      per user/{isAnnual ? 'year' : 'month'}
+                      per org/{isAnnual ? 'year' : 'month'}
                     </span>
                   )}
                 </div>

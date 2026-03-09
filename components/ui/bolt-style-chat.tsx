@@ -1,10 +1,9 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
 import {
   Bolt,
   Bell,
-  ChevronDown,
   Search,
   Settings,
 } from 'lucide-react'
@@ -59,11 +58,8 @@ export function BoltStyleChat({
   subheadline = 'Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode—start seeing it.',
   announcementText = 'NitroStudio v1.2 is now available.',
 }: BoltStyleChatProps) {
-  const [isMacMenuOpen, setIsMacMenuOpen] = useState(false)
   const [macModalOpen, setMacModalOpen] = useState(false)
-  const [macPlatform, setMacPlatform] = useState('mac')
   const [activeTab, setActiveTab] = useState('App')
-  const macMenuRef = useRef<HTMLDivElement>(null)
 
   const tabs = [
     { name: 'App', video: '/assets/studio_canvas.mp4' },
@@ -74,24 +70,10 @@ export function BoltStyleChat({
 
   const activeVideo = tabs.find((tab) => tab.name === activeTab)?.video || tabs[0].video
 
-  const handleMacDownload = (platform: string) => {
-    track('activation_studio_download_clicked', { platform, format: 'dmg', source_section: 'hero', source_page: '/studio' })
-    setMacPlatform(platform)
-    setIsMacMenuOpen(false)
+  const handleMacDownload = () => {
+    track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'hero', source_page: '/studio' })
     setMacModalOpen(true)
   }
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!isMacMenuOpen) return
-      if (macMenuRef.current && !macMenuRef.current.contains(event.target as Node)) {
-        setIsMacMenuOpen(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [isMacMenuOpen])
 
   return (
     <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black">
@@ -116,44 +98,14 @@ export function BoltStyleChat({
 
         <div className="mb-8 flex flex-col gap-6 scale-[0.92] origin-top">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <div className="relative inline-flex" ref={macMenuRef}>
-              <button
-                type="button"
-                onClick={() => setIsMacMenuOpen((open) => !open)}
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-base font-bold tracking-wider text-black uppercase transition-all duration-300 hover:bg-[#187CF4] hover:text-white sm:px-8"
-              >
-                <AppleIcon className="h-5 w-5" />
-                Download for Mac
-                <ChevronDown className="h-4 w-4" />
-              </button>
-
-              {isMacMenuOpen && (
-                <div className="absolute top-full left-0 z-20 mt-2 w-64 rounded-xl border border-white/15 bg-black/90 shadow-xl backdrop-blur-xl">
-                  <button
-                    type="button"
-                    onClick={() => handleMacDownload('mac-silicon')}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-sm text-white transition-colors hover:bg-[#187CF4]"
-                  >
-                    <span className="flex items-center gap-2">
-                      <AppleIcon className="h-4 w-4" />
-                      <span className="font-medium">Apple Silicon</span>
-                    </span>
-                    <span className="text-xs text-gray-400">M1 / M2 / M3</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleMacDownload('mac-intel')}
-                    className="flex w-full items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-white transition-colors hover:bg-[#187CF4]"
-                  >
-                    <span className="flex items-center gap-2">
-                      <AppleIcon className="h-4 w-4" />
-                      <span className="font-medium">Intel</span>
-                    </span>
-                    <span className="text-xs text-gray-400">x64 Macs</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={handleMacDownload}
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-base font-bold tracking-wider text-black uppercase transition-all duration-300 hover:bg-[#187CF4] hover:text-white sm:px-8"
+            >
+              <AppleIcon className="h-5 w-5" />
+              Download for Mac
+            </button>
 
             <a
               href={RELEASE_DOWNLOADS.windows}
@@ -258,7 +210,7 @@ export function BoltStyleChat({
         open={macModalOpen}
         onOpenChange={setMacModalOpen}
         downloadUrl={RELEASE_DOWNLOADS.mac}
-        platform={macPlatform}
+        platform="mac"
       />
     </section>
   )

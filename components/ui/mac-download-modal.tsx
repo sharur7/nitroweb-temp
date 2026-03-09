@@ -93,9 +93,7 @@ export function MacDownloadModal({
                         NitroStudio for macOS
                     </DialogTitle>
                     <DialogDescription className="text-white/50">
-                        {platform === 'mac' || platform === 'mac-silicon'
-                            ? 'Apple Silicon (M1 / M2 / M3)'
-                            : 'Intel (x64)'}
+                        Universal (Apple Silicon & Intel)
                     </DialogDescription>
                 </DialogHeader>
 

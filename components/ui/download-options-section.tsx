@@ -74,25 +74,13 @@ export const DownloadShowcase = () => {
     const downloadOptions: DownloadCardProps[] = [
         {
             title: "macOS",
-            description: "Apple Silicon (M1/M2/M3) · v" + v,
+            description: "Universal (Apple Silicon & Intel) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
-                    onClick: () => handleMacDownload('mac-silicon', 'dmg'),
-                },
-            ],
-        },
-        {
-            title: "macOS",
-            description: "Intel (x64) · v" + v,
-            buttons: [
-                {
-                    text: "Download",
-                    icon: <AppleIcon className="h-4 w-4" />,
-                    variant: "default",
-                    onClick: () => handleMacDownload('mac-intel', 'dmg'),
+                    onClick: () => handleMacDownload('mac', 'dmg'),
                 },
             ],
         },
@@ -136,7 +124,7 @@ export const DownloadShowcase = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {downloadOptions.map((card, index) => (
                         <DownloadCard key={index} {...card} />
                     ))}
