@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
-import { NITROSTUDIO_VERSION, RELEASE_DOWNLOADS } from "@/lib/releases"
+import type { ReleaseData } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { track } from "@/lib/posthog"
@@ -60,8 +60,8 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
     )
 }
 
-export const DownloadShowcase = () => {
-    const v = NITROSTUDIO_VERSION
+export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
+    const v = release.version
     const [macModalOpen, setMacModalOpen] = React.useState(false)
     const [macPlatform, setMacPlatform] = React.useState('mac')
 
@@ -92,7 +92,7 @@ export const DownloadShowcase = () => {
                     text: "Download",
                     icon: <WindowsIcon className="h-4 w-4" />,
                     variant: "default",
-                    href: RELEASE_DOWNLOADS.windows,
+                    href: release.downloads.windows,
                     onClick: () => track('activation_studio_download_clicked', { platform: 'windows', format: 'exe', source_section: 'download', source_page: '/studio' }),
                 },
             ],
@@ -105,7 +105,7 @@ export const DownloadShowcase = () => {
                     text: "Download",
                     icon: <LinuxIcon className="h-4 w-4" />,
                     variant: "default",
-                    href: RELEASE_DOWNLOADS.linux,
+                    href: release.downloads.linux,
                     onClick: () => track('activation_studio_download_clicked', { platform: 'linux', format: 'deb', source_section: 'download', source_page: '/studio' }),
                 },
             ],
@@ -181,7 +181,7 @@ export const DownloadShowcase = () => {
             <MacDownloadModal
                 open={macModalOpen}
                 onOpenChange={setMacModalOpen}
-                downloadUrl={RELEASE_DOWNLOADS.mac}
+                downloadUrl={release.downloads.mac}
                 platform={macPlatform}
             />
         </section>

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { Bell, Check, ChevronDown, Copy, Search, Settings } from "lucide-react"
 import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
-import { RELEASE_DOWNLOADS } from "@/lib/releases"
+import type { ReleaseDownloads } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 
 type LaserFlowProps = {

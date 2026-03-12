@@ -13,6 +13,7 @@ import { DownloadShowcase } from '@/components/ui/download-options-section';
 import BoltStyleChat from '@/components/ui/bolt-style-chat';
 import { StudioBentoFeatures } from '@/components/ui/studio-bento-features';
 import { cn } from '@/lib/utils';
+import type { ReleaseData } from '@/lib/releases';
 
 const whyUseData = [
   {
@@ -83,9 +84,10 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
 
 interface StudioPageContentProps {
   testimonials?: Array<{ author: { name: string; handle: string; avatar: string }; text: string; href?: string }>;
+  release: ReleaseData;
 }
 
-export default function StudioPageContent({ testimonials }: StudioPageContentProps) {
+export default function StudioPageContent({ testimonials, release }: StudioPageContentProps) {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
@@ -97,7 +99,8 @@ export default function StudioPageContent({ testimonials }: StudioPageContentPro
           headlinePrefix="The IDE That Understands"
           headlineSuffix="MCP"
           subheadline="Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode—start seeing it."
-          announcementText="NitroStudio v1.2 is now available."
+          announcementText={`NitroStudio v${release.version} is now available.`}
+          release={release}
         />
 
         <section id="features">
@@ -140,7 +143,7 @@ export default function StudioPageContent({ testimonials }: StudioPageContentPro
         />
 
         <section id="download">
-          <DownloadShowcase />
+          <DownloadShowcase release={release} />
         </section>
       </main>
 

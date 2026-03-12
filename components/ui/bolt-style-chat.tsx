@@ -8,7 +8,7 @@ import {
   Settings,
 } from 'lucide-react'
 import { AppleIcon, LinuxIcon, WindowsIcon } from '@/components/ui/icons'
-import { RELEASE_DOWNLOADS } from '@/lib/releases'
+import type { ReleaseData } from '@/lib/releases'
 import { cn } from '@/lib/utils'
 import { track } from '@/lib/posthog'
 import { MacDownloadModal } from '@/components/ui/mac-download-modal'
@@ -50,6 +50,7 @@ interface BoltStyleChatProps {
   headlineSuffix?: string
   subheadline?: string
   announcementText?: string
+  release: ReleaseData
 }
 
 export function BoltStyleChat({
@@ -57,6 +58,7 @@ export function BoltStyleChat({
   headlineSuffix = 'MCP',
   subheadline = 'Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode,start seeing it.',
   announcementText = 'NitroStudio v1.2 is now available.',
+  release,
 }: BoltStyleChatProps) {
   const [macModalOpen, setMacModalOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('App')
@@ -108,7 +110,7 @@ export function BoltStyleChat({
             </button>
 
             <a
-              href={RELEASE_DOWNLOADS.windows}
+              href={release.downloads.windows}
               download
               className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
             >
@@ -117,7 +119,7 @@ export function BoltStyleChat({
             </a>
 
             <a
-              href={RELEASE_DOWNLOADS.linux}
+              href={release.downloads.linux}
               download
               className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
             >
@@ -209,7 +211,7 @@ export function BoltStyleChat({
       <MacDownloadModal
         open={macModalOpen}
         onOpenChange={setMacModalOpen}
-        downloadUrl={RELEASE_DOWNLOADS.mac}
+        downloadUrl={release.downloads.mac}
         platform="mac"
       />
     </section>
