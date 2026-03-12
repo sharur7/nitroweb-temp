@@ -7,6 +7,9 @@ export const client = createClient({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: "2024-01-01",
   useCdn: false,
+  stega: {
+    enabled: false,
+  },
 });
 
 const builder = imageUrlBuilder(client);

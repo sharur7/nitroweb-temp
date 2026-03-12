@@ -36,6 +36,7 @@ import HorizonHeroSection from '@/components/ui/horizon-hero-section';
 import type { TimelineEntry } from '@/components/ui/shine-border';
 
 const REGISTER_URL = 'https://cloud.nitrostack.ai/hackathon';
+const EARLY_ACCESS_URL = 'https://cloud.nitrostack.ai/early-access';
 const DOCS_URL = 'https://docs.nitrostack.ai';
 const GITHUB_URL = 'https://github.com/nitrocloudofficial/nitrostack';
 const DISCORD_URL = 'https://discord.com/invite/5fMj9FUA';
@@ -394,7 +395,7 @@ export default function HackathonPage() {
                 {/* SECTION 1 , HERO */}
                 <HorizonHeroSection
                     registerUrl={REGISTER_URL}
-                    docsUrl={DOCS_URL}
+                    docsUrl={EARLY_ACCESS_URL}
                     prizeEvents={heroPrizeEvents}
                     prizeStats={prizeStats}
                 />
@@ -612,8 +613,8 @@ export default function HackathonPage() {
                         title="Build. Deploy. Ship."
                         description="48 hours. Real integrations. Production-ready MCP. Register now and start building."
                         buttons={[
-                            { text: 'View Docs', href: DOCS_URL, variant: 'outline' },
-                            { text: 'Register Now', href: REGISTER_URL, variant: 'default' },
+                            { text: 'Apply for Register', href: REGISTER_URL, variant: 'default', target: '_blank', rel: 'noopener noreferrer' },
+                            { text: 'Early Access', href: EARLY_ACCESS_URL, variant: 'outline', target: '_blank', rel: 'noopener noreferrer' },
                         ]}
                     />
                 </div>

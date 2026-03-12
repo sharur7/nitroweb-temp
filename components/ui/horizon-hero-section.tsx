@@ -330,9 +330,11 @@ export default function HorizonHeroSection({
           <div className="flex flex-col items-start gap-4 sm:flex-row">
             <a
               href={registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg bg-white px-10 font-poppins text-lg font-semibold text-black shadow-xl shadow-white/10 transition-all hover:bg-[#187CF4] hover:text-white active:scale-95"
             >
-              Register
+              Apply for Register
               <ArrowRight className="ml-2 size-4" />
             </a>
             <a
@@ -341,7 +343,7 @@ export default function HorizonHeroSection({
               rel="noopener noreferrer"
               className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg border border-white/15 px-10 font-poppins text-lg font-medium text-white transition-all hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white"
             >
-              View Docs
+              Early Access
             </a>
           </div>
         </div>

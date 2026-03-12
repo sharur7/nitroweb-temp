@@ -119,7 +119,7 @@ export default function CloudHeroSection({
     previewVideo
 }: CloudHeroSectionProps) {
     return (
-        <div className="relative flex flex-col items-center justify-center w-full py-20 pt-32 md:pt-48 bg-black overflow-hidden">
+        <div className="relative flex flex-col items-center justify-center w-full py-20 pt-24 md:pt-38 bg-black overflow-hidden">
             {/* Mobile glow */}
             <div className="absolute flex lg:hidden size-40 rounded-full bg-[#187CF4] blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 
@@ -156,7 +156,7 @@ export default function CloudHeroSection({
 
                     {/* CTA Buttons */}
                     <div className="flex items-center justify-center mt-6 gap-x-4 z-20">
-                        <Link href={ctaPrimary.href} className="flex items-center gap-2 group">
+                        <Link href={ctaPrimary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group">
                             <Button
                                 size="lg"
                                 className="rounded-xl cursor-pointer bg-white text-black hover:bg-[#187CF4] hover:text-white"
@@ -165,8 +165,8 @@ export default function CloudHeroSection({
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} className="flex items-center gap-2 group border rounded-xl" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
-                            <Button size="lg" className="rounded-xl bg-white dark:bg-black text-black dark:text-white hover:text-white cursor-pointer">
+                        <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
+                            <Button size="lg" className="rounded-xl border border-white/15 bg-transparent text-white hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white cursor-pointer">
                                 {ctaSecondary.text}
                             </Button>
                         </Link>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import CloudNavbar from '@/components/CloudNavbar';
+import Navbar from '@/components/Navbar';
 import LogoChain from '@/components/LogoChain';
 import Community from '@/components/Community';
 import Footer from '@/components/Footer';
@@ -43,7 +43,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
 
     return (
         <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
-            <CloudNavbar onContactClick={() => setIsContactOpen(true)} />
+            <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
                 <CloudHeroSection
@@ -94,8 +94,8 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                         title="Your MCP server, running in seconds."
                         description="Scale-to-zero, auto SSL, custom domains. Zero DevOps."
                         buttons={[
-                            { text: "Read Documents", href: "https://docs.nitrostack.ai", variant: "outline" },
-                            { text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access", variant: "default" },
+                            { text: "Read Documents", href: "https://docs.nitrostack.ai", variant: "outline", target: "_blank", rel: "noopener noreferrer" },
+                            { text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access", variant: "default", target: "_blank", rel: "noopener noreferrer" },
                         ]}
                     />
                 </section>

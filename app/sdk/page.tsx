@@ -118,16 +118,14 @@ const timelineData = [
         content: (
             <div>
                 <p className="font-bold text-sm text-white font-poppins mb-2">
-                    Launch, test & deploy
+                    Launch & test
                 </p>
                 <p className="mt-1 max-w-xl text-sm text-muted-foreground font-poppins mb-5">
-                    Run the dev server with hot reload, test tools and tasks in NitroStudio, and deploy to NitroCloud. From local development to production in one flow.
+                    Run the dev server with hot reload and test tools and tasks in NitroStudio. From local development to production in one flow.
                 </p>
                 <div className="bg-[#0E0F14] border border-white/10 rounded-xl p-4 font-mono text-sm overflow-x-auto">
                     <pre className="whitespace-pre-wrap"><span className="text-white/30"># Start dev server with hot reload</span>{
-                        `\n`}<span className="text-white/40">$</span> <span className="text-white/80">npx</span> <span className="text-sky-400">@nitrostack/cli</span> <span className="text-green-400">dev</span>{
-                            `\n\n`}<span className="text-white/30"># Deploy to NitroCloud</span>{
-                            `\n`}<span className="text-white/40">$</span> <span className="text-white/80">npx</span> <span className="text-sky-400">@nitrostack/cli</span> deploy <span className="text-yellow-300">--prod</span></pre>
+                        `\n`}<span className="text-white/40">$</span> <span className="text-white/80">npx</span> <span className="text-sky-400">@nitrostack/cli</span> <span className="text-green-400">dev</span></pre>
                 </div>
             </div>
         ),
