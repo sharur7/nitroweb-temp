@@ -1,9 +1,12 @@
+'use client';
+
 import * as React from "react"
 import { AppleIcon, WindowsIcon, LinuxIcon } from "@/components/ui/icons"
 import { NITROSTUDIO_VERSION, RELEASE_DOWNLOADS } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { track } from "@/lib/posthog"
+import { MacDownloadModal } from "@/components/ui/mac-download-modal"
 
 interface CardButton {
     text: string
@@ -59,30 +62,25 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
 
 export const DownloadShowcase = () => {
     const v = NITROSTUDIO_VERSION
+    const [macModalOpen, setMacModalOpen] = React.useState(false)
+    const [macPlatform, setMacPlatform] = React.useState('mac')
+
+    const handleMacDownload = (platform: string, format: string) => {
+        track('activation_studio_download_clicked', { platform, format, source_section: 'download', source_page: '/studio' })
+        setMacPlatform(platform)
+        setMacModalOpen(true)
+    }
+
     const downloadOptions: DownloadCardProps[] = [
         {
             title: "macOS",
-            description: "Apple Silicon (M1/M2/M3) · v" + v,
+            description: "Universal (Apple Silicon & Intel) · v" + v,
             buttons: [
                 {
                     text: "Download",
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
-                    href: RELEASE_DOWNLOADS.mac,
-                    onClick: () => track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'download', source_page: '/studio' }),
-                },
-            ],
-        },
-        {
-            title: "macOS",
-            description: "Intel (x64) · v" + v,
-            buttons: [
-                {
-                    text: "Download",
-                    icon: <AppleIcon className="h-4 w-4" />,
-                    variant: "default",
-                    href: RELEASE_DOWNLOADS.mac,
-                    onClick: () => track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'download', source_page: '/studio' }),
+                    onClick: () => handleMacDownload('mac', 'dmg'),
                 },
             ],
         },
@@ -126,14 +124,12 @@ export const DownloadShowcase = () => {
                     </p>
                 </div>
 
-                {/* Download Cards */}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {downloadOptions.map((card, index) => (
                         <DownloadCard key={index} {...card} />
                     ))}
                 </div>
 
-                {/* System Requirements */}
                 <div className="rounded-2xl border border-white/10 bg-[#050608] p-6 shadow-brand-low">
                     <h3 className="mb-4 text-lg font-semibold text-white font-heading">
                         System Requirements
@@ -181,7 +177,13 @@ export const DownloadShowcase = () => {
                     </div>
                 </div>
             </div>
+
+            <MacDownloadModal
+                open={macModalOpen}
+                onOpenChange={setMacModalOpen}
+                downloadUrl={RELEASE_DOWNLOADS.mac}
+                platform={macPlatform}
+            />
         </section>
     )
 }
-

@@ -63,7 +63,7 @@ const Hero = () => {
                                 .font-poppins { font-family: 'Poppins', sans-serif; }
                             `}</style>
 
-                            {/* Badge */}
+                            {/* Badge — Hackathon (commented out for now)
                             <a href="/hackathon">
                                 <motion.aside
                                     initial={{ opacity: 0, y: 10 }}
@@ -86,6 +86,7 @@ const Hero = () => {
                                     <ArrowRight className="size-3 text-sky-blue transition-transform duration-300 group-hover:translate-x-0.5" />
                                 </motion.aside>
                             </a>
+                            */}
 
                             {/* Headline with SaaS template gradient */}
                             <motion.h1

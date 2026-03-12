@@ -1,23 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/posthog';
 
 const Pricing = () => {
-  const [isAnnual, setIsAnnual] = useState(false);
-
   const plans = [
     {
       name: 'Hobby',
       price: 'Free',
       description: 'Perfect for getting started with NitroCloud',
       features: [
-        '1 Team Members',
-        '1 Projects',
-        '1,000 NitroApp Requests/month',
-        '0 NitroChat Requests/month',
+        '1 Team member',
+        '1 Project',
+        '50,000 Requests/month',
         'Usage-based pricing available',
       ],
       cta: 'Get Started',
@@ -28,10 +25,9 @@ const Pricing = () => {
       price: '$30',
       description: 'For growing teams with advanced features',
       features: [
-        '1 Team Members',
+        'Unlimited team members',
         '5 Projects',
-        '10,000 NitroApp Requests/month',
-        '5,000 NitroChat Requests/month',
+        '100,000 Requests/month',
         'Usage-based pricing available',
       ],
       cta: 'Upgrade to Pro',
@@ -62,35 +58,8 @@ const Pricing = () => {
             Plans and Pricing
           </h1>
           <p className="font-body text-lg text-muted-foreground mb-6">
-            Receive unlimited credits when you pay yearly, and save on your plan
+            Simple, transparent pricing for teams of every size.
           </p>
-
-          <div className="inline-flex items-center bg-white/[0.03] rounded-full p-1 border border-white/10">
-            <button
-              type="button"
-              className={cn(
-                'px-6 py-2.5 rounded-full text-sm font-medium font-body transition-colors',
-                !isAnnual
-                  ? 'bg-white/10 text-white'
-                  : 'text-muted-foreground hover:text-white'
-              )}
-              onClick={() => setIsAnnual(false)}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              className={cn(
-                'px-6 py-2.5 rounded-full text-sm font-medium font-body transition-colors',
-                isAnnual
-                  ? 'bg-white/10 text-white'
-                  : 'text-muted-foreground hover:text-white'
-              )}
-              onClick={() => setIsAnnual(true)}
-            >
-              Annual
-            </button>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
@@ -128,9 +97,9 @@ const Pricing = () => {
                   <span className="font-heading text-4xl font-bold text-foreground">
                     {plan.price}
                   </span>
-                  {plan.price !== 'Custom' && (
+                  {plan.price !== 'Custom' && plan.price !== 'Free' && (
                     <span className="font-body text-sm text-muted-foreground">
-                      per user/{isAnnual ? 'year' : 'month'}
+                      per org/month
                     </span>
                   )}
                 </div>
@@ -158,7 +127,7 @@ const Pricing = () => {
                     ? 'bg-white text-black hover:bg-white/90'
                     : 'border border-white/10 text-white hover:bg-white/[0.03]'
                 )}
-                onClick={() => track('biz_pricing_cta_clicked', { plan: plan.name.toLowerCase(), cta_label: plan.cta, destination: plan.cta === 'Contact' ? 'internal_contact' : 'external_signup', billing_period: isAnnual ? 'annual' : 'monthly' })}
+                onClick={() => track('biz_pricing_cta_clicked', { plan: plan.name.toLowerCase(), cta_label: plan.cta, destination: plan.cta === 'Contact' ? 'internal_contact' : 'external_signup', billing_period: 'monthly' })}
               >
                 {plan.cta}
               </a>

@@ -3,7 +3,7 @@
 import React from 'react';
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 
-const testimonials = [
+const fallbackTestimonials = [
     {
         author: {
             name: "Emma Thompson",
@@ -49,12 +49,26 @@ const testimonials = [
     }
 ];
 
-const Testimonials = () => {
+interface TestimonialsProps {
+    title?: string;
+    description?: string;
+    testimonials?: Array<{
+        author: { name: string; handle: string; avatar: string };
+        text: string;
+        href?: string;
+    }>;
+}
+
+const Testimonials = ({
+    title = "Trusted by Developers and Enterprise Teams",
+    description = "Teams building and deploying production MCP applications at scale with NitroStack.",
+    testimonials,
+}: TestimonialsProps) => {
     return (
         <TestimonialsSection
-            title="Trusted by Developers and Enterprise Teams"
-            description="Teams building and deploying production MCP applications at scale with NitroStack."
-            testimonials={testimonials}
+            title={title}
+            description={description}
+            testimonials={testimonials && testimonials.length > 0 ? testimonials : fallbackTestimonials}
         />
     );
 };

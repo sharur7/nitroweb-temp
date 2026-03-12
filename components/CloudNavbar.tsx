@@ -36,7 +36,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
     const links = [
         { name: 'Pricing', href: '/cloud/pricing' },
         { name: 'Documents', href: 'https://docs.nitrostack.ai' },
-        { name: 'Blogs', href: 'https://blog.nitrostack.ai' },
+        { name: 'Blogs', href: '/blog' },
     ];
 
     React.useEffect(() => {
