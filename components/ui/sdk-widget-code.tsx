@@ -59,26 +59,10 @@ export default function SDKWidgetCode() {
 
     return (
         <div className="w-full h-full bg-black flex flex-col">
-            <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/10">
-                <div className="flex space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                    <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                    <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                </div>
-                <div className="text-[11px] text-white/30 font-mono">flight-results.widget.tsx</div>
-                <div className="w-12" />
-            </div>
             <div className="flex-1 p-5 overflow-auto">
                 <div className="space-y-0.5">
                     {highlightWidget(widgetCode)}
                 </div>
-            </div>
-            <div className="px-4 py-2 bg-white/5 border-t border-white/10 flex items-center justify-between text-[10px] text-white/20 font-mono">
-                <div className="flex items-center space-x-4">
-                    <span>UTF-8</span>
-                    <span>TypeScript React</span>
-                </div>
-                <div>NitroWidgets</div>
             </div>
         </div>
     );

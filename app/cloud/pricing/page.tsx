@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import CloudNavbar from '@/components/CloudNavbar';
+import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
 import Pricing from '@/components/ui/pricing-component';
@@ -11,7 +11,7 @@ export default function CloudPricingPage() {
 
   return (
     <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
-      <CloudNavbar onContactClick={() => setIsContactOpen(true)} />
+      <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main>
         <Pricing />

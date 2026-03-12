@@ -20,7 +20,7 @@ export function Features() {
                                     <span className="mx-auto block w-fit text-5xl font-semibold text-[#187CF4]">100%</span>
                                 </div>
                                 <h2 className="mt-6 text-center text-3xl font-bold leading-[0.95] text-white font-poppins">100% Type-Safe</h2>
-                                <p className="mt-4 text-center text-sm text-muted-foreground font-poppins max-w-xs mx-auto leading-relaxed">Zod schemas and full TypeScript inference. Define your tool's input once—types, validation, and JSON schemas are generated for you.</p>
+                                <p className="mt-4 text-center text-sm text-muted-foreground font-poppins max-w-xs mx-auto leading-relaxed">Zod schemas and full TypeScript inference. Define your tool's input once,types, validation, and JSON schemas are generated for you.</p>
                             </CardContent>
                         </Card>
 

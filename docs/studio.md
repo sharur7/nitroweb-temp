@@ -468,7 +468,7 @@ Description
 Task List
 Searchable list of all tasks with status badges
 Status Filters
-Filter tabs: All, Working, Completed, Failed, Cancelled — with live counts
+Filter tabs: All, Working, Completed, Failed, Cancelled , with live counts
 Task Cards
 Shows task name, project, status badge, error preview, and relative timestamp
 Task Detail Panel
@@ -545,7 +545,7 @@ Tool Calling Flow:
 
 1. User sends message 
 2. LLM calls a task-enabled tool with task: {} parameter 
-3. Server returns taskId immediately — no waiting 
+3. Server returns taskId immediately , no waiting 
 4. Studio polls tasks/get for status and progress updates 
 5. Progress messages stream into the chat as status updates 
 6. On completion, Studio calls tasks/result to retrieve final output 
@@ -603,7 +603,7 @@ This skill guides the LLM through the correct step-by-step workflow to:
 - If required information is missing, ask the user before calling a tool. 
 
 ## Workflow 
-### Step 1 — Step Title If the user does not specify X: 
+### Step 1 , Step Title If the user does not specify X: 
 1. Call `tool_name` 
 2. If none exist → ask user 
 3. If creating → call `create_tool`
@@ -887,15 +887,15 @@ A plain-English description of the use case being tested (e.g. "The user provide
 User Prompt 
 The exact message the user would send to trigger the test (e.g. "Show me pizza shops with a rating of at least 6 and max price of 5") 
 Tool Triggered
-Which tool or task should be called — specified by tool name (e.g. `show_pizza_list`) 
+Which tool or task should be called , specified by tool name (e.g. `show_pizza_list`) 
 Arguments
-The key-value pairs the tool should receive, with field descriptions shown inline (e.g. `maxPrice: 3 — Maximum price level (1-3)`)
+The key-value pairs the tool should receive, with field descriptions shown inline (e.g. `maxPrice: 3 , Maximum price level (1-3)`)
 
 
 
 3.11 Generate MCP Apps
-Tab 1 — Custom: User provides a Swagger/OpenAPI URL (e.g. https://api.example.com/swagger.json). NitroStudio fetches the spec, uses AI to detect endpoints, and generates typesafe MCP tools automatically. Callout: AI-Enhanced Generation — "NitroStudio will automatically detect endpoints and generate typesafe MCP tools for your API."
-Tab 2 — Postman: User drags and drops or clicks to upload a Postman Collection JSON export file. Supports v2.0 and v2.1 format. Once uploaded, NitroStudio parses all requests and treats each as a candidate tool.
+Tab 1 , Custom: User provides a Swagger/OpenAPI URL (e.g. https://api.example.com/swagger.json). NitroStudio fetches the spec, uses AI to detect endpoints, and generates typesafe MCP tools automatically. Callout: AI-Enhanced Generation , "NitroStudio will automatically detect endpoints and generate typesafe MCP tools for your API."
+Tab 2 , Postman: User drags and drops or clicks to upload a Postman Collection JSON export file. Supports v2.0 and v2.1 format. Once uploaded, NitroStudio parses all requests and treats each as a candidate tool.
 Shared flow after import (both tabs): After clicking Continue → user selects which endpoints to include → sets project name → generation runs → a fully scaffolded NitroStack project is created and can be immediately opened in Studio.
 Tool Abstraction note: Each generated tool wraps the original HTTP call. The AI sees a named, typed MCP tool; the underlying REST API request still executes unchanged.
 
@@ -906,9 +906,9 @@ Enter URL to OpenAPI/Swagger spec; AI parses and generates tools
 Postman Tab (File Upload)
 Drag-drop Postman Collection JSON v2.0/v2.1 
 AI-Enhanced Generation
-Which tool or task should be called — specified by tool name (e.g. `show_pizza_list`) 
+Which tool or task should be called , specified by tool name (e.g. `show_pizza_list`) 
 Endpoint Selector
-The key-value pairs the tool should receive, with field descriptions shown inline (e.g. `maxPrice: 3 — Maximum price level (1-3)`)
+The key-value pairs the tool should receive, with field descriptions shown inline (e.g. `maxPrice: 3 , Maximum price level (1-3)`)
 Project Name Config
 Set the name of the generated NitroStack project
 MCP Scaffold Output
@@ -1070,7 +1070,7 @@ Definition
 MCP
 Model Context Protocol - Standard for AI tool communication
 Generate MCP App
-A launcher-level feature that converts existing REST APIs — via Swagger/OpenAPI URL or Postman Collection — into a scaffolded NitroStack MCP project, using AI to auto-detect endpoints and generate typesafe tools
+A launcher-level feature that converts existing REST APIs , via Swagger/OpenAPI URL or Postman Collection , into a scaffolded NitroStack MCP project, using AI to auto-detect endpoints and generate typesafe tools
 Marketplace
 A tab within the Generate MCP App launcher that provides a curated library of pre-built MCP server integrations for popular products; NitroStudio connects as an MCP client without generating any project scaffold
 Tool
@@ -1082,7 +1082,7 @@ Pre-defined message template
 Skill
 A markdown-based instruction set stored locally that guides the LLM through multi-step, multi-tool workflows with enforced ordering and rules
 Test Case
-A defined scenario that specifies a user prompt, expected tool or task to be triggered, input arguments, and expected output — used to validate MCP tool behaviour 
+A defined scenario that specifies a user prompt, expected tool or task to be triggered, input arguments, and expected output , used to validate MCP tool behaviour 
 Widget
 Custom UI component for tool outputs
 Ops

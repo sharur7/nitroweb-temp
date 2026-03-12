@@ -20,7 +20,7 @@ const whyUseData = [
   {
     icon: <Bug className="h-4 w-4 text-white" />,
     title: 'See Everything, Write Nothing',
-    description: 'Browse every MCP tool, resource, prompt, and task your server exposes. Schema visualization, form-based execution, widget preview—test your entire stack without writing a single test.',
+    description: 'Browse every MCP tool, resource, prompt, and task your server exposes. Schema visualization, form-based execution, widget preview,test your entire stack without writing a single test.',
     area: 'md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/7]',
   },
   {
@@ -96,7 +96,7 @@ export default function StudioPage() {
         <BoltStyleChat
           headlinePrefix="The IDE That Understands"
           headlineSuffix="MCP"
-          subheadline="Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode—start seeing it."
+          subheadline="Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode,start seeing it."
           announcementText="NitroStudio v1.2 is now available."
         />
 

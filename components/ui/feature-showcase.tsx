@@ -164,9 +164,9 @@ export function FeatureShowcase({
                 )}
                 style={{ minHeight: undefined }}
             >
-                <div className="hidden md:block" style={{ height: panelMinHeight, minHeight: panelMinHeight }}>
-                    <Tabs defaultValue={initial} className="relative h-full w-full">
-                        <div className="relative h-full w-full">
+                <div className="hidden md:block">
+                    <Tabs defaultValue={initial} className="relative w-full flex flex-col">
+                        <div className="relative w-full" style={{ height: panelMinHeight, minHeight: panelMinHeight }}>
                             {tabs.map((t, idx) => (
                                 <TabsContent
                                     key={t.value}
@@ -193,13 +193,13 @@ export function FeatureShowcase({
                         </div>
 
                         {tabs.length > 1 && (
-                            <div className="pointer-events-auto absolute inset-x-0 bottom-4 z-10 flex w-full justify-center">
-                                <TabsList className="flex gap-2 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
+                            <div className="flex w-full justify-center py-4">
+                                <TabsList className="flex gap-1.5 rounded-2xl border border-white/10 bg-black/40 p-1.5 font-poppins shadow-lg backdrop-blur-md">
                                     {tabs.map((t) => (
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-lg px-3 py-1.5 text-sm cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+                                            className="rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-white data-[state=active]:shadow-[0_0_15px_rgba(24,124,244,0.3)] hover:text-white"
                                         >
                                             {t.label}
                                         </TabsTrigger>
@@ -210,7 +210,7 @@ export function FeatureShowcase({
                     </Tabs>
                 </div>
                 <div className="block md:hidden">
-                    <Tabs defaultValue={initial} className="relative w-full">
+                    <Tabs defaultValue={initial} className="relative w-full flex flex-col">
                         <div className="relative w-full aspect-[4/3]">
                             {tabs.map((t, idx) => (
                                 <TabsContent
@@ -238,13 +238,13 @@ export function FeatureShowcase({
                         </div>
 
                         {tabs.length > 1 && (
-                            <div className="pointer-events-auto absolute inset-x-0 bottom-3 z-10 flex w-full justify-center">
-                                <TabsList className="flex gap-1 rounded-xl border border-white/10 bg-black/60 p-1 backdrop-blur-md font-poppins">
+                            <div className="flex w-full justify-center py-4">
+                                <TabsList className="flex gap-1 rounded-xl border border-white/10 bg-black/40 p-1 font-poppins backdrop-blur-sm">
                                     {tabs.map((t) => (
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-lg px-2 py-1 text-xs cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+                                            className="rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-white"
                                         >
                                             {t.label}
                                         </TabsTrigger>

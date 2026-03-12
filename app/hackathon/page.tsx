@@ -9,10 +9,6 @@ import {
     Server,
     Zap,
     Terminal,
-    Bot,
-    CreditCard,
-    Activity,
-    ExternalLink,
     Github,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -85,35 +81,52 @@ const differentiatorFeatures: FeatureBentoItem[] = [
     },
 ];
 
-// --- Section 3: What You'll Build (GlowingEffect cards) ---
+// --- Section 4: What Others Have Built (Real hackathon projects) ---
 const projectExamples = [
     {
-        icon: <Bot className="h-4 w-4 text-white" />,
-        title: 'GitHub Automation MCP',
-        description: 'Automate issue triage, PR reviews, and release workflows through MCP tool calls.',
-        repo: 'https://github.com/nitrocloudofficial/nitrostack',
-        area: 'md:[grid-area:1/1/2/7]',
+        logo: '/assets/Columbus1.png',
+        title: 'Columbus',
+        description: 'Replace manual market research with an autonomous intelligence layer. 43 executive-grade tools that turn raw competitor data into executable strategy at high velocity.',
     },
     {
-        icon: <CreditCard className="h-4 w-4 text-white" />,
-        title: 'Stripe Reconciliation MCP',
-        description: 'Real-time payment reconciliation, dispute handling, and financial reporting via MCP.',
-        repo: 'https://github.com/nitrocloudofficial/nitrostack',
-        area: 'md:[grid-area:1/7/2/13]',
+        logo: '/assets/hackmython.png',
+        title: 'Hack My Thon',
+        description: 'The world\'s first self-evolving MCP server. It doesn\'t just report data, it writes its own capabilities at runtime to bridge reporting gaps as they happen.',
     },
     {
-        icon: <Activity className="h-4 w-4 text-white" />,
-        title: 'Ops Monitoring Integration',
-        description: 'Connect Datadog, PagerDuty, or Grafana to an MCP server for AI-driven incident response.',
-        repo: 'https://github.com/nitrocloudofficial/nitrostack',
-        area: 'md:[grid-area:2/1/3/7]',
+        logo: '/assets/Insuremate.png',
+        title: 'InsureMate',
+        description: 'Forget policy hunting. InsureMate orchestrates the entire insurance lifecycle, from risk scoring to final booking, in a single high-stakes AI conversation.',
     },
     {
-        icon: <Server className="h-4 w-4 text-white" />,
-        title: 'Agent Orchestration Pipeline',
-        description: 'Multi-agent workflows with tool routing, context passing, and execution tracking.',
-        repo: 'https://github.com/nitrocloudofficial/nitrostack',
-        area: 'md:[grid-area:2/7/3/13]',
+        logo: '/assets/Commitguard.png',
+        title: 'CommitGuard',
+        description: 'Stop supply chain breaches before they happen. Predict risk across 4 critical systems and run \'what-if\' simulations using a single production-ready tool call.',
+    },
+    {
+        logo: '/assets/Finmate.png',
+        title: 'FinMate',
+        description: 'Total financial control, unified. A context-aware AI engine that merges credit analysis, loan optimization, and investment planning into one seamless, high-speed workflow.',
+    },
+    {
+        logo: '/assets/R&L Co.png',
+        title: 'R&L Co.',
+        description: 'Cold outbound, fully automated. From lead sourcing to campaign launch, collapse hours of outbound ops into 13 AI tools that ship personalized messages at scale.',
+    },
+    {
+        logo: '/assets/R 360.png',
+        title: 'R 360',
+        description: 'Workforce intelligence, orchestrated. One staffing request triggers skill matching, availability scoring, and guarded allocation across 9 MongoDB collections, no manual handoffs.',
+    },
+    {
+        logo: '/assets/Vulnera.png',
+        title: 'Vulnera',
+        description: 'Ship or don\'t ship, decided by policy, not gut. Converts vulnerability scan noise into a binary ship verdict, exact fix commands, and a stakeholder-ready PDF in one flow.',
+    },
+    {
+        logo: '/assets/TWM Finance.png',
+        title: 'TWM Finance',
+        description: '46 tools covering the full loan lifecycle. From customer onboarding to EMI collections and pre-closure, with 6 business rule gates enforced at every critical step.',
     },
 ];
 
@@ -261,7 +274,7 @@ const prizeStats = [
 const faqs = [
     {
         q: 'What does "Production Readiness" mean for judging?',
-        a: 'Your MCP server must be deployed and live, handling real requests with proper error handling and authentication where appropriate. Judges will test your endpoint directly — local-only projects receive zero points in this category.',
+        a: 'Your MCP server must be deployed and live, handling real requests with proper error handling and authentication where appropriate. Judges will test your endpoint directly , local-only projects receive zero points in this category.',
     },
     {
         q: 'Do I need prior MCP experience?',
@@ -273,7 +286,7 @@ const faqs = [
     },
     {
         q: 'Can I build solo?',
-        a: 'Yes. Solo builders and teams up to 3 are welcome. There is no advantage to team size — quality of the deployed system is all that matters.',
+        a: 'Yes. Solo builders and teams up to 3 are welcome. There is no advantage to team size , quality of the deployed system is all that matters.',
     },
     {
         q: 'What qualifies as production-ready?',
@@ -281,7 +294,7 @@ const faqs = [
     },
     {
         q: 'How are submissions judged?',
-        a: 'Submissions are evaluated on five criteria: Production Readiness (30%) — deployed, running, handling real requests with proper error handling. Architecture Quality (25%) — clean code, modular design, separation of concerns, type safety. Integration Depth (20%) — meaningful use of external APIs, data sources, and services. Validation Success (15%) — passing test suites, health checks, and MCP compliance validation. Use of NitroStack (10%) — effective use of SDK decorators, Cloud deployment, Studio validation, or Chat.',
+        a: 'Submissions are evaluated on five criteria: Production Readiness (30%) , deployed, running, handling real requests with proper error handling. Architecture Quality (25%) , clean code, modular design, separation of concerns, type safety. Integration Depth (20%) , meaningful use of external APIs, data sources, and services. Validation Success (15%) , passing test suites, health checks, and MCP compliance validation. Use of NitroStack (10%) , effective use of SDK decorators, Cloud deployment, Studio validation, or Chat.',
     },
     {
         q: 'What happens after the hackathon?',
@@ -301,10 +314,9 @@ interface GridItemProps {
     icon: React.ReactNode;
     title: string;
     description: string;
-    repo?: string;
 }
 
-function ProjectCard({ area, icon, title, description, repo }: GridItemProps & { repo?: string }) {
+function ProjectCard({ area, icon, title, description }: GridItemProps) {
     return (
         <li className={cn('min-h-[12rem] list-none', area)}>
             <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
@@ -325,23 +337,49 @@ function ProjectCard({ area, icon, title, description, repo }: GridItemProps & {
                             </div>
                             <h3 className="text-xl font-bold tracking-tight text-white font-poppins">{title}</h3>
                         </div>
-                        {repo && (
-                            <a
-                                href={repo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 text-xs text-white/40 hover:text-sky-blue transition-colors font-poppins shrink-0"
-                            >
-                                <Github className="size-3.5" />
-                                Repo
-                                <ExternalLink className="size-3" />
-                            </a>
-                        )}
                     </div>
                     <p className="text-sm leading-relaxed text-white/50 font-poppins">{description}</p>
                 </div>
             </div>
         </li>
+    );
+}
+
+// --- Project showcase card with image logo ---
+interface ProjectShowcaseProps {
+    logo: string;
+    title: string;
+    description: string;
+    featured?: boolean;
+}
+
+function ProjectShowcaseCard({ logo, title, description, featured }: ProjectShowcaseProps) {
+    const isNarrowLogo = title === 'Hack My Thon' || title === 'R 360' || title === 'Vulnera';
+    return (
+        <div className={cn(
+            'flex flex-col relative overflow-hidden rounded-xl border border-white/10 p-6 h-full',
+            featured ? 'bg-[#187CF4]/10' : 'bg-white/[0.02]'
+        )}>
+            {featured && (
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f12_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f12_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
+            )}
+            <article className="relative flex flex-col items-center text-center gap-4">
+                {/* Line 1: Logo , fits container width, bigger than name */}
+                <div className={cn(
+                    'w-full flex items-center justify-center mx-auto',
+                    isNarrowLogo ? 'max-w-[150px]' : 'max-w-[220px]'
+                )}>
+                    <img
+                        src={logo}
+                        alt={`${title} logo`}
+                        className="w-full h-auto object-contain"
+                    />
+                </div>
+
+                {/* Line 2: Subtext */}
+                <p className="text-sm text-white/60 leading-relaxed font-poppins">{description}</p>
+            </article>
+        </div>
     );
 }
 
@@ -353,7 +391,7 @@ export default function HackathonPage() {
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
-                {/* SECTION 1 — HERO */}
+                {/* SECTION 1 , HERO */}
                 <HorizonHeroSection
                     registerUrl={REGISTER_URL}
                     docsUrl={DOCS_URL}
@@ -361,7 +399,7 @@ export default function HackathonPage() {
                     prizeStats={prizeStats}
                 />
 
-                {/* SECTION 2 — WHAT MAKES THIS DIFFERENT */}
+                {/* SECTION 2 , WHAT MAKES THIS DIFFERENT */}
                 <section className="w-full pt-12 pb-10 lg:pt-16 lg:pb-12 bg-black" id="different">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
@@ -388,7 +426,7 @@ export default function HackathonPage() {
                     </div>
                 </section>
 
-                {/* SECTION 3 — HOW IT WORKS (GlowingEffect cards) */}
+                {/* SECTION 3 , HOW IT WORKS (GlowingEffect cards) */}
                 <section className="w-full py-10 lg:py-12 bg-black" id="how-it-works">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
@@ -424,7 +462,7 @@ export default function HackathonPage() {
                     </div>
                 </section>
 
-                {/* SECTION 4 — WHAT YOU'LL BUILD (Testimonial-style project showcase) */}
+                {/* SECTION 4 , WHAT OTHERS HAVE BUILT (Testimonial-style project showcase) */}
                 <section className="w-full py-10 lg:py-12 bg-black" id="projects">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
@@ -439,7 +477,7 @@ export default function HackathonPage() {
                                 Project Examples
                             </Badge>
                             <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
-                                What You&apos;ll Build
+                                What Others Have Built
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
                                 Real projects from our internal hackathon. Each one deployed, validated, and running in production.
@@ -454,42 +492,20 @@ export default function HackathonPage() {
                                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                                     transition={{ delay: i * 0.12, duration: 0.5 }}
                                     viewport={{ once: true }}
-                                    className={cn(
-                                        'flex flex-col justify-between relative overflow-hidden rounded-xl border border-white/10 p-6',
-                                        i === 0 ? 'bg-[#187CF4]/10 lg:row-span-2' : 'bg-white/[0.02]'
-                                    )}
                                 >
-                                    {i === 0 && (
-                                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f12_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f12_1px,transparent_1px)] bg-[size:50px_56px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
-                                    )}
-                                    <article className="relative mt-auto space-y-3">
-                                        <div className="flex items-center gap-3 mb-2">
-                                            <div className="w-fit shrink-0 rounded-lg border border-white/20 bg-white/5 p-2">
-                                                {item.icon}
-                                            </div>
-                                            <h3 className="text-lg font-bold text-white font-poppins">{item.title}</h3>
-                                        </div>
-                                        <p className="text-sm text-white/60 leading-relaxed font-poppins">{item.description}</p>
-                                        {item.repo && (
-                                            <a
-                                                href={item.repo}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 text-xs text-[#187CF4] hover:text-white transition-colors font-poppins pt-2"
-                                            >
-                                                <Github className="size-3.5" />
-                                                View Repository
-                                                <ExternalLink className="size-3" />
-                                            </a>
-                                        )}
-                                    </article>
+                                    <ProjectShowcaseCard
+                                        logo={item.logo}
+                                        title={item.title}
+                                        description={item.description}
+                                        featured={false}
+                                    />
                                 </motion.div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* SECTION 5 — TIMELINE (Aceternity scroll-animated) */}
+                {/* SECTION 5 , TIMELINE (Aceternity scroll-animated) */}
                 <section className="w-full py-10 lg:py-12 bg-black" id="timeline">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
@@ -511,7 +527,7 @@ export default function HackathonPage() {
                     </div>
                 </section>
 
-                {/* SECTION 8 — ACTIVATION BRIDGE (LinesPatternCard like Community) */}
+                {/* SECTION 8 , ACTIVATION BRIDGE (LinesPatternCard like Community) */}
                 <section className="w-full py-10 lg:py-12 bg-black" id="get-started">
                     <div className="mx-auto px-4 w-full max-w-[1400px]">
                         <LinesPatternCard className="rounded-[2.5rem] border-white/10 bg-[#0E0F14]">
@@ -577,20 +593,20 @@ export default function HackathonPage() {
                     </div>
                 </section>
 
-                {/* SECTION 9 — FAQ */}
+                {/* SECTION 9 , FAQ */}
                 <section className="w-full pt-10 pb-12 lg:pt-12 lg:pb-16 bg-black" id="faq">
                     <div className="container mx-auto -mt-6 px-4">
-                    <FaqsSection
-                        title="Frequently Asked Questions"
-                        description="Only the essentials developers ask before they register and ship."
-                        questions={faqQuestions}
-                        supportHref="/contact"
-                        supportLabel="team"
-                    />
+                        <FaqsSection
+                            title="Frequently Asked Questions"
+                            description="Only the essentials developers ask before they register and ship."
+                            questions={faqQuestions}
+                            supportHref="https://cloud.nitrostack.ai/contact"
+                            supportLabel="team"
+                        />
                     </div>
                 </section>
 
-                {/* SECTION 10 — FINAL CTA (with id for #register) */}
+                {/* SECTION 10 , FINAL CTA (with id for #register) */}
                 <div id="register" className="w-full flex min-h-[40vh] items-center justify-center p-4 scroll-mt-24">
                     <CallToAction
                         title="Build. Deploy. Ship."

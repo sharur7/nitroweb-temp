@@ -124,7 +124,7 @@ export default function CloudHeroSection({
             <div className="absolute flex lg:hidden size-40 rounded-full bg-[#187CF4] blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 
             <div className="flex flex-col items-center justify-center gap-y-8 relative">
-                {/* Orbiting Circles — direct children so absolute SVGs fill relative parent */}
+                {/* Orbiting Circles , direct children so absolute SVGs fill relative parent */}
                 <OrbitingCircles speed={0.5} radius={300} />
                 <OrbitingCircles speed={0.25} radius={400} />
                 <OrbitingCircles speed={0.1} radius={500} />

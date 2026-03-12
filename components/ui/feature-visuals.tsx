@@ -12,11 +12,10 @@ const BlueDot = ({ className = "" }: { className?: string }) => (
 );
 
 const Tag = ({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) => (
-    <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${
-        blue
-            ? 'border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/80'
-            : 'border-white/10 bg-white/[0.03] text-white/50'
-    }`}>
+    <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${blue
+        ? 'border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/80'
+        : 'border-white/10 bg-white/[0.03] text-white/50'
+        }`}>
         {children}
     </span>
 );
@@ -84,33 +83,57 @@ export function AuthVisual() {
                     </div>
 
                     <div className="relative mt-4 flex items-center justify-center">
+                        {/* Concentric security rings radiating outward */}
+                        {[80, 120, 160].map((size, i) => (
+                            <motion.div
+                                key={size}
+                                className="absolute rounded-full border border-[#187CF4]"
+                                style={{ width: size, height: size }}
+                                initial={{ opacity: 0, scale: 0.6 }}
+                                whileInView={{ opacity: [0, 0.15 - i * 0.03, 0], scale: [0.6, 1, 1.15] }}
+                                transition={{ duration: 3, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
+                                viewport={{ once: false }}
+                            />
+                        ))}
+
+                        {/* Static faint ring */}
+                        <div className="absolute w-[140px] h-[140px] rounded-full border border-white/[0.04]" />
+
+                        {/* Lock icon */}
                         <motion.div
-                            className="relative flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_24px_rgba(24,124,244,0.08)]"
+                            className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_24px_rgba(24,124,244,0.08)]"
                             animate={{ scale: [1, 1.04, 1] }}
                             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                         >
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round">
                                 <rect x="5" y="11" width="14" height="10" rx="2" />
                                 <path d="M7 11V7a5 5 0 0110 0v4" />
+                                {/* Keyhole dot */}
+                                <circle cx="12" cy="16" r="1.5" fill="white" fillOpacity="0.5" stroke="none" />
                             </svg>
                         </motion.div>
 
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                            {[
-                                { x: "18%", y: "30%" },
-                                { x: "82%", y: "30%" },
-                                { x: "18%", y: "75%" },
-                                { x: "82%", y: "75%" },
-                            ].map((pos, i) => (
-                                <motion.line key={i}
-                                    x1="50%" y1="50%" x2={pos.x} y2={pos.y}
-                                    stroke="white" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 4"
-                                    initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                                    transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-                                    viewport={{ once: true }}
-                                />
-                            ))}
-                        </svg>
+                        {/* Small verified checkmark badges on the ring */}
+                        {[
+                            { x: "-70px", y: "-20px" },
+                            { x: "70px", y: "-20px" },
+                            { x: "-55px", y: "45px" },
+                            { x: "55px", y: "45px" },
+                        ].map((pos, i) => (
+                            <motion.div
+                                key={i}
+                                className="absolute flex h-5 w-5 items-center justify-center rounded-full bg-[#187CF4]/10 border border-[#187CF4]/20"
+                                style={{ left: `calc(50% + ${pos.x})`, top: `calc(50% + ${pos.y})`, transform: "translate(-50%, -50%)" }}
+                                initial={{ opacity: 0, scale: 0 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: 0.4 + i * 0.15, duration: 0.4, ease: "easeOut" }}
+                                viewport={{ once: true }}
+                            >
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#187CF4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                            </motion.div>
+                        ))}
                     </div>
 
                     <div className="mt-3 grid grid-cols-2 gap-2">
@@ -150,32 +173,24 @@ export function StudioVisual() {
                         <Tag blue>visual</Tag>
                     </div>
 
-                    <div className="relative mt-4 flex-1">
+                    <div className="relative mt-4 flex-1 flex flex-col items-center">
                         <motion.div
-                            className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.1)]"
+                            className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.1)]"
                             initial={{ scale: 0.7, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 0.4 }} viewport={{ once: true }}
                         >
                             <span className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#187CF4]/80">MCP</span>
                         </motion.div>
 
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ top: 0, left: 0 }}>
-                            {[
-                                { x2: "22%", y2: "68%" },
-                                { x2: "78%", y2: "68%" },
-                                { x2: "50%", y2: "82%" },
-                            ].map((line, i) => (
-                                <motion.line key={i}
-                                    x1="50%" y1="38%" x2={line.x2} y2={line.y2}
-                                    stroke="white" strokeOpacity="0.15" strokeWidth="1.5"
-                                    initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                                    transition={{ delay: 0.18 + i * 0.1, duration: 0.5 }}
-                                    viewport={{ once: true }}
-                                />
-                            ))}
-                        </svg>
+                        <motion.div
+                            className="w-px h-6 border-l border-dashed border-white/15"
+                            initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }}
+                            transition={{ delay: 0.2, duration: 0.4 }}
+                            viewport={{ once: true }}
+                            style={{ transformOrigin: 'top' }}
+                        />
 
-                        <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
+                        <div className="relative z-10 grid grid-cols-3 gap-2 w-full">
                             {[
                                 { label: "search", tag: "tool" },
                                 { label: "query", tag: "resource" },
@@ -325,7 +340,7 @@ export function CloudVisual() {
                             <span className="text-[#27C93F]">✓</span> git push origin main
                         </motion.div>
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.4 }} viewport={{ once: true }}>
-                            <span className="text-[#27C93F]">✓</span> Container built — 1.2s
+                            <span className="text-[#27C93F]">✓</span> Container built , 1.2s
                         </motion.div>
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.5 }} viewport={{ once: true }}>
                             <span className="text-[#187CF4]">→</span> https://api.nitro.cloud/v1

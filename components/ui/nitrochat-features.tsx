@@ -16,7 +16,7 @@ export function NitroChatFeatures() {
                         </span>
 
                         <h3 className="mt-8 text-2xl font-medium text-[var(--text-primary)] font-heading leading-tight">
-                            Connect to any MCP server over HTTP/SSE. Auto-reconnect, tool execution, real-time streaming—the chat frontend you don't have to build.
+                            Connect to any MCP server over HTTP/SSE. Auto-reconnect, tool execution, real-time streaming,the chat frontend you don't have to build.
                         </h3>
                     </div>
 
@@ -44,7 +44,7 @@ export function NitroChatFeatures() {
                         </span>
 
                         <h3 className="my-8 text-2xl font-medium text-[var(--text-primary)] font-heading leading-tight">
-                            11 color tokens, custom CSS, your logo, your layout. Make it look like your product built it—because your customers will think it did.
+                            11 color tokens, custom CSS, your logo, your layout. Make it look like your product built it,because your customers will think it did.
                         </h3>
                     </div>
                     <div aria-hidden className="flex flex-col gap-8">
@@ -80,7 +80,7 @@ export function NitroChatFeatures() {
                         99.99% <span className="text-[var(--signal-blue)]">Uptime</span>
                     </h2>
                     <p className="text-[var(--text-muted)] mt-4 font-body text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-                        Deployed on NitroCloud with <span className="text-[var(--sky-blue)] font-medium font-heading">auto-scaling Knative</span>—HTTPS, custom domains, and the reliability your customers expect.
+                        Deployed on NitroCloud with <span className="text-[var(--sky-blue)] font-medium font-heading">auto-scaling Knative</span>,HTTPS, custom domains, and the reliability your customers expect.
                     </p>
                 </div>
 
@@ -92,7 +92,7 @@ export function NitroChatFeatures() {
                         </span>
 
                         <h2 className="my-8 text-3xl font-semibold text-[var(--text-primary)] font-heading leading-tight tracking-tight">
-                            Live metrics and latency tracking. <span className="text-[var(--text-muted)] font-normal">See what's happening in real time—before your users notice.</span>
+                            Live metrics and latency tracking. <span className="text-[var(--text-muted)] font-normal">See what's happening in real time,before your users notice.</span>
                         </h2>
                     </div>
                     <MonitoringChart />

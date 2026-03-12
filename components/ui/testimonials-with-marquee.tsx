@@ -35,7 +35,7 @@ export function TestimonialsSection({
                 </div>
 
                 <div className="relative flex w-full flex-col items-center justify-center overflow-hidden py-10">
-                    <div className="group flex overflow-hidden p-2 [--gap:2rem] [gap:var(--gap)] flex-row [--duration:60s]">
+                    <div className="group flex overflow-hidden p-2 [--gap:2rem] [gap:var(--gap)] flex-row [--duration:100s]">
                         <div className="flex shrink-0 justify-around [gap:var(--gap)] animate-marquee flex-row group-hover:[animation-play-state:paused]">
                             {/* Original Set */}
                             {testimonials.map((testimonial, i) => (

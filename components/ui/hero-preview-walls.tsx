@@ -192,7 +192,7 @@ export function HeroPreviewWalls() {
                 </h1>
 
                 <p className="text-lg sm:text-xl text-neutral-600 dark:text-white/50 max-w-2xl mb-12 font-body leading-relaxed">
-                    The first professional-grade framework for the Model Context Protocol. Scaffolding, security, and deployment — handled.
+                    The first professional-grade framework for the Model Context Protocol. Scaffolding, security, and deployment , handled.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-20">

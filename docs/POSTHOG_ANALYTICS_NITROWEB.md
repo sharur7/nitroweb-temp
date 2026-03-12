@@ -1,4 +1,4 @@
-# NitroWeb — PostHog Analytics Strategy
+# NitroWeb , PostHog Analytics Strategy
 
 **Product:** NitroStack marketing site and product landing pages (`nitrostack.ai`)
 **Version:** 2.1
@@ -8,7 +8,7 @@
 
 ## North Star Metric
 
-**Site-to-Signup Rate** — percentage of unique visitors who complete at least one conversion action within 7 days of first visit.
+**Site-to-Signup Rate** , percentage of unique visitors who complete at least one conversion action within 7 days of first visit.
 
 Conversion actions: external signup click, contact form submission, early access application, Studio desktop download, live demo launch, or pricing CTA click.
 
@@ -16,7 +16,7 @@ Conversion actions: external signup click, contact form submission, early access
 
 ## Priority Levels
 
-Every event, KPI, funnel, segment, and monitor in this document carries one of three priority labels. These are **objective assessments** based on whether the item is required to answer a critical business or product question — not relative rankings against each other.
+Every event, KPI, funnel, segment, and monitor in this document carries one of three priority labels. These are **objective assessments** based on whether the item is required to answer a critical business or product question , not relative rankings against each other.
 
 | Level | Symbol | Meaning | Billing Guidance |
 |-------|--------|---------|------------------|
@@ -51,14 +51,14 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `activation_page_viewed` — `P0 Must Have`
+#### `activation_page_viewed` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — This is the denominator for every funnel and every conversion rate. Without it, you are blind. |
+| Priority | **P0 Must Have** , This is the denominator for every funnel and every conversion rate. Without it, you are blind. |
 | Fires when | A route is viewed for the first time in a navigation (SPA transition or full page load). Fires once per route per navigation. |
 | Properties | `path`, `path_group`, `referrer`, `is_external_referrer` (boolean), `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (only when present) |
-| Location | Centralized in app layout or root client wrapper (`app/layout.tsx` — add a client provider). Fires on every `Next.js` route change via `usePathname()`. |
+| Location | Centralized in app layout or root client wrapper (`app/layout.tsx` , add a client provider). Fires on every `Next.js` route change via `usePathname()`. |
 | Question | Where do visitors enter? Which pages attract traffic? What is the traffic source mix? |
 | Feeds KPIs | Site-to-Signup Rate (denominator), Entry path mix, Bounce rate by path_group, Organic vs paid conversion |
 
@@ -86,40 +86,40 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `activation_docs_link_clicked` — `P0 Must Have`
+#### `activation_docs_link_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Docs are the primary CTA on the landing page hero ("Get started"). Not tracking this means not knowing whether your main call-to-action works. |
+| Priority | **P0 Must Have** , Docs are the primary CTA on the landing page hero ("Get started"). Not tracking this means not knowing whether your main call-to-action works. |
 | Fires when | User clicks any link to `docs.nitrostack.ai` (any subdirectory). |
-| Properties | `source_page` (path of current page), `source_section` (hero · products · final_cta · navbar · footer · cta_block · page_specific), `source_product` (sdk · studio · cloud · nitrochat — only when the link is within a product block), `link_text` (CTA label text) |
-| Locations | `components/Hero.tsx` — "Get started" links to `https://docs.nitrostack.ai/quick-start`. `components/Products.tsx` via `FeatureShowcase` — secondary CTAs "Read docs" link to docs subdirectories. `components/FinalCTA.tsx` via `CallToAction` — "Read Docs" and "Get Started" both link to `https://docs.nitrostack.ai`. `components/Navbar.tsx` — "Docs" nav link to `https://docs.nitrostack.ai`. `app/nitrochat/page.tsx` — "View Docs" links to `https://docs.nitrostack.ai/nitrochat`. `components/Footer.tsx` — "Documentation" links to `https://docs.nitrostack.ai`. |
+| Properties | `source_page` (path of current page), `source_section` (hero · products · final_cta · navbar · footer · cta_block · page_specific), `source_product` (sdk · studio · cloud · nitrochat , only when the link is within a product block), `link_text` (CTA label text) |
+| Locations | `components/Hero.tsx` , "Get started" links to `https://docs.nitrostack.ai/quick-start`. `components/Products.tsx` via `FeatureShowcase` , secondary CTAs "Read docs" link to docs subdirectories. `components/FinalCTA.tsx` via `CallToAction` , "Read Docs" and "Get Started" both link to `https://docs.nitrostack.ai`. `components/Navbar.tsx` , "Docs" nav link to `https://docs.nitrostack.ai`. `app/nitrochat/page.tsx` , "View Docs" links to `https://docs.nitrostack.ai/nitrochat`. `components/Footer.tsx` , "Documentation" links to `https://docs.nitrostack.ai`. |
 | Question | Are developers driven to docs? From which surface and product? |
 | Feeds KPIs | Docs click-through rate, Content format preference, Site-to-Signup Rate (engagement step) |
 
 ---
 
-#### `activation_github_clicked` — `P2 OK to Have`
+#### `activation_github_clicked` , `P2 OK to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P2 OK to Have** — GitHub clicks signal community interest but do not feed the North Star or any critical funnel. OSS engagement is a secondary metric. |
+| Priority | **P2 OK to Have** , GitHub clicks signal community interest but do not feed the North Star or any critical funnel. OSS engagement is a secondary metric. |
 | Fires when | User clicks any GitHub link (`github.com/nitrostack*`). |
 | Properties | `source_page`, `source_section` (navbar · footer) |
-| Locations | `components/Navbar.tsx` — GitHub button with star count. `components/Footer.tsx` — GitHub icon in social links. |
+| Locations | `components/Navbar.tsx` , GitHub button with star count. `components/Footer.tsx` , GitHub icon in social links. |
 | Question | Is the open-source angle attracting developer engagement? |
 | Feeds KPIs | OSS engagement rate (clicks / sessions) |
 
 ---
 
-#### `activation_external_signup_clicked` — `P0 Must Have`
+#### `activation_external_signup_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — This is the primary numerator of the North Star metric. Not tracking this means not knowing your conversion rate. |
+| Priority | **P0 Must Have** , This is the primary numerator of the North Star metric. Not tracking this means not knowing your conversion rate. |
 | Fires when | User clicks a link that navigates to an external signup destination (`app.nitrostack.ai/signup` or `cloud.nitrostack.ai/auth/signup`). |
 | Properties | `destination_url`, `source_page`, `source_section`, `source_product` (only when from a product block), `cta_label` |
-| Locations | `components/CloudNavbar.tsx` — "Sign up" links to `https://cloud.nitrostack.ai/auth/signup`. `components/ui/cloud-hero-section.tsx` — "Sign up" secondary CTA links to `https://app.nitrostack.ai/signup`. `components/Products.tsx` via `FeatureShowcase` — Cloud secondary CTA "Sign up" links to `https://app.nitrocloud.ai/signup`. |
+| Locations | `components/CloudNavbar.tsx` , "Sign up" links to `https://cloud.nitrostack.ai/auth/signup`. `components/ui/cloud-hero-section.tsx` , "Sign up" secondary CTA links to `https://app.nitrostack.ai/signup`. `components/Products.tsx` via `FeatureShowcase` , Cloud secondary CTA "Sign up" links to `https://app.nitrocloud.ai/signup`. |
 | Question | Which surface drives signup intent? Which destination (app vs cloud) do users reach? |
 | Feeds KPIs | **Site-to-Signup Rate (primary numerator)**, Signup click rate by source, Cloud funnel conversion |
 
@@ -127,40 +127,40 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `activation_demo_clicked` — `P1 Good to Have`
+#### `activation_demo_clicked` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Tells you whether visitors prefer video evaluation over reading docs. Useful for content strategy but not required for core funnel measurement. |
+| Priority | **P1 Good to Have** , Tells you whether visitors prefer video evaluation over reading docs. Useful for content strategy but not required for core funnel measurement. |
 | Fires when | User clicks "Watch Demo" linking to YouTube (`youtube.com/@nitrostackai`). |
 | Properties | `source_page`, `source_section` |
-| Location | `components/Hero.tsx` — "Watch Demo" button, second CTA in the hero, links to `https://www.youtube.com/@nitrostackai`. |
+| Location | `components/Hero.tsx` , "Watch Demo" button, second CTA in the hero, links to `https://www.youtube.com/@nitrostackai`. |
 | Question | Do visitors prefer evaluating via video over reading docs? |
 | Feeds KPIs | Demo engagement rate, Content format preference |
 
 ---
 
-#### `activation_live_demo_clicked` — `P1 Good to Have`
+#### `activation_live_demo_clicked` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — High-intent signal for NitroChat specifically. Important for NitroChat product decisions, but the overall site funnel works without it. |
+| Priority | **P1 Good to Have** , High-intent signal for NitroChat specifically. Important for NitroChat product decisions, but the overall site funnel works without it. |
 | Fires when | User clicks "Try Live Demo" linking to a running NitroChat instance on NitroCloud. |
 | Properties | `source_page`, `source_section` (hero · final_cta), `demo_url` |
-| Locations | `app/nitrochat/page.tsx` — Hero "Try Live Demo" (links to `https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/`). Bottom `CallToAction` — "Try Live Demo" (same destination). |
+| Locations | `app/nitrochat/page.tsx` , Hero "Try Live Demo" (links to `https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/`). Bottom `CallToAction` , "Try Live Demo" (same destination). |
 | Question | Are visitors willing to try the product hands-on? This is the highest intent signal short of signup for NitroChat. |
 | Feeds KPIs | Live demo engagement rate, NitroChat conversion funnel |
 
 ---
 
-#### `activation_studio_download_clicked` — `P0 Must Have`
+#### `activation_studio_download_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Downloading the desktop IDE is one of the primary conversion actions on the entire site. Without this, Studio page effectiveness is unmeasurable. |
+| Priority | **P0 Must Have** , Downloading the desktop IDE is one of the primary conversion actions on the entire site. Without this, Studio page effectiveness is unmeasurable. |
 | Fires when | User clicks a download link for NitroStudio desktop app (`.dmg`, `.exe`, `.deb`). |
 | Properties | `platform` (mac · windows · linux), `format` (dmg · exe · msi · deb), `source_section` (download · final_cta), `source_page` |
-| Locations | `app/studio/page.tsx` — `DownloadShowcase` section with platform cards. Bottom `CallToAction` — "macOS (Silicon)", "macOS (Intel)", "Windows (x64)", "Linux (.deb)" buttons linking to `/releases/nitrostudio.*`. All download URLs defined in `lib/releases.ts`. |
+| Locations | `app/studio/page.tsx` , `DownloadShowcase` section with platform cards. Bottom `CallToAction` , "macOS (Silicon)", "macOS (Intel)", "Windows (x64)", "Linux (.deb)" buttons linking to `/releases/nitrostudio.*`. All download URLs defined in `lib/releases.ts`. |
 | Question | Is the Studio page converting visitors to downloads? Which platform dominates? |
 | Feeds KPIs | **Studio download conversion rate**, Platform distribution, Site-to-Signup Rate (numerator) |
 
@@ -170,66 +170,66 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `core_product_cta_clicked` — `P1 Good to Have`
+#### `core_product_cta_clicked` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Tells you which product and CTA copy resonates on the landing page. Useful for optimizing the homepage, but product page visits (captured by `activation_page_viewed`) already tell you someone navigated there. |
-| Fires when | User clicks a primary CTA on a `FeatureShowcase` block that navigates to an **internal product page** (`/sdk`, `/studio`, `/cloud`, `/nitrochat`). Does NOT fire for outbound CTAs (docs, signup) — those use the activation events above. |
+| Priority | **P1 Good to Have** , Tells you which product and CTA copy resonates on the landing page. Useful for optimizing the homepage, but product page visits (captured by `activation_page_viewed`) already tell you someone navigated there. |
+| Fires when | User clicks a primary CTA on a `FeatureShowcase` block that navigates to an **internal product page** (`/sdk`, `/studio`, `/cloud`, `/nitrochat`). Does NOT fire for outbound CTAs (docs, signup) , those use the activation events above. |
 | Properties | `product` (sdk · studio · cloud · nitrochat), `cta_label`, `cta_href`, `section` (products · hero · page_specific) |
-| Location | `components/Products.tsx` — four `FeatureShowcase` blocks on the landing page. Primary CTAs: "Get started" → `/sdk`, `/studio`, `/cloud`; "Learn more" → `/nitrochat`. |
+| Location | `components/Products.tsx` , four `FeatureShowcase` blocks on the landing page. Primary CTAs: "Get started" → `/sdk`, `/studio`, `/cloud`; "Learn more" → `/nitrochat`. |
 | Question | Which product and CTA copy drives navigation to product pages? |
 | Feeds KPIs | Product page → CTA rate, Product interest distribution |
 
 ---
 
-#### `core_template_list_viewed` — `P0 Must Have`
+#### `core_template_list_viewed` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Templates are the only dynamic page on the site and a key discovery surface. This is the denominator for the templates funnel and the signal that the API is working. |
+| Priority | **P0 Must Have** , Templates are the only dynamic page on the site and a key discovery surface. This is the denominator for the templates funnel and the signal that the API is working. |
 | Fires when | Templates list page loads successfully after the mcpm.sh API returns data. |
 | Properties | `template_count` (number of templates returned) |
-| Location | `app/templates/page.tsx` — inside the `useEffect` that calls `getMcpmTemplates()`, fire after successful response. |
+| Location | `app/templates/page.tsx` , inside the `useEffect` that calls `getMcpmTemplates()`, fire after successful response. |
 | Question | How many visitors reach the templates surface? Is the API returning data? |
 | Feeds KPIs | Templates funnel entry (denominator), Templates API success rate |
 
 ---
 
-#### `core_template_detail_viewed` — `P0 Must Have`
+#### `core_template_detail_viewed` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Denominator for template conversion rate. Without it, you cannot measure whether templates lead to product adoption. |
+| Priority | **P0 Must Have** , Denominator for template conversion rate. Without it, you cannot measure whether templates lead to product adoption. |
 | Fires when | User views a template detail page (`/templates/[slug]`), after successful data fetch. |
 | Properties | `template_slug`, `template_name`, `categories` (array of strings) |
-| Location | `app/templates/[slug]/page.tsx` — inside the `useEffect` after `getMcpmTemplateBySlug()` returns non-null. |
+| Location | `app/templates/[slug]/page.tsx` , inside the `useEffect` after `getMcpmTemplateBySlug()` returns non-null. |
 | Question | Which templates attract interest? Which categories resonate? |
 | Feeds KPIs | Template discovery → action rate (denominator), Template interest by category |
 
 ---
 
-#### `core_template_config_copied` — `P1 Good to Have`
+#### `core_template_config_copied` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — High-intent signal showing a visitor took config with them. Adds depth to the template funnel but the CTA click event already captures the primary conversion moment. |
+| Priority | **P1 Good to Have** , High-intent signal showing a visitor took config with them. Adds depth to the template funnel but the CTA click event already captures the primary conversion moment. |
 | Fires when | User clicks "Copy URL" or "Copy" (config JSON) on a template detail page. |
 | Properties | `template_slug`, `content_type` (url · full_config) |
-| Location | `app/templates/[slug]/page.tsx` — `copyUrl()` function (copies server URL) and `copyConfig()` function (copies JSON config). |
+| Location | `app/templates/[slug]/page.tsx` , `copyUrl()` function (copies server URL) and `copyConfig()` function (copies JSON config). |
 | Question | Are visitors taking config with them to integrate? `full_config` copy is higher intent than `url` copy. |
 | Feeds KPIs | Template discovery → action rate (numerator) |
 
 ---
 
-#### `core_template_cta_clicked` — `P0 Must Have`
+#### `core_template_cta_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — This is the conversion event for the templates funnel. Without it, you cannot measure whether templates drive visitors to Studio or Cloud. |
+| Priority | **P0 Must Have** , This is the conversion event for the templates funnel. Without it, you cannot measure whether templates drive visitors to Studio or Cloud. |
 | Fires when | User clicks "Open in NitroStudio" or "Host on Nitro Cloud" on a template detail page. |
 | Properties | `template_slug`, `cta` (studio · cloud) |
-| Location | `app/templates/[slug]/page.tsx` — "Open in NitroStudio" `Link` to `/studio`. "Host on Nitro Cloud" `Link` to `/cloud` (conditionally rendered when transport is HTTP). |
+| Location | `app/templates/[slug]/page.tsx` , "Open in NitroStudio" `Link` to `/studio`. "Host on Nitro Cloud" `Link` to `/cloud` (conditionally rendered when transport is HTTP). |
 | Question | Do templates convert visitors to product pages? Which product benefits more from templates? |
 | Feeds KPIs | Template → product rate |
 
@@ -239,55 +239,55 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `core_contact_modal_opened` — `P1 Good to Have`
+#### `core_contact_modal_opened` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Needed as the denominator for modal contact conversion rate. Currently the modal has no UI trigger, so this is future-facing. Becomes P0 when the modal trigger is wired. |
+| Priority | **P1 Good to Have** , Needed as the denominator for modal contact conversion rate. Currently the modal has no UI trigger, so this is future-facing. Becomes P0 when the modal trigger is wired. |
 | Fires when | The `ContactModal` component opens (its `isOpen` prop transitions to `true`). |
 | Properties | `source_page` |
-| Location | `components/ContactModal.tsx` — fire in a `useEffect` that watches `isOpen`. The modal is mounted on every page via state in each page component. Currently, the `onContactClick` callback is wired through Navbar/CloudNavbar props but no UI element in the current codebase triggers it. Wire a trigger (e.g., a Navbar contact button or CloudNavbar `onContactClick` call) to activate this event. |
+| Location | `components/ContactModal.tsx` , fire in a `useEffect` that watches `isOpen`. The modal is mounted on every page via state in each page component. Currently, the `onContactClick` callback is wired through Navbar/CloudNavbar props but no UI element in the current codebase triggers it. Wire a trigger (e.g., a Navbar contact button or CloudNavbar `onContactClick` call) to activate this event. |
 | Question | How many visitors enter the contact funnel via modal? |
-| Feeds KPIs | Contact funnel completion — modal (denominator) |
+| Feeds KPIs | Contact funnel completion , modal (denominator) |
 
 > **Implementation note.** The `onContactClick` prop is passed to `Navbar` and `CloudNavbar` on every page, but neither component currently calls it. `CloudNavbar` links "Contact Us" to `https://cloud.nitrostack.ai/contact` (external) instead of calling `onContactClick`. When a UI trigger is connected, this event activates.
 
 ---
 
-#### `core_contact_form_submitted` — `P0 Must Have`
+#### `core_contact_form_submitted` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Lead capture is a primary conversion action. Without this, you do not know how many visitors become leads or which products drive inbound interest. |
+| Priority | **P0 Must Have** , Lead capture is a primary conversion action. Without this, you do not know how many visitors become leads or which products drive inbound interest. |
 | Fires when | A contact form (modal or standalone page) is submitted successfully. |
-| Properties | `form_type` (modal · page), `source_page`, `interests` (array of selected products/services — e.g., `["NitroCloud", "Enterprise Support"]`), `company_size_bucket` (1-10 · 11-50 · 51-200 · 201-500 · 500+) |
-| Locations | `components/ContactModal.tsx` — on form submit handler. Products: NitroStack SDK, NitroStudio, NitroCloud, NitroChat. Company size: 5 buckets. `app/contact/page.tsx` — on form submit handler. Products: NitroStack SDK, NitroStudio, NitroCloud, NitroChat, Enterprise Support, Partnership. Company size: same 5 buckets. |
+| Properties | `form_type` (modal · page), `source_page`, `interests` (array of selected products/services , e.g., `["NitroCloud", "Enterprise Support"]`), `company_size_bucket` (1-10 · 11-50 · 51-200 · 201-500 · 500+) |
+| Locations | `components/ContactModal.tsx` , on form submit handler. Products: NitroStack SDK, NitroStudio, NitroCloud, NitroChat. Company size: 5 buckets. `app/contact/page.tsx` , on form submit handler. Products: NitroStack SDK, NitroStudio, NitroCloud, NitroChat, Enterprise Support, Partnership. Company size: same 5 buckets. |
 | Question | Which products drive inbound leads? What is the company size distribution of leads? |
 | Feeds KPIs | **Site-to-Signup Rate (numerator)**, Contact rate, Inbound by product interest, Contact funnel completion |
 
 ---
 
-#### `core_early_access_submitted` — `P0 Must Have`
+#### `core_early_access_submitted` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Cloud waitlist conversion is a primary business metric. Without this, you cannot measure whether the early access page converts or which roles are applying. |
+| Priority | **P0 Must Have** , Cloud waitlist conversion is a primary business metric. Without this, you cannot measure whether the early access page converts or which roles are applying. |
 | Fires when | Early access application form is submitted on `/cloud/early-access`. |
-| Properties | `role` (developer · engineering-manager · cto · founder · other — derived from the Role input field) |
-| Location | `app/cloud/early-access/page.tsx` — on form submit handler. |
-| Question | How many visitors apply? What roles are applying — are we reaching decision-makers or individual developers? |
+| Properties | `role` (developer · engineering-manager · cto · founder · other , derived from the Role input field) |
+| Location | `app/cloud/early-access/page.tsx` , on form submit handler. |
+| Question | How many visitors apply? What roles are applying , are we reaching decision-makers or individual developers? |
 | Feeds KPIs | **Site-to-Signup Rate (numerator)**, Early access conversion rate, Cloud funnel conversion |
 
 ---
 
-#### `core_auth_form_submitted` — `P0 Must Have`
+#### `core_auth_form_submitted` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Auth is a primary conversion action for Cloud. Without this, you cannot measure signup completion, signin success, or email vs GitHub preference. |
+| Priority | **P0 Must Have** , Auth is a primary conversion action for Cloud. Without this, you cannot measure signup completion, signin success, or email vs GitHub preference. |
 | Fires when | User submits the sign-up or sign-in form, or clicks the GitHub auth button, on `/cloud/auth`. |
 | Properties | `flow` (signup · signin), `method` (email · github) |
-| Location | `components/ui/auth-page.tsx` — fire on: (1) signup form `onSubmit`, (2) signin form `onSubmit`, (3) "Sign Up with GitHub" button click, (4) "GitHub Login" button click. The `mode` state determines `flow`. |
+| Location | `components/ui/auth-page.tsx` , fire on: (1) signup form `onSubmit`, (2) signin form `onSubmit`, (3) "Sign Up with GitHub" button click, (4) "GitHub Login" button click. The `mode` state determines `flow`. |
 | Question | Are visitors completing auth? What is the signup vs signin ratio? Do users prefer email or GitHub? |
 | Feeds KPIs | Auth conversion rate, Cloud funnel conversion, Method preference (email vs GitHub) |
 
@@ -297,40 +297,40 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `validation_templates_load_failed` — `P0 Must Have`
+#### `validation_templates_load_failed` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Templates is the only dynamic page. If the API breaks, visitors see an error. Without this event, a broken page goes silently undetected. |
+| Priority | **P0 Must Have** , Templates is the only dynamic page. If the API breaks, visitors see an error. Without this event, a broken page goes silently undetected. |
 | Fires when | The mcpm.sh API fetch fails on `/templates`. |
 | Properties | `error_message_hash`, `status_code` (when available) |
-| Location | `app/templates/page.tsx` — in the `catch` block of the `useEffect` that calls `getMcpmTemplates()`. |
+| Location | `app/templates/page.tsx` , in the `catch` block of the `useEffect` that calls `getMcpmTemplates()`. |
 | Question | Is the templates page broken? How often? |
 | Feeds KPIs | Templates API success rate |
 
 ---
 
-#### `validation_template_detail_failed` — `P1 Good to Have`
+#### `validation_template_detail_failed` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Individual broken templates matter but the list-level failure event (above) is more critical. This adds slug-level diagnosis. |
+| Priority | **P1 Good to Have** , Individual broken templates matter but the list-level failure event (above) is more critical. This adds slug-level diagnosis. |
 | Fires when | A template detail fetch fails (404, null response, or network error). |
 | Properties | `template_slug`, `reason` (not_found · network) |
-| Location | `app/templates/[slug]/page.tsx` — in the `catch` block and when `getMcpmTemplateBySlug()` returns `null`. |
+| Location | `app/templates/[slug]/page.tsx` , in the `catch` block and when `getMcpmTemplateBySlug()` returns `null`. |
 | Question | Are there broken template links? Which slugs fail? |
 | Feeds KPIs | Template 404 rate |
 
 ---
 
-#### `validation_form_error` — `P0 Must Have`
+#### `validation_form_error` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Form failures silently block conversion. If a contact or early access form breaks and you don't know, leads are lost. |
+| Priority | **P0 Must Have** , Form failures silently block conversion. If a contact or early access form breaks and you don't know, leads are lost. |
 | Fires when | Any form submission returns a validation or server error. |
-| Properties | `form_type` (contact_modal · contact_page · early_access · auth), `error_type` (validation · server), `field` (optional — which field caused the error) |
-| Locations | `components/ContactModal.tsx`, `app/contact/page.tsx`, `app/cloud/early-access/page.tsx`, `components/ui/auth-page.tsx` — in error handling logic of each form's submit handler. |
+| Properties | `form_type` (contact_modal · contact_page · early_access · auth), `error_type` (validation · server), `field` (optional , which field caused the error) |
+| Locations | `components/ContactModal.tsx`, `app/contact/page.tsx`, `app/cloud/early-access/page.tsx`, `components/ui/auth-page.tsx` , in error handling logic of each form's submit handler. |
 | Question | Which forms break? Is it client validation or server errors? Which fields cause friction? |
 | Feeds KPIs | Form error rate by form_type |
 
@@ -340,14 +340,14 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `perf_templates_api_latency` — `P1 Good to Have`
+#### `perf_templates_api_latency` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Useful for monitoring degradation trends. But the success/failure events (P0) already tell you if the page is broken. This adds the "how slow" dimension. |
+| Priority | **P1 Good to Have** , Useful for monitoring degradation trends. But the success/failure events (P0) already tell you if the page is broken. This adds the "how slow" dimension. |
 | Fires when | The mcpm.sh API fetch completes (success or failure). |
 | Properties | `duration_ms`, `success` (boolean) |
-| Location | `app/templates/page.tsx` — wrap the `getMcpmTemplates()` call with a start/end timer. |
+| Location | `app/templates/page.tsx` , wrap the `getMcpmTemplates()` call with a start/end timer. |
 | Question | Is the templates page API fast enough? Is latency degrading? |
 | Feeds KPIs | Templates API P95 latency |
 
@@ -359,14 +359,14 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 
 ---
 
-#### `biz_pricing_cta_clicked` — `P0 Must Have`
+#### `biz_pricing_cta_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — The pricing page is a key conversion surface. Without this, you cannot measure which plan tier drives action or whether the pricing page converts at all. |
+| Priority | **P0 Must Have** , The pricing page is a key conversion surface. Without this, you cannot measure which plan tier drives action or whether the pricing page converts at all. |
 | Fires when | User clicks any plan CTA on `/cloud/pricing`. |
-| Properties | `plan` (hobby · pro · enterprise), `cta_label` (Get Started · Upgrade to Pro · Contact), `destination` (external_signup · internal_contact), `billing_period` (monthly · annual — from the toggle state) |
-| Location | `components/ui/pricing-component.tsx` — on the `<a>` tag click for each plan. Hobby and Pro link to `https://app.nitrostack.ai/signup`. Enterprise links to `/contact`. The `isAnnual` state provides `billing_period`. |
+| Properties | `plan` (hobby · pro · enterprise), `cta_label` (Get Started · Upgrade to Pro · Contact), `destination` (external_signup · internal_contact), `billing_period` (monthly · annual , from the toggle state) |
+| Location | `components/ui/pricing-component.tsx` , on the `<a>` tag click for each plan. Hobby and Pro link to `https://app.nitrostack.ai/signup`. Enterprise links to `/contact`. The `isAnnual` state provides `billing_period`. |
 | Question | Which plan tier drives action? Do users explore monthly or annual? |
 | Feeds KPIs | **Site-to-Signup Rate (numerator)**, Pricing page effectiveness, Plan tier interest |
 
@@ -406,8 +406,8 @@ This section confirms that **every page and surface** on nitrostack.ai has defin
 | **Templates list** (`/templates`) | `templates` | `activation_page_viewed`, `core_template_list_viewed`, `perf_templates_api_latency`, `validation_templates_load_failed` | Web session; Templates pipeline funnel (step 1) | Templates API success rate, Templates API P95 latency, Entry path mix |
 | **Template detail** (`/templates/[slug]`) | `templates` | `activation_page_viewed`, `core_template_detail_viewed`, `core_template_config_copied`, `core_template_cta_clicked`, `validation_template_detail_failed` | Web session; Templates pipeline funnel (steps 2–4) | Template discovery → action rate, Template → product rate, Template 404 rate |
 | **Contact** (`/contact`) | `contact` | `activation_page_viewed`, `core_contact_form_submitted` (form_type: page), `validation_form_error` (contact_page) | Web session; Contact (page) funnel | Contact funnel completion (page), Contact rate, Site-to-Signup Rate, Inbound by product interest |
-| **Contact modal** (any page) | — | `core_contact_modal_opened`, `core_contact_form_submitted` (form_type: modal), `validation_form_error` (contact_modal) | Contact (modal) funnel | Contact funnel completion (modal) |
-| **Documentation (docs)** | *External* | **Clicks to docs** from nitrostack.ai only: `activation_docs_link_clicked` (source_page, source_section, source_product). No events for *pages inside* docs.nitrostack.ai — that site is a separate app and would need its own PostHog project if you want in-docs analytics. | Docs click is the engagement step in Site-to-Signup funnel | Docs click-through rate, Content format preference |
+| **Contact modal** (any page) | , | `core_contact_modal_opened`, `core_contact_form_submitted` (form_type: modal), `validation_form_error` (contact_modal) | Contact (modal) funnel | Contact funnel completion (modal) |
+| **Documentation (docs)** | *External* | **Clicks to docs** from nitrostack.ai only: `activation_docs_link_clicked` (source_page, source_section, source_product). No events for *pages inside* docs.nitrostack.ai , that site is a separate app and would need its own PostHog project if you want in-docs analytics. | Docs click is the engagement step in Site-to-Signup funnel | Docs click-through rate, Content format preference |
 
 **Summary:** Templates (list + detail), Documentation (as destination from nitrostack.ai), Sign up (external click + auth page submit), Early access, Contact (page + modal), Pricing, SDK, Studio, NitroChat, and Landing all have events, session/funnel usage, and KPIs defined in this document. Blog is covered separately in `docs/POSTHOG_ANALYTICS_BLOG.md`. The only limitation is that **docs.nitrostack.ai itself** is out of scope; only *clicks from* nitrostack.ai to docs are tracked here.
 
@@ -417,7 +417,7 @@ This section confirms that **every page and surface** on nitrostack.ai has defin
 
 **One session type. Five analysis funnels.**
 
-### Web Session — `P0 Must Have`
+### Web Session , `P0 Must Have`
 
 30 minutes of inactivity or browser close. PostHog's default session logic applies.
 
@@ -427,7 +427,7 @@ This section confirms that **every page and surface** on nitrostack.ai has defin
 
 ### Funnels (built as saved funnels in PostHog, not custom session types)
 
-#### Funnel 1 — Site-to-Signup — `P0 Must Have`
+#### Funnel 1 , Site-to-Signup , `P0 Must Have`
 
 ```
 activation_page_viewed
@@ -439,7 +439,7 @@ activation_page_viewed
 
 Break down by: `utm_source`, `path_group`, `is_external_referrer`, device.
 
-#### Funnel 2 — Templates Pipeline — `P1 Good to Have`
+#### Funnel 2 , Templates Pipeline , `P1 Good to Have`
 
 ```
 core_template_list_viewed
@@ -450,7 +450,7 @@ core_template_list_viewed
 
 Break down by: `template_slug`, `categories`, `cta` (studio vs cloud).
 
-#### Funnel 3 — Cloud Conversion — `P0 Must Have`
+#### Funnel 3 , Cloud Conversion , `P0 Must Have`
 
 ```
 activation_page_viewed WHERE path_group = 'cloud'
@@ -458,7 +458,7 @@ activation_page_viewed WHERE path_group = 'cloud'
     → core_early_access_submitted OR activation_external_signup_clicked OR core_auth_form_submitted
 ```
 
-#### Funnel 4 — Contact (Modal) — `P1 Good to Have`
+#### Funnel 4 , Contact (Modal) , `P1 Good to Have`
 
 ```
 core_contact_modal_opened → core_contact_form_submitted WHERE form_type = 'modal'
@@ -466,7 +466,7 @@ core_contact_modal_opened → core_contact_form_submitted WHERE form_type = 'mod
 
 > Currently the modal has no trigger. This funnel activates when the modal is wired.
 
-#### Funnel 5 — Contact (Page) — `P0 Must Have`
+#### Funnel 5 , Contact (Page) , `P0 Must Have`
 
 ```
 activation_page_viewed WHERE path = '/contact'
@@ -561,7 +561,7 @@ Every KPI below is computable from the 21 events defined in §1. Each KPI includ
 | Form health | `P0` | `validation_form_error` by `form_type` | Error rate > 10% of submissions for any form_type |
 | Broken templates | `P1` | `validation_template_detail_failed` by `template_slug` | Any slug with > 3 failures in 24 hours |
 
-### Return Behavior — `P1 Good to Have`
+### Return Behavior , `P1 Good to Have`
 
 Use PostHog's built-in retention analysis and the `$returning_user` Person property. Compare conversion rate for returning vs new visitors using property filters on `activation_page_viewed`.
 
@@ -657,7 +657,7 @@ export function getPathGroup(pathname: string): string {
 | Products | `components/Products.tsx` (via FeatureShowcase) | Internal CTAs → `core_product_cta_clicked`. "Read docs" CTAs → `activation_docs_link_clicked` (source_section: products, source_product). "Sign up" CTA → `activation_external_signup_clicked` (source_section: products, source_product: cloud). |
 | FinalCTA | `components/FinalCTA.tsx` (via CallToAction) | Both buttons link to docs → `activation_docs_link_clicked` (source_section: final_cta). |
 | Navbar | `components/Navbar.tsx` | Docs link → `activation_docs_link_clicked` (source_section: navbar). GitHub button → `activation_github_clicked` (source_section: navbar). |
-| CloudNavbar | `components/CloudNavbar.tsx` | "Sign up" → `activation_external_signup_clicked` (source_section: navbar, destination_url: cloud.nitrostack.ai). "Contact Us" → outbound click to cloud.nitrostack.ai/contact (not tracked — tracked by Cloud app). Docs link → `activation_docs_link_clicked` (source_section: navbar). |
+| CloudNavbar | `components/CloudNavbar.tsx` | "Sign up" → `activation_external_signup_clicked` (source_section: navbar, destination_url: cloud.nitrostack.ai). "Contact Us" → outbound click to cloud.nitrostack.ai/contact (not tracked , tracked by Cloud app). Docs link → `activation_docs_link_clicked` (source_section: navbar). |
 | Footer | `components/Footer.tsx` | Documentation → `activation_docs_link_clicked` (source_section: footer). GitHub → `activation_github_clicked` (source_section: footer). |
 | Cloud hero | `components/ui/cloud-hero-section.tsx` | "Apply for Early Access" → internal `#early-access` anchor (no outbound event; page view already captured). "Sign up" → `activation_external_signup_clicked` (source_section: hero, destination_url: app.nitrostack.ai). |
 | Cloud pricing | `components/ui/pricing-component.tsx` | All plan CTAs → `biz_pricing_cta_clicked` (plan, cta_label, destination, billing_period). No other event fires from these CTAs. |

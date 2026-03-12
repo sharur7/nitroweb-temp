@@ -43,7 +43,7 @@ const Hero = () => {
                 ))}
             </div>
 
-            {/* ─── STATIC GLOW — behind the dashboard, not on top ─── */}
+            {/* ─── STATIC GLOW , behind the dashboard, not on top ─── */}
             <div className="absolute top-[52%] left-1/2 -translate-x-1/2 w-[80%] md:w-[60%] h-[300px] pointer-events-none z-[5]">
                 <div
                     className="w-full h-full opacity-20 blur-[120px]"
@@ -152,7 +152,7 @@ const Hero = () => {
                                 <Snippet text="npx @nitrostack/cli init my-mcp-server" dark transparent />
                             </motion.div>
 
-                            {/* Glow at dashboard top edge — moves with scroll for the parallax effect */}
+                            {/* Glow at dashboard top edge , moves with scroll for the parallax effect */}
                             <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[130%] h-[220px] pointer-events-none z-0">
                                 <div
                                     className="w-full h-full opacity-35 blur-[96px]"

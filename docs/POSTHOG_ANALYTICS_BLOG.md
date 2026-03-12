@@ -1,4 +1,4 @@
-# NitroWeb Blog Page — PostHog Analytics Strategy
+# NitroWeb Blog Page , PostHog Analytics Strategy
 
 **Product:** NitroStack Blog (`nitrostack.ai/blog`)
 **Version:** 1.0
@@ -9,7 +9,7 @@
 
 ## North Star Metric
 
-**Blog-to-Docs Rate** — percentage of blog visitors who click through to at least one blog post (which currently routes to docs.nitrostack.ai).
+**Blog-to-Docs Rate** , percentage of blog visitors who click through to at least one blog post (which currently routes to docs.nitrostack.ai).
 
 This is the blog's contribution to the site-wide North Star (Site-to-Signup Rate). The blog exists to educate developers and push them into the docs/product funnel. If nobody clicks a post, the page is dead weight.
 
@@ -29,7 +29,7 @@ This is the blog's contribution to the site-wide North Star (Site-to-Signup Rate
 
 Same as parent document. Additionally:
 
-- **Blog-specific constraint:** The blog currently has **6 static hardcoded posts**, all linking to `docs.nitrostack.ai`. There is no CMS, no pagination, no dynamic content. The analytics model is designed for this reality — lean now, with explicit notes on what to add when the blog scales past 20 posts.
+- **Blog-specific constraint:** The blog currently has **6 static hardcoded posts**, all linking to `docs.nitrostack.ai`. There is no CMS, no pagination, no dynamic content. The analytics model is designed for this reality , lean now, with explicit notes on what to add when the blog scales past 20 posts.
 
 ---
 
@@ -67,15 +67,15 @@ Source: `app/blog/page.tsx`, `components/ui/blog8.tsx`
 
 ---
 
-### 1.1 Entry Event (1 event — shared)
+### 1.1 Entry Event (1 event , shared)
 
 ---
 
-#### `activation_page_viewed` — `P0 Must Have`
+#### `activation_page_viewed` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — Denominator for every blog metric. Without it, you don't know how many people visit the blog. |
+| Priority | **P0 Must Have** , Denominator for every blog metric. Without it, you don't know how many people visit the blog. |
 | Fires when | User navigates to `/blog`. Fires once per navigation. |
 | Properties | `path` = `/blog`, `path_group` = `blog`, `referrer`, `is_external_referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (only when present) |
 | Location | Centralized in app layout / root client wrapper (defined in parent document). No blog-specific implementation needed. |
@@ -88,29 +88,29 @@ Source: `app/blog/page.tsx`, `components/ui/blog8.tsx`
 
 ---
 
-#### `blog_post_clicked` — `P0 Must Have`
+#### `blog_post_clicked` , `P0 Must Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P0 Must Have** — This is the primary conversion action on the blog. If nobody clicks a post, the blog has failed. This is the numerator for Blog-to-Docs Rate. |
-| Fires when | User clicks any link to a blog post — the post title, the post image, or the "Read more" link. All three link to `post.url`. Fire once per click (not once per post — a user might click the same post twice). |
+| Priority | **P0 Must Have** , This is the primary conversion action on the blog. If nobody clicks a post, the blog has failed. This is the numerator for Blog-to-Docs Rate. |
+| Fires when | User clicks any link to a blog post , the post title, the post image, or the "Read more" link. All three link to `post.url`. Fire once per click (not once per post , a user might click the same post twice). |
 | Properties | `post_id` (e.g. "post-1"), `post_title`, `post_label` (Tutorial · Cloud · Vision · Product · Security), `post_tags` (array, e.g. ["Tutorial", "SDK"]), `post_author`, `destination_url`, `click_target` (title · image · read_more) |
-| Locations | `components/ui/blog8.tsx` — Three `<a>` elements per post card: (1) title link (line 54–58), (2) "Read more" link (line 71–78), (3) image link (line 82–90). All use `href={post.url}` with `target="_blank"`. |
+| Locations | `components/ui/blog8.tsx` , Three `<a>` elements per post card: (1) title link (line 54–58), (2) "Read more" link (line 71–78), (3) image link (line 82–90). All use `href={post.url}` with `target="_blank"`. |
 | Question | Which posts get clicks? Which topics resonate? Do users click the title, the image, or "Read more"? |
 | Feeds KPIs | **Blog-to-Docs Rate (numerator)**, Post engagement rate, Top posts by clicks, Click target distribution |
 
-> **Outbound handling.** All post links open in a new tab (`target="_blank"`), so the page doesn't unload. No `send_instantly` needed — but the click handler should fire `track()` before the browser opens the new tab.
+> **Outbound handling.** All post links open in a new tab (`target="_blank"`), so the page doesn't unload. No `send_instantly` needed , but the click handler should fire `track()` before the browser opens the new tab.
 
 ---
 
-#### `blog_search_used` — `P1 Good to Have`
+#### `blog_search_used` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Shows whether visitors actively look for specific content. Not critical at 6 posts, but becomes P0 when the blog scales past 20 posts and search becomes a real discovery tool. |
-| Fires when | User types in the search bar and pauses for 1 second (debounced). Do NOT fire on every keystroke — that would create noise. Fire once per settled query. |
-| Properties | `query_length` (integer — number of characters, not the query text itself to avoid PII), `results_count` (number of posts matching after filter), `has_active_tag_filter` (boolean — whether a tag filter was also active) |
-| Location | `app/blog/page.tsx` — on the `searchQuery` state, debounced by 1000ms. Fire when the debounced value changes and is non-empty. |
+| Priority | **P1 Good to Have** , Shows whether visitors actively look for specific content. Not critical at 6 posts, but becomes P0 when the blog scales past 20 posts and search becomes a real discovery tool. |
+| Fires when | User types in the search bar and pauses for 1 second (debounced). Do NOT fire on every keystroke , that would create noise. Fire once per settled query. |
+| Properties | `query_length` (integer , number of characters, not the query text itself to avoid PII), `results_count` (number of posts matching after filter), `has_active_tag_filter` (boolean , whether a tag filter was also active) |
+| Location | `app/blog/page.tsx` , on the `searchQuery` state, debounced by 1000ms. Fire when the debounced value changes and is non-empty. |
 | Question | Are visitors looking for something specific? Do searches return results? |
 | Feeds KPIs | Search usage rate, Zero-results rate |
 
@@ -118,27 +118,27 @@ Source: `app/blog/page.tsx`, `components/ui/blog8.tsx`
 
 ---
 
-#### `blog_tag_filter_clicked` — `P1 Good to Have`
+#### `blog_tag_filter_clicked` , `P1 Good to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P1 Good to Have** — Shows which content categories visitors actively seek. Informs editorial strategy. Not critical for core funnel but directly useful for content planning when the blog grows. |
+| Priority | **P1 Good to Have** , Shows which content categories visitors actively seek. Informs editorial strategy. Not critical for core funnel but directly useful for content planning when the blog grows. |
 | Fires when | User clicks a tag filter button (including "All Posts" to clear). Fires on each click. |
-| Properties | `tag` (string — the tag name, e.g. "Tutorial", "SDK", "Cloud"; or "all" when clearing), `results_count` (number of posts visible after this filter is applied), `previous_tag` (string or null — what was selected before, to track filter switching) |
-| Location | `app/blog/page.tsx` — on the `onClick` handlers for each tag button (lines 167–187). |
+| Properties | `tag` (string , the tag name, e.g. "Tutorial", "SDK", "Cloud"; or "all" when clearing), `results_count` (number of posts visible after this filter is applied), `previous_tag` (string or null , what was selected before, to track filter switching) |
+| Location | `app/blog/page.tsx` , on the `onClick` handlers for each tag button (lines 167–187). |
 | Question | Which content categories do visitors actively seek? Do they filter and find content, or filter and leave? |
 | Feeds KPIs | Tag filter usage rate, Most-sought categories, Filter → click-through rate |
 
 ---
 
-#### `blog_empty_state_reached` — `P2 OK to Have`
+#### `blog_empty_state_reached` , `P2 OK to Have`
 
 | Field | Value |
 |-------|-------|
-| Priority | **P2 OK to Have** — Only fires when search + filter yields zero results. At 6 posts, this is rare. But it's the blog equivalent of a 404 — it tells you the visitor hit a dead end. |
+| Priority | **P2 OK to Have** , Only fires when search + filter yields zero results. At 6 posts, this is rare. But it's the blog equivalent of a 404 , it tells you the visitor hit a dead end. |
 | Fires when | The filtered results array is empty (the "No articles found" state renders). Fire once per empty-state view, not repeatedly. |
-| Properties | `search_query_length` (integer), `active_tag` (string or null), `total_posts_available` (integer — always 6 currently, but future-proofs for dynamic content) |
-| Location | `app/blog/page.tsx` — when `filteredPosts.length === 0 && !loading` (lines 198–208). Fire in a `useEffect` watching `filteredPosts.length`. |
+| Properties | `search_query_length` (integer), `active_tag` (string or null), `total_posts_available` (integer , always 6 currently, but future-proofs for dynamic content) |
+| Location | `app/blog/page.tsx` , when `filteredPosts.length === 0 && !loading` (lines 198–208). Fire in a `useEffect` watching `filteredPosts.length`. |
 | Question | Are visitors hitting dead ends on the blog? What combination of search + filter causes it? |
 | Feeds KPIs | Empty state rate |
 
@@ -152,7 +152,7 @@ Source: `app/blog/page.tsx`, `components/ui/blog8.tsx`
 | **P1 Good to Have** | 2 | `blog_search_used`, `blog_tag_filter_clicked` |
 | **P2 OK to Have** | 1 | `blog_empty_state_reached` |
 
-> Under tight billing: implement the 2 P0 events. That gives you blog traffic and click-through rate — the two things that matter. Add P1 when budget allows. P2 can wait indefinitely.
+> Under tight billing: implement the 2 P0 events. That gives you blog traffic and click-through rate , the two things that matter. Add P1 when budget allows. P2 can wait indefinitely.
 
 ---
 
@@ -162,7 +162,7 @@ Source: `app/blog/page.tsx`, `components/ui/blog8.tsx`
 
 ### Funnels (built as saved funnels in PostHog)
 
-#### Funnel 1 — Blog-to-Docs — `P0 Must Have`
+#### Funnel 1 , Blog-to-Docs , `P0 Must Have`
 
 ```
 activation_page_viewed WHERE path = '/blog'
@@ -173,7 +173,7 @@ Break down by: `post_label`, `post_tags`, `is_external_referrer`, `utm_source`.
 
 This is the blog's equivalent of the site-wide Site-to-Signup funnel. It answers: "Of people who visit the blog, how many click through to content?"
 
-#### Funnel 2 — Filter-to-Click — `P1 Good to Have`
+#### Funnel 2 , Filter-to-Click , `P1 Good to Have`
 
 ```
 blog_tag_filter_clicked
@@ -184,7 +184,7 @@ Break down by: `tag`.
 
 Answers: "When a visitor filters by tag, does that lead to a post click? Which tags drive clicks?"
 
-#### Funnel 3 — Search-to-Click — `P2 OK to Have`
+#### Funnel 3 , Search-to-Click , `P2 OK to Have`
 
 ```
 blog_search_used

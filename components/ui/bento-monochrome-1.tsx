@@ -41,7 +41,7 @@ const flows: Flow[] = [
     meta: "Scale",
     title: "Autoscaling Infrastructure",
     description:
-      "Scale-to-zero compute—pay only for milliseconds you use. Handles traffic spikes without you lifting a finger. No capacity planning, no idle costs.",
+      "Scale-to-zero compute,pay only for milliseconds you use. Handles traffic spikes without you lifting a finger. No capacity planning, no idle costs.",
     statLabel: "Resource Usage",
     statValue: "Scale-to-zero",
   },
@@ -81,7 +81,7 @@ const flows: Flow[] = [
     meta: "Client",
     title: "NitroChat Integration",
     description:
-      "Deploy white-label NitroChat clients alongside your MCP servers. Branding, voice support, widget rendering—ship a complete AI chat experience with zero extra ops.",
+      "Deploy white-label NitroChat clients alongside your MCP servers. Branding, voice support, widget rendering,ship a complete AI chat experience with zero extra ops.",
     statLabel: "Deployment",
     statValue: "White-label",
   },

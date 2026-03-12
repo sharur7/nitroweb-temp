@@ -62,7 +62,7 @@ export default function ChatPreview() {
         return () => observer.disconnect();
     }, []);
 
-    /* ── Chat animation loop — runs only while section is visible ── */
+    /* ── Chat animation loop , runs only while section is visible ── */
     useEffect(() => {
         if (!isVisible) {
             // Section left viewport → cancel any running sequence
@@ -83,7 +83,7 @@ export default function ChatPreview() {
                     if (cancelRef.current) reject(new Error("cancelled"));
                     else resolve();
                 }, ms);
-                // store so we could clear — not strictly needed with the flag
+                // store so we could clear , not strictly needed with the flag
                 return id;
             });
 
@@ -180,7 +180,7 @@ export default function ChatPreview() {
                         >
                             {msg.text}
 
-                            {/* Flight list — keyed to message data, not array index */}
+                            {/* Flight list , keyed to message data, not array index */}
                             {msg.showFlights && (
                                 <div className="mt-3 space-y-2 overflow-y-auto max-h-[160px] pr-1">
                                     {FLIGHTS.map((f) => (

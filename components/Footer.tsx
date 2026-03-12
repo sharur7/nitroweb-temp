@@ -39,7 +39,7 @@ const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
     { text: 'API Reference', href: '#' },
-    { text: 'Contact us', href: '/contact' },
+    { text: 'Contact us', href: `mailto:${data.contact.email}` },
     { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
@@ -144,7 +144,7 @@ export default function Footer() {
                                     <li key={text}>
                                         <a
                                             className="flex items-center justify-center gap-1.5 sm:justify-start"
-                                            href="#"
+                                            href={isAddress ? '#' : `mailto:${text}`}
                                         >
                                             <Icon className="text-white size-4 shrink-0" />
                                             {isAddress ? (

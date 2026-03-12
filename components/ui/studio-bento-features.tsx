@@ -48,17 +48,16 @@ const BlueDot = ({ className = "" }: { className?: string }) => (
 );
 
 const Tag = ({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) => (
-    <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${
-        blue
+    <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${blue
             ? "border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/80"
             : "border-white/10 bg-white/[0.03] text-white/50"
-    }`}>
+        }`}>
         {children}
     </span>
 );
 
 /* ═══════════════════════════════════════════════════════════════
-   ANIMATED VISUAL PANELS — same style as main landing page
+   ANIMATED VISUAL PANELS , same style as main landing page
    ═══════════════════════════════════════════════════════════════ */
 
 const GenerateAppsVisual = () => (
@@ -143,9 +142,9 @@ const InspectorVisual = () => (
 const MarketplaceVisual = () => (
     <div className="mt-4 w-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4 overflow-hidden relative">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(24,124,244,0.04),transparent_32%)]" />
-        <div className="relative">
+        <div className="relative flex flex-col items-center">
             <motion.div
-                className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#187CF4]/20 bg-[#187CF4]/[0.04]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#187CF4]/20 bg-[#187CF4]/[0.04]"
                 initial={{ scale: 0.7, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.4 }}
@@ -153,24 +152,14 @@ const MarketplaceVisual = () => (
             >
                 <span className="font-mono text-[9px] font-bold tracking-wider text-[#187CF4]/80">MCP</span>
             </motion.div>
-            <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                {[
-                    { x2: "20%", y2: "85%" },
-                    { x2: "50%", y2: "90%" },
-                    { x2: "80%", y2: "85%" },
-                ].map((line, i) => (
-                    <motion.line
-                        key={i}
-                        x1="50%" y1="42%" x2={line.x2} y2={line.y2}
-                        stroke="white" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 4"
-                        initial={{ pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-                        viewport={{ once: true }}
-                    />
-                ))}
-            </svg>
-            <div className="mt-6 grid grid-cols-3 gap-2">
+            <motion.div
+                className="w-px h-6 border-l border-dashed border-white/15"
+                initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }}
+                transition={{ delay: 0.2, duration: 0.4 }}
+                viewport={{ once: true }}
+                style={{ transformOrigin: 'top' }}
+            />
+            <div className="grid grid-cols-3 gap-2 w-full">
                 {["GitHub", "Figma", "Linear"].map((svc, i) => (
                     <motion.div
                         key={svc}
@@ -243,9 +232,9 @@ const AIChatVisual = () => (
 const OpsCanvasVisual = () => (
     <div className="mt-4 w-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4 overflow-hidden relative">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.04),transparent_30%)]" />
-        <div className="relative">
+        <div className="relative flex flex-col items-center">
             <motion.div
-                className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.08)]"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.08)]"
                 initial={{ scale: 0.7, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.4 }}
@@ -253,24 +242,14 @@ const OpsCanvasVisual = () => (
             >
                 <span className="font-mono text-[9px] font-bold tracking-wider text-[#187CF4]/80">AI</span>
             </motion.div>
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ top: 0, left: 0 }}>
-                {[
-                    { x2: "22%", y2: "75%" },
-                    { x2: "78%", y2: "75%" },
-                    { x2: "50%", y2: "88%" },
-                ].map((line, i) => (
-                    <motion.line
-                        key={i}
-                        x1="50%" y1="38%" x2={line.x2} y2={line.y2}
-                        stroke="white" strokeOpacity="0.15" strokeWidth="1.5"
-                        initial={{ pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        transition={{ delay: 0.18 + i * 0.1, duration: 0.5 }}
-                        viewport={{ once: true }}
-                    />
-                ))}
-            </svg>
-            <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
+            <motion.div
+                className="w-px h-5 border-l border-dashed border-white/15"
+                initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }}
+                transition={{ delay: 0.2, duration: 0.4 }}
+                viewport={{ once: true }}
+                style={{ transformOrigin: 'top' }}
+            />
+            <div className="grid grid-cols-3 gap-2 w-full">
                 {[
                     { label: "search", tag: "tool" },
                     { label: "query", tag: "resource" },
@@ -342,7 +321,7 @@ const TestCasesVisual = () => (
 );
 
 /* ═══════════════════════════════════════════════════════════════
-   MINI VISUALS — for secondary feature cards (unchanged)
+   MINI VISUALS , for secondary feature cards (unchanged)
    ═══════════════════════════════════════════════════════════════ */
 
 const VoiceWaveVisual = () => (
@@ -489,31 +468,21 @@ const MultiTabVisual = () => (
                 <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/55">Sessions</span>
                 <Tag blue>multi</Tag>
             </div>
-            <div className="relative">
+            <div className="relative flex flex-col items-center">
                 <motion.div
-                    className="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_14px_rgba(24,124,244,0.08)]"
+                    className="mb-1 flex h-8 w-8 items-center justify-center rounded-xl border border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_14px_rgba(24,124,244,0.08)]"
                     animate={{ scale: [1, 1.06, 1] }}
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
                     <span className="font-mono text-[8px] font-bold tracking-wider text-[#187CF4]/80">ALL</span>
                 </motion.div>
-                <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                    {[
-                        { x2: "18%", y2: "90%" },
-                        { x2: "50%", y2: "95%" },
-                        { x2: "82%", y2: "90%" },
-                    ].map((line, i) => (
-                        <motion.line
-                            key={i}
-                            x1="50%" y1="40%" x2={line.x2} y2={line.y2}
-                            stroke="white" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 4"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-                            viewport={{ once: true }}
-                        />
-                    ))}
-                </svg>
+                <motion.div
+                    className="w-px h-4 border-l border-dashed border-white/15"
+                    initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }}
+                    transition={{ delay: 0.2, duration: 0.4 }}
+                    viewport={{ once: true }}
+                    style={{ transformOrigin: 'top' }}
+                />
                 <div className="mt-3 grid grid-cols-3 gap-1.5">
                     {[
                         { label: "Proj A", count: "4 tools", active: false },
@@ -560,33 +529,52 @@ const AuthLockVisual = () => (
                 <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/55">Security</span>
                 <Tag blue>compliant</Tag>
             </div>
-            <div className="relative flex items-center justify-center py-1">
+            <div className="relative flex items-center justify-center py-3">
+                {/* Concentric security rings */}
+                {[40, 60, 80].map((size, i) => (
+                    <motion.div
+                        key={size}
+                        className="absolute rounded-full border border-[#187CF4]"
+                        style={{ width: size, height: size }}
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        whileInView={{ opacity: [0, 0.15 - i * 0.03, 0], scale: [0.6, 1, 1.15] }}
+                        transition={{ duration: 3, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
+                        viewport={{ once: false }}
+                    />
+                ))}
+                <div className="absolute w-[70px] h-[70px] rounded-full border border-white/[0.04]" />
                 <motion.div
-                    className="relative flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.08)]"
+                    className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#187CF4]/20 bg-[#187CF4]/[0.04] shadow-[0_0_18px_rgba(24,124,244,0.08)]"
                     animate={{ scale: [1, 1.06, 1] }}
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
                         <rect x="5" y="11" width="14" height="10" rx="2" />
                         <path d="M7 11V7a5 5 0 0110 0v4" />
+                        <circle cx="12" cy="16" r="1.5" fill="white" fillOpacity="0.5" stroke="none" />
                     </svg>
                 </motion.div>
-                <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                    {[
-                        { x: "15%", y: "25%" },
-                        { x: "85%", y: "25%" },
-                        { x: "15%", y: "80%" },
-                        { x: "85%", y: "80%" },
-                    ].map((pos, i) => (
-                        <motion.line key={i}
-                            x1="50%" y1="50%" x2={pos.x} y2={pos.y}
-                            stroke="white" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 4"
-                            initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                            transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
-                            viewport={{ once: true }}
-                        />
-                    ))}
-                </svg>
+                {/* Checkmark badges */}
+                {[
+                    { x: "-38px", y: "-12px" },
+                    { x: "38px", y: "-12px" },
+                    { x: "-30px", y: "22px" },
+                    { x: "30px", y: "22px" },
+                ].map((pos, i) => (
+                    <motion.div
+                        key={i}
+                        className="absolute flex h-4 w-4 items-center justify-center rounded-full bg-[#187CF4]/10 border border-[#187CF4]/20"
+                        style={{ left: `calc(50% + ${pos.x})`, top: `calc(50% + ${pos.y})`, transform: 'translate(-50%, -50%)' }}
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.4 + i * 0.15, duration: 0.4, ease: "easeOut" }}
+                        viewport={{ once: true }}
+                    >
+                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#187CF4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M20 6L9 17l-5-5" />
+                        </svg>
+                    </motion.div>
+                ))}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
                 {[
@@ -655,7 +643,7 @@ const LogsVisual = () => (
                         animate={{ opacity: [0.3, 0.8, 0.3] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                     >
-                        health: OK — 12ms
+                        health: OK , 12ms
                     </motion.span>
                 </motion.div>
             </div>
@@ -686,7 +674,7 @@ const LogsVisual = () => (
 );
 
 /* ═══════════════════════════════════════════════════════════════
-   BENTO CARDS — primary 6 (existing content + new visual panels)
+   BENTO CARDS , primary 6 (existing content + new visual panels)
    ═══════════════════════════════════════════════════════════════ */
 
 const GenerateAppsCard = () => (
@@ -699,7 +687,7 @@ const GenerateAppsCard = () => (
                 <CardTitle className="font-heading">Generate MCP Apps</CardTitle>
             </div>
             <CardDescription className="font-body text-white/60 text-sm leading-relaxed">
-                Turn any REST API into a fully scaffolded MCP server. Paste a Swagger/OpenAPI URL or drop a Postman Collection — AI detects endpoints and generates typesafe MCP tools automatically.
+                Turn any REST API into a fully scaffolded MCP server. Paste a Swagger/OpenAPI URL or drop a Postman Collection , AI detects endpoints and generates typesafe MCP tools automatically.
             </CardDescription>
             <div className="mt-6 space-y-3">
                 {[
@@ -712,7 +700,7 @@ const GenerateAppsCard = () => (
                         <div className="mt-1 h-1.5 w-1.5 rounded-full bg-[#187CF4]/70 shrink-0" />
                         <div>
                             <span className="text-white font-medium">{item.label}</span>
-                            <span className="text-white/40 ml-1">— {item.desc}</span>
+                            <span className="text-white/40 ml-1">, {item.desc}</span>
                         </div>
                     </div>
                 ))}
@@ -731,7 +719,7 @@ const InspectorCard = () => (
                     <CardTitle className="text-base font-medium font-heading">MCP Inspector</CardTitle>
                 </div>
                 <CardDescription className="font-body text-white/60 text-sm leading-relaxed">
-                    Browse every tool, resource, prompt, and task your server exposes. Schema visualization, form-based execution, and widget preview — test your entire stack without writing a single test.
+                    Browse every tool, resource, prompt, and task your server exposes. Schema visualization, form-based execution, and widget preview , test your entire stack without writing a single test.
                 </CardDescription>
             </div>
             <InspectorVisual />
@@ -816,7 +804,7 @@ const OpsCanvasCard = () => (
                 </div>
                 <CardTitle className="text-base font-medium font-heading">Ops Canvas</CardTitle>
                 <CardDescription className="font-body text-white/60 text-sm leading-relaxed">
-                    Visual React Flow graph of every AI decision — which tools, what order, how long. Per-turn token usage, latency metrics, and fullscreen debugging.
+                    Visual React Flow graph of every AI decision , which tools, what order, how long. Per-turn token usage, latency metrics, and fullscreen debugging.
                 </CardDescription>
             </div>
             <OpsCanvasVisual />
@@ -836,7 +824,7 @@ const TestCasesCard = () => (
                     </Badge>
                 </div>
                 <CardDescription className="font-body text-white/60 text-sm leading-relaxed max-w-lg">
-                    Define scenarios with expected tool calls and arguments. AI auto-generates test suites from tool schemas. Run all, track pass/fail, inspect results — your MCP CI.
+                    Define scenarios with expected tool calls and arguments. AI auto-generates test suites from tool schemas. Run all, track pass/fail, inspect results , your MCP CI.
                 </CardDescription>
             </div>
             <TestCasesVisual />
@@ -860,7 +848,7 @@ const TestCasesCard = () => (
 );
 
 /* ═══════════════════════════════════════════════════════════════
-   SECONDARY FEATURE CARD (with mini diagram) — unchanged
+   SECONDARY FEATURE CARD (with mini diagram) , unchanged
    ═══════════════════════════════════════════════════════════════ */
 
 interface FeatureCardProps {
@@ -903,11 +891,11 @@ export function StudioBentoFeatures() {
                     Everything You Need to Build MCP
                 </h2>
                 <p className="text-lg text-white/50 max-w-2xl mx-auto font-body">
-                    From API-to-MCP generation to visual debugging — every tool built for developers who ship production MCP servers.
+                    From API-to-MCP generation to visual debugging , every tool built for developers who ship production MCP servers.
                 </p>
             </div>
 
-            {/* Unified Bento Grid — all 12 features */}
+            {/* Unified Bento Grid , all 12 features */}
             <motion.div
                 initial="hidden"
                 whileInView="visible"

@@ -294,8 +294,8 @@ interface NitroSDKHeroProps {
 const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     titlePrefix = "Build Production-Ready",
     rotatingTexts = ['MCP Servers', 'AI Agents', 'Tool Chains', 'Auth Flows', 'Deployments'],
-    description = "The batteries-included TypeScript framework for the Model Context Protocol. Decorator-based architecture, built-in auth, and enterprise tooling — from zero to production in minutes.",
-    badgeText = "NitroStack SDK — Open Source",
+    description = "The batteries-included TypeScript framework for the Model Context Protocol. Decorator-based architecture, built-in auth, and enterprise tooling , from zero to production in minutes.",
+    badgeText = "NitroStack SDK , Open Source",
     ctaPrimary = { text: "Get Started", href: "https://docs.nitrostack.ai" },
     ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrocloudofficial/nitrostack" },
     installSnippet = "npx @nitrostack/cli init my-server",

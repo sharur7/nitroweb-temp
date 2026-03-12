@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import CloudNavbar from '@/components/CloudNavbar';
+import Navbar from '@/components/Navbar';
 import LogoChain from '@/components/LogoChain';
 import Community from '@/components/Community';
 import Footer from '@/components/Footer';
@@ -38,7 +38,7 @@ const testimonials = [
         }
     },
     {
-        text: "JWT rotation, encrypted secrets, RBAC—all handled. We used to spend two sprints on auth infrastructure. Now it's a checkbox.",
+        text: "JWT rotation, encrypted secrets, RBAC,all handled. We used to spend two sprints on auth infrastructure. Now it's a checkbox.",
         author: {
             name: "David Chen",
             handle: "@dchen_ai",
@@ -60,12 +60,12 @@ export default function CloudPage() {
 
     return (
         <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
-            <CloudNavbar onContactClick={() => setIsContactOpen(true)} />
+            <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
                 {/* ─── HERO: Headline + Subtext ─── */}
                 <CloudHeroSection
-                    previewImage="/assets/cloud.png"
+                    previewImage="/assets/cloud_dashboard.png"
                     badge={{ text: "NEW", subtext: "NitroCloud Infrastructure is here" }}
                     title={
                         <>
@@ -83,7 +83,7 @@ export default function CloudPage() {
                             </span>
                         </>
                     }
-                    description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS—you write the logic, NitroCloud runs it. Zero DevOps."
+                    description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS,you write the logic, NitroCloud runs it. Zero DevOps."
                     ctaPrimary={{ text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access" }}
                     ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/signup" }}
                 />

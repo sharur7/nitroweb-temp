@@ -56,7 +56,7 @@ interface BoltStyleChatProps {
 export function BoltStyleChat({
   headlinePrefix = 'The IDE That Understands',
   headlineSuffix = 'MCP',
-  subheadline = 'Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode—start seeing it.',
+  subheadline = 'Stop guessing what your MCP server is doing. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode,start seeing it.',
   announcementText = 'NitroStudio v1.2 is now available.',
 }: BoltStyleChatProps) {
   const [isMacMenuOpen, setIsMacMenuOpen] = useState(false)

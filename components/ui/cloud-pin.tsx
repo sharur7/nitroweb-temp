@@ -48,7 +48,7 @@ export default function CloudPin() {
                                     <div className="text-lg font-semibold text-white">Production</div>
                                     <div className="flex items-center gap-1.5">
                                         <div className="size-1.5 rounded-full bg-[#27C93F]" />
-                                        <span className="text-[11px] text-[#27C93F]">Live — 99.99% uptime</span>
+                                        <span className="text-[11px] text-[#27C93F]">Live , 99.99% uptime</span>
                                     </div>
                                 </div>
 
@@ -67,8 +67,8 @@ export default function CloudPin() {
                                 {/* Deploy log */}
                                 <div className="rounded-lg bg-white/[0.03] border border-white/5 p-2 font-mono text-[9px] leading-relaxed text-white/50 space-y-0.5">
                                     <div><span className="text-[#27C93F]">✓</span> git push origin main</div>
-                                    <div><span className="text-[#27C93F]">✓</span> Container built — 1.2s</div>
-                                    <div><span className="text-[#27C93F]">✓</span> Knative rollout — 0.8s</div>
+                                    <div><span className="text-[#27C93F]">✓</span> Container built , 1.2s</div>
+                                    <div><span className="text-[#27C93F]">✓</span> Knative rollout , 0.8s</div>
                                     <div><span className="text-[#187CF4]">→</span> https://api.nitro.cloud/v1</div>
                                 </div>
 

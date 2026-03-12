@@ -23,19 +23,19 @@ const whyUseData = [
   {
     icon: <Globe className="h-4 w-4 text-white" />,
     title: 'Skip Building a Chat UI',
-    description: 'A complete Next.js app that connects to your MCP server via HTTP/SSE. Tool execution, streaming, responsive design—the frontend you\'d build if you had three more engineers.',
+    description: 'A complete Next.js app that connects to your MCP server via HTTP/SSE. Tool execution, streaming, responsive design,the frontend you\'d build if you had three more engineers.',
     area: 'md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/7]',
   },
   {
     icon: <Palette className="h-4 w-4 text-white" />,
     title: 'Your Brand, Not Ours',
-    description: '11 color tokens, custom CSS, logo, favicon, and layout. Enterprise clients see your identity. Customer-facing deployments look professional from day one—no design system rewrite.',
+    description: '11 color tokens, custom CSS, logo, favicon, and layout. Enterprise clients see your identity. Customer-facing deployments look professional from day one,no design system rewrite.',
     area: 'md:[grid-area:1/7/2/13] xl:[grid-area:1/7/2/13]',
   },
   {
     icon: <Shield className="h-4 w-4 text-white" />,
     title: 'Security Your Users Never See',
-    description: 'Rate limiting, XSS prevention, input sanitization, server-side API keys. Security headers baked in. Users interact with AI—they never see or input credentials.',
+    description: 'Rate limiting, XSS prevention, input sanitization, server-side API keys. Security headers baked in. Users interact with AI,they never see or input credentials.',
     area: 'md:[grid-area:2/1/3/7] xl:[grid-area:2/1/3/7]',
   },
   {
@@ -97,9 +97,9 @@ export default function NitroChatLandingPage() {
       <main>
         {/* ══════════════════════════════════════ HERO ══════════════════════════════════════ */}
         <MinimalModernHero
-          badge="NitroChat — Production Ready"
+          badge="NitroChat , Production Ready"
           title="The Last Mile for MCP"
-          description="Your MCP server needs a frontend. NitroChat is the production-ready, white-label chat client that connects via SSE—deploy it, brand it, ship it."
+          description="Your MCP server needs a frontend. NitroChat is the production-ready, white-label chat client that connects via SSE,deploy it, brand it, ship it."
           primaryButton={{
             label: "Try Live Demo",
             onClick: () => window.open("https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/", "_blank")

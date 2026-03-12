@@ -11,7 +11,7 @@ const whyChooseData = [
         icon: <Rocket className="h-4 w-4 text-white" />,
         title: 'One-Click Deployments',
         description:
-            'GitHub, CLI, or ZIP—pick your source and push. Automatic containerization, registry push, Knative rollout. From code to production without touching a Dockerfile.',
+            'GitHub, CLI, or ZIP,pick your source and push. Automatic containerization, registry push, Knative rollout. From code to production without touching a Dockerfile.',
         area: 'md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/5]',
     },
     {

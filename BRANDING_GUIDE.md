@@ -5,7 +5,7 @@ Below is the **updated MCP Brand Guidelines (AI-Executable Specification)** alig
 
 ---
 
-# MCP Brand Guidelines (AI-Executable Specification — Updated)
+# MCP Brand Guidelines (AI-Executable Specification , Updated)
 
 > Authoritative source: MCP Brand Guidelines – Wekan Enterprise Solutions 
 > Overrides all previous token definitions.
@@ -61,11 +61,11 @@ signalBlue: "#187CF4"
 skyBlue: "#05A3FD"
 ```
 
-(Replaces previous coolMint core usage — now moved to status only) 
+(Replaces previous coolMint core usage , now moved to status only) 
 
 ---
 
-# 3. Extended Palette — Light Mode
+# 3. Extended Palette , Light Mode
 
 ```yaml
 background:
@@ -95,7 +95,7 @@ accent:
 
 ---
 
-# 4. Extended Palette — Dark Mode
+# 4. Extended Palette , Dark Mode
 
 ```yaml
 background:

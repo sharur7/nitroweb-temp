@@ -16,7 +16,7 @@ const allPosts = [
         id: "post-introducing-nitrostack",
         title: "Introducing NitroStack: The Complete Platform for Production-Ready MCP Servers",
         summary:
-            "Today we're publicly launching NitroStack — an end-to-end platform purpose-built for the Model Context Protocol. Build, test, deploy, and ship MCP servers with a unified developer experience.",
+            "Today we're publicly launching NitroStack , an end-to-end platform purpose-built for the Model Context Protocol. Build, test, deploy, and ship MCP servers with a unified developer experience.",
         label: "Announcement",
         author: "NitroStack Team",
         published: "7 Mar 2026",

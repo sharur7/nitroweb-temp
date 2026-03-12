@@ -19,7 +19,7 @@ const whyUseData = [
     {
         icon: <Terminal className="h-4 w-4 text-white" />,
         title: 'Your DX, But for MCP',
-        description: 'If you\'ve used NestJS, you already know the patterns. Decorators, modules, DI, guards—same mental model, purpose-built for MCP. Hot reload and CLI generators mean you ship in minutes, not days.',
+        description: 'If you\'ve used NestJS, you already know the patterns. Decorators, modules, DI, guards,same mental model, purpose-built for MCP. Hot reload and CLI generators mean you ship in minutes, not days.',
         area: 'md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/7]',
     },
     {
@@ -31,13 +31,13 @@ const whyUseData = [
     {
         icon: <Gauge className="h-4 w-4 text-white" />,
         title: 'Production from the Start',
-        description: 'Caching, rate limiting, health checks, and event systems aren\'t afterthoughts—they\'re built in. Your MCP server handles real traffic from the first deploy, not just demo traffic.',
+        description: 'Caching, rate limiting, health checks, and event systems aren\'t afterthoughts,they\'re built in. Your MCP server handles real traffic from the first deploy, not just demo traffic.',
         area: 'md:[grid-area:2/1/3/7] xl:[grid-area:2/1/3/7]',
     },
     {
         icon: <Package className="h-4 w-4 text-white" />,
         title: 'One Ecosystem, Not Twelve Tools',
-        description: 'SDK, CLI, widgets, Studio, and Cloud work together. Build locally, test visually, deploy to production—without gluing tools together or writing integration code.',
+        description: 'SDK, CLI, widgets, Studio, and Cloud work together. Build locally, test visually, deploy to production,without gluing tools together or writing integration code.',
         area: 'md:[grid-area:2/7/3/13] xl:[grid-area:2/7/3/13]',
     },
 ];
@@ -189,7 +189,7 @@ export default function SDKPage() {
                     titlePrefix="Build Production-Ready"
                     rotatingTexts={['MCP Servers', 'AI Agents', 'Tool Chains', 'Auth Flows', 'Deployments']}
                     description="The TypeScript framework that makes MCP development feel like building a web app. Decorators, Zod schemas, hot reload, and auth modules that just work."
-                    badgeText="NitroStack SDK — Open Source"
+                    badgeText="NitroStack SDK , Open Source"
                     ctaPrimary={{ text: "Get Started", href: "https://docs.nitrostack.ai" }}
                     ctaSecondary={{ text: "View on GitHub", href: "https://github.com/nitrocloudofficial/nitrostack" }}
                     installSnippet="npx @nitrostack/cli init my-mcp-server"

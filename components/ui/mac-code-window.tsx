@@ -3,8 +3,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const MacCodeWindow = () => {
-    const code = `import { Tool, z, ExecutionContext } from 'nitrostack';
+interface MacCodeWindowProps {
+    code?: string;
+    filename?: string;
+}
+
+const MacCodeWindow = ({
+    code: providedCode,
+    filename = 'calculator.tools.ts'
+}: MacCodeWindowProps) => {
+    const defaultCode = `import { Tool, z, ExecutionContext } from 'nitrostack';
 
 export class CalculatorTools {
   @Tool({
@@ -24,14 +32,16 @@ export class CalculatorTools {
   }
 }`;
 
+    const code = providedCode || defaultCode;
+
     // Token-based syntax highlighting mock
     const highlightCode = (text: string) => {
         return text.split('\n').map((line, i) => (
             <div key={i} className="flex">
                 <span className="w-12 shrink-0 text-white/20 text-right pr-4 select-none font-mono text-xs">{i + 1}</span>
                 <span className="font-mono text-xs md:text-sm whitespace-pre">
-                    {line.split(/(\s+|['"].*?['"]|@\w+|\w+\(|import|from|class|async|return|await|export)/).map((part, j) => {
-                        if (['import', 'from', 'class', 'async', 'return', 'await', 'export'].includes(part)) {
+                    {line.split(/(\s+|['"].*?['"]|@\w+|\w+\(|import|from|class|async|return|await|export|const)/).map((part, j) => {
+                        if (['import', 'from', 'class', 'async', 'return', 'await', 'export', 'const'].includes(part)) {
                             return <span key={j} className="text-purple-400">{part}</span>;
                         }
                         if (part.startsWith('@')) {
@@ -51,32 +61,12 @@ export class CalculatorTools {
     };
 
     return (
-        <div className="w-full h-full min-h-[560px] bg-black overflow-hidden shadow-2xl flex flex-col">
-            {/* Header / Mac dots */}
-            <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/10">
-                <div className="flex space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                    <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                    <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                </div>
-                <div className="text-[11px] text-white/30 font-mono">calculator.tools.ts</div>
-                <div className="w-12" /> {/* spacer */}
-            </div>
-
+        <div className="w-full h-full min-h-[428px] bg-black overflow-hidden shadow-2xl flex flex-col">
             {/* Code Content */}
             <div className="flex-1 p-6 overflow-auto scrollbar-hide">
                 <div className="space-y-1">
                     {highlightCode(code)}
                 </div>
-            </div>
-
-            {/* Footer / Status bar */}
-            <div className="px-4 py-2 bg-white/5 border-t border-white/10 flex items-center justify-between text-[10px] text-white/20 font-mono">
-                <div className="flex items-center space-x-4">
-                    <span>UTF-8</span>
-                    <span>TypeScript</span>
-                </div>
-                <div>Line 1, Column 1</div>
             </div>
         </div>
     );

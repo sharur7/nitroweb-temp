@@ -165,7 +165,7 @@ async codeReviewPrompt(args: { code: string; language?: string }, ctx: Execution
   ];
 }
 1.4 Task Support (taskSupport on @Tool)
-Tasks enable long-running, asynchronous operations inside any @Tool. Unlike standard tool calls that must return within seconds, a task-enabled tool returns a taskId immediately and continues executing in the background — streaming progress, accepting human input mid-flight, and supporting cooperative cancellation.
+Tasks enable long-running, asynchronous operations inside any @Tool. Unlike standard tool calls that must return within seconds, a task-enabled tool returns a taskId immediately and continues executing in the background , streaming progress, accepting human input mid-flight, and supporting cooperative cancellation.
 Enable tasks by adding taskSupport to the @Tool decorator:
 
 
@@ -192,7 +192,7 @@ Behaviour
 'forbidden'
 (Default) Tool cannot be called as a task. Task requests return an error.
 'optional'
-Tool works both synchronously and as a task. ctx.task may be undefined — code must handle both paths.
+Tool works both synchronously and as a task. ctx.task may be undefined , code must handle both paths.
 'required'
 Tool must be called as a task. Synchronous calls return an error.
 
@@ -228,10 +228,10 @@ Requesting human input:
 Supporting cancellation:
 
 for (const item of items) {
-  // Option A — throws TaskCancelledError automatically
+  // Option A , throws TaskCancelledError automatically
   ctx.task?.throwIfCancelled();
 
-  // Option B — manual cleanup before throwing
+  // Option B , manual cleanup before throwing
   if (ctx.task?.isCancelled) {
     await this.cleanup();
     ctx.task.throwIfCancelled();
@@ -241,8 +241,8 @@ for (const item of items) {
 }
 
 
-Client protocol — three-step flow:
-Step 1 — Initiate: add task: { ttl: 300000 } to the tools/call request. Server returns taskId and pollInterval immediately.
+Client protocol , three-step flow:
+Step 1 , Initiate: add task: { ttl: 300000 } to the tools/call request. Server returns taskId and pollInterval immediately.
 
 
 
@@ -254,7 +254,7 @@ Step 1 — Initiate: add task: { ttl: 300000 } to the tools/call request. Server
 // Server → Client (immediate)
 { "task": { "taskId": "f47ac10b-...", "status": "working", "pollInterval": 2000 } }
 
-Step 2 — Monitor: poll tasks/get with the taskId.
+Step 2 , Monitor: poll tasks/get with the taskId.
 
 
 { "method": "tasks/get", "params": { "taskId": "f47ac10b-..." } }
@@ -263,13 +263,13 @@ Step 2 — Monitor: poll tasks/get with the taskId.
 { "taskId": "f47ac10b-...", "status": "working", "statusMessage": "Auditing 4 of 10...", "lastUpdatedAt": "2024-01-01T12:00:05Z" }
 
 
-Step 3 — Retrieve: call tasks/result to block until terminal state (completed, failed, or cancelled).
+Step 3 , Retrieve: call tasks/result to block until terminal state (completed, failed, or cancelled).
 
 { "method": "tasks/result", "params": { "taskId": "f47ac10b-..." } }
 
 
 
-Complete example — Batch Quality Audit:
+Complete example , Batch Quality Audit:
 
 
 import { Tool, z, ExecutionContext, Injectable } from '@nitrostack/core';
@@ -312,7 +312,7 @@ export class AuditTools {
 ```
 
 **Features:**
-- Immediate `taskId` response — no client timeouts
+- Immediate `taskId` response , no client timeouts
 - `updateProgress()` for real-time status streaming
 - `requestInput()` for human-in-the-loop workflows
 - Cooperative cancellation via `throwIfCancelled()` / `isCancelled`
@@ -326,7 +326,7 @@ Then the next subsection becomes:
 
 ---
 
-### Location 5 — Module System 2.1, controllers bullet
+### Location 5 , Module System 2.1, controllers bullet
 
 **Find:**
 ```
@@ -339,7 +339,7 @@ controllers: Classes with @Tool, @Resource, @Prompt decorators; tools with taskS
 
 ---
 
-### Location 6 — CLI Code Generators
+### Location 6 , CLI Code Generators
 
 **Find:**
 ```

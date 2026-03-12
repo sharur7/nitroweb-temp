@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import CloudNavbar from '@/components/CloudNavbar';
+import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
 import { CanvasRevealEffect } from '@/components/ui/sign-in-flow-1';
@@ -32,7 +32,7 @@ export default function EarlyAccessPage() {
         <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent pointer-events-none" />
       </div>
 
-      <CloudNavbar onContactClick={() => setIsContactOpen(true)} />
+      <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main className="relative z-10 flex-1 pt-24 pb-16 px-4">
         <div className="max-w-6xl mx-auto">

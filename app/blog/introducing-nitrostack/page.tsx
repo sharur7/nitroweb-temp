@@ -113,7 +113,7 @@ function ArchitectureDiagram() {
                     <div className="w-2/3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-center" style={{ borderColor: `${SIGNAL_BLUE}30` }}>
                         <div className="text-sm font-semibold text-white/80 mb-1">NitroChat</div>
                         <div className="text-xs text-white/40">
-                            End-user AI chat interface — connects to your deployed MCP servers
+                            End-user AI chat interface , connects to your deployed MCP servers
                         </div>
                     </div>
                 </div>
@@ -193,13 +193,13 @@ export default function IntroducingNitroStackBlog() {
                         </h1>
 
                         <p className="text-xl md:text-2xl text-white/50 leading-relaxed font-light">
-                            The complete platform for building, testing, deploying, and shipping production-ready MCP servers — from first line of code to end-user experience.
+                            The complete platform for building, testing, deploying, and shipping production-ready MCP servers , from first line of code to end-user experience.
                         </p>
                     </div>
 
                     {/* ─── OPENING ─── */}
                     <Paragraph>
-                        Today, we're publicly launching NitroStack — an end-to-end platform purpose-built for the Model Context Protocol. NitroStack gives developers everything they need to build MCP servers that are secure, scalable, and ready for real users: a batteries-included TypeScript SDK, a visual development environment, a serverless hosting platform, and a white-label AI chat client.
+                        Today, we're publicly launching NitroStack , an end-to-end platform purpose-built for the Model Context Protocol. NitroStack gives developers everything they need to build MCP servers that are secure, scalable, and ready for real users: a batteries-included TypeScript SDK, a visual development environment, a serverless hosting platform, and a white-label AI chat client.
                     </Paragraph>
 
                     <Paragraph>
@@ -210,7 +210,7 @@ export default function IntroducingNitroStackBlog() {
                     <SectionHeading>Why We Built This</SectionHeading>
 
                     <Paragraph>
-                        The Model Context Protocol is one of the most promising standards to emerge in the AI ecosystem. It defines a universal way for AI assistants to connect with external tools, data sources, and services — replacing fragile, one-off integrations with a single, composable protocol.
+                        The Model Context Protocol is one of the most promising standards to emerge in the AI ecosystem. It defines a universal way for AI assistants to connect with external tools, data sources, and services , replacing fragile, one-off integrations with a single, composable protocol.
                     </Paragraph>
 
                     <Paragraph>
@@ -218,7 +218,7 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        NitroStack addresses this by providing a unified platform across the entire lifecycle — from scaffolding your first tool to shipping a branded AI chat experience to your customers.
+                        NitroStack addresses this by providing a unified platform across the entire lifecycle , from scaffolding your first tool to shipping a branded AI chat experience to your customers.
                     </Paragraph>
 
                     {/* ─── THE PLATFORM ─── */}
@@ -231,7 +231,7 @@ export default function IntroducingNitroStackBlog() {
                     <ArchitectureDiagram />
 
                     {/* ─── SDK ─── */}
-                    <SubHeading>NitroStack SDK — Build</SubHeading>
+                    <SubHeading>NitroStack SDK , Build</SubHeading>
 
                     <Paragraph>
                         The SDK is a batteries-included TypeScript framework for building MCP servers. Inspired by the best patterns from modern backend frameworks, it uses a declarative, decorator-based programming model that lets you define tools, resources, and prompts with minimal boilerplate.
@@ -242,22 +242,22 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        One capability we're particularly excited about is <strong className="text-white/80">MCP Tasks</strong> — support for long-running, asynchronous operations inside any tool. Tasks return immediately with a task ID and continue executing in the background, streaming progress updates to the client, supporting cooperative cancellation, and even requesting human input mid-flight. This unlocks workflows that were previously impossible within the synchronous request-response model.
+                        One capability we're particularly excited about is <strong className="text-white/80">MCP Tasks</strong> , support for long-running, asynchronous operations inside any tool. Tasks return immediately with a task ID and continue executing in the background, streaming progress updates to the client, supporting cooperative cancellation, and even requesting human input mid-flight. This unlocks workflows that were previously impossible within the synchronous request-response model.
                     </Paragraph>
 
                     <Paragraph>
-                        The SDK also includes a <strong className="text-white/80">Widget system</strong> that lets you link any tool to a React component for rich UI rendering — turning raw JSON responses into interactive, visual experiences.
+                        The SDK also includes a <strong className="text-white/80">Widget system</strong> that lets you link any tool to a React component for rich UI rendering , turning raw JSON responses into interactive, visual experiences.
                     </Paragraph>
 
                     {/* ─── STUDIO ─── */}
-                    <SubHeading>NitroStudio — Test & Debug</SubHeading>
+                    <SubHeading>NitroStudio , Test & Debug</SubHeading>
 
                     <Paragraph>
-                        NitroStudio is a professional development environment purpose-built for MCP. It's the fastest way to test, debug, and understand what your MCP server is actually doing — without writing a single line of test code.
+                        NitroStudio is a professional development environment purpose-built for MCP. It's the fastest way to test, debug, and understand what your MCP server is actually doing , without writing a single line of test code.
                     </Paragraph>
 
                     <Paragraph>
-                        At its core is a full AI chat interface that can call your MCP tools in real time, combined with an MCP Inspector that lets you browse every tool, resource, prompt, and task your server exposes. The <strong className="text-white/80">Operations Canvas</strong> visualizes the complete reasoning flow of the AI — every prompt, tool call, and result rendered as an interactive node graph — so you can see exactly how the model decided to use your tools.
+                        At its core is a full AI chat interface that can call your MCP tools in real time, combined with an MCP Inspector that lets you browse every tool, resource, prompt, and task your server exposes. The <strong className="text-white/80">Operations Canvas</strong> visualizes the complete reasoning flow of the AI , every prompt, tool call, and result rendered as an interactive node graph , so you can see exactly how the model decided to use your tools.
                     </Paragraph>
 
                     <Paragraph>
@@ -269,14 +269,14 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        We also recently added <strong className="text-white/80">Generate MCP App</strong> — a feature that lets you point Studio at any Swagger/OpenAPI URL or Postman Collection and automatically generate a fully scaffolded NitroStack MCP project. Combined with a <strong className="text-white/80">Marketplace</strong> of pre-built MCP server integrations for popular products like GitHub, Figma, Linear, Jira, and more, it's never been faster to get connected.
+                        We also recently added <strong className="text-white/80">Generate MCP App</strong> , a feature that lets you point Studio at any Swagger/OpenAPI URL or Postman Collection and automatically generate a fully scaffolded NitroStack MCP project. Combined with a <strong className="text-white/80">Marketplace</strong> of pre-built MCP server integrations for popular products like GitHub, Figma, Linear, Jira, and more, it's never been faster to get connected.
                     </Paragraph>
 
                     {/* ─── CLOUD ─── */}
-                    <SubHeading>NitroCloud — Deploy & Scale</SubHeading>
+                    <SubHeading>NitroCloud , Deploy & Scale</SubHeading>
 
                     <Paragraph>
-                        NitroCloud is a serverless hosting platform designed specifically for MCP workloads. It handles the entire deployment pipeline: install dependencies, build, containerize, push to a registry, deploy to Kubernetes, provision SSL certificates, and route traffic — all from a single command or a click in the dashboard.
+                        NitroCloud is a serverless hosting platform designed specifically for MCP workloads. It handles the entire deployment pipeline: install dependencies, build, containerize, push to a registry, deploy to Kubernetes, provision SSL certificates, and route traffic , all from a single command or a click in the dashboard.
                     </Paragraph>
 
                     <Paragraph>
@@ -288,14 +288,14 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        NitroCloud also includes built-in <strong className="text-white/80">team collaboration</strong> — organizations with role-based access control (Owner, Admin, Member, Viewer), team invitations, and project-level permissions. Billing is handled through Stripe with Free, Pro, and Pro+ tiers.
+                        NitroCloud also includes built-in <strong className="text-white/80">team collaboration</strong> , organizations with role-based access control (Owner, Admin, Member, Viewer), team invitations, and project-level permissions. Billing is handled through Stripe with Free, Pro, and Pro+ tiers.
                     </Paragraph>
 
                     {/* ─── CHAT ─── */}
-                    <SubHeading>NitroChat — Ship</SubHeading>
+                    <SubHeading>NitroChat , Ship</SubHeading>
 
                     <Paragraph>
-                        NitroChat solves the "last mile" problem for MCP servers. It's a production-ready, white-label AI chatbot client that connects to any MCP server via HTTP/SSE and gives your end users a beautiful, branded chat experience — without you having to build a frontend from scratch.
+                        NitroChat solves the "last mile" problem for MCP servers. It's a production-ready, white-label AI chatbot client that connects to any MCP server via HTTP/SSE and gives your end users a beautiful, branded chat experience , without you having to build a frontend from scratch.
                     </Paragraph>
 
                     <Paragraph>
@@ -303,7 +303,7 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        NitroChat can be deployed standalone, via Docker, or as a fully managed service through NitroCloud — where you configure branding, connect your MCP server, and deploy with one click.
+                        NitroChat can be deployed standalone, via Docker, or as a fully managed service through NitroCloud , where you configure branding, connect your MCP server, and deploy with one click.
                     </Paragraph>
 
                     {/* ─── WORKFLOW ─── */}
@@ -316,7 +316,7 @@ export default function IntroducingNitroStackBlog() {
                     <MCPFlowDiagram />
 
                     <Paragraph>
-                        Scaffold a new project with the CLI. Define your tools, resources, and prompts using TypeScript decorators. Test everything visually in NitroStudio — chat with your tools, inspect the reasoning flow, run structured test cases. When you're ready, deploy to NitroCloud with a single command. Then configure a NitroChat instance to give your users a polished AI chat experience connected to your live MCP server.
+                        Scaffold a new project with the CLI. Define your tools, resources, and prompts using TypeScript decorators. Test everything visually in NitroStudio , chat with your tools, inspect the reasoning flow, run structured test cases. When you're ready, deploy to NitroCloud with a single command. Then configure a NitroChat instance to give your users a polished AI chat experience connected to your live MCP server.
                     </Paragraph>
 
                     <Paragraph>
@@ -334,7 +334,7 @@ export default function IntroducingNitroStackBlog() {
                         <li className="flex items-start gap-3">
                             <span className="flex-none mt-1.5 w-1.5 h-1.5 rounded-full" style={{ background: SIGNAL_BLUE }} />
                             <span>
-                                <strong className="text-white/80">Explore the SDK</strong> — Visit{' '}
+                                <strong className="text-white/80">Explore the SDK</strong> , Visit{' '}
                                 <a
                                     href="https://docs.nitrostack.ai"
                                     target="_blank"
@@ -350,13 +350,13 @@ export default function IntroducingNitroStackBlog() {
                         <li className="flex items-start gap-3">
                             <span className="flex-none mt-1.5 w-1.5 h-1.5 rounded-full" style={{ background: SIGNAL_BLUE }} />
                             <span>
-                                <strong className="text-white/80">Download NitroStudio</strong> — Available now for macOS. Get the desktop app and start testing MCP servers visually.
+                                <strong className="text-white/80">Download NitroStudio</strong> , Available now for macOS. Get the desktop app and start testing MCP servers visually.
                             </span>
                         </li>
                         <li className="flex items-start gap-3">
                             <span className="flex-none mt-1.5 w-1.5 h-1.5 rounded-full" style={{ background: SIGNAL_BLUE }} />
                             <span>
-                                <strong className="text-white/80">Deploy on NitroCloud</strong> — Sign up at{' '}
+                                <strong className="text-white/80">Deploy on NitroCloud</strong> , Sign up at{' '}
                                 <a
                                     href="https://cloud.nitrostack.ai/auth/login"
                                     target="_blank"
@@ -372,7 +372,7 @@ export default function IntroducingNitroStackBlog() {
                         <li className="flex items-start gap-3">
                             <span className="flex-none mt-1.5 w-1.5 h-1.5 rounded-full" style={{ background: SIGNAL_BLUE }} />
                             <span>
-                                <strong className="text-white/80">Star us on GitHub</strong> — Follow our progress and contribute at{' '}
+                                <strong className="text-white/80">Star us on GitHub</strong> , Follow our progress and contribute at{' '}
                                 <a
                                     href="https://github.com/nitrocloudofficial/nitrostack"
                                     target="_blank"
@@ -423,7 +423,7 @@ export default function IntroducingNitroStackBlog() {
                     <SectionHeading>Building the MCP Ecosystem Together</SectionHeading>
 
                     <Paragraph>
-                        We believe the Model Context Protocol will fundamentally change how AI systems interact with the world. But protocols only matter when they're easy to build on. That's what NitroStack is for — removing the friction between having an idea for an AI-powered tool and putting it in front of real users.
+                        We believe the Model Context Protocol will fundamentally change how AI systems interact with the world. But protocols only matter when they're easy to build on. That's what NitroStack is for , removing the friction between having an idea for an AI-powered tool and putting it in front of real users.
                     </Paragraph>
 
                     <Paragraph>
@@ -431,7 +431,7 @@ export default function IntroducingNitroStackBlog() {
                     </Paragraph>
 
                     <Paragraph>
-                        Whether you're an AI tool developer, an enterprise looking to expose internal systems to AI agents, or a startup building the next generation of intelligent applications — we invite you to build the future of context-aware AI with us.
+                        Whether you're an AI tool developer, an enterprise looking to expose internal systems to AI agents, or a startup building the next generation of intelligent applications , we invite you to build the future of context-aware AI with us.
                     </Paragraph>
 
                     {/* ─── CTA ─── */}

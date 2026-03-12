@@ -71,7 +71,7 @@ export function AuthPage() {
           <div className="bg-[radial-gradient(50%_50%_at_50%_50%,var(--color-foreground)_0,var(--color-foreground)_80%,transparent_100%)] absolute top-0 right-0 h-[320px] w-[60px] -translate-y-[87.5px] rounded-full opacity-[0.04]" />
         </div>
 
-        {/* Back button — top-right */}
+        {/* Back button , top-right */}
         <Button variant="ghost" className="absolute top-7 right-5 text-foreground hover:bg-white/10" asChild>
           <Link href="/cloud">
             Back

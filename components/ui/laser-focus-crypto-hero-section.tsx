@@ -604,7 +604,7 @@ type StudioLaserHeroProps = {
 export function StudioLaserHero({
     headlinePrefix = "The Professional IDE",
     headlineSuffix = "for MCP Development",
-    subheadline = "Build, test, and debug Model Context Protocol servers with a purpose-built desktop environment. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode, and test cases—all in one place.",
+    subheadline = "Build, test, and debug Model Context Protocol servers with a purpose-built desktop environment. Visual inspector, AI chat with tool calling, Ops Canvas, voice mode, and test cases,all in one place.",
     badgeText = "NitroStudio v1.2 is now available.",
     getStartedLabel = "Get Started",
     getStartedTitle = "Download NitroStudio",
@@ -768,11 +768,11 @@ export function StudioLaserHero({
             </div>
 
 
-            {/* Dashboard block — prompt-style layout: header bar + content (animation drops at top edge) */}
+            {/* Dashboard block , prompt-style layout: header bar + content (animation drops at top edge) */}
             <div className="relative z-10 lg:px-0 px-6 pb-8 pt-28">
                 <div className="xl:max-w-[50rem] max-w-[45rem] mx-auto w-full">
                     <div className="bg-black/90 backdrop-blur-xl rounded-xl border border-white/10 overflow-hidden">
-                        {/* Dashboard header — ~30% smaller */}
+                        {/* Dashboard header , ~30% smaller */}
                         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
                             <div className="flex items-center gap-4">
                                 <span className="text-sm font-bold text-white font-heading">Studio</span>

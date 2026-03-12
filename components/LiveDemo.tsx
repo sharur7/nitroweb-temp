@@ -64,7 +64,7 @@ export default function LiveDemoSection() {
 
             <div className="mx-auto w-full max-w-3xl px-6 relative z-10">
                 <h2 className="text-white text-balance text-3xl font-bold md:text-4xl font-heading">
-                    <span className="text-white/50">See NitroChat In Action —</span> Live AI Agent Demos
+                    <span className="text-white/50">See NitroChat In Action ,</span> Live AI Agent Demos
                 </h2>
 
                 <div className="mt-12 space-y-12">

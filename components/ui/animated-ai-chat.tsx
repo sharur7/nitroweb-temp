@@ -55,7 +55,7 @@ const pizzaOutlets: PizzaOutlet[] = [
     price: "$10–$26",
     rating: 4.6,
     location: "1.4 mi · Eastside",
-    description: "Creative fusion pies — Korean BBQ, tikka masala, and more experimental flavors.",
+    description: "Creative fusion pies , Korean BBQ, tikka masala, and more experimental flavors.",
   },
   {
     name: "Roma Brick Oven",
@@ -169,7 +169,7 @@ export function AnimatedAIChat() {
 
   return (
     <div className="w-full h-full flex flex-col rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0a0a0a]/90 backdrop-blur-xl shadow-2xl">
-      {/* Header bar — fixed height */}
+      {/* Header bar , fixed height */}
       <div className="flex-none flex items-center gap-2 px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
@@ -187,7 +187,7 @@ export function AnimatedAIChat() {
         <div className="w-12" />
       </div>
 
-      {/* Chat area — fixed layout, overflow clipped */}
+      {/* Chat area , fixed layout, overflow clipped */}
       <div className="flex-1 overflow-hidden relative" key={loopKey}>
         <div className="absolute inset-0 p-4 flex flex-col gap-3">
           {/* User message */}
@@ -299,7 +299,7 @@ export function AnimatedAIChat() {
         </div>
       </div>
 
-      {/* Bottom input bar — decorative, non-functional */}
+      {/* Bottom input bar , decorative, non-functional */}
       <div className="flex-none px-3 py-2.5 border-t border-white/[0.06]">
         <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 pointer-events-none select-none">
           <span className="flex-1 text-xs text-white/25 truncate">Type a message...</span>

@@ -8,6 +8,7 @@ import { Box, ChevronDown, Cloud, Github, MessageSquare, Wrench } from 'lucide-r
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
+import { ProductMegaDropdown } from '@/components/ui/product-mega-dropdown';
 import { track } from '@/lib/posthog';
 
 interface NavbarProps {
@@ -21,13 +22,14 @@ export default function Navbar({ onContactClick }: NavbarProps) {
     const [currentHash, setCurrentHash] = React.useState('');
     const pathname = usePathname();
     const productMenuRef = React.useRef<HTMLDivElement>(null);
+    const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const productItems = React.useMemo(
         () => [
-            { name: 'SDK', href: '/sdk', description: 'Build and ship MCP servers quickly.', icon: Wrench },
-            { name: 'Studio', href: '/studio', description: 'Visual IDE for testing and observability.', icon: Box },
-            { name: 'Cloud', href: '/cloud', description: 'Deploy MCP infrastructure at scale.', icon: Cloud },
-            { name: 'Chat', href: '/nitrochat', description: 'White-label AI chat frontend for MCP.', icon: MessageSquare },
+            { name: 'SDK', href: '/sdk', description: 'Build and ship MCP servers quickly.', icon: Wrench, eyebrow: 'Framework' },
+            { name: 'Studio', href: '/studio', description: 'Visual IDE for testing and observability.', icon: Box, eyebrow: 'Developer Tools' },
+            { name: 'Cloud', href: '/cloud', description: 'Deploy MCP infrastructure at scale.', icon: Cloud, eyebrow: 'Infrastructure' },
+            { name: 'Chat', href: '/nitrochat', description: 'White-label AI chat frontend for MCP.', icon: MessageSquare, eyebrow: 'Interface' },
         ],
         []
     );
@@ -107,38 +109,36 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                 {/* Desktop Nav + CTA (center aligned) */}
                 <div className="hidden md:flex flex-1 items-center justify-center">
                     <div className="flex items-center gap-2" ref={productMenuRef}>
-                        <button
-                            type="button"
-                            onClick={() => setProductOpen((prev) => !prev)}
-                            className={buttonVariants({
-                                variant: 'ghost',
-                                className: cn('text-sm font-bold px-4 text-white/90 hover:text-white'),
-                            })}
+                        <div
+                            className="relative"
+                            onMouseEnter={() => {
+                                if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+                                setProductOpen(true);
+                            }}
+                            onMouseLeave={() => {
+                                hoverTimeoutRef.current = setTimeout(() => setProductOpen(false), 150);
+                            }}
                         >
-                            <span className="inline-flex items-center gap-1">
-                                Product
-                                <ChevronDown className={cn('h-4 w-4 transition-transform', productOpen && 'rotate-180')} />
-                            </span>
-                        </button>
+                            <button
+                                type="button"
+                                onClick={() => setProductOpen((prev) => !prev)}
+                                className={buttonVariants({
+                                    variant: 'ghost',
+                                    className: cn('text-sm font-bold px-4 text-white/90 hover:text-white'),
+                                })}
+                            >
+                                <span className="inline-flex items-center gap-1">
+                                    Product
+                                    <ChevronDown className={cn('h-4 w-4 transition-transform', productOpen && 'rotate-180')} />
+                                </span>
+                            </button>
 
-                        {productOpen && (
-                            <div className="absolute top-14 left-1/2 z-[70] w-[360px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/95 p-3 shadow-2xl backdrop-blur-xl">
-                                {productItems.map((item) => (
-                                    <Link
-                                        key={item.name}
-                                        href={item.href}
-                                        className="mb-1 block rounded-xl px-3 py-3 transition-colors hover:bg-white/5 last:mb-0"
-                                        onClick={() => setProductOpen(false)}
-                                    >
-                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
-                                            <item.icon className="h-4 w-4 text-[#187CF4]" />
-                                            {item.name}
-                                        </div>
-                                        <div className="text-xs text-white/55">{item.description}</div>
-                                    </Link>
-                                ))}
-                            </div>
-                        )}
+                            <ProductMegaDropdown
+                                open={productOpen}
+                                items={productItems}
+                                onSelect={() => setProductOpen(false)}
+                            />
+                        </div>
 
                         {links.map((link, i) => (
                             <Link

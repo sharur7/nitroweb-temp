@@ -83,7 +83,7 @@ export function FaqsSection({
             </Accordion>
             <p className="text-white/60">
                 Can&apos;t find what you&apos;re looking for? Contact our{" "}
-                <a href={supportHref} className="cursor-pointer text-[#187CF4] hover:underline">
+                <a href={supportHref} target="_blank" rel="noopener noreferrer" className="cursor-pointer text-[#187CF4] hover:underline">
                     {supportLabel}
                 </a>
             </p>

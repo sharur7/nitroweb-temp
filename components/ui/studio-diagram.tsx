@@ -100,7 +100,7 @@ export default function StudioDiagram() {
                         <Sparkles className="size-3.5 text-white/70" />
                         <span className="ml-2 text-xs font-medium text-white/70">MCP Studio</span>
                     </div>
-                    {/* Outer circle — blue ring, white text */}
+                    {/* Outer circle , blue ring, white text */}
                     <motion.div
                         className="absolute -bottom-8 z-30 grid h-[60px] w-[60px] place-items-center rounded-full border-t-2 border-white/45 bg-[#141516] text-xs font-semibold text-white"
                         animate={{
