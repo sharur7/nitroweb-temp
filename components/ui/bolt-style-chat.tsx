@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import {
   Bolt,
   Bell,
@@ -62,6 +62,8 @@ export function BoltStyleChat({
 }: BoltStyleChatProps) {
   const [macModalOpen, setMacModalOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('App')
+  const [activeDropdown, setActiveDropdown] = useState<'windows' | 'linux' | null>(null)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const tabs = [
     { name: 'App', video: '/assets/studio_canvas.mp4' },
@@ -76,6 +78,26 @@ export function BoltStyleChat({
     track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'hero', source_page: '/studio' })
     setMacModalOpen(true)
   }
+
+  const handleWindowsClick = (format: 'exe' | 'msi') => {
+    track('studio_download_clicked', { platform: 'windows', format, source_section: 'hero', source_page: '/studio' })
+    setActiveDropdown(null)
+  }
+
+  const handleLinuxClick = (format: 'deb' | 'appimage') => {
+    track('studio_download_clicked', { platform: 'linux', format, source_section: 'hero', source_page: '/studio' })
+    setActiveDropdown(null)
+  }
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   return (
     <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black">
@@ -98,8 +120,8 @@ export function BoltStyleChat({
           </p>
         </div>
 
-        <div className="mb-8 flex flex-col gap-6 scale-[0.92] origin-top">
-          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+        <div className="mb-8 flex flex-col gap-6 scale-[0.92] origin-top z-[20]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap" ref={dropdownRef}>
             <button
               type="button"
               onClick={handleMacDownload}
@@ -109,23 +131,73 @@ export function BoltStyleChat({
               Download for Mac
             </button>
 
-            <a
-              href={release.downloads.windows}
-              download
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
-            >
-              <WindowsIcon className="h-5 w-5" />
-              Windows
-            </a>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setActiveDropdown(activeDropdown === 'windows' ? null : 'windows')}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
+              >
+                <WindowsIcon className="h-5 w-5" />
+                Windows
+              </button>
+              {activeDropdown === 'windows' && (
+                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-white/15 bg-black shadow-xl">
+                  <a
+                    href={release.downloads.windows}
+                    download
+                    onClick={() => handleWindowsClick('exe')}
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                  >
+                    <span>.exe</span>
+                    <span className="text-xs text-white/50 font-normal">x64</span>
+                  </a>
+                  <div className="border-t border-white/10" />
+                  <a
+                    href={release.downloads.windowsMsi}
+                    download
+                    onClick={() => handleWindowsClick('msi')}
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                  >
+                    <span>.msi</span>
+                    <span className="text-xs text-white/50 font-normal">x64</span>
+                  </a>
+                </div>
+              )}
+            </div>
 
-            <a
-              href={release.downloads.linux}
-              download
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
-            >
-              <LinuxIcon className="h-5 w-5" />
-              Linux
-            </a>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setActiveDropdown(activeDropdown === 'linux' ? null : 'linux')}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
+              >
+                <LinuxIcon className="h-5 w-5" />
+                Linux
+              </button>
+              {activeDropdown === 'linux' && (
+                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-white/15 bg-black shadow-xl">
+                  <a
+                    href={release.downloads.linux}
+                    download
+                    onClick={() => handleLinuxClick('deb')}
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                  >
+                    <span>.deb</span>
+                    <span className="text-xs text-white/50 font-normal">x64</span>
+                  </a>
+                  <div className="border-t border-white/10" />
+                  <a
+                    href={release.downloads.linuxAppImage}
+                    download
+                    onClick={() => handleLinuxClick('appimage')}
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                  >
+                    <span>.AppImage</span>
+                    <span className="text-xs text-white/50 font-normal">x64</span>
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
 
         </div>
