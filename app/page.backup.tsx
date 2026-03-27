@@ -942,7 +942,7 @@ function Footer() {
                 <Icons.GitHub />
               </a>
               <a
-                href="https://www.youtube.com/@nitrostackai"
+                href="https://www.youtube.com/@nitrostack"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#B4B4CC] hover:text-white hover:scale-110 transition-all duration-300"
@@ -960,7 +960,7 @@ function Footer() {
                 <Icons.XTwitter />
               </a>
               <a
-                href="https://discord.com/users/1454065732751986851"
+                href="https://discord.gg/uVWey6UhuD"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#B4B4CC] hover:text-white hover:scale-110 transition-all duration-300"

@@ -67,7 +67,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                     }
                     description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS—you write the logic, NitroCloud runs it. Zero DevOps."
                     ctaPrimary={{ text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access" }}
-                    ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/signup" }}
+                    ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/auth/login" }}
                 />
 
                 <LogoChain logos={logos} />

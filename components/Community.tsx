@@ -8,9 +8,9 @@ import { LinesPatternCard, LinesPatternCardBody } from '@/components/ui/card-wit
 import { Button } from '@/components/ui/button';
 
 const socialLinks = [
-    { name: 'Discord', href: 'https://discord.com/invite/5fMj9FUA' },
+    { name: 'Discord', href: 'https://discord.gg/uVWey6UhuD' },
     { name: 'X', href: 'https://x.com/nitrostackai' },
-    { name: 'YouTube', href: 'https://www.youtube.com/@nitrostackai' },
+    { name: 'YouTube', href: 'https://www.youtube.com/@nitrostack' },
     { name: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
     { name: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];

@@ -203,8 +203,8 @@ export default function Navbar({ onContactClick }: NavbarProps) {
             {/* Mobile Menu */}
             <div
                 className={cn(
-                    'bg-background/95 fixed top-16 right-0 bottom-0 left-0 z-50 flex flex-col overflow-hidden border-y md:hidden',
-                    open ? 'block' : 'hidden',
+                    'bg-background/95 fixed top-16 left-0 right-0 z-50 h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-y md:hidden',
+                    open ? 'flex' : 'hidden',
                 )}
             >
                 <div

@@ -39,9 +39,9 @@ const REGISTER_URL = 'https://cloud.nitrostack.ai/hackathon';
 const EARLY_ACCESS_URL = 'https://cloud.nitrostack.ai/early-access';
 const DOCS_URL = 'https://docs.nitrostack.ai';
 const GITHUB_URL = 'https://github.com/nitrocloudofficial/nitrostack';
-const DISCORD_URL = 'https://discord.com/invite/5fMj9FUA';
+const DISCORD_URL = 'https://discord.gg/uVWey6UhuD';
 const X_URL = 'https://x.com/nitrostackai';
-const YOUTUBE_URL = 'https://www.youtube.com/@nitrostackai';
+const YOUTUBE_URL = 'https://www.youtube.com/@nitrostack';
 const LINKEDIN_URL = 'https://linkedin.com/company/nitrostack-ai/';
 const REDDIT_URL = 'https://reddit.com/r/nitrostack';
 

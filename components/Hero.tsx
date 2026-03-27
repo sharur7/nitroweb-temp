@@ -134,7 +134,7 @@ const Hero = () => {
                                     Get started
                                 </a>
                                 <a
-                                    href="https://www.youtube.com/@nitrostackai"
+                                    href="https://www.youtube.com/@nitrostack"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => track('activation_demo_clicked', { source_page: '/', source_section: 'hero' })}

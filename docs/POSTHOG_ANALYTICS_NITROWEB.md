@@ -132,9 +132,9 @@ Every event, KPI, funnel, segment, and monitor in this document carries one of t
 | Field | Value |
 |-------|-------|
 | Priority | **P1 Good to Have** , Tells you whether visitors prefer video evaluation over reading docs. Useful for content strategy but not required for core funnel measurement. |
-| Fires when | User clicks "Watch Demo" linking to YouTube (`youtube.com/@nitrostackai`). |
+| Fires when | User clicks "Watch Demo" linking to YouTube (`youtube.com/@nitrostack`). |
 | Properties | `source_page`, `source_section` |
-| Location | `components/Hero.tsx` , "Watch Demo" button, second CTA in the hero, links to `https://www.youtube.com/@nitrostackai`. |
+| Location | `components/Hero.tsx` , "Watch Demo" button, second CTA in the hero, links to `https://www.youtube.com/@nitrostack`. |
 | Question | Do visitors prefer evaluating via video over reading docs? |
 | Feeds KPIs | Demo engagement rate, Content format preference |
 

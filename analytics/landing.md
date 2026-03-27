@@ -97,7 +97,7 @@ Does NOT fire from pricing page. Pricing CTAs fire biz_pricing_cta_clicked inste
 
 activation_demo_clicked , P1 Good to Have
 Priority: P1 Good to Have , Tells you whether visitors prefer video evaluation over reading docs. Useful for content strategy but not required for core funnel measurement.
-Fires when: User clicks "Watch Demo" linking to YouTube (youtube.com/@nitrostackai).
+Fires when: User clicks "Watch Demo" linking to YouTube (youtube.com/@nitrostack).
 Properties: source_page, source_section
 Location: components/Hero.tsx , "Watch Demo" button, second CTA in the hero
 Question: Do visitors prefer evaluating via video over reading docs?
