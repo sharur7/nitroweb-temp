@@ -1,64 +1,513 @@
 'use client';
 
-import React from 'react';
-import { Check } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Check, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/posthog';
 
+type TabKey = 'compute' | 'requests' | 'platform' | 'security';
+
+type Plan = {
+  name: string;
+  description: string;
+  price: string;
+  period?: string;
+  priceNote: string;
+  cta: string;
+  ctaHref: string;
+  highlighted?: boolean;
+  sections: Array<{
+    title: string;
+    features: Array<{ text: string; included?: boolean; emphasize?: boolean }>;
+  }>;
+};
+
+type ComparisonCell = {
+  text: string;
+  kind?: 'check' | 'dash' | 'default' | 'accent';
+};
+
+type ComparisonRow = {
+  label: string;
+  hobby: ComparisonCell;
+  pro: ComparisonCell;
+  enterprise: ComparisonCell;
+};
+
+type ComparisonCategory = {
+  title: string;
+  rows: ComparisonRow[];
+};
+
 const Pricing = () => {
-  const plans = [
+  const [activeTab, setActiveTab] = useState<TabKey>('compute');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const plans: Plan[] = [
     {
       name: 'Hobby',
-      price: 'Free',
-      description: 'Perfect for getting started with NitroCloud',
-      features: [
-        '1 Team member',
-        '1 Project',
-        '50,000 Requests/month',
-        'Usage-based pricing available',
+      description: 'For developers evaluating and building personal projects.',
+      price: '$0',
+      period: '/mo',
+      priceNote: 'Free, forever',
+      cta: 'Get Started Free',
+      ctaHref: 'https://cloud.nitrostack.ai/auth/login',
+      sections: [
+        {
+          title: 'Compute',
+          features: [
+            { text: 'Scale-to-zero (cold starts)' },
+            { text: 'Always-on instance', included: false },
+          ],
+        },
+        {
+          title: 'Requests',
+          features: [
+            { text: '500K requests/mo', emphasize: true },
+            { text: '30 req/min rate limit' },
+            { text: 'Burst: 10 req/s for 30s' },
+            { text: 'Overage (hard cut at limit)', included: false },
+          ],
+        },
+        {
+          title: 'Platform',
+          features: [
+            { text: 'GitHub deploy' },
+            { text: 'NitroStudio included' },
+            { text: 'Usage dashboard' },
+            { text: 'Community support' },
+          ],
+        },
       ],
-      cta: 'Get Started',
-      highlighted: false,
     },
     {
       name: 'Pro',
-      price: '$30',
-      description: 'For growing teams with advanced features',
-      features: [
-        'Unlimited team members',
-        '5 Projects',
-        '100,000 Requests/month',
-        'Usage-based pricing available',
-      ],
+      description: 'For production teams running real MCP workloads.',
+      price: '$29',
+      period: '/org/mo',
+      priceNote: 'Billed monthly · $5 per 1M extra requests',
       cta: 'Upgrade to Pro',
+      ctaHref: 'https://cloud.nitrostack.ai/auth/login',
       highlighted: true,
+      sections: [
+        {
+          title: 'Compute',
+          features: [
+            { text: 'AutoScaling on Spikes', emphasize: true },
+            { text: 'No cold starts', emphasize: true },
+            { text: 'Premium compute nodes' },
+          ],
+        },
+        {
+          title: 'Requests',
+          features: [
+            { text: '5M requests/mo included', emphasize: true },
+            { text: '300 req/min rate limit' },
+            { text: 'Burst: 50 req/s for 60s' },
+            { text: 'Overage requests (10M extra)*' },
+          ],
+        },
+        {
+          title: 'Platform',
+          features: [
+            { text: 'GitHub deploy' },
+            { text: 'Custom domains' },
+            { text: '7-day log retention' },
+            { text: 'Usage analytics' },
+            { text: 'Email support' },
+          ],
+        },
+      ],
     },
     {
       name: 'Enterprise',
+      description: 'Dedicated infrastructure, custom SLAs, and advanced controls.',
       price: 'Custom',
-      description: 'For multiple teams and custom needs',
-      features: [
-        'All Pro features',
-        'Custom team and project limits',
-        'Dedicated account manager',
-        'Enterprise-level support',
-        'Custom integrations',
-        'SLA and compliance',
+      priceNote: 'Starts at $199/mo · volume discounts',
+      cta: 'Talk to Sales',
+      ctaHref: 'https://cloud.nitrostack.ai/contact',
+      sections: [
+        {
+          title: 'Compute',
+          features: [
+            { text: 'Dedicated node(s)', emphasize: true },
+            { text: 'Always-on, custom min instances' },
+            { text: 'Max instances 10+ instances' },
+          ],
+        },
+        {
+          title: 'Requests & SLA',
+          features: [
+            { text: 'Custom request quota' },
+            { text: 'Custom rate limits' },
+            { text: '99.9% uptime SLA', emphasize: true },
+            { text: 'Volume overage discounts' },
+          ],
+        },
+        {
+          title: 'Platform',
+          features: [
+            { text: 'RBAC & team management' },
+            { text: 'Audit logs' },
+            { text: 'Custom log retention' },
+            { text: 'Dedicated Slack + SLA' },
+            { text: 'Dedicated onboarding' },
+          ],
+        },
       ],
-      cta: 'Contact',
-      highlighted: false,
     },
   ];
 
+  const comparisonData: Record<TabKey, ComparisonCategory[]> = {
+    compute: [
+      {
+        title: 'Instance Configuration',
+        rows: [
+          {
+            label: 'Always-on instance (min instances)',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '✓ min instances=1', kind: 'check' },
+            enterprise: { text: 'Custom' },
+          },
+          {
+            label: 'Cold starts',
+            hobby: { text: 'Yes (~3-6s)' },
+            pro: { text: 'None', kind: 'accent' },
+            enterprise: { text: 'None' },
+          },
+        ],
+      },
+      {
+        title: 'Scaling',
+        rows: [
+          {
+            label: 'AutoScaling on Spikes',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: 'Up to 3 instances (on demand)', kind: 'accent' },
+            enterprise: { text: 'Custom (10+)' },
+          },
+          {
+            label: 'Scale-to-zero',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: 'Free tier instances only' },
+            enterprise: { text: '—', kind: 'dash' },
+          },
+        ],
+      },
+    ],
+    requests: [
+      {
+        title: 'Included Quota',
+        rows: [
+          {
+            label: 'Requests / month',
+            hobby: { text: '500K', kind: 'accent' },
+            pro: { text: '5M', kind: 'accent' },
+            enterprise: { text: 'Custom' },
+          },
+          {
+            label: 'Requests / day (avg)',
+            hobby: { text: '~16,600' },
+            pro: { text: '~166,000' },
+            enterprise: { text: 'Unlimited' },
+          },
+          {
+            label: 'At limit behavior',
+            hobby: { text: 'Hard cut - HTTP 429' },
+            pro: { text: 'Continues, overage billed' },
+            enterprise: { text: 'Negotiated' },
+          },
+        ],
+      },
+      {
+        title: 'Rate Limits',
+        rows: [
+          {
+            label: 'Sustained rate limit',
+            hobby: { text: '30 req/min', kind: 'accent' },
+            pro: { text: '300 req/min', kind: 'accent' },
+            enterprise: { text: 'Custom' },
+          },
+          {
+            label: 'Burst allowance',
+            hobby: { text: '10 req/s for 30s' },
+            pro: { text: '50 req/s for 60s' },
+            enterprise: { text: 'Custom' },
+          },
+        ],
+      },
+      {
+        title: 'Overage Pricing',
+        rows: [
+          {
+            label: 'Overage rate',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '$5 / 1M', kind: 'accent' },
+            enterprise: { text: 'Custom' },
+          },
+          {
+            label: 'Usage alerts',
+            hobby: { text: '✓ At 80%', kind: 'check' },
+            pro: { text: '✓ At 80% + 100%', kind: 'check' },
+            enterprise: { text: 'Custom thresholds' },
+          },
+        ],
+      },
+    ],
+    platform: [
+      {
+        title: 'Deployments',
+        rows: [
+          {
+            label: 'GitHub deploy',
+            hobby: { text: 'Personal only' },
+            pro: { text: '✓ Org repos', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Custom domains',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Environment variables',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+        ],
+      },
+      {
+        title: 'Observability',
+        rows: [
+          {
+            label: 'Usage dashboard',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Request analytics',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Log retention',
+            hobby: { text: '1 day', kind: 'accent' },
+            pro: { text: '7 days', kind: 'accent' },
+            enterprise: { text: 'Custom' },
+          },
+        ],
+      },
+      {
+        title: 'Tooling',
+        rows: [
+          {
+            label: 'NitroStudio included',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'SDK integration',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Team members',
+            hobby: { text: '1', kind: 'accent' },
+            pro: { text: 'Unlimited' },
+            enterprise: { text: 'Unlimited + RBAC' },
+          },
+        ],
+      },
+      {
+        title: 'Support',
+        rows: [
+          {
+            label: 'Support channel',
+            hobby: { text: 'Community Discord' },
+            pro: { text: 'Email (48h SLA)' },
+            enterprise: { text: 'Dedicated Slack' },
+          },
+          {
+            label: 'Onboarding',
+            hobby: { text: 'Self-serve + docs' },
+            pro: { text: 'Self-serve + docs + Email' },
+            enterprise: { text: 'Dedicated engineer' },
+          },
+          {
+            label: 'Uptime SLA',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '99.9%' },
+          },
+        ],
+      },
+    ],
+    security: [
+      {
+        title: 'Authentication',
+        rows: [
+          {
+            label: 'API key auth',
+            hobby: { text: '✓', kind: 'check' },
+            pro: { text: '✓', kind: 'check' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'RBAC & permissions',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+        ],
+      },
+      {
+        title: 'Isolation & Compliance',
+        rows: [
+          {
+            label: 'Tenant isolation',
+            hobby: { text: 'Environment-level' },
+            pro: { text: 'Dedicated pool level' },
+            enterprise: { text: 'Dedicated nodes' },
+          },
+          {
+            label: 'Audit logs',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'SOC 2 Type II',
+            hobby: { text: 'Soon' },
+            pro: { text: 'Soon' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Data residency options',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Custom IP allowlisting',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+          {
+            label: 'Network policies',
+            hobby: { text: 'Default' },
+            pro: { text: 'Default' },
+            enterprise: { text: 'Custom firewall rules' },
+          },
+          {
+            label: 'Migration assistance',
+            hobby: { text: '—', kind: 'dash' },
+            pro: { text: '—', kind: 'dash' },
+            enterprise: { text: '✓', kind: 'check' },
+          },
+        ],
+      },
+    ],
+  };
+
+  const overageCards = [
+    {
+      label: 'Requests',
+      price: '$5',
+      unit: 'per 1M requests',
+      note: 'Applies to Pro plans when usage-based billing is enabled.',
+      tiers: [
+        { range: '0-10M extra', value: '$5 / 1M' },
+        { range: '10-50M extra', value: '$4 / 1M' },
+        { range: '50M+ extra', value: '$3 / 1M' },
+      ],
+    },
+    {
+      label: 'Burst Capacity',
+      price: 'Included',
+      unit: 'on Pro plans',
+      note: 'Burst scaling up to 50 req/s for 60s is included in Pro.',
+      tiers: [
+        { range: 'Hobby', value: '10 req/s, 30s' },
+        { range: 'Pro', value: '50 req/s, 60s' },
+        { range: 'Enterprise', value: 'Custom' },
+      ],
+    },
+    {
+      label: 'Enterprise Volume',
+      price: 'Custom',
+      unit: 'contract pricing',
+      note: 'High-volume teams receive custom overage and committed use discounts.',
+      tiers: [
+        { range: 'Committed use', value: 'Available' },
+        { range: 'Long-term contracts', value: 'Discounted' },
+        { range: 'Dedicated infra', value: 'Included' },
+      ],
+    },
+  ];
+
+  const faqs = [
+    {
+      question: 'What counts as a request?',
+      answer:
+        'A request is any single HTTP call to your MCP server, including tool invocations and completion calls. Requests are counted at ingress, so retries count as separate requests. Requests returning HTTP 429 are not counted against quota.',
+    },
+    {
+      question: 'What happens when I hit my request limit?',
+      answer:
+        "Hobby plans are hard-blocked after 500K requests until the next cycle. Pro plans continue serving traffic and bill overage beyond 5M requests. You'll receive usage alerts at key thresholds so there are no surprises.",
+    },
+    {
+      question: 'What happens when my traffic spikes?',
+      answer:
+        'Pro includes auto-burst scaling up to 3 instances. Additional instances spin up automatically on spikes and spin down when traffic returns to normal.',
+    },
+    {
+      question: "What are cold starts, and why don't Pro users get them?",
+      answer:
+        'Cold starts occur when scale-to-zero instances restart after inactivity. Hobby can see 3-6s startup delays. Pro keeps min instances warm, so requests are served without cold starts.',
+    },
+    {
+      question: 'Can I run multiple MCP servers on a single Pro plan?',
+      answer:
+        'Pro includes one NitroApp and one NitroChat, each with separate domain and configuration. If you need more services or custom limits, Enterprise plans are available.',
+    },
+  ];
+
+  const activeCategories = useMemo(() => comparisonData[activeTab], [activeTab]);
+
+  const renderCell = (cell: ComparisonCell) => {
+    if (cell.kind === 'check') {
+      return <span className="text-signal-blue font-medium">{cell.text}</span>;
+    }
+    if (cell.kind === 'dash') {
+      return <span className="text-muted-foreground/70">{cell.text}</span>;
+    }
+    if (cell.kind === 'accent') {
+      return (
+        <span className="inline-block rounded bg-signal-blue/10 px-2 py-0.5 text-xs font-medium text-signal-blue">
+          {cell.text}
+        </span>
+      );
+    }
+    return <span>{cell.text}</span>;
+  };
+
   return (
     <div className="bg-background text-foreground mt-14 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 tracking-tight">
             Plans and Pricing
           </h1>
           <p className="font-body text-lg text-muted-foreground mb-6">
-            Simple, transparent pricing for teams of every size.
+            Simple, transparent pricing for every team size. Start free and scale with confidence.
           </p>
         </div>
 
@@ -97,43 +546,239 @@ const Pricing = () => {
                   <span className="font-heading text-4xl font-bold text-foreground">
                     {plan.price}
                   </span>
-                  {plan.price !== 'Custom' && plan.price !== 'Free' && (
+                  {plan.period && plan.price !== '$0' && plan.price !== 'Custom' && (
                     <span className="font-body text-sm text-muted-foreground">
-                      per org/month
+                      {plan.period}
                     </span>
+                  )}
+                  {plan.price === '$0' && (
+                    <span className="font-body text-sm text-muted-foreground">{plan.period}</span>
                   )}
                 </div>
                 <p className="font-body text-sm text-muted-foreground mt-4">
                   {plan.description}
                 </p>
+                <p className="font-body text-xs text-muted-foreground mt-2">
+                  {plan.priceNote}
+                </p>
               </div>
 
-              <div className="space-y-3 mb-6">
-                {plan.features.map((feature, i) => (
-                  <div key={i} className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-signal-blue" />
-                    <span className="font-body text-sm text-muted-foreground">
-                      {feature}
-                    </span>
+              <div className="space-y-5 mb-6">
+                {plan.sections.map((section) => (
+                  <div key={section.title}>
+                    <p className="mb-2 text-[11px] uppercase tracking-wider text-muted-foreground/80 font-medium">
+                      {section.title}
+                    </p>
+                    <div className="space-y-2.5">
+                      {section.features.map((feature) => (
+                        <div key={feature.text} className="flex items-start gap-2.5">
+                          {feature.included === false ? (
+                            <Minus className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/60" />
+                          ) : (
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal-blue" />
+                          )}
+                          <span
+                            className={cn(
+                              'font-body text-sm',
+                              feature.included === false ? 'text-muted-foreground/70' : 'text-muted-foreground',
+                              feature.emphasize && 'text-foreground font-medium'
+                            )}
+                          >
+                            {feature.text}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
 
               <a
-                href={plan.cta === 'Contact' ? 'https://cloud.nitrostack.ai/contact' : 'https://cloud.nitrostack.ai/auth/login'}
+                href={plan.ctaHref}
                 className={cn(
                   'block w-full py-2.5 px-4 rounded-xl text-sm font-medium font-body text-center transition-colors',
                   plan.highlighted
                     ? 'bg-white text-black hover:bg-white/90'
                     : 'border border-white/10 text-white hover:bg-white/[0.03]'
                 )}
-                onClick={() => track('biz_pricing_cta_clicked', { plan: plan.name.toLowerCase(), cta_label: plan.cta, destination: plan.cta === 'Contact' ? 'internal_contact' : 'external_signup', billing_period: 'monthly' })}
+                onClick={() =>
+                  track('biz_pricing_cta_clicked', {
+                    plan: plan.name.toLowerCase(),
+                    cta_label: plan.cta,
+                    destination: plan.ctaHref.includes('/contact') ? 'internal_contact' : 'external_signup',
+                    billing_period: 'monthly',
+                  })
+                }
               >
                 {plan.cta}
               </a>
             </div>
           ))}
         </div>
+
+        <div className="text-center -mt-8">
+          <p className="font-mono text-xs text-muted-foreground">
+            * Overage allowed when usage based billing is enabled.
+          </p>
+        </div>
+
+        <section className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Compare all features</h2>
+            <p className="text-muted-foreground">Every detail, side by side.</p>
+          </div>
+          <div className="mx-auto w-fit rounded-lg border border-white/10 bg-white/[0.02] p-1">
+            {(
+              [
+                ['compute', 'Compute'],
+                ['requests', 'Requests'],
+                ['platform', 'Platform'],
+                ['security', 'Security & Compliance'],
+              ] as Array<[TabKey, string]>
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                className={cn(
+                  'rounded-md px-4 py-2 text-sm transition-colors',
+                  activeTab === key ? 'bg-white text-black' : 'text-muted-foreground hover:text-foreground'
+                )}
+                onClick={() => setActiveTab(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <table className="min-w-full border-separate border-spacing-0">
+              <thead>
+                <tr>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                    Feature
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                    Hobby
+                  </th>
+                  <th className="bg-signal-blue/10 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                    Pro
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10">
+                    Enterprise
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {activeCategories.map((category) => (
+                  <React.Fragment key={category.title}>
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="bg-white/[0.03] px-5 py-2 text-[11px] uppercase tracking-wider text-muted-foreground border-b border-white/10"
+                      >
+                        {category.title}
+                      </td>
+                    </tr>
+                    {category.rows.map((row) => (
+                      <tr key={row.label}>
+                        <td className="px-5 py-3.5 text-sm text-muted-foreground border-b border-white/10 border-r border-white/10">
+                          {row.label}
+                        </td>
+                        <td className="px-5 py-3.5 text-sm border-b border-white/10 border-r border-white/10">
+                          {renderCell(row.hobby)}
+                        </td>
+                        <td className="px-5 py-3.5 text-sm bg-signal-blue/5 border-b border-white/10 border-r border-white/10">
+                          {renderCell(row.pro)}
+                        </td>
+                        <td className="px-5 py-3.5 text-sm border-b border-white/10">{renderCell(row.enterprise)}</td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Overage pricing details</h2>
+            <p className="text-muted-foreground">Clear rules for traffic beyond included quotas.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {overageCards.map((card) => (
+              <div key={card.label} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{card.label}</p>
+                <p className="font-heading text-3xl font-semibold">{card.price}</p>
+                <p className="text-sm text-muted-foreground mb-3">{card.unit}</p>
+                <p className="text-sm text-muted-foreground mb-3">{card.note}</p>
+                <div className="space-y-1.5">
+                  {card.tiers.map((tier) => (
+                    <div
+                      key={tier.range}
+                      className="flex items-center justify-between rounded-md bg-black/20 border border-white/5 px-2.5 py-1.5 text-xs"
+                    >
+                      <span className="text-muted-foreground">{tier.range}</span>
+                      <span className="text-signal-blue font-medium">{tier.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="max-w-3xl mx-auto">
+          <div className="text-center mb-6">
+            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Frequently asked questions</h2>
+            <p className="text-muted-foreground">Everything you need to know before you deploy.</p>
+          </div>
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {faqs.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div key={faq.question}>
+                  <button
+                    className="w-full py-4 text-left flex items-center justify-between gap-4"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                  >
+                    <span className="text-sm md:text-base">{faq.question}</span>
+                    <span
+                      className={cn(
+                        'h-6 w-6 rounded-full border border-white/10 flex items-center justify-center text-xs transition-transform',
+                        isOpen ? 'rotate-45 bg-white text-black' : 'text-muted-foreground'
+                      )}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {isOpen && <p className="pb-4 text-sm text-muted-foreground leading-6">{faq.answer}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-signal-blue/20 bg-gradient-to-r from-signal-blue/10 to-transparent p-8 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+          <div>
+            <h3 className="font-heading text-2xl font-semibold mb-2">Deploy your first MCP server in minutes.</h3>
+            <p className="text-muted-foreground">
+              No credit card required for Hobby. Upgrade when you are ready or talk to us about Enterprise.
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <a
+              href="https://cloud.nitrostack.ai/contact"
+              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm hover:bg-white/[0.03] transition-colors"
+            >
+              Talk to Sales
+            </a>
+            <a
+              href="https://cloud.nitrostack.ai/auth/login"
+              className="rounded-xl bg-white px-4 py-2.5 text-sm text-black hover:bg-white/90 transition-colors"
+            >
+              Start for Free
+            </a>
+          </div>
+        </section>
       </div>
     </div>
   );
