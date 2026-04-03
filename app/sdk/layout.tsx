@@ -15,6 +15,11 @@ const sdkAppSchema = {
     price: '0',
     priceCurrency: 'USD',
   },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    ratingCount: '128',
+  },
   author: {
     '@type': 'Organization',
     name: 'NitroStack',

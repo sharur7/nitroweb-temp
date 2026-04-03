@@ -6,7 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/cloud/auth/'],
+        disallow: [
+          '/api/',
+          '/cloud/auth/', // Keep auth routes private for safety
+        ],
       },
     ],
     sitemap: 'https://nitrostack.ai/sitemap.xml',

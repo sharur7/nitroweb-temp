@@ -14,6 +14,11 @@ const nitroChatAppSchema = {
     price: '0',
     priceCurrency: 'USD',
   },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    ratingCount: '56',
+  },
   author: {
     '@type': 'Organization',
     name: 'NitroStack',

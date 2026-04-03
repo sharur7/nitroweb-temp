@@ -1,0 +1,25 @@
+# NitroStack
+
+> The full-stack platform for Model Context Protocol (MCP). Build production-ready MCP servers, MCP apps, and agentic AI applications with the NitroStack SDK, CLI, Studio, and Cloud.
+
+## Core Products
+- [Home](https://nitrostack.ai): Overview of the full-stack MCP platform.
+- [NitroStack SDK](https://nitrostack.ai/sdk): TypeScript framework for building production-ready MCP servers with decorators, auth, and Zod schemas.
+- [NitroStudio](https://nitrostack.ai/studio): Native desktop app for testing, debugging, and interacting with MCP servers.
+- [NitroCloud](https://nitrostack.ai/cloud): Managed hosting platform for deploying MCP servers and agentic AI agents at scale.
+- [NitroChat](https://nitrostack.ai/nitrochat): White-label, OpenAI-compatible chat frontend for any MCP server.
+
+## Resources & Documentation
+- [Documentation](https://docs.nitrostack.ai): Comprehensive guides and API reference for the NitroStack ecosystem.
+- [MCP Templates](https://nitrostack.ai/templates): Starter templates and community examples for MCP servers.
+- [GitHub](https://github.com/nitrocloudofficial/nitrostack): Open-source repository for the NitroStack framework.
+- [Blog](https://nitrostack.ai/blog): Technical articles, updates, and ecosystem news.
+
+## Key Terminology
+- **MCP (Model Context Protocol)**: An open standard that enables AI models to connect to data and tools.
+- **MCP Server**: A backend service that exposes tools and resources via the MCP protocol.
+- **MCP App**: An AI-powered application that consumes tools and data from MCP servers.
+- **Agentic AI**: AI systems capable of using tools and taking actions autonomously via protocols like MCP.
+
+## Contact
+- [Support & Inquiries](https://nitrostack.ai/contact): Get in touch for enterprise support or partnership opportunities.

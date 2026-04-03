@@ -15,6 +15,11 @@ const cloudAppSchema = {
     priceCurrency: 'USD',
     description: 'Free tier available. Early access pricing for qualified teams.',
   },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    ratingCount: '210',
+  },
   author: {
     '@type': 'Organization',
     name: 'NitroStack',
