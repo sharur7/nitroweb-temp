@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
 import Hero from '@/components/Hero';
 import LogoChain from '@/components/LogoChain';
@@ -13,6 +14,40 @@ import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title:
+    'NitroStack — Full-Stack MCP Platform | Build MCP Servers, MCP Apps & Agentic AI',
+  description:
+    'NitroStack is the complete MCP (Model Context Protocol) platform. Build and ship MCP servers, MCP apps, and agentic AI agents using our open-source SDK, MCP CLI, NitroStudio desktop app, and NitroCloud managed hosting.',
+  keywords: [
+    'MCP',
+    'MCP app',
+    'MCP server',
+    'MCP framework',
+    'MCP SDK',
+    'MCP CLI',
+    'MCP agents',
+    'agentic AI',
+    'Model Context Protocol',
+    'OpenAI app',
+    'build MCP server',
+    'MCP platform',
+    'NitroStack',
+  ],
+  alternates: {
+    canonical: 'https://nitrostack.ai',
+  },
+  openGraph: {
+    title: 'NitroStack — Full-Stack MCP Platform | Build MCP Servers, MCP Apps & Agentic AI',
+    description:
+      'The complete Model Context Protocol platform. Build MCP servers and MCP apps with our TypeScript SDK & CLI, test in NitroStudio, and deploy agentic AI to NitroCloud.',
+    url: 'https://nitrostack.ai',
+    images: [
+      { url: '/og-image.png', width: 1200, height: 630, alt: 'NitroStack — Full-Stack MCP Platform' },
+    ],
+  },
+};
 
 export default async function Home() {
   const [sanityTestimonials, sanityLogos] = await Promise.all([
