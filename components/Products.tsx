@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { FeatureShowcase } from '@/components/ui/feature-showcase';
 import MacCodeWindow from '@/components/ui/mac-code-window';

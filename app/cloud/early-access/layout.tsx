@@ -23,6 +23,12 @@ export const metadata: Metadata = {
     url: 'https://nitrostack.ai/cloud/early-access',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NitroCloud Early Access' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NitroCloud Early Access — Deploy MCP Servers at Scale',
+    description: 'Apply for early access to NitroCloud. Deploy MCP servers, MCP apps, and agentic AI with auto-scaling infrastructure.',
+    site: '@nitrostack',
+  },
 };
 
 export default function EarlyAccessLayout({ children }: { children: ReactNode }) {

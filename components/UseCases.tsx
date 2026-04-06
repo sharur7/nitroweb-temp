@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Bot, Search, Headset, ShoppingCart, Workflow, Database } from "lucide-react";
 import { GlowingEffect } from "@/components/ui/glowing-effect";

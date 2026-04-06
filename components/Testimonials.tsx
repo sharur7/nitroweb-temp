@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 

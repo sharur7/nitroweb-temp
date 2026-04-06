@@ -59,6 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${metaTitle} - NitroStack Blog`,
     description: metaDescription,
     keywords: post.seo?.keywords || post.tags?.map((t: any) => t.title) || [],
+    alternates: {
+      canonical: `https://nitrostack.ai/blog/${slug}`,
+    },
     openGraph: {
       title: metaTitle,
       description: metaDescription,
@@ -201,6 +204,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   const relatedPosts = await getRelatedPosts(post);
   const allTags = await client.fetch(allTagsQuery);
+  const metaDescription = post.seo?.metaDescription || post.excerpt;
+  const ogImage = post.seo?.ogImage || post.mainImage;
 
   return (
     <BlogPageShell>
@@ -282,6 +287,40 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       {/* Content Section */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            image: ogImage ? urlFor(ogImage).width(1200).height(630).url() : undefined,
+            datePublished: post.publishedAt,
+            dateModified: post._updatedAt || post.publishedAt,
+            author: post.author?.name ? { '@type': 'Person', name: post.author.name } : undefined,
+            publisher: {
+              '@type': 'Organization',
+              name: 'NitroStack',
+              logo: { '@type': 'ImageObject', url: 'https://nitrostack.ai/logo.png' },
+            },
+            description: metaDescription,
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://nitrostack.ai' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://nitrostack.ai/blog' },
+              { '@type': 'ListItem', position: 3, name: post.title, item: `https://nitrostack.ai/blog/${post.slug.current}` },
+            ],
+          }),
+        }}
+      />
       <article className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Main Content */}

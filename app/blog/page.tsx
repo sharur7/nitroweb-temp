@@ -4,15 +4,52 @@ import { postsQuery, allTagsQuery } from '@/sanity/queries';
 import { BlogListing } from './components/BlogListing';
 import BlogPageShell from './components/BlogPageShell';
 
+const blogStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'NitroStack Blog',
+    description: 'Tutorials, product updates, and deep dives into the future of AI-native development with Model Context Protocol.',
+    url: 'https://nitrostack.ai/blog',
+    publisher: {
+        '@type': 'Organization',
+        name: 'NitroStack',
+        url: 'https://nitrostack.ai',
+        logo: { '@type': 'ImageObject', url: 'https://nitrostack.ai/logo.png' },
+    },
+};
+
 export const metadata: Metadata = {
-    title: 'Blog - NitroStack | Latest Articles, Tutorials & Updates',
+    title: 'NitroStack Blog — MCP Tutorials, AI Development Updates & Insights',
     description:
-        'Latest articles, tutorials, and updates from the NitroStack team. Insights & updates on MCP and AI-native development.',
+        'Tutorials, product updates, and deep dives into the future of AI-native development with Model Context Protocol. Learn to build, test, and deploy MCP servers and agentic AI applications.',
+    keywords: [
+        'MCP tutorials',
+        'Model Context Protocol blog',
+        'MCP server guide',
+        'agentic AI blog',
+        'NitroStack blog',
+        'AI development articles',
+        'MCP SDK tutorial',
+        'build MCP server tutorial',
+        'MCP app development',
+        'AI engineering blog',
+    ],
+    alternates: {
+        canonical: 'https://nitrostack.ai/blog',
+    },
     openGraph: {
-        title: 'NitroStack Blog',
+        title: 'NitroStack Blog — MCP Tutorials & AI Development Insights',
         description:
-            'Latest articles, tutorials, and updates from the NitroStack team.',
+            'Tutorials, product updates, and deep dives into AI-native development with Model Context Protocol.',
         type: 'website',
+        url: 'https://nitrostack.ai/blog',
+        images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NitroStack Blog' }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'NitroStack Blog — MCP Tutorials & AI Insights',
+        description: 'Learn to build, test, and deploy MCP servers. Tutorials, updates, and deep dives from the NitroStack team.',
+        site: '@nitrostack',
     },
 };
 
@@ -26,6 +63,10 @@ export default async function BlogPage() {
 
     return (
         <BlogPageShell>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
+            />
             <main className="pt-32 pb-20">
                 {/* Hero Header */}
                 <div className="container mx-auto px-4 text-center mb-16">

@@ -35,5 +35,21 @@ export const metadata: Metadata = {
 };
 
 export default function TemplatesLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'NitroStack MCP Server Templates',
+            description: 'A collection of production-ready Model Context Protocol server templates.',
+            url: 'https://nitrostack.ai/templates',
+          }),
+        }}
+      />
+    </>
+  );
 }

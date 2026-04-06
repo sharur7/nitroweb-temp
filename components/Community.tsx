@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Github } from 'lucide-react';
 import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
