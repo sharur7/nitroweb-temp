@@ -29,7 +29,7 @@ export function AuthPage() {
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
       {/* Left: FallingPattern (prompt design) + logo + NitroStack */}
-      <div className="relative hidden h-full flex-col border-r border-white/10 overflow-hidden lg:flex">
+      <div className="relative hidden h-full flex-col border-r border-border overflow-hidden lg:flex">
         <FallingPattern
           className="absolute inset-0 h-full w-full"
           color="rgba(255,255,255,0.95)"
@@ -49,10 +49,10 @@ export function AuthPage() {
             />
           </div>
           <div className="flex flex-col items-center gap-2">
-            <h1 className="font-heading text-4xl font-bold tracking-tight text-white">
+            <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground">
               NitroStack
             </h1>
-            <p className="font-body text-lg text-white/70 tracking-wide">
+            <p className="font-body text-lg text-foreground/70 tracking-wide">
               Create Future of Apps
             </p>
           </div>
@@ -72,7 +72,7 @@ export function AuthPage() {
         </div>
 
         {/* Back button , top-right */}
-        <Button variant="ghost" className="absolute top-7 right-5 text-foreground hover:bg-white/10" asChild>
+        <Button variant="ghost" className="absolute top-7 right-5 text-foreground hover:bg-muted/90" asChild>
           <Link href="/cloud">
             Back
             <ChevronLeft className="size-4 ml-1 rotate-180" />
@@ -82,8 +82,8 @@ export function AuthPage() {
         <div className="mx-auto w-full max-w-md space-y-4 pt-8">
           {/* Mobile: NitroStack */}
           <div className="flex flex-col items-center justify-center gap-1 lg:hidden mb-4">
-            <p className="font-heading text-2xl font-black text-white">NitroStack</p>
-            <p className="font-body text-sm text-white/50">Create Future of Apps</p>
+            <p className="font-heading text-2xl font-black text-foreground">NitroStack</p>
+            <p className="font-body text-sm text-foreground/50">Create Future of Apps</p>
           </div>
 
           {mode === 'signup' ? (
@@ -106,7 +106,7 @@ export function AuthPage() {
                     placeholder="John"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground"
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
                 <div>
@@ -117,7 +117,7 @@ export function AuthPage() {
                     placeholder="Doe"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground"
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export function AuthPage() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground"
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export function AuthPage() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground pr-10"
+                      className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground pr-10"
                     />
                     <button
                       type="button"
@@ -181,7 +181,7 @@ export function AuthPage() {
                 type="button"
                 size="lg"
                 variant="outline"
-                className="w-full border-white/20 bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white"
+                className="w-full border-border bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-foreground"
                 onClick={() => track('core_auth_form_submitted', { flow: 'signup', method: 'github' })}
               >
                 <Github className="size-4 mr-2" />
@@ -220,7 +220,7 @@ export function AuthPage() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground"
+                    className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
                 <div>
@@ -238,7 +238,7 @@ export function AuthPage() {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="bg-muted/50 border-white/10 text-foreground placeholder:text-muted-foreground pr-10"
+                      className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground pr-10"
                     />
                     <button
                       type="button"
@@ -250,7 +250,7 @@ export function AuthPage() {
                   </div>
                 </div>
 
-                <Button type="submit" className="w-full bg-white text-black hover:bg-[#187CF4] hover:text-white font-semibold">
+                <Button type="submit" className="w-full bg-white text-black hover:bg-[#187CF4] hover:text-foreground font-semibold">
                   Sign In
                 </Button>
               </form>
@@ -261,7 +261,7 @@ export function AuthPage() {
                 type="button"
                 size="lg"
                 variant="outline"
-                className="w-full border-white/20 bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white"
+                className="w-full border-border bg-transparent text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-foreground"
                 onClick={() => track('core_auth_form_submitted', { flow: 'signin', method: 'github' })}
               >
                 <Github className="size-4 mr-2" />

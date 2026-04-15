@@ -27,13 +27,13 @@ const Blog8 = ({
     posts = [],
 }: Blog8Props) => {
     return (
-        <section className="py-16 bg-black">
+        <section className="py-16 bg-background">
             <div className="container mx-auto px-4 flex flex-col items-center gap-16">
                 <div className="text-center">
-                    <h2 className="mx-auto mb-6 text-pretty text-3xl font-bold md:text-4xl lg:max-w-3xl font-poppins text-white">
+                    <h2 className="mx-auto mb-6 text-pretty text-3xl font-bold md:text-4xl lg:max-w-3xl font-poppins text-foreground">
                         {heading}
                     </h2>
-                    <p className="mx-auto max-w-2xl text-white/50 md:text-lg">
+                    <p className="mx-auto max-w-2xl text-foreground/50 md:text-lg">
                         {description}
                     </p>
                 </div>
@@ -47,11 +47,11 @@ const Blog8 = ({
                             <div className="grid gap-y-6 sm:grid-cols-10 sm:gap-x-5 sm:gap-y-0 md:items-center md:gap-x-8 lg:gap-x-12">
                                 <div className="sm:col-span-5">
                                     <div className="mb-4 md:mb-6">
-                                        <div className="flex flex-wrap gap-3 text-xs uppercase tracking-wider text-white/40 md:gap-5 lg:gap-6 font-bold">
+                                        <div className="flex flex-wrap gap-3 text-xs uppercase tracking-wider text-foreground/40 md:gap-5 lg:gap-6 font-bold">
                                             {post.tags?.map((tag) => <span key={tag}>{tag}</span>)}
                                         </div>
                                     </div>
-                                    <h3 className="text-xl font-bold md:text-2xl lg:text-3xl text-white font-poppins">
+                                    <h3 className="text-xl font-bold md:text-2xl lg:text-3xl text-foreground font-poppins">
                                         <a
                                             href={post.url}
                                             target="_blank"
@@ -69,19 +69,19 @@ const Blog8 = ({
                                             {post.title}
                                         </a>
                                     </h3>
-                                    <p className="mt-4 text-white/50 md:mt-5 leading-relaxed">
+                                    <p className="mt-4 text-foreground/50 md:mt-5 leading-relaxed">
                                         {post.summary}
                                     </p>
                                     <div className="mt-6 flex items-center space-x-4 text-sm md:mt-8">
-                                        <span className="text-white/40 font-medium">{post.author}</span>
-                                        <span className="text-white/20">•</span>
-                                        <span className="text-white/40">{post.published}</span>
+                                        <span className="text-foreground/40 font-medium">{post.author}</span>
+                                        <span className="text-foreground/20">•</span>
+                                        <span className="text-foreground/40">{post.published}</span>
                                     </div>
                                     <div className="mt-6 flex items-center space-x-2 md:mt-8">
                                         <a
                                             href={post.url}
                                             target="_blank"
-                                            className="inline-flex items-center font-bold text-white hover:text-sky-blue transition-colors md:text-base"
+                                            className="inline-flex items-center font-bold text-foreground hover:text-sky-blue transition-colors md:text-base"
                                             onClick={() => track('blog_post_clicked', {
                                                 post_id: post.id,
                                                 post_title: post.title,
@@ -112,7 +112,7 @@ const Blog8 = ({
                                             click_target: 'image',
                                         })}
                                     >
-                                        <div className="aspect-[16/9] overflow-clip rounded-xl border border-white/10">
+                                        <div className="aspect-[16/9] overflow-clip rounded-xl border border-border">
                                             <img
                                                 src={post.image}
                                                 alt={post.title}

@@ -80,7 +80,7 @@ export const CardSlide = ({
             {cards.map((card, index) => (
                 <motion.div
                     key={card.id}
-                    className="absolute bg-white dark:bg-[#0a0a0a] rounded-2xl p-5 sm:p-6 md:p-8 shadow-xl border border-neutral-200 dark:border-white/[0.08] flex flex-col justify-between text-left overflow-hidden"
+                    className="absolute bg-white dark:bg-card rounded-2xl p-5 sm:p-6 md:p-8 shadow-xl border border-neutral-200 dark:border-white/[0.08] flex flex-col justify-between text-left overflow-hidden"
                     style={{
                         transformOrigin: "top center",
                         height: cardSize.height,
@@ -178,12 +178,12 @@ export function HeroPreviewWalls() {
     ];
 
     return (
-        <section className="relative w-full overflow-hidden bg-white dark:bg-black text-black dark:text-white py-16 sm:py-20 md:py-32">
+        <section className="relative w-full overflow-hidden bg-white dark:bg-background text-black dark:text-foreground py-16 sm:py-20 md:py-32">
             {/* Ambient Glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-radial-gradient(circle, #187CF4 0%, transparent 70%) opacity-5 pointer-events-none" />
 
             <div className="max-w-7xl mx-auto text-left px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="inline-block mb-6 border border-neutral-300 dark:border-white/10 rounded-full px-4 py-1.5 text-xs sm:text-sm text-neutral-500 dark:text-white/60 font-medium">
+                <div className="inline-block mb-6 border border-neutral-300 dark:border-border rounded-full px-4 py-1.5 text-xs sm:text-sm text-neutral-500 dark:text-foreground/60 font-medium">
                     The ultimate MCP development framework
                 </div>
 
@@ -191,15 +191,15 @@ export function HeroPreviewWalls() {
                     Build <span className="text-signal-blue">Scalable</span> <br /> MCP Servers Fast
                 </h1>
 
-                <p className="text-lg sm:text-xl text-neutral-600 dark:text-white/50 max-w-2xl mb-12 font-body leading-relaxed">
+                <p className="text-lg sm:text-xl text-neutral-600 dark:text-foreground/50 max-w-2xl mb-12 font-body leading-relaxed">
                     The first professional-grade framework for the Model Context Protocol. Scaffolding, security, and deployment , handled.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-20">
-                    <button className="rounded-xl bg-signal-blue text-white px-8 py-4 text-base font-bold hover:scale-105 transition-all shadow-xl shadow-signal-blue/20">
+                    <button className="rounded-xl bg-signal-blue text-foreground px-8 py-4 text-base font-bold hover:scale-105 transition-all shadow-xl shadow-signal-blue/20">
                         Get Started
                     </button>
-                    <button className="rounded-xl border border-neutral-400 dark:border-white/10 px-8 py-4 text-base font-bold hover:bg-neutral-100 dark:hover:bg-white/5 transition-all">
+                    <button className="rounded-xl border border-neutral-400 dark:border-border px-8 py-4 text-base font-bold hover:bg-neutral-100 dark:hover:bg-muted/70 transition-all">
                         Read Docs
                     </button>
                 </div>
@@ -207,13 +207,13 @@ export function HeroPreviewWalls() {
 
             {/* Background Image Area */}
             <div className="relative flex justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-40">
-                <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/10 shadow-2xl bg-neutral-100 dark:bg-neutral-900">
+                <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-neutral-200 dark:border-border shadow-2xl bg-neutral-100 dark:bg-neutral-900">
                     <img
                         src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
                         alt="NitroStack SDK"
                         className="w-full h-full object-cover opacity-50 dark:opacity-30"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
                 </div>
 
                 {/* Anchored Card Stack */}

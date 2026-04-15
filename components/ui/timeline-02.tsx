@@ -49,7 +49,7 @@ export default function Timeline_02({
     return (
         <section className="bg-background py-24">
             <div className="container">
-                <h1 className="mb-16 text-center text-4xl font-bold tracking-tight sm:text-5xl text-white">{title}</h1>
+                <h1 className="mb-16 text-center text-4xl font-bold tracking-tight sm:text-5xl text-foreground">{title}</h1>
 
                 <div className="relative mx-auto max-w-5xl">
                     {entries.map((entry, index) => (
@@ -63,11 +63,11 @@ export default function Timeline_02({
                         >
                             <div className="absolute left-2 top-5 h-3 w-3 rounded-full bg-[#187CF4] ring-4 ring-black" />
 
-                            <h4 className="text-lg font-normal text-white">{entry.title}</h4>
-                            <p className="mb-2 text-sm text-white/60">{entry.date}</p>
-                            <Card className="border-white/10 bg-white/[0.02] shadow-sm hover:shadow-md transition">
+                            <h4 className="text-lg font-normal text-foreground">{entry.title}</h4>
+                            <p className="mb-2 text-sm text-foreground/60">{entry.date}</p>
+                            <Card className="border-border bg-white/[0.02] shadow-sm hover:shadow-md transition">
                                 <CardContent className="px-5 py-4">
-                                    <p className="leading-relaxed text-white/70">{entry.content}</p>
+                                    <p className="leading-relaxed text-foreground/70">{entry.content}</p>
                                 </CardContent>
                             </Card>
                         </motion.div>

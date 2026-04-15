@@ -20,13 +20,13 @@ export function TestimonialsSection({
 }: TestimonialsSectionProps) {
     return (
         <section className={cn(
-            "bg-black text-white",
+            "bg-background text-foreground",
             "py-10 sm:py-12 md:py-16 px-0",
             className
         )}>
             <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 text-center sm:gap-16">
                 <div className="flex flex-col items-center gap-4 px-4 sm:gap-6 font-poppins">
-                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                         {title}
                     </h2>
                     <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
@@ -83,8 +83,8 @@ export function TestimonialsSection({
                     </div>
 
                     {/* Gradient Fades */}
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black via-black/80 to-transparent z-10" />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
                 </div>
             </div>
         </section>

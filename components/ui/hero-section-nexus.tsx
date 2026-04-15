@@ -1,6 +1,7 @@
 "use client";
 
 import DashboardPreview from '@/components/DashboardPreview';
+import { useTheme } from 'next-themes';
 
 import React, {
     useEffect,
@@ -304,11 +305,17 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
 }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const animationFrameId = useRef<number | null>(null);
+    const { resolvedTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
 
     const dotsRef = useRef<Dot[]>([]);
     const gridRef = useRef<Record<string, number[]>>({});
     const canvasSizeRef = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
     const mousePositionRef = useRef<{ x: number | null; y: number | null }>({ x: null, y: null });
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const DOT_SPACING = 25;
     const BASE_OPACITY_MIN = 0.40;
@@ -320,10 +327,10 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     const RADIUS_BOOST = 2.5;
     const GRID_CELL_SIZE = Math.max(50, Math.floor(INTERACTION_RADIUS / 1.5));
 
-    // Use white/grey dots for black-white branding
-    const DOT_R = 200;
-    const DOT_G = 200;
-    const DOT_B = 200;
+    const isDark = !mounted || resolvedTheme !== 'light';
+    const DOT_R = isDark ? 200 : 82;
+    const DOT_G = isDark ? 200 : 88;
+    const DOT_B = isDark ? 200 : 106;
 
     const handleMouseMove = useCallback((event: globalThis.MouseEvent) => {
         const canvas = canvasRef.current;
@@ -375,7 +382,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
         }
         dotsRef.current = newDots;
         gridRef.current = newGrid;
-    }, [DOT_SPACING, GRID_CELL_SIZE, BASE_OPACITY_MIN, BASE_OPACITY_MAX, BASE_RADIUS, DOT_R, DOT_G, DOT_B]);
+    }, [DOT_SPACING, GRID_CELL_SIZE, BASE_OPACITY_MIN, BASE_OPACITY_MAX, BASE_RADIUS, DOT_R, DOT_G, DOT_B, isDark]);
 
     const handleResize = useCallback(() => {
         const canvas = canvasRef.current;
@@ -460,6 +467,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
 
     useEffect(() => {
         handleResize();
+        createDots();
         const handleMouseLeave = () => {
             mousePositionRef.current = { x: null, y: null };
         };
@@ -478,7 +486,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 cancelAnimationFrame(animationFrameId.current);
             }
         };
-    }, [handleResize, handleMouseMove, animateDots]);
+    }, [handleResize, handleMouseMove, animateDots, createDots, isDark]);
 
     const contentDelay = 0.3;
     const itemDelayIncrement = 0.1;
@@ -509,13 +517,18 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     };
 
     return (
-        <div className="relative bg-black text-gray-300 min-h-screen flex flex-col overflow-x-hidden">
+        <div className="relative bg-background text-muted-foreground min-h-screen flex flex-col overflow-x-hidden">
             {/* Interactive dot canvas */}
-            <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-60" />
-            {/* Masking gradient overlay */}
-            <div className="absolute inset-0 z-[1] pointer-events-none" style={{
-                background: 'linear-gradient(to bottom, transparent 0%, black 90%), radial-gradient(ellipse at center, transparent 40%, black 95%)'
-            }}></div>
+            <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-45 dark:opacity-60" />
+            {/* Masking gradient overlay — theme-aware vignette */}
+            <div
+                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-transparent via-background/70 to-background dark:via-transparent dark:to-transparent"
+                aria-hidden
+            />
+            <div
+                className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_75%_65%_at_50%_45%,transparent_30%,var(--background)_100%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_40%,black_95%)]"
+                aria-hidden
+            />
 
             {/* Content */}
             <main className="flex-grow flex flex-col items-center justify-center text-center px-4 pt-32 pb-16 relative z-10">
@@ -529,7 +542,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 >
                     <ShinyText
                         text={badgeText}
-                        className="bg-white/5 border border-white/10 text-white/70 px-4 py-1 rounded-full text-xs sm:text-sm font-medium cursor-pointer hover:border-white/30 transition-colors font-poppins"
+                        className="bg-muted/70 border border-border text-foreground/70 px-4 py-1 rounded-full text-xs sm:text-sm font-medium cursor-pointer hover:border-border transition-colors font-poppins"
                     />
                 </motion.div>
 
@@ -538,13 +551,13 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={headlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl lg:text-[64px] font-poppins text-white max-w-4xl mb-4 tracking-tight"
+                    className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl lg:text-[64px] font-poppins text-foreground max-w-4xl mb-4 tracking-tight"
                 >
                     {titlePrefix}<br />{' '}
                     <span className="inline-block h-[1.2em] sm:h-[1.2em] lg:h-[1.2em] overflow-hidden align-bottom">
                         <RotatingText
                             texts={rotatingTexts}
-                            mainClassName="text-white mx-1"
+                            mainClassName="text-foreground mx-1"
                             staggerFrom={"last"}
                             initial={{ y: "-100%", opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
@@ -578,7 +591,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                 >
                     <motion.a
                         href={ctaPrimary.href}
-                        className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:text-white transition-colors duration-200 whitespace-nowrap shadow-lg shadow-white/10 font-poppins cursor-pointer"
+                        className="w-full sm:w-auto bg-foreground text-background px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:text-primary-foreground transition-colors duration-200 whitespace-nowrap shadow-lg shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -587,7 +600,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     </motion.a>
                     <motion.a
                         href={ctaSecondary.href}
-                        className="w-full sm:w-auto border border-white/15 text-white px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-colors duration-200 whitespace-nowrap font-poppins cursor-pointer"
+                        className="w-full sm:w-auto border border-border text-foreground px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-colors duration-200 whitespace-nowrap font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -603,7 +616,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     animate="visible"
                     className="mb-12 w-full max-w-sm mx-auto"
                 >
-                    <Snippet text={installSnippet} dark />
+                    <Snippet text={installSnippet} transparent />
                 </motion.div>
 
                 {/* Dashboard screenshot */}
@@ -613,9 +626,9 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     animate="visible"
                     className="w-full max-w-5xl mx-auto px-4 sm:px-0"
                 >
-                    <div className="relative rounded-xl lg:rounded-2xl border border-white/10 p-1.5 backdrop-blur-lg overflow-hidden">
+                    <div className="relative rounded-xl lg:rounded-2xl border border-border p-1.5 backdrop-blur-lg overflow-hidden">
                         {/* Subtle glow behind image */}
-                        <div className="absolute top-1/4 left-1/2 -z-10 w-3/4 h-1/4 -translate-x-1/2 -translate-y-1/2 bg-white/5 blur-[8rem] rounded-full" />
+                        <div className="absolute top-1/4 left-1/2 -z-10 w-3/4 h-1/4 -translate-x-1/2 -translate-y-1/2 bg-muted/70 blur-[8rem] rounded-full" />
                         {previewImage ? (
                             <img src={previewImage} alt="Feature preview" className="w-full h-auto rounded-lg object-cover" />
                         ) : preview === 'dashboard' ? (

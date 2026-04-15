@@ -125,9 +125,9 @@ export default function StudioPreview({ variant = 'main' }: StudioPreviewProps) 
             />
 
             <div className="absolute bottom-4 left-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/60 border border-white/10 backdrop-blur-sm">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-background/60 border border-border backdrop-blur-sm">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                    <span className="text-[10px] text-white/70 font-mono">MCP Inspector Active</span>
+                    <span className="text-[10px] text-foreground/70 font-mono">MCP Inspector Active</span>
                 </div>
             </div>
         </div>

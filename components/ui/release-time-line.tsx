@@ -142,8 +142,8 @@ export default function TimeLine_01({
         <section className={className ?? "py-8"}>
             <div className="container">
                 <div className="mx-auto max-w-3xl">
-                    <h1 className="mb-4 text-3xl font-bold tracking-tight md:text-5xl text-white">{title}</h1>
-                    <p className="mb-6 text-base text-white/60 md:text-lg">{description}</p>
+                    <h1 className="mb-4 text-3xl font-bold tracking-tight md:text-5xl text-foreground">{title}</h1>
+                    <p className="mb-6 text-base text-foreground/60 md:text-lg">{description}</p>
                 </div>
 
                 <div className="mx-auto mt-16 max-w-3xl space-y-16 md:mt-24 md:space-y-24">
@@ -157,12 +157,12 @@ export default function TimeLine_01({
                             >
                                 <div className="top-8 flex h-min w-64 shrink-0 items-center gap-4 md:sticky">
                                     <div className="flex items-center gap-3">
-                                        <div className={`p-2 rounded-lg ${isActive ? "bg-[#187CF4] text-white" : "bg-white/10 text-white/60"}`}>
+                                        <div className={`p-2 rounded-lg ${isActive ? "bg-[#187CF4] text-foreground" : "bg-muted/90 text-foreground/60"}`}>
                                             <entry.icon className="h-4 w-4" />
                                         </div>
                                         <div className="flex flex-col">
-                                            <span className="text-sm font-medium text-white">{entry.title}</span>
-                                            <span className="text-xs text-white/60">{entry.subtitle}</span>
+                                            <span className="text-sm font-medium text-foreground">{entry.title}</span>
+                                            <span className="text-xs text-foreground/60">{entry.subtitle}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -177,8 +177,8 @@ export default function TimeLine_01({
                                     className={
                                         "flex flex-col rounded-2xl border p-3 transition-all duration-300 " +
                                         (isActive
-                                            ? "border-white/20 bg-white/[0.03] shadow-lg"
-                                            : "border-white/10 bg-white/[0.02]")
+                                            ? "border-border bg-white/[0.03] shadow-lg"
+                                            : "border-border bg-white/[0.02]")
                                     }
                                 >
                                     {entry.image && (
@@ -192,10 +192,10 @@ export default function TimeLine_01({
                                     )}
                                     <div className="space-y-4">
                                         <div className="space-y-2">
-                                            <h2 className={"text-md font-medium leading-tight tracking-tight md:text-lg transition-colors duration-200 " + (isActive ? "text-white" : "text-white/70")}>
+                                            <h2 className={"text-md font-medium leading-tight tracking-tight md:text-lg transition-colors duration-200 " + (isActive ? "text-foreground" : "text-foreground/70")}>
                                                 {entry.title}
                                             </h2>
-                                            <p className={"text-xs leading-relaxed md:text-sm transition-all duration-300 " + (isActive ? "text-white/70 line-clamp-none" : "text-white/60 line-clamp-2")}>
+                                            <p className={"text-xs leading-relaxed md:text-sm transition-all duration-300 " + (isActive ? "text-foreground/70 line-clamp-none" : "text-foreground/60 line-clamp-2")}>
                                                 {entry.description}
                                             </p>
                                         </div>
@@ -207,10 +207,10 @@ export default function TimeLine_01({
                                             <div className="overflow-hidden">
                                                 <div className="space-y-4 pt-2">
                                                     {entry.items && entry.items.length > 0 && (
-                                                        <div className="rounded-lg border border-white/10 bg-black p-4">
+                                                        <div className="rounded-lg border border-border bg-background p-4">
                                                             <ul className="space-y-2">
                                                                 {entry.items.map((item, itemIndex) => (
-                                                                    <li key={itemIndex} className="flex items-start gap-2 text-sm text-white/70">
+                                                                    <li key={itemIndex} className="flex items-start gap-2 text-sm text-foreground/70">
                                                                         <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#187CF4] flex-shrink-0" />
                                                                         <span className="leading-relaxed">{item}</span>
                                                                     </li>
@@ -224,7 +224,7 @@ export default function TimeLine_01({
                                                             <Button
                                                                 variant="default"
                                                                 size="sm"
-                                                                className="group hover:bg-[#187CF4] hover:text-white font-normal transition-all duration-200"
+                                                                className="group hover:bg-[#187CF4] hover:text-foreground font-normal transition-all duration-200"
                                                                 asChild
                                                             >
                                                                 <a href={entry.button.url} target="_blank" rel="noreferrer">

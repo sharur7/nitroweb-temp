@@ -56,19 +56,19 @@ function ScreenshotSection({ screenshotRef }: { screenshotRef: React.RefObject<H
 
 function HeroContent() {
     return (
-        <div className="text-white px-4 max-w-screen-xl mx-auto w-full flex flex-col lg:flex-row justify-between items-start lg:items-center py-16">
+        <div className="text-foreground px-4 max-w-screen-xl mx-auto w-full flex flex-col lg:flex-row justify-between items-start lg:items-center py-16">
 
             <div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0">
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight tracking-tighter uppercase font-heading">
                     Deploy Your<br />First Server
                 </h1>
-                <div className="text-xs sm:text-sm text-white/30 font-black tracking-[0.3em] mt-4 uppercase font-body">
+                <div className="text-xs sm:text-sm text-foreground/30 font-black tracking-[0.3em] mt-4 uppercase font-body">
                     SDK \ AUTH \ STUDIO \ CLOUD
                 </div>
             </div>
 
             <div className="w-full lg:w-1/2 pl-0 lg:pl-8 flex flex-col items-start pt-10 lg:pt-0">
-                <p className="text-xl sm:text-2xl text-white/60 mb-10 max-w-md font-medium leading-relaxed font-body">
+                <p className="text-xl sm:text-2xl text-foreground/60 mb-10 max-w-md font-medium leading-relaxed font-body">
                     Start building production-ready MCP servers today with the world's most advanced framework.
                 </p>
                 <div className="flex pointer-events-auto flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
@@ -82,7 +82,7 @@ function HeroContent() {
                         href="https://cloud.nitrostack.ai/contact"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border border-white/20 text-white font-black py-4 px-10 rounded-2xl transition duration-300 w-full sm:w-auto hover:bg-white hover:text-black uppercase tracking-widest text-sm text-center"
+                        className="border border-border text-foreground font-black py-4 px-10 rounded-2xl transition duration-300 w-full sm:w-auto hover:bg-white hover:text-black uppercase tracking-widest text-sm text-center"
                     >
                         Contact Us
                     </a>
@@ -100,7 +100,7 @@ function MiniNavbar() {
                 {/* Logo or placeholder if needed */}
                 <div />
                 <div className="pointer-events-auto">
-                    <a href="https://cloud.nitrostack.ai/contact" className="border border-white/20 text-white px-6 py-2 rounded-full text-sm font-bold backdrop-blur-md hover:bg-white hover:text-black transition duration-300">
+                    <a href="https://cloud.nitrostack.ai/contact" className="border border-border text-foreground px-6 py-2 rounded-full text-sm font-bold backdrop-blur-md hover:bg-white hover:text-black transition duration-300">
                         Let's Talk!
                     </a>
                 </div>
@@ -140,7 +140,7 @@ export const SDKFinalCTASection = () => {
     }, []);
 
     return (
-        <div className="relative overflow-hidden bg-black">
+        <div className="relative overflow-hidden bg-background">
             <MiniNavbar />
 
             <div className="relative h-screen sm:h-[80vh] lg:h-screen">
@@ -156,9 +156,9 @@ export const SDKFinalCTASection = () => {
                 </div>
             </div>
 
-            <div className="bg-black relative z-10" style={{ marginTop: '-15vh' }}>
+            <div className="bg-background relative z-10" style={{ marginTop: '-15vh' }}>
                 <ScreenshotSection screenshotRef={screenshotRef} />
-                <div className="container mx-auto px-4 py-24 text-white text-center">
+                <div className="container mx-auto px-4 py-24 text-foreground text-center">
                     <h2 className="text-3xl md:text-5xl font-bold mb-8 font-heading tracking-tight">Ready for the Next Generation of AI Apps?</h2>
                     <p className="text-center max-w-2xl mx-auto opacity-60 text-lg font-body">
                         NitroStack provides the foundation you need to build secure, scalable, and interactive MCP servers that wow users.
@@ -171,23 +171,23 @@ export const SDKFinalCTASection = () => {
 
 export const StudioDownloadSection = () => {
     return (
-        <div className="relative h-screen bg-black overflow-hidden flex items-center justify-center">
+        <div className="relative h-screen bg-background overflow-hidden flex items-center justify-center">
             <div className="absolute inset-0 z-0 opacity-50">
                 <HeroSplineBackground />
             </div>
 
             <div className="relative z-10 container mx-auto px-4 text-center">
-                <h2 className="text-5xl md:text-7xl lg:text-9xl font-bold text-white mb-8 font-heading tracking-tighter uppercase leading-none">
+                <h2 className="text-5xl md:text-7xl lg:text-9xl font-bold text-foreground mb-8 font-heading tracking-tighter uppercase leading-none">
                     Start Building <br /> in NitroStudio
                 </h2>
-                <p className="text-xl md:text-2xl text-white/50 mb-12 max-w-2xl mx-auto font-body">
+                <p className="text-xl md:text-2xl text-foreground/50 mb-12 max-w-2xl mx-auto font-body">
                     Download the desktop application to unlock the full power of visual MCP development.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                     <button className="bg-white text-black font-black py-4 px-12 rounded-2xl hover:scale-105 active:scale-95 transition-all text-sm uppercase tracking-widest shadow-2xl shadow-white/20">
                         Download for macOS
                     </button>
-                    <button className="border border-white/20 text-white font-black py-4 px-12 rounded-2xl hover:bg-white/5 transition-all text-sm uppercase tracking-widest">
+                    <button className="border border-border text-foreground font-black py-4 px-12 rounded-2xl hover:bg-muted/70 transition-all text-sm uppercase tracking-widest">
                         Windows & Linux
                     </button>
                 </div>

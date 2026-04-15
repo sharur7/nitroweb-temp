@@ -18,18 +18,18 @@ export default function EarlyAccessPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen bg-black text-white relative">
+    <div className="flex flex-col min-h-screen bg-background text-foreground relative">
       {/* Same background as sign-in flow - do not change */}
       <div className="absolute inset-0 z-0">
         <CanvasRevealEffect
           animationSpeed={3}
-          containerClassName="bg-black"
+          containerClassName="bg-background"
           colors={[[255, 255, 255], [255, 255, 255]]}
           dotSize={6}
           reverse={false}
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,1)_0%,_transparent_100%)] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-background to-transparent pointer-events-none" />
       </div>
 
       <Navbar onContactClick={() => setIsContactOpen(true)} />
@@ -38,10 +38,10 @@ export default function EarlyAccessPage() {
         <div className="max-w-6xl mx-auto">
           {/* Headline & subtext */}
           <div className="text-center mb-12">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-foreground mb-4">
               Join the Future of MCP Development
             </h1>
-            <p className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-foreground/70 max-w-2xl mx-auto">
               NitroCloud is currently in early access. Apply now to be among the first to build and deploy MCP applications at scale.
             </p>
           </div>
@@ -50,52 +50,52 @@ export default function EarlyAccessPage() {
             {/* Left column: Benefits + What to Expect (top left of main table) */}
             <div className="lg:col-span-4 space-y-6 order-2 lg:order-1">
               {/* Early Access Benefits */}
-              <Card className="border-white/10 bg-white/5 backdrop-blur-sm">
+              <Card className="border-border bg-muted/70 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="text-white text-xl">Early Access Benefits</CardTitle>
+                  <CardTitle className="text-foreground text-xl">Early Access Benefits</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex gap-3">
-                    <Headphones className="h-5 w-5 text-white/80 shrink-0 mt-0.5" />
+                    <Headphones className="h-5 w-5 text-foreground/80 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-white">Priority Support</p>
-                      <p className="text-sm text-white/60">Direct access to our team</p>
+                      <p className="font-medium text-foreground">Priority Support</p>
+                      <p className="text-sm text-foreground/60">Direct access to our team</p>
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <Lightbulb className="h-5 w-5 text-white/80 shrink-0 mt-0.5" />
+                    <Lightbulb className="h-5 w-5 text-foreground/80 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-white">Influence Product</p>
-                      <p className="text-sm text-white/60">Shape the platform roadmap</p>
+                      <p className="font-medium text-foreground">Influence Product</p>
+                      <p className="text-sm text-foreground/60">Shape the platform roadmap</p>
                     </div>
                   </div>
                   <div className="flex gap-3">
-                    <BadgeDollarSign className="h-5 w-5 text-white/80 shrink-0 mt-0.5" />
+                    <BadgeDollarSign className="h-5 w-5 text-foreground/80 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-medium text-white">Exclusive Pricing</p>
-                      <p className="text-sm text-white/60">Special rates for early adopters</p>
+                      <p className="font-medium text-foreground">Exclusive Pricing</p>
+                      <p className="text-sm text-foreground/60">Special rates for early adopters</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               {/* What to Expect */}
-              <Card className="border-white/10 bg-white/5 backdrop-blur-sm">
+              <Card className="border-border bg-muted/70 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="text-white text-xl">What to Expect</CardTitle>
+                  <CardTitle className="text-foreground text-xl">What to Expect</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-3 text-white/80 text-sm">
+                  <ul className="space-y-3 text-foreground/80 text-sm">
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-white/60 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 text-foreground/60 shrink-0 mt-0.5" />
                       <span>Review typically takes 1-2 business days</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-white/60 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 text-foreground/60 shrink-0 mt-0.5" />
                       <span>You&apos;ll receive an email with next steps</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-white/60 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 text-foreground/60 shrink-0 mt-0.5" />
                       <span>Full platform access upon approval</span>
                     </li>
                   </ul>
@@ -105,10 +105,10 @@ export default function EarlyAccessPage() {
 
             {/* Right column: Main application form */}
             <div className="lg:col-span-8 order-1 lg:order-2">
-              <Card className="border-white/10 bg-white/5 backdrop-blur-sm">
+              <Card className="border-border bg-muted/70 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="text-white text-2xl">Early Access Application</CardTitle>
-                  <CardDescription className="text-white/60">
+                  <CardTitle className="text-foreground text-2xl">Early Access Application</CardTitle>
+                  <CardDescription className="text-foreground/60">
                     Tell us about yourself and your use case. We&apos;re looking for developers and teams building innovative MCP applications.
                   </CardDescription>
                 </CardHeader>
@@ -116,104 +116,104 @@ export default function EarlyAccessPage() {
                   <form className="space-y-5" onSubmit={() => track('core_early_access_submitted', { role: (document.getElementById('role') as HTMLInputElement)?.value || 'unknown' })}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <Label htmlFor="firstName" className="text-white/90">
+                        <Label htmlFor="firstName" className="text-foreground/90">
                           First Name <span className="text-red-400">*</span>
                         </Label>
                         <Input
                           id="firstName"
                           placeholder="John"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="lastName" className="text-white/90">
+                        <Label htmlFor="lastName" className="text-foreground/90">
                           Last Name <span className="text-red-400">*</span>
                         </Label>
                         <Input
                           id="lastName"
                           placeholder="Doe"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                           required
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-white/90">
+                      <Label htmlFor="email" className="text-foreground/90">
                         Email Address <span className="text-red-400">*</span>
                       </Label>
                       <Input
                         id="email"
                         type="email"
                         placeholder="john@example.com"
-                        className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                        className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         required
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <Label htmlFor="company" className="text-white/90">Company</Label>
+                        <Label htmlFor="company" className="text-foreground/90">Company</Label>
                         <Input
                           id="company"
                           placeholder="Acme Corp"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="role" className="text-white/90">Role</Label>
+                        <Label htmlFor="role" className="text-foreground/90">Role</Label>
                         <Input
                           id="role"
                           placeholder="Software Engineer"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <Label htmlFor="github" className="text-white/90">GitHub Username</Label>
+                        <Label htmlFor="github" className="text-foreground/90">GitHub Username</Label>
                         <Input
                           id="github"
                           placeholder="johndoe"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="website" className="text-white/90">Website</Label>
+                        <Label htmlFor="website" className="text-foreground/90">Website</Label>
                         <Input
                           id="website"
                           type="url"
                           placeholder="https://example.com"
-                          className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20"
+                          className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="useCase" className="text-white/90">
+                      <Label htmlFor="useCase" className="text-foreground/90">
                         Use Case <span className="text-red-400">*</span>
                       </Label>
                       <Textarea
                         id="useCase"
                         placeholder="Tell us about your project and how you plan to use NitroCloud..."
                         rows={4}
-                        className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20 resize-none"
+                        className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20 resize-none"
                         required
                       />
-                      <p className="text-xs text-white/50">
+                      <p className="text-xs text-foreground/50">
                         Please describe your project, expected scale, and specific requirements.
                       </p>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="additional" className="text-white/90">Additional Information</Label>
+                      <Label htmlFor="additional" className="text-foreground/90">Additional Information</Label>
                       <Textarea
                         id="additional"
                         placeholder="Anything else you'd like us to know?"
                         rows={3}
-                        className="border-white/10 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/20 resize-none"
+                        className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20 resize-none"
                       />
                     </div>
 
@@ -224,11 +224,11 @@ export default function EarlyAccessPage() {
                       >
                         Submit Application
                       </Button>
-                      <p className="text-xs text-white/50 mt-4">
+                      <p className="text-xs text-foreground/50 mt-4">
                         By submitting this form, you agree to our{' '}
-                        <Link href="#" className="underline text-white/70 hover:text-white">Terms of Service</Link>
+                        <Link href="#" className="underline text-foreground/70 hover:text-foreground">Terms of Service</Link>
                         {' '}and{' '}
-                        <Link href="#" className="underline text-white/70 hover:text-white">Privacy Policy</Link>.
+                        <Link href="#" className="underline text-foreground/70 hover:text-foreground">Privacy Policy</Link>.
                       </p>
                     </div>
                   </form>

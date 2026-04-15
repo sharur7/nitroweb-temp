@@ -1,9 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================
    MCP BRAND DESIGN TOKENS
-   Following BRANDING_GUIDE.md specifications
+   Light: :root  |  Dark: .dark (html class)
    ============================================ */
 
 :root {
@@ -18,7 +20,82 @@
   --status-error: #EF4444;
   --status-info: #0284C7;
 
-  /* Dark Mode Palette - Pure Black */
+  /* Light surfaces */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --border-panel: #e2e8f0;
+  --border-subtle: #f1f5f9;
+
+  --shadow-low: 0px 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-medium: 0px 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-high: 0px 8px 28px rgba(15, 23, 42, 0.12);
+  --shadow-focus: 0px 0px 28px rgba(24, 124, 244, 0.2);
+
+  --background: #fafafa;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: var(--signal-blue);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: var(--signal-blue);
+
+  --radius-default: 4px;
+  --radius-pill: 999px;
+  --radius: 0.5rem;
+
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  --gradient-action: linear-gradient(135deg, #187CF4 0%, #05A3FD 100%);
+  --gradient-focus: radial-gradient(circle, #187CF4 0%, #e0f2fe 70%, #f8fafc 100%);
+  --background-color: #fafafa;
+  --text-color: #0f172a;
+  --muted-text-color: #64748b;
+  --grid-line-color: rgba(24, 124, 244, 0.12);
+  --item-bg-color: rgba(255, 255, 255, 0.9);
+  --item-border-color: rgba(24, 124, 244, 0.18);
+  --item-hover-border-color: rgba(24, 124, 244, 0.45);
+  --glow-color-1: #187CF4;
+  --glow-color-2: #05A3FD;
+
+  --focus-ring: var(--signal-blue);
+  --background-elevated: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(15, 23, 42, 0.1);
+
+  --background-image-lines-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(215, 16%25, 47%25, 0.35)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'/%3E%3Cline x1='400' y1='0' x2='800' y2='400'/%3E%3Cline x1='800' y1='0' x2='1200' y2='400'/%3E%3Cline x1='0' y1='400' x2='400' y2='800'/%3E%3Cline x1='400' y1='400' x2='800' y2='800'/%3E%3Cline x1='800' y1='400' x2='1200' y2='800'/%3E%3Cline x1='0' y1='800' x2='400' y2='1200'/%3E%3Cline x1='400' y1='800' x2='800' y2='1200'/%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'/%3E%3C/g%3E%3C/svg%3E");
+  --background-image-lines-pattern-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(215, 16%25, 47%25, 1.00)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'%3E%3C/line%3E%3Cline x1='400' y1='0' x2='800' y2='400'%3E%3C/line%3E%3Cline x1='800' y1='0' x2='1200' y2='400'%3E%3C/line%3E%3Cline x1='0' y1='400' x2='400' y2='800'%3E%3C/line%3E%3Cline x1='400' y1='400' x2='800' y2='800'%3E%3C/line%3E%3Cline x1='800' y1='400' x2='1200' y2='800'%3E%3C/line%3E%3Cline x1='0' y1='800' x2='400' y2='1200'%3E%3C/line%3E%3Cline x1='400' y1='800' x2='800' y2='1200'%3E%3C/line%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'%3E%3C/line%3E%3C/g%3E%3C/svg%3E");
+
+  color-scheme: light;
+
+  /* Design-system scale (light) */
+  --context-card-border: hsla(0, 0%, 92%, 1);
+  --ds-blue-100: oklch(97.32% 0.0141 251.56);
+  --ds-blue-900: oklch(53.18% 0.2399 256.9900584162342);
+  --ds-red-100: oklch(96.5% 0.0223 13.09);
+  --ds-red-900: oklch(54.99% 0.232 25.29);
+  --ds-amber-100: oklch(97.48% 0.0331 85.79);
+  --ds-amber-900: oklch(52.79% 0.1496 54.65);
+  --ds-gray-100: hsla(0, 0%, 95%, 1);
+  --ds-gray-1000: hsla(0, 0%, 9%, 1);
+  --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
+  --ds-background-100: hsla(0, 0%, 100%, 1);
+}
+
+.dark {
   --bg-base: #000000;
   --bg-surface: #0a0a0a;
   --text-primary: #fafafa;
@@ -26,13 +103,11 @@
   --border-panel: #27272a;
   --border-subtle: #1a1a1a;
 
-  /* Shadows - Dark Mode */
   --shadow-low: 0px 1px 3px rgba(0, 0, 0, 0.07);
   --shadow-medium: 0px 4px 12px rgba(0, 0, 0, 0.10);
   --shadow-high: 0px 8px 28px rgba(0, 0, 0, 0.15);
   --shadow-focus: 0px 0px 28px rgba(217, 91, 60, 0.16);
 
-  /* Semantic Tokens - Full shadcn dark mapping */
   --background: #000000;
   --foreground: #fafafa;
   --card: #0a0a0a;
@@ -53,12 +128,6 @@
   --input: #1a1a1a;
   --ring: var(--signal-blue);
 
-  /* Radius */
-  --radius-default: 4px;
-  --radius-pill: 999px;
-  --radius: 0.5rem;
-
-  /* Gradients - Dark Mode */
   --gradient-surface: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
   --gradient-action: linear-gradient(135deg, #187CF4 0%, #05A3FD 100%);
   --gradient-focus: radial-gradient(circle, #187CF4 0%, #121217 70%, #26262C 100%);
@@ -69,8 +138,28 @@
   --item-bg-color: rgba(10, 10, 10, 0.5);
   --item-border-color: rgba(24, 124, 244, 0.2);
   --item-hover-border-color: rgba(24, 124, 244, 0.5);
-  --glow-color-1: #187CF4;
-  --glow-color-2: #05A3FD;
+
+  --focus-ring: var(--signal-blue);
+  --background-elevated: #0a0a0a;
+
+  --glass-bg: rgba(27, 27, 32, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --background-image-lines-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(0, 0%25, 100%25, 1.00)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'%3E%3C/line%3E%3Cline x1='400' y1='0' x2='800' y2='400'%3E%3C/line%3E%3Cline x1='800' y1='0' x2='1200' y2='400'%3E%3C/line%3E%3Cline x1='0' y1='400' x2='400' y2='800'%3E%3C/line%3E%3Cline x1='400' y1='400' x2='800' y2='800'%3E%3C/line%3E%3Cline x1='800' y1='400' x2='1200' y2='800'%3E%3C/line%3E%3Cline x1='0' y1='800' x2='400' y2='1200'%3E%3C/line%3E%3Cline x1='400' y1='800' x2='800' y2='1200'%3E%3C/line%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'%3E%3C/line%3E%3C/g%3E%3C/svg%3E");
+
+  color-scheme: dark;
+
+  --context-card-border: hsla(0, 0%, 18%, 1);
+  --ds-blue-100: oklch(22.17% 0.069 259.89);
+  --ds-blue-900: oklch(71.7% 0.1648 250.79360374054167);
+  --ds-red-100: oklch(22.1% 0.0657 15.11);
+  --ds-red-900: oklch(69.96% 0.2136 22.03);
+  --ds-amber-100: oklch(22.46% 0.0538 76.04);
+  --ds-amber-900: oklch(77.21% 0.1991 64.28);
+  --ds-gray-100: hsla(0, 0%, 10%, 1);
+  --ds-gray-1000: hsla(0, 0%, 93%, 1);
+  --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
+  --ds-background-100: hsla(0, 0%, 4%, 1);
 }
 
 @keyframes spin {
@@ -170,10 +259,6 @@
   --font-heading: var(--font-poppins), system-ui, sans-serif;
   --font-body: var(--font-poppins), system-ui, sans-serif;
 
-  /* Background Images */
-  --background-image-lines-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(0, 0%25, 100%25, 1.00)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'%3E%3C/line%3E%3Cline x1='400' y1='0' x2='800' y2='400'%3E%3C/line%3E%3Cline x1='800' y1='0' x2='1200' y2='400'%3E%3C/line%3E%3Cline x1='0' y1='400' x2='400' y2='800'%3E%3C/line%3E%3Cline x1='400' y1='400' x2='800' y2='800'%3E%3C/line%3E%3Cline x1='800' y1='400' x2='1200' y2='800'%3E%3C/line%3E%3Cline x1='0' y1='800' x2='400' y2='1200'%3E%3C/line%3E%3Cline x1='400' y1='800' x2='800' y2='1200'%3E%3C/line%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'%3E%3C/line%3E%3C/g%3E%3C/svg%3E");
-  --background-image-lines-pattern-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg stroke-width='3.5' stroke='hsla(215, 16%25, 47%25, 1.00)' fill='none'%3E%3Cline x1='0' y1='0' x2='400' y2='400'%3E%3C/line%3E%3Cline x1='400' y1='0' x2='800' y2='400'%3E%3C/line%3E%3Cline x1='800' y1='0' x2='1200' y2='400'%3E%3C/line%3E%3Cline x1='0' y1='400' x2='400' y2='800'%3E%3C/line%3E%3Cline x1='400' y1='400' x2='800' y2='800'%3E%3C/line%3E%3Cline x1='800' y1='400' x2='1200' y2='800'%3E%3C/line%3E%3Cline x1='0' y1='800' x2='400' y2='1200'%3E%3C/line%3E%3Cline x1='400' y1='800' x2='800' y2='1200'%3E%3C/line%3E%3Cline x1='800' y1='800' x2='1200' y2='1200'%3E%3C/line%3E%3C/g%3E%3C/svg%3E");
-
   /* Animations */
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -224,34 +309,6 @@
   --color-background-100: var(--ds-background-100);
   --animate-fade-in: fade-in 1s ease-out forwards;
   --animate-fade-out: fade-out 1s ease-out forwards;
-}
-
-:root {
-  --context-card-border: hsla(0, 0%, 92%, 1);
-  --ds-blue-100: oklch(97.32% 0.0141 251.56);
-  --ds-blue-900: oklch(53.18% 0.2399 256.9900584162342);
-  --ds-red-100: oklch(96.5% 0.0223 13.09);
-  --ds-red-900: oklch(54.99% 0.232 25.29);
-  --ds-amber-100: oklch(97.48% 0.0331 85.79);
-  --ds-amber-900: oklch(52.79% 0.1496 54.65);
-  --ds-gray-100: hsla(0, 0%, 95%, 1);
-  --ds-gray-1000: hsla(0, 0%, 9%, 1);
-  --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
-  --ds-background-100: hsla(0, 0%, 100%, 1);
-}
-
-.dark {
-  --context-card-border: hsla(0, 0%, 18%, 1);
-  --ds-blue-100: oklch(22.17% 0.069 259.89);
-  --ds-blue-900: oklch(71.7% 0.1648 250.79360374054167);
-  --ds-red-100: oklch(22.1% 0.0657 15.11);
-  --ds-red-900: oklch(69.96% 0.2136 22.03);
-  --ds-amber-100: oklch(22.46% 0.0538 76.04);
-  --ds-amber-900: oklch(77.21% 0.1991 64.28);
-  --ds-gray-100: hsla(0, 0%, 10%, 1);
-  --ds-gray-1000: hsla(0, 0%, 93%, 1);
-  --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
-  --ds-background-100: hsla(0, 0%, 4%, 1);
 }
 
 @keyframes fade-in {
@@ -390,6 +447,15 @@ h4,
 
 @layer utilities {
 
+  /* Hero / marketing headlines: readable in light & dark */
+  .text-hero-gradient {
+    background: linear-gradient(to bottom, var(--foreground), var(--foreground), color-mix(in srgb, var(--foreground) 55%, transparent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
   /* Brand Gradients */
   .gradient-action {
     background: linear-gradient(135deg, #187CF4 0%, #05A3FD 100%);
@@ -442,17 +508,17 @@ h4,
 
   /* Glass morphism */
   .glass {
-    background: rgba(27, 27, 32, 0.8);
+    background: var(--glass-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
   }
 
   .glass-strong {
-    background: rgba(27, 27, 32, 0.95);
+    background: color-mix(in srgb, var(--glass-bg) 95%, transparent);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
   }
 
   /* Radial gradient backgrounds */

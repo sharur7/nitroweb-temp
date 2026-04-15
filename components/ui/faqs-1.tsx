@@ -57,8 +57,8 @@ export function FaqsSection({
     return (
         <div className="mx-auto w-full max-w-5xl space-y-7 px-4 pt-10">
             <div className="space-y-2">
-                <h2 className="text-3xl font-bold md:text-4xl text-white">{title}</h2>
-                <p className="text-white/60 max-w-2xl">{description}</p>
+                <h2 className="text-3xl font-bold md:text-4xl text-foreground">{title}</h2>
+                <p className="text-foreground/60 max-w-2xl">{description}</p>
             </div>
             <Accordion
                 type="single"
@@ -70,18 +70,18 @@ export function FaqsSection({
                     <AccordionItem
                         value={item.id}
                         key={item.id}
-                        className="relative border-x border-white/10 first:rounded-t-lg first:border-t last:rounded-b-lg last:border-b"
+                        className="relative border-x border-border first:rounded-t-lg first:border-t last:rounded-b-lg last:border-b"
                     >
-                        <AccordionTrigger className="cursor-pointer px-4 py-4 text-[15px] leading-6 text-white transition-colors hover:no-underline">
+                        <AccordionTrigger className="cursor-pointer px-4 py-4 text-[15px] leading-6 text-foreground transition-colors hover:no-underline">
                             {item.title}
                         </AccordionTrigger>
-                        <AccordionContent className="pb-4 px-4 text-white/60">
+                        <AccordionContent className="pb-4 px-4 text-foreground/60">
                             {item.content}
                         </AccordionContent>
                     </AccordionItem>
                 ))}
             </Accordion>
-            <p className="text-white/60">
+            <p className="text-foreground/60">
                 Can&apos;t find what you&apos;re looking for? Contact our{" "}
                 <a href={supportHref} target="_blank" rel="noopener noreferrer" className="cursor-pointer text-[#187CF4] hover:underline">
                     {supportLabel}

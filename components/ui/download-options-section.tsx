@@ -24,7 +24,7 @@ interface DownloadCardProps {
 
 const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons }) => {
     return (
-        <div className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border border-white/10 bg-transparent p-6 transition-all duration-300 hover:border-white/20 cursor-pointer">
+        <div className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-transparent p-6 transition-all duration-300 hover:border-border cursor-pointer">
             <div className="flex flex-col gap-2">
                 <h3 className="mb-1 text-lg font-medium text-foreground font-heading">{title}</h3>
                 <p className="text-sm text-muted-foreground font-body">{description}</p>
@@ -36,8 +36,8 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
                         variant={button.variant === "default" ? "secondary" : (button.variant || "secondary")}
                         className={cn(
                             "w-full justify-center font-body text-sm font-medium transition-all duration-300",
-                            "hover:!bg-[#187CF4] hover:!text-white group-hover:bg-[#187CF4] group-hover:text-white",
-                            button.variant === "default" && "bg-white text-black hover:!bg-[#187CF4] hover:!text-white shadow-sm border-0",
+                            "hover:!bg-[#187CF4] hover:!text-foreground group-hover:bg-[#187CF4] group-hover:text-foreground",
+                            button.variant === "default" && "bg-white text-black hover:!bg-[#187CF4] hover:!text-foreground shadow-sm border-0",
                         )}
                         onClick={button.onClick}
                         asChild={!!button.href}
@@ -113,13 +113,13 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
     ]
 
     return (
-        <section className="w-full bg-black py-16">
+        <section className="w-full bg-background py-16">
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 lg:px-0">
                 <div className="flex flex-col items-center text-center gap-4">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white font-heading">
+                    <h2 className="text-3xl md:text-4xl font-bold text-foreground font-heading">
                         Download Studio
                     </h2>
-                    <p className="text-gray-400 font-body max-w-2xl">
+                    <p className="max-w-2xl font-body text-muted-foreground">
                         NitroStudio is available for macOS, Windows, and Linux. Choose your platform to get started.
                     </p>
                 </div>
@@ -130,17 +130,17 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
                     ))}
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#050608] p-6 shadow-brand-low">
-                    <h3 className="mb-4 text-lg font-semibold text-white font-heading">
+                <div className="rounded-2xl border border-border bg-muted/40 p-6 shadow-brand-low dark:bg-[#050608]">
+                    <h3 className="mb-4 font-heading text-lg font-semibold text-foreground">
                         System Requirements
                     </h3>
-                    <div className="grid gap-6 text-sm text-gray-300 font-body md:grid-cols-3">
+                    <div className="grid gap-6 font-body text-sm text-muted-foreground md:grid-cols-3">
                         <div>
-                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <AppleIcon className="h-4 w-4 text-white" />
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-foreground">
+                                <AppleIcon className="h-4 w-4 text-foreground" />
                                 <span>macOS</span>
                             </div>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-muted-foreground">
                                 macOS 12.0 (Monterey) or later
                                 <br />
                                 Apple Silicon or Intel processor
@@ -149,11 +149,11 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
                             </p>
                         </div>
                         <div>
-                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <WindowsIcon className="h-4 w-4 text-white" />
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-foreground">
+                                <WindowsIcon className="h-4 w-4 text-foreground" />
                                 <span>Windows</span>
                             </div>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-muted-foreground">
                                 Windows 10 or later (64-bit)
                                 <br />
                                 x64 processor
@@ -162,11 +162,11 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
                             </p>
                         </div>
                         <div>
-                            <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                                <LinuxIcon className="h-4 w-4 text-white" />
+                            <div className="mb-1 flex items-center gap-2 font-semibold text-foreground">
+                                <LinuxIcon className="h-4 w-4 text-foreground" />
                                 <span>Linux</span>
                             </div>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-muted-foreground">
                                 Debian 10+ / Ubuntu 20.04+
                                 <br />
                                 x64 (amd64) processor

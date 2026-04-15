@@ -38,7 +38,7 @@ export class CalculatorTools {
     const highlightCode = (text: string) => {
         return text.split('\n').map((line, i) => (
             <div key={i} className="flex">
-                <span className="w-12 shrink-0 text-white/20 text-right pr-4 select-none font-mono text-xs">{i + 1}</span>
+                <span className="w-12 shrink-0 text-foreground/20 text-right pr-4 select-none font-mono text-xs">{i + 1}</span>
                 <span className="font-mono text-xs md:text-sm whitespace-pre">
                     {line.split(/(\s+|['"].*?['"]|@\w+|\w+\(|import|from|class|async|return|await|export|const)/).map((part, j) => {
                         if (['import', 'from', 'class', 'async', 'return', 'await', 'export', 'const'].includes(part)) {
@@ -53,7 +53,7 @@ export class CalculatorTools {
                         if (part.startsWith("'") || part.startsWith('"')) {
                             return <span key={j} className="text-green-400">{part}</span>;
                         }
-                        return <span key={j} className="text-white/80">{part}</span>;
+                        return <span key={j} className="text-foreground/80">{part}</span>;
                     })}
                 </span>
             </div>
@@ -61,7 +61,7 @@ export class CalculatorTools {
     };
 
     return (
-        <div className="w-full h-full min-h-[428px] bg-black overflow-hidden shadow-2xl flex flex-col">
+        <div className="w-full h-full min-h-[428px] bg-background overflow-hidden shadow-2xl flex flex-col">
             {/* Code Content */}
             <div className="flex-1 p-6 overflow-auto scrollbar-hide">
                 <div className="space-y-1">

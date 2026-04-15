@@ -92,7 +92,7 @@ export function MacDownloadModal({
                         </div>
                         NitroStudio for macOS
                     </DialogTitle>
-                    <DialogDescription className="text-white/50">
+                    <DialogDescription className="text-foreground/50">
                         Universal (Apple Silicon & Intel)
                     </DialogDescription>
                 </DialogHeader>
@@ -120,12 +120,12 @@ export function MacDownloadModal({
                                         className="transition-all duration-1000 ease-linear"
                                     />
                                 </svg>
-                                <span className="text-3xl font-bold text-white font-poppins tabular-nums">
+                                <span className="text-3xl font-bold text-foreground font-poppins tabular-nums">
                                     {countdown}
                                 </span>
                             </div>
-                            <p className="text-sm text-white/40">
-                                Downloading in <span className="text-white font-semibold tabular-nums">{countdown}</span>s...
+                            <p className="text-sm text-foreground/40">
+                                Downloading in <span className="text-foreground font-semibold tabular-nums">{countdown}</span>s...
                             </p>
                         </div>
                     ) : (
@@ -143,21 +143,21 @@ export function MacDownloadModal({
                             <span className="text-amber-400 text-sm font-bold">!</span>
                         </div>
                         <div>
-                            <p className="text-sm font-bold text-white mb-0.5">
+                            <p className="text-sm font-bold text-foreground mb-0.5">
                                 Run this command before opening NitroStudio
                             </p>
-                            <p className="text-xs text-white/40 leading-relaxed">
+                            <p className="text-xs text-foreground/40 leading-relaxed">
                                 After installing the .dmg, paste this in your Terminal to remove the macOS quarantine flag.
                             </p>
                         </div>
                     </div>
 
-                    <div className="relative group/cmd rounded-lg border border-white/10 overflow-hidden">
+                    <div className="relative group/cmd rounded-lg border border-border overflow-hidden">
                         <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.04] border-b border-white/[0.06]">
-                            <Terminal className="w-3.5 h-3.5 text-white/25" />
-                            <span className="text-[11px] text-white/25 font-semibold uppercase tracking-wider">Terminal</span>
+                            <Terminal className="w-3.5 h-3.5 text-foreground/25" />
+                            <span className="text-[11px] text-foreground/25 font-semibold uppercase tracking-wider">Terminal</span>
                         </div>
-                        <div className="flex items-center justify-between px-5 py-4 bg-black/40">
+                        <div className="flex items-center justify-between px-5 py-4 bg-background/40">
                             <div className="flex items-center gap-3 min-w-0">
                                 <span className="text-emerald-400/60 text-sm font-mono select-none flex-shrink-0">$</span>
                                 <code className="text-[15px] font-mono text-emerald-400 font-medium break-all">
@@ -166,7 +166,7 @@ export function MacDownloadModal({
                             </div>
                             <button
                                 onClick={handleCopy}
-                                className="flex-shrink-0 ml-4 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-xs font-medium"
+                                className="flex-shrink-0 ml-4 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/70 border border-border hover:bg-muted/90 hover:border-border transition-all text-xs font-medium"
                             >
                                 {copied ? (
                                     <>
@@ -175,8 +175,8 @@ export function MacDownloadModal({
                                     </>
                                 ) : (
                                     <>
-                                        <Copy className="w-3.5 h-3.5 text-white/50" />
-                                        <span className="text-white/50">Copy</span>
+                                        <Copy className="w-3.5 h-3.5 text-foreground/50" />
+                                        <span className="text-foreground/50">Copy</span>
                                     </>
                                 )}
                             </button>
@@ -193,10 +193,10 @@ export function MacDownloadModal({
                     ].map((step, i, arr) => (
                         <React.Fragment key={step.n}>
                             <div className="flex items-center gap-2">
-                                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-white/50">
+                                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-foreground/50">
                                     {step.n}
                                 </span>
-                                <span className="text-xs text-white/40 whitespace-nowrap">{step.text}</span>
+                                <span className="text-xs text-foreground/40 whitespace-nowrap">{step.text}</span>
                             </div>
                             {i < arr.length - 1 && (
                                 <div className="flex-1 mx-3 h-px bg-white/[0.06]" />

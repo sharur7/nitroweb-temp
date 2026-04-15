@@ -95,7 +95,7 @@ function StarRating({ rating }: { rating: number }) {
           strokeWidth={1.5}
         />
       ))}
-      <span className="text-[10px] text-white/50 ml-1">{rating}</span>
+      <span className="text-[10px] text-foreground/50 ml-1">{rating}</span>
     </div>
   );
 }
@@ -168,7 +168,7 @@ export function AnimatedAIChat() {
   const showCards = phase === "responding" || phase === "done";
 
   return (
-    <div className="w-full h-full flex flex-col rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0a0a0a]/90 backdrop-blur-xl shadow-2xl">
+    <div className="w-full h-full flex flex-col rounded-2xl overflow-hidden border border-white/[0.08] bg-card/90 backdrop-blur-xl shadow-2xl">
       {/* Header bar , fixed height */}
       <div className="flex-none flex items-center gap-2 px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
         <div className="flex items-center gap-1.5">
@@ -201,7 +201,7 @@ export function AnimatedAIChat() {
                 transition={{ duration: 0.3 }}
               >
                 <div
-                  className="max-w-[80%] px-3.5 py-2 rounded-2xl rounded-br-md text-sm text-white"
+                  className="max-w-[80%] px-3.5 py-2 rounded-2xl rounded-br-md text-sm text-foreground"
                   style={{ background: `linear-gradient(135deg, ${SIGNAL_BLUE}, ${SKY_BLUE})` }}
                 >
                   {typedText}
@@ -230,7 +230,7 @@ export function AnimatedAIChat() {
               >
                 <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white/[0.05] border border-white/[0.06]">
                   <Sparkles className="w-3.5 h-3.5" style={{ color: SKY_BLUE }} />
-                  <span className="text-xs text-white/50">Searching nearby</span>
+                  <span className="text-xs text-foreground/50">Searching nearby</span>
                   <TypingDots />
                 </div>
               </motion.div>
@@ -250,7 +250,7 @@ export function AnimatedAIChat() {
                 <div className="w-full flex flex-col gap-2 min-h-0">
                   <div className="flex items-center gap-2 px-1 flex-none">
                     <Sparkles className="w-3.5 h-3.5" style={{ color: SKY_BLUE }} />
-                    <span className="text-xs text-white/60">
+                    <span className="text-xs text-foreground/60">
                       Found {pizzaOutlets.length} pizza outlets near you
                     </span>
                   </div>
@@ -276,18 +276,18 @@ export function AnimatedAIChat() {
                             className="w-full h-full object-cover"
                             loading="eager"
                           />
-                          <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-bold text-white bg-black/60 backdrop-blur-sm">
+                          <div className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-bold text-foreground bg-background/60 backdrop-blur-sm">
                             {outlet.price}
                           </div>
                         </div>
                         <div className="p-2.5 space-y-1">
-                          <h4 className="text-xs font-semibold text-white truncate">{outlet.name}</h4>
+                          <h4 className="text-xs font-semibold text-foreground truncate">{outlet.name}</h4>
                           <StarRating rating={outlet.rating} />
-                          <div className="flex items-center gap-1 text-[10px] text-white/40">
+                          <div className="flex items-center gap-1 text-[10px] text-foreground/40">
                             <MapPin className="w-2.5 h-2.5" />
                             <span className="truncate">{outlet.location}</span>
                           </div>
-                          <p className="text-[10px] leading-tight text-white/30 line-clamp-2">{outlet.description}</p>
+                          <p className="text-[10px] leading-tight text-foreground/30 line-clamp-2">{outlet.description}</p>
                         </div>
                       </motion.div>
                     ))}
@@ -302,13 +302,13 @@ export function AnimatedAIChat() {
       {/* Bottom input bar , decorative, non-functional */}
       <div className="flex-none px-3 py-2.5 border-t border-white/[0.06]">
         <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 pointer-events-none select-none">
-          <span className="flex-1 text-xs text-white/25 truncate">Type a message...</span>
-          <Mic className="w-3.5 h-3.5 text-white/20 flex-none" />
+          <span className="flex-1 text-xs text-foreground/25 truncate">Type a message...</span>
+          <Mic className="w-3.5 h-3.5 text-foreground/20 flex-none" />
           <div
             className="w-6 h-6 rounded-lg flex items-center justify-center flex-none"
             style={{ background: `linear-gradient(135deg, ${SIGNAL_BLUE}, ${SKY_BLUE})`, opacity: 0.4 }}
           >
-            <SendIcon className="w-3 h-3 text-white" />
+            <SendIcon className="w-3 h-3 text-foreground" />
           </div>
         </div>
       </div>

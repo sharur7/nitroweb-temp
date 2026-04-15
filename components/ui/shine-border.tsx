@@ -41,7 +41,7 @@ export function ShineBorder({
         } as React.CSSProperties
       }
       className={cn(
-        "relative grid h-full w-full place-items-center rounded-[var(--border-radius)] bg-black/55 p-3 text-white backdrop-blur-xl",
+        "relative grid h-full w-full place-items-center rounded-[var(--border-radius)] bg-background/55 p-3 text-foreground backdrop-blur-xl",
         className,
       )}
     >
@@ -84,7 +84,7 @@ export function TimelineEvent({
   const Icon = DIcons[icon.name];
 
   return (
-    <div className="group relative flex gap-4 rounded-2xl border border-white/8 bg-white/[0.03] p-3 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
+    <div className="group relative flex gap-4 rounded-2xl border border-white/8 bg-white/[0.03] p-3 transition-colors hover:border-border hover:bg-white/[0.05]">
       <div className="relative shrink-0">
         <div
           className={cn(
@@ -100,8 +100,8 @@ export function TimelineEvent({
       </div>
 
       <div className="mt-0.5 flex flex-1 flex-col gap-1.5">
-        <p className="text-sm font-semibold text-white md:text-base">{label}</p>
-        <div className="text-xs leading-relaxed text-white/60 md:text-sm">{message}</div>
+        <p className="text-sm font-semibold text-foreground md:text-base">{label}</p>
+        <div className="text-xs leading-relaxed text-foreground/60 md:text-sm">{message}</div>
       </div>
     </div>
   );

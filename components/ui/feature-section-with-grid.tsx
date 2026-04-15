@@ -42,16 +42,16 @@ const features = [
 
 function Feature() {
     return (
-        <div className="w-full py-20 lg:py-32 bg-black" id="features">
+        <div className="w-full py-20 lg:py-32 bg-background" id="features">
             <div className="container mx-auto px-4 max-w-6xl">
                 <div className="flex flex-col items-center text-center gap-8 mb-20">
                     <Badge variant="outline" className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 px-4 py-1 rounded-full text-sm font-bold">
                         Features
                     </Badge>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground max-w-4xl leading-tight">
                         Why we are better than Others
                     </h2>
-                    <p className="text-lg text-white/50 max-w-3xl leading-relaxed">
+                    <p className="text-lg text-foreground/50 max-w-3xl leading-relaxed">
                         NitroStack delivers superior value, support, and peace of mind by providing a comprehensive,
                         integrated ecosystem for Model Context Protocol development.
                     </p>
@@ -62,8 +62,8 @@ function Feature() {
                         <div
                             key={index}
                             className={cn(
-                                "group relative flex flex-col rounded-[2rem] overflow-hidden border border-white/10 bg-zinc-950 transition-all duration-500",
-                                "hover:scale-[1.03] hover:border-white/20 hover:shadow-[0_0_40px_rgba(255,255,255,0.05)]"
+                                "group relative flex flex-col rounded-[2rem] overflow-hidden border border-border bg-zinc-950 transition-all duration-500",
+                                "hover:scale-[1.03] hover:border-border hover:shadow-[0_0_40px_rgba(255,255,255,0.05)]"
                             )}
                         >
                             {/* Top Visual Area - Reduced height by ~10% */}
@@ -74,22 +74,22 @@ function Feature() {
                                         alt={feature.title}
                                         className="w-full h-full object-cover opacity-90"
                                     />
-                                    <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
+                                    <div className="absolute inset-0 bg-background/10 mix-blend-overlay" />
                                 </div>
                             </div>
 
                             {/* Bottom Content Area */}
                             <div className="flex flex-col gap-4 p-8 bg-[#0E0F14] flex-grow">
-                                <h3 className="text-xl font-bold tracking-tight text-white transition-colors duration-300 text-center">
+                                <h3 className="text-xl font-bold tracking-tight text-foreground transition-colors duration-300 text-center">
                                     {feature.title}
                                 </h3>
-                                <p className="text-sm text-white/50 leading-relaxed text-center">
+                                <p className="text-sm text-foreground/50 leading-relaxed text-center">
                                     {feature.description}
                                 </p>
                             </div>
 
                             {/* Subtle Inner Glow on Hover */}
-                            <div className="absolute inset-0 pointer-events-none border border-white/0 group-hover:border-white/10 rounded-[2rem] transition-all duration-500" />
+                            <div className="absolute inset-0 pointer-events-none border border-white/0 group-hover:border-border rounded-[2rem] transition-all duration-500" />
                         </div>
                     ))}
                 </div>

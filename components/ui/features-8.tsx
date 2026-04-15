@@ -3,12 +3,12 @@ import { Shield, Users, Terminal, Layers } from 'lucide-react'
 
 export function Features() {
     return (
-        <section className="bg-black py-16 md:py-32">
+        <section className="bg-background py-16 md:py-32">
             <div className="mx-auto max-w-3xl lg:max-w-5xl px-6">
                 <div className="relative">
                     <div className="relative z-10 grid grid-cols-6 gap-3">
                         {/* ── Card 1: 100% Type-Safe ── */}
-                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-white/[0.03] border-white/10">
+                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-white/[0.03] border-border">
                             <CardContent className="relative m-auto size-fit pt-6">
                                 <div className="relative flex h-24 w-56 items-center">
                                     <svg className="text-[#187CF4]/10 absolute inset-0 size-full" viewBox="0 0 254 104" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,18 +19,18 @@ export function Features() {
                                     </svg>
                                     <span className="mx-auto block w-fit text-5xl font-semibold text-[#187CF4]">100%</span>
                                 </div>
-                                <h2 className="mt-6 text-center text-3xl font-bold leading-[0.95] text-white font-poppins">100% Type-Safe</h2>
+                                <h2 className="mt-6 text-center text-3xl font-bold leading-[0.95] text-foreground font-poppins">100% Type-Safe</h2>
                                 <p className="mt-4 text-center text-sm text-muted-foreground font-poppins max-w-xs mx-auto leading-relaxed">Zod schemas and full TypeScript inference. Define your tool's input once,types, validation, and JSON schemas are generated for you.</p>
                             </CardContent>
                         </Card>
 
                         {/* ── Card 2: Secure by Default ── */}
-                        <Card className="relative col-span-full overflow-hidden sm:col-span-3 lg:col-span-2 bg-white/[0.03] border-white/10">
+                        <Card className="relative col-span-full overflow-hidden sm:col-span-3 lg:col-span-2 bg-white/[0.03] border-border">
                             <CardContent className="pt-6">
                                 <div className="relative mx-auto flex aspect-square size-32 rounded-full border border-[#187CF4]/15 before:absolute before:-inset-2 before:rounded-full before:border before:border-[#187CF4]/8">
                                     <svg className="m-auto h-fit w-24" viewBox="0 0 212 143" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path
-                                            className="text-white/20"
+                                            className="text-foreground/20"
                                             d="M44.0209 55.3542C43.1945 54.7639 42.6916 54.0272 42.5121 53.1442C42.3327 52.2611 42.5995 51.345 43.3125 50.3958C50.632 40.3611 59.812 32.5694 70.8525 27.0208C81.8931 21.4722 93.668 18.6979 106.177 18.6979C118.691 18.6979 130.497 21.3849 141.594 26.7587C152.691 32.1326 161.958 39.8936 169.396 50.0417C170.222 51.1042 170.489 52.0486 170.196 52.875C169.904 53.7014 169.401 54.4097 168.688 55C167.979 55.5903 167.153 55.8571 166.208 55.8004C165.264 55.7437 164.438 55.2408 163.729 54.2917C157.236 45.0833 148.885 38.0307 138.675 33.1337C128.466 28.2368 117.633 25.786 106.177 25.7812C94.7257 25.7812 83.9827 28.2321 73.948 33.1337C63.9132 38.0354 55.5903 45.0881 48.9792 54.2917C48.2709 55.3542 47.4445 55.9444 46.5 56.0625C45.5556 56.1806 44.7292 55.9444 44.0209 55.3542Z"
                                             fill="currentColor"
                                         />
@@ -44,17 +44,17 @@ export function Features() {
                                     </svg>
                                 </div>
                                 <div className="relative z-10 mt-6 space-y-2 text-center">
-                                    <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Secure by Default</h2>
+                                    <h2 className="text-xl font-bold leading-[0.95] text-foreground font-poppins">Secure by Default</h2>
                                     <p className="text-sm text-muted-foreground font-poppins leading-relaxed">JWT, OAuth 2.1, and API Key modules that drop in with one import. Guards and pipes handle the rest. Your security team will love this.</p>
                                 </div>
                             </CardContent>
                         </Card>
 
                         {/* ── Card 3: Blazing Fast ── */}
-                        <Card className="relative col-span-full overflow-hidden sm:col-span-3 lg:col-span-2 bg-white/[0.03] border-white/10">
+                        <Card className="relative col-span-full overflow-hidden sm:col-span-3 lg:col-span-2 bg-white/[0.03] border-border">
                             <CardContent className="pt-6">
                                 <div className="pt-6 lg:px-6">
-                                    <svg className="text-white/30 w-full" viewBox="0 0 386 123" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <svg className="text-foreground/30 w-full" viewBox="0 0 386 123" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="386" height="123" rx="10" />
                                         <g clipPath="url(#clip0_feat3)">
                                             <circle cx="29" cy="29" r="15" fill="#187CF4" fillOpacity="0.15" />
@@ -68,7 +68,7 @@ export function Features() {
                                             fill="url(#paint0_feat3_linear)"
                                         />
                                         <path
-                                            className="text-white"
+                                            className="text-foreground"
                                             d="M3 121.077C3 121.077 15.3041 93.6691 36.0195 87.756C56.7349 81.8429 66.6632 80.9723 66.6632 80.9723C66.6632 80.9723 80.0327 80.9723 91.4656 80.9723C102.898 80.9723 100.415 64.2824 108.556 64.2824C116.696 64.2824 117.693 92.1332 125.226 92.1332C132.759 92.1332 142.07 78.5115 153.591 80.9723C165.113 83.433 186.092 92.1332 193 92.1332C199.908 92.1332 205.274 64.2824 213.017 64.2824C220.76 64.2824 237.832 93.8946 243.39 92.1332C248.948 90.3718 257.923 60.5 265.284 60.5C271.145 60.5 283.204 87.7182 285.772 87.756C293.823 87.8746 299.2 73.0802 304.411 73.0802C311.283 73.0802 321.425 65.9506 333.552 64.2824C345.68 62.6141 346.91 82.4553 362.27 80.9723C377.629 79.4892 383 106.605 383 106.605"
                                             stroke="currentColor"
                                             strokeWidth="3"
@@ -85,32 +85,32 @@ export function Features() {
                                     </svg>
                                 </div>
                                 <div className="relative z-10 mt-14 space-y-2 text-center">
-                                    <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Blazing Fast DX</h2>
+                                    <h2 className="text-xl font-bold leading-[0.95] text-foreground font-poppins">Blazing Fast DX</h2>
                                     <p className="text-sm text-muted-foreground font-poppins leading-relaxed">Hot reload, CLI generators, starter templates. Change a decorator, see it live. The same speed you expect from modern web development.</p>
                                 </div>
                             </CardContent>
                         </Card>
 
                         {/* ── Card 4: Modular Architecture ── */}
-                        <Card className="relative col-span-full overflow-hidden lg:col-span-3 bg-white/[0.03] border-white/10">
+                        <Card className="relative col-span-full overflow-hidden lg:col-span-3 bg-white/[0.03] border-border">
                             <CardContent className="grid pt-6 sm:grid-cols-2">
                                 <div className="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
                                     <div className="relative flex aspect-square size-12 rounded-full border border-[#187CF4]/15 before:absolute before:-inset-2 before:rounded-full before:border before:border-[#187CF4]/8">
-                                        <Layers className="m-auto size-5 text-white" strokeWidth={1} />
+                                        <Layers className="m-auto size-5 text-foreground" strokeWidth={1} />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Modular Architecture</h2>
+                                        <h2 className="text-xl font-bold leading-[0.95] text-foreground font-poppins">Modular Architecture</h2>
                                         <p className="text-sm text-muted-foreground font-poppins leading-relaxed">NestJS-inspired modules with dependency injection. Organize tools, resources, and providers the way you already think about backend architecture.</p>
                                     </div>
                                 </div>
-                                <div className="rounded-tl-xl relative -mb-6 -mr-6 mt-6 h-fit border-l border-t border-white/10 p-6 py-6 sm:ml-6">
+                                <div className="rounded-tl-xl relative -mb-6 -mr-6 mt-6 h-fit border-l border-t border-border p-6 py-6 sm:ml-6">
                                     <div className="absolute left-3 top-2 flex gap-1">
                                         <span className="block size-2 rounded-full border border-[#187CF4]/20 bg-[#187CF4]/10"></span>
-                                        <span className="block size-2 rounded-full border border-white/10 bg-white/10"></span>
-                                        <span className="block size-2 rounded-full border border-white/10 bg-white/10"></span>
+                                        <span className="block size-2 rounded-full border border-border bg-muted/90"></span>
+                                        <span className="block size-2 rounded-full border border-border bg-muted/90"></span>
                                     </div>
                                     {/* Code preview */}
-                                    <pre className="mt-4 text-xs text-white/50 font-mono leading-5 overflow-hidden">
+                                    <pre className="mt-4 text-xs text-foreground/50 font-mono leading-5 overflow-hidden">
                                         {`@Module({
   imports: [
     AuthModule,
@@ -126,40 +126,40 @@ export class AppModule {}`}
                         </Card>
 
                         {/* ── Card 5: Built for Teams ── */}
-                        <Card className="relative col-span-full overflow-hidden lg:col-span-3 bg-white/[0.03] border-white/10">
+                        <Card className="relative col-span-full overflow-hidden lg:col-span-3 bg-white/[0.03] border-border">
                             <CardContent className="grid h-full pt-6 sm:grid-cols-2">
                                 <div className="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
-                                    <div className="relative flex aspect-square size-12 rounded-full border border-white/10 before:absolute before:-inset-2 before:rounded-full before:border before:border-white/5">
-                                        <Users className="m-auto size-6 text-white" strokeWidth={1} />
+                                    <div className="relative flex aspect-square size-12 rounded-full border border-border before:absolute before:-inset-2 before:rounded-full before:border before:border-border/50">
+                                        <Users className="m-auto size-6 text-foreground" strokeWidth={1} />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="text-xl font-bold leading-[0.95] text-white font-poppins">Built for Teams</h2>
+                                        <h2 className="text-xl font-bold leading-[0.95] text-foreground font-poppins">Built for Teams</h2>
                                         <p className="text-sm text-muted-foreground font-poppins leading-relaxed">MCP Tasks for long-running ops, caching, rate limiting, health checks. Production-grade reliability that's built in, not bolted on.</p>
                                     </div>
                                 </div>
-                                <div className="relative mt-6 before:absolute before:inset-0 before:mx-auto before:w-px before:border-l before:border-dashed before:border-white/10 sm:-my-6 sm:-mr-6">
+                                <div className="relative mt-6 before:absolute before:inset-0 before:mx-auto before:w-px before:border-l before:border-dashed before:border-border sm:-my-6 sm:-mr-6">
                                     <div className="relative flex h-full flex-col justify-center space-y-6 py-6">
                                         <div className="relative flex w-[calc(50%+0.875rem)] items-center justify-end gap-2">
                                             <span className="block h-fit rounded border border-[#187CF4]/15 bg-[#187CF4]/[0.04] px-2 py-1 text-xs text-[#187CF4]/80 shadow-sm font-poppins">@Tool</span>
                                             <div className="ring-black size-7 ring-4">
                                                 <div className="size-full rounded-full bg-[#187CF4]/10 border border-[#187CF4]/20 flex items-center justify-center">
-                                                    <Terminal size={12} className="text-white/70" />
+                                                    <Terminal size={12} className="text-foreground/70" />
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="relative ml-[calc(50%-1rem)] flex items-center gap-2">
                                             <div className="ring-black size-8 ring-4">
-                                                <div className="size-full rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                                                    <Shield size={14} className="text-white/70" />
+                                                <div className="size-full rounded-full bg-white/[0.04] border border-border flex items-center justify-center">
+                                                    <Shield size={14} className="text-foreground/70" />
                                                 </div>
                                             </div>
-                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm font-poppins">@Guard</span>
+                                            <span className="block h-fit rounded border border-border bg-muted/70 px-2 py-1 text-xs text-foreground/70 shadow-sm font-poppins">@Guard</span>
                                         </div>
                                         <div className="relative flex w-[calc(50%+0.875rem)] items-center justify-end gap-2">
-                                            <span className="block h-fit rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-sm font-poppins">@Module</span>
+                                            <span className="block h-fit rounded border border-border bg-muted/70 px-2 py-1 text-xs text-foreground/70 shadow-sm font-poppins">@Module</span>
                                             <div className="ring-black size-7 ring-4">
-                                                <div className="size-full rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                                                    <Layers size={12} className="text-white/70" />
+                                                <div className="size-full rounded-full bg-white/[0.04] border border-border flex items-center justify-center">
+                                                    <Layers size={12} className="text-foreground/70" />
                                                 </div>
                                             </div>
                                         </div>

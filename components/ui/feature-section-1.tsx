@@ -38,10 +38,10 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                 <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#187CF4]/10 text-[#187CF4]">
                     {mainIcon}
                 </div>
-                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
                     {title}
                 </h1>
-                <p className="mt-4 max-w-2xl text-lg text-white/60">{subtitle}</p>
+                <p className="mt-4 max-w-2xl text-lg text-foreground/60">{subtitle}</p>
             </div>
 
             <div className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-8 text-left sm:mt-20 lg:max-w-none lg:grid-cols-2">
@@ -51,10 +51,10 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
                             {feature.icon}
                         </div>
                         <div>
-                            <h3 className="text-base font-semibold leading-7 text-white">
+                            <h3 className="text-base font-semibold leading-7 text-foreground">
                                 {feature.title}
                             </h3>
-                            <p className="mt-1 text-base leading-7 text-white/60">
+                            <p className="mt-1 text-base leading-7 text-foreground/60">
                                 {feature.description}
                             </p>
                         </div>
@@ -63,11 +63,11 @@ const FeatureSection = React.forwardRef<HTMLElement, FeatureSectionProps>(
             </div>
 
             {callToAction && (
-                <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center sm:mt-20">
-                    <h2 className="text-xl font-semibold tracking-tight text-white">
+                <div className="mt-16 rounded-2xl border border-border bg-white/[0.02] p-8 text-center sm:mt-20">
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">
                         {callToAction.title}
                     </h2>
-                    <p className="mt-2 text-white/60">{callToAction.description}</p>
+                    <p className="mt-2 text-foreground/60">{callToAction.description}</p>
                     <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
                         {callToAction.buttons.map((btn, i) => (
                             <Button

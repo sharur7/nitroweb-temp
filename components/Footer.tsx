@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Github, Mail, MapPin } from 'lucide-react';
 import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/icons';
 import { track } from '@/lib/posthog';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const data = {
     brand: {
@@ -62,7 +63,7 @@ export default function Footer() {
                                     alt="NitroStack Logo"
                                     fill
                                     sizes="32px"
-                                    className="object-contain rounded-full"
+                                    className="object-contain rounded-full invert dark:invert-0"
                                 />
                             </div>
                             <span className="text-2xl font-semibold text-foreground">
@@ -81,7 +82,7 @@ export default function Footer() {
                                         href={href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-white hover:text-white/70 transition"
+                                        className="text-foreground hover:text-foreground/70 transition"
                                         onClick={() => {
                                             if (label === 'GitHub') {
                                                 track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'footer' });
@@ -146,7 +147,7 @@ export default function Footer() {
                                             className="flex items-center justify-center gap-1.5 sm:justify-start"
                                             href={isAddress ? '#' : `mailto:${text}`}
                                         >
-                                            <Icon className="text-white size-4 shrink-0" />
+                                            <Icon className="text-foreground size-4 shrink-0" />
                                             {isAddress ? (
                                                 <address className="text-secondary-foreground/70 -mt-0.5 flex-1 not-italic transition">
                                                     {text}
@@ -165,13 +166,16 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-12 border-t pt-6">
-                    <div className="text-center sm:flex sm:justify-between sm:text-left">
-                        <p className="text-sm text-secondary-foreground/70">
+                <div className="mt-12 border-t border-border pt-6">
+                    <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:items-center">
+                        <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                            <ThemeToggle />
+                            <p className="text-sm text-secondary-foreground/70">
+                                &copy; 2026 {data.brand.name}
+                            </p>
+                        </div>
+                        <p className="text-center text-sm text-secondary-foreground/70 sm:text-right">
                             All rights reserved.
-                        </p>
-                        <p className="text-secondary-foreground/70 mt-4 text-sm transition sm:order-first sm:mt-0">
-                            &copy; 2026 {data.brand.name}
                         </p>
                     </div>
                 </div>

@@ -67,7 +67,7 @@ const Products = () => {
                     }
                 ]}
                 panelMinHeight={428}
-                className="border-t border-white/5"
+                className="border-t border-border/50"
                 ctaHref="/sdk"
                 secondaryCtaLabel="Read docs"
                 secondaryCtaHref="https://docs.nitrostack.ai/sdk"
@@ -105,7 +105,7 @@ const Products = () => {
                     }
                 ]}
                 panelMinHeight={588}
-                className="bg-black/40 border-t border-white/5"
+                className="bg-background/40 border-t border-border/50"
                 containerClassName="pb-2 md:pb-4"
                 ctaHref="/studio"
                 hideCardBorder
@@ -143,7 +143,7 @@ const Products = () => {
                     }
                 ]}
                 panelMinHeight={686}
-                className="border-t border-white/5"
+                className="border-t border-border/50"
                 containerClassName="pt-2 md:pt-4"
                 ctaHref="/cloud"
                 secondaryCtaLabel="Sign up"
@@ -182,7 +182,7 @@ const Products = () => {
                         component: <ChatPreview />
                     }
                 ]}
-                className="bg-black/40 border-t border-y border-white/5"
+                className="bg-background/40 border-t border-y border-border/50"
                 ctaHref="/nitrochat"
                 ctaLabel="Learn more"
             />

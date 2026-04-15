@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Poppins } from "next/font/google";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { ThemeProvider } from "@/components/theme-provider";
+import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -137,9 +139,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${spaceGrotesk.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(poppins.variable, spaceGrotesk.variable)}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(){try{var k="nitrostack-ui-theme",t=localStorage.getItem(k);document.documentElement.classList.toggle("dark",t!=="light");}catch(e){document.documentElement.classList.add("dark");}}();`,
+          }}
+        />
+      </head>
       <body className="antialiased font-body" suppressHydrationWarning>
-        <PostHogProvider>{children}</PostHogProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+          storageKey="nitrostack-ui-theme"
+        >
+          <PostHogProvider>{children}</PostHogProvider>
+        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

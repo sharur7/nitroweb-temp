@@ -89,17 +89,17 @@ const flows: Flow[] = [
 
 const palettes: Record<string, Palette> = {
   dark: {
-    surface: "bg-black text-white",
-    heading: "text-white font-heading",
+    surface: "bg-background text-foreground",
+    heading: "text-foreground font-heading",
     muted: "text-[#B4B4CC] font-body",
-    capsule: "bg-[#187CF4]/5 border-[#187CF4]/20 text-white/80 font-body",
-    card: "bg-black",
-    cardBorder: "border-white/10",
-    metric: "bg-black border-[#187CF4]/15 text-white/70 font-body",
+    capsule: "bg-[#187CF4]/5 border-[#187CF4]/20 text-foreground/80 font-body",
+    card: "bg-background",
+    cardBorder: "border-border",
+    metric: "bg-background border-[#187CF4]/15 text-foreground/70 font-body",
     headingAccent: "bg-[#187CF4]/30",
-    toggleSurface: "bg-white/10",
-    toggle: "border-white/15 text-white font-body",
-    button: "border-[#187CF4]/30 text-white hover:border-[#187CF4] hover:bg-[#187CF4]/10 font-body",
+    toggleSurface: "bg-muted/90",
+    toggle: "border-border text-foreground font-body",
+    button: "border-[#187CF4]/30 text-foreground hover:border-[#187CF4] hover:bg-[#187CF4]/10 font-body",
     gridColor: "rgba(24, 124, 244, 0.03)",
     overlay:
       "linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.95) 100%)",

@@ -93,16 +93,17 @@ const portableTextComponents = {
     image: ({ value }: any) => {
       if (!value?.asset) return null;
       return (
-        <figure className="my-8">
+        <figure className="my-8 max-w-full">
           <Image
             src={urlFor(value).width(800).url()}
             alt={value.alt || 'Blog image'}
             width={800}
             height={600}
-            className="rounded-xl border border-white/10"
+            sizes="(max-width: 896px) calc(100vw - 2rem), 896px"
+            className="h-auto w-full max-w-full rounded-xl border border-border"
           />
           {value.caption && (
-            <figcaption className="text-center text-sm text-white/40 mt-3">
+            <figcaption className="text-center text-sm text-foreground/40 mt-3">
               {value.caption}
             </figcaption>
           )}
@@ -110,29 +111,29 @@ const portableTextComponents = {
       );
     },
     code: ({ value }: any) => (
-      <pre className="bg-white/5 p-5 rounded-xl overflow-x-auto my-6 border border-white/10">
-        <code className="text-sm text-white/80 font-mono">{value.code}</code>
+      <pre className="my-6 max-w-full min-w-0 overflow-x-auto whitespace-pre rounded-xl border border-border bg-muted/70 p-5">
+        <code className="font-mono text-sm text-foreground/80">{value.code}</code>
       </pre>
     ),
   },
   block: {
     h1: ({ children }: any) => (
-      <h1 className="text-3xl font-bold mt-12 mb-4 text-white font-poppins">{children}</h1>
+      <h1 className="text-3xl font-bold mt-12 mb-4 text-foreground font-poppins">{children}</h1>
     ),
     h2: ({ children }: any) => (
-      <h2 className="text-2xl font-semibold mt-10 mb-4 text-white font-poppins">{children}</h2>
+      <h2 className="text-2xl font-semibold mt-10 mb-4 text-foreground font-poppins">{children}</h2>
     ),
     h3: ({ children }: any) => (
-      <h3 className="text-xl font-semibold mt-8 mb-3 text-white/90 font-poppins">{children}</h3>
+      <h3 className="text-xl font-semibold mt-8 mb-3 text-foreground/90 font-poppins">{children}</h3>
     ),
     h4: ({ children }: any) => (
-      <h4 className="text-lg font-medium mt-6 mb-2 text-white/80">{children}</h4>
+      <h4 className="text-lg font-medium mt-6 mb-2 text-foreground/80">{children}</h4>
     ),
     normal: ({ children }: any) => (
-      <p className="mb-5 text-white/60 leading-relaxed">{children}</p>
+      <p className="mb-5 break-words text-foreground/60 leading-relaxed">{children}</p>
     ),
     blockquote: ({ children }: any) => (
-      <blockquote className="border-l-4 border-signal-blue pl-5 my-6 italic text-white/50">
+      <blockquote className="border-l-4 border-signal-blue pl-5 my-6 italic text-foreground/50">
         {children}
       </blockquote>
     ),
@@ -141,7 +142,7 @@ const portableTextComponents = {
     link: ({ children, value }: any) => (
       <a
         href={value.href}
-        className="text-signal-blue underline underline-offset-2 hover:text-sky-blue transition-colors"
+        className="break-words text-signal-blue underline underline-offset-2 transition-colors hover:text-sky-blue"
         target={value.href.startsWith('http') ? '_blank' : undefined}
         rel={value.href.startsWith('http') ? 'noopener noreferrer' : undefined}
       >
@@ -149,17 +150,17 @@ const portableTextComponents = {
       </a>
     ),
     code: ({ children }: any) => (
-      <code className="bg-white/10 px-1.5 py-0.5 rounded text-sm font-mono text-white/80">
+      <code className="break-all rounded bg-muted/90 px-1.5 py-0.5 font-mono text-sm text-foreground/80 sm:break-normal">
         {children}
       </code>
     ),
   },
   list: {
     bullet: ({ children }: any) => (
-      <ul className="list-disc list-inside mb-5 space-y-2 text-white/60">{children}</ul>
+      <ul className="list-disc list-inside mb-5 space-y-2 text-foreground/60">{children}</ul>
     ),
     number: ({ children }: any) => (
-      <ol className="list-decimal list-inside mb-5 space-y-2 text-white/60">{children}</ol>
+      <ol className="list-decimal list-inside mb-5 space-y-2 text-foreground/60">{children}</ol>
     ),
   },
 };
@@ -168,7 +169,7 @@ function RelatedPostCard({ post }: { post: any }) {
   return (
     <Link
       href={`/blog/${post.slug.current}`}
-      className="group flex gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors"
+      className="group flex gap-3 p-3 rounded-xl hover:bg-muted/70 transition-colors"
     >
       {post.mainImage && (
         <div className="relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden">
@@ -181,11 +182,11 @@ function RelatedPostCard({ post }: { post: any }) {
         </div>
       )}
       <div className="flex-1 min-w-0">
-        <h3 className="font-medium text-sm mb-1 text-white group-hover:text-signal-blue transition-colors line-clamp-2">
+        <h3 className="font-medium text-sm mb-1 text-foreground group-hover:text-signal-blue transition-colors line-clamp-2">
           {post.title}
         </h3>
         {post.publishedAt && (
-          <time className="text-xs text-white/40">
+          <time className="text-xs text-foreground/40">
             {format(new Date(post.publishedAt), 'MMM d, yyyy')}
           </time>
         )}
@@ -210,79 +211,76 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <BlogPageShell>
       {/* Hero Section */}
-      <section className="relative pt-28 pb-12 border-b border-white/[0.06]">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-white/40 mb-8">
-            <Link href="/" className="hover:text-white transition-colors">
+      <section className="relative min-w-0 border-b border-border pt-28 pb-12">
+        <div className="mx-auto w-full min-w-0 max-w-4xl px-4 sm:px-6">
+          <nav className="mb-8 flex flex-wrap items-center gap-2 text-sm text-foreground/40">
+            <Link href="/" className="hover:text-foreground transition-colors">
               Home
             </Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/blog" className="hover:text-white transition-colors">
+            <ChevronRight className="h-4 w-4 shrink-0" />
+            <Link href="/blog" className="hover:text-foreground transition-colors">
               Blog
             </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-white/60 truncate max-w-[200px]">{post.title}</span>
+            <ChevronRight className="h-4 w-4 shrink-0" />
+            <span className="max-w-[min(100%,220px)] truncate text-foreground/60">{post.title}</span>
           </nav>
 
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2">
-              <header className="mb-8">
-                {post.categories?.length > 0 && (
-                  <div className="flex items-center gap-2 mb-4 flex-wrap">
-                    {post.categories.map((category: any) => (
-                      <span
-                        key={category.slug.current}
-                        className="text-xs font-semibold px-3 py-1 rounded-full bg-signal-blue/20 text-signal-blue"
-                      >
-                        {category.title}
-                      </span>
-                    ))}
-                  </div>
+          <header className="text-center">
+            {post.categories?.length > 0 && (
+              <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+                {post.categories.map((category: any) => (
+                  <span
+                    key={category.slug.current}
+                    className="rounded-full bg-signal-blue/20 px-3 py-1 text-xs font-semibold text-signal-blue"
+                  >
+                    {category.title}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <h1 className="mb-6 break-words font-poppins text-3xl font-bold leading-tight tracking-[-0.04em] text-foreground md:text-4xl lg:text-5xl">
+              {post.title}
+            </h1>
+
+            {post.excerpt && (
+              <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-foreground/50">
+                {post.excerpt}
+              </p>
+            )}
+
+            {post.author ? (
+              <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-foreground/40">
+                {post.author.image && (
+                  <Image
+                    src={urlFor(post.author.image).width(48).height(48).url()}
+                    alt={post.author.name}
+                    width={40}
+                    height={40}
+                    className="rounded-full ring-2 ring-border"
+                  />
                 )}
-
-                <h1
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight font-poppins"
-                  style={{ letterSpacing: '-0.04em' }}
-                >
-                  {post.title}
-                </h1>
-
-                {post.excerpt && (
-                  <p className="text-lg text-white/50 mb-8 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                )}
-
-                <div className="flex items-center gap-6 text-sm text-white/40 flex-wrap">
-                  {post.author && (
-                    <div className="flex items-center gap-3">
-                      {post.author.image && (
-                        <Image
-                          src={urlFor(post.author.image).width(48).height(48).url()}
-                          alt={post.author.name}
-                          width={40}
-                          height={40}
-                          className="rounded-full ring-2 ring-white/10"
-                        />
-                      )}
-                      <div>
-                        <span className="font-medium text-white/70">{post.author.name}</span>
-                        {post.publishedAt && (
-                          <div className="flex items-center gap-1.5 text-xs text-white/40">
-                            <Clock className="w-3 h-3" />
-                            <time dateTime={post.publishedAt}>
-                              {format(new Date(post.publishedAt), 'MMMM d, yyyy')}
-                            </time>
-                          </div>
-                        )}
-                      </div>
+                <div className="text-left">
+                  <span className="font-medium text-foreground/70">{post.author.name}</span>
+                  {post.publishedAt && (
+                    <div className="flex items-center gap-1.5 text-xs text-foreground/40">
+                      <Clock className="h-3 w-3" />
+                      <time dateTime={post.publishedAt}>
+                        {format(new Date(post.publishedAt), 'MMMM d, yyyy')}
+                      </time>
                     </div>
                   )}
                 </div>
-              </header>
-            </div>
-          </div>
+              </div>
+            ) : post.publishedAt ? (
+              <div className="flex items-center justify-center gap-1.5 text-sm text-foreground/40">
+                <Clock className="h-3.5 w-3.5" />
+                <time dateTime={post.publishedAt}>
+                  {format(new Date(post.publishedAt), 'MMMM d, yyyy')}
+                </time>
+              </div>
+            ) : null}
+          </header>
         </div>
       </section>
 
@@ -321,157 +319,135 @@ export default async function BlogPostPage({ params }: Props) {
           }),
         }}
       />
-      <article className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* Main Content */}
-          <div className="lg:col-span-2">
-            {post.mainImage && (
-              <div className="relative w-full aspect-video mb-10 rounded-xl overflow-hidden border border-white/10">
-                <Image
-                  src={urlFor(post.mainImage).width(1200).height(675).url()}
-                  alt={post.mainImage.alt || post.title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            )}
+      <article className="mx-auto w-full min-w-0 max-w-4xl overflow-x-auto px-4 py-12 sm:px-6">
+        {post.mainImage && (
+          <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-xl border border-border">
+            <Image
+              src={urlFor(post.mainImage).width(1200).height(675).url()}
+              alt={post.mainImage.alt || post.title}
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
 
-            <div className="prose prose-invert max-w-none">
-              <PortableText value={post.body} components={portableTextComponents} />
+        <div className="max-w-none min-w-0 text-left break-words [&_ul]:break-words [&_ol]:break-words">
+          <PortableText value={post.body} components={portableTextComponents} />
+        </div>
+
+        {post.tags && post.tags.length > 0 && (
+          <div className="mt-12 border-t border-border pt-8">
+            <div className="mb-4 flex items-center justify-center gap-2 sm:justify-start">
+              <Tag className="h-4 w-4 text-signal-blue" />
+              <h3 className="font-poppins font-semibold text-foreground">Tags</h3>
             </div>
-
-            {/* Tags */}
-            {post.tags && post.tags.length > 0 && (
-              <div className="mt-12 pt-8 border-t border-white/[0.06]">
-                <div className="flex items-center gap-2 mb-4">
-                  <Tag className="w-4 h-4 text-signal-blue" />
-                  <h3 className="font-semibold text-white font-poppins">Tags</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag: any) => (
-                    <Link
-                      key={tag._id || tag.title}
-                      href={`/blog?tag=${tag.slug?.current || tag.title}`}
-                      className="px-3 py-1.5 bg-white/5 border border-white/10 text-sm rounded-lg text-white/60 hover:border-signal-blue hover:text-signal-blue transition-all duration-200"
-                    >
-                      #{tag.title || tag}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Author Bio */}
-            {post.author && (
-              <div className="mt-12 pt-8 border-t border-white/[0.06]">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6">
-                  <div className="flex items-start gap-4">
-                    {post.author.image && (
-                      <Image
-                        src={urlFor(post.author.image).width(80).height(80).url()}
-                        alt={post.author.name}
-                        width={64}
-                        height={64}
-                        className="rounded-full ring-2 ring-white/10"
-                      />
-                    )}
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold mb-1 text-white font-poppins">
-                        {post.author.name}
-                      </h3>
-                      <p className="text-sm text-white/40 mb-3">Author</p>
-                      {post.author.bio && (
-                        <div className="text-sm text-white/50 leading-relaxed">
-                          <PortableText value={post.author.bio} />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Back Navigation */}
-            <div className="mt-12 pt-8 border-t border-white/[0.06]">
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 text-sm font-medium text-signal-blue hover:gap-3 transition-all"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to all posts
-              </Link>
+            <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+              {post.tags.map((tag: any) => (
+                <Link
+                  key={tag._id || tag.title}
+                  href={`/blog?tag=${tag.slug?.current || tag.title}`}
+                  className="rounded-lg border border-border bg-muted/70 px-3 py-1.5 text-sm text-foreground/60 transition-all duration-200 hover:border-signal-blue hover:text-signal-blue"
+                >
+                  #{tag.title || tag}
+                </Link>
+              ))}
             </div>
           </div>
+        )}
 
-          {/* Sidebar */}
-          <aside className="lg:col-span-1">
-            <div className="sticky top-24 space-y-6">
-              {/* Related Articles */}
-              {relatedPosts && relatedPosts.length > 0 && (
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                  <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-white font-poppins">
-                    <ArrowRight className="w-4 h-4 text-signal-blue" />
-                    Related Articles
-                  </h2>
-                  <div className="space-y-1">
-                    {relatedPosts.map((relatedPost: any) => (
-                      <RelatedPostCard key={relatedPost._id} post={relatedPost} />
-                    ))}
-                  </div>
+        {post.author && (
+          <div className="mt-12 border-t border-border pt-8">
+            <div className="rounded-2xl border border-border bg-muted/40 p-6 dark:bg-muted/20">
+              <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+                {post.author.image && (
+                  <Image
+                    src={urlFor(post.author.image).width(80).height(80).url()}
+                    alt={post.author.name}
+                    width={64}
+                    height={64}
+                    className="shrink-0 rounded-full ring-2 ring-border"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <h3 className="mb-1 font-poppins text-lg font-semibold text-foreground">{post.author.name}</h3>
+                  <p className="mb-3 text-sm text-foreground/40">Author</p>
+                  {post.author.bio && (
+                    <div className="text-sm leading-relaxed text-foreground/50">
+                      <PortableText value={post.author.bio} />
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {/* Popular Tags */}
-              {allTags && allTags.length > 0 && (
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                  <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-white font-poppins">
-                    <Tag className="w-4 h-4 text-signal-blue" />
-                    Popular Tags
-                  </h2>
-                  <div className="flex flex-wrap gap-2">
-                    {allTags.slice(0, 12).map((tag: any) => {
-                      const isSelected = post.tags?.some(
-                        (postTag: any) => postTag._id === tag._id
-                      );
-                      return (
-                        <Link
-                          key={tag._id}
-                          href={`/blog?tag=${tag.slug?.current || tag.title}`}
-                          className={`px-3 py-1.5 text-xs rounded-lg transition-all duration-200 ${
-                            isSelected
-                              ? 'bg-signal-blue/15 border border-signal-blue text-signal-blue'
-                              : 'bg-white/5 border border-white/10 text-white/50 hover:border-signal-blue hover:text-signal-blue'
-                          }`}
-                        >
-                          #{tag.title}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Categories */}
-              {post.categories && post.categories.length > 0 && (
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                  <h2 className="text-lg font-semibold mb-4 text-white font-poppins">
-                    Categories
-                  </h2>
-                  <div className="space-y-2">
-                    {post.categories.map((category: any) => (
-                      <span
-                        key={category.slug.current}
-                        className="block px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm font-medium text-white/60"
-                      >
-                        {category.title}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
-          </aside>
+          </div>
+        )}
+
+        {relatedPosts && relatedPosts.length > 0 && (
+          <div className="mt-12 border-t border-border pt-8">
+            <h2 className="mb-4 flex items-center justify-center gap-2 font-poppins text-lg font-semibold text-foreground sm:justify-start">
+              <ArrowRight className="h-4 w-4 text-signal-blue" />
+              Related articles
+            </h2>
+            <div className="space-y-1 rounded-2xl border border-border bg-muted/30 p-2 dark:bg-muted/15">
+              {relatedPosts.map((relatedPost: any) => (
+                <RelatedPostCard key={relatedPost._id} post={relatedPost} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {allTags && allTags.length > 0 && (
+          <div className="mt-10 border-t border-border pt-8">
+            <h2 className="mb-4 flex items-center justify-center gap-2 font-poppins text-lg font-semibold text-foreground sm:justify-start">
+              <Tag className="h-4 w-4 text-signal-blue" />
+              Popular tags
+            </h2>
+            <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+              {allTags.slice(0, 12).map((tag: any) => {
+                const isSelected = post.tags?.some((postTag: any) => postTag._id === tag._id);
+                return (
+                  <Link
+                    key={tag._id}
+                    href={`/blog?tag=${tag.slug?.current || tag.title}`}
+                    className={`rounded-lg px-3 py-1.5 text-xs transition-all duration-200 ${
+                      isSelected
+                        ? 'border border-signal-blue bg-signal-blue/15 text-signal-blue'
+                        : 'border border-border bg-muted/70 text-foreground/50 hover:border-signal-blue hover:text-signal-blue'
+                    }`}
+                  >
+                    #{tag.title}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {post.categories && post.categories.length > 0 && (
+          <div className="mt-10 border-t border-border pt-8">
+            <h2 className="mb-4 text-center font-poppins text-lg font-semibold text-foreground sm:text-left">Categories</h2>
+            <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+              {post.categories.map((category: any) => (
+                <span
+                  key={category.slug.current}
+                  className="rounded-lg border border-border bg-muted/70 px-4 py-2.5 text-sm font-medium text-foreground/60"
+                >
+                  {category.title}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-12 border-t border-border pt-8 text-center sm:text-left">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-sm font-medium text-signal-blue transition-all hover:gap-3"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to all posts
+          </Link>
         </div>
       </article>
     </BlogPageShell>

@@ -135,19 +135,19 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
     <>
       {/* Search Bar */}
       <div className="relative mb-8">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={20} />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/30" size={20} />
         <Input
           type="text"
           placeholder="Search articles by title, author, or topic..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-14 pl-12 pr-12 bg-white/5 border-white/10 text-white placeholder:text-white/30 rounded-2xl text-base focus-visible:ring-signal-blue"
+          className="h-14 pl-12 pr-12 bg-muted/70 border-border text-foreground placeholder:text-foreground/30 rounded-2xl text-base focus-visible:ring-signal-blue"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground/30 hover:text-foreground transition-colors"
           >
             <X size={20} />
           </button>
@@ -161,8 +161,8 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
           onClick={() => handleTagClick(null)}
           className={`px-4 py-2 rounded-full text-sm font-bold transition-all border ${
             activeFilter === null
-              ? 'bg-white text-black border-white'
-              : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
+              ? 'bg-foreground text-background border-foreground dark:bg-white dark:text-black dark:border-white'
+              : 'bg-muted/70 text-foreground/60 border-border hover:bg-muted/90 hover:text-foreground'
           }`}
         >
           All Posts
@@ -174,8 +174,8 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
             onClick={() => handleTagClick(tag)}
             className={`px-4 py-2 rounded-full text-sm font-bold transition-all border ${
               activeFilter === tag
-                ? 'bg-white text-black border-white'
-                : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
+                ? 'bg-foreground text-background border-foreground dark:bg-white dark:text-black dark:border-white'
+                : 'bg-muted/70 text-foreground/60 border-border hover:bg-muted/90 hover:text-foreground'
             }`}
           >
             {tag}
@@ -186,82 +186,55 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
       {/* Results */}
       {filteredPosts.length > 0 ? (
         <section className="py-8">
-          <div className="flex flex-col items-center gap-10 sm:gap-12 md:gap-16 lg:gap-20 w-full max-w-6xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
             {filteredPosts.map((post) => (
               <Card
                 key={post._id}
-                className="border-0 bg-transparent shadow-none w-full lg:w-10/12"
+                className="flex w-full min-w-0 max-w-sm flex-[1_1_280px] flex-col overflow-hidden border border-border bg-card/80 shadow-sm transition-shadow hover:shadow-md sm:max-w-[calc(50%-12px)] lg:max-w-[calc(33.333%-17px)] lg:flex-[1_1_300px]"
               >
-                <div className="grid gap-y-6 sm:grid-cols-10 sm:gap-x-5 sm:gap-y-0 md:items-center md:gap-x-8 lg:gap-x-12">
-                  <div className="sm:col-span-5 order-2 sm:order-1">
-                    <div className="mb-4 md:mb-6">
-                      <div className="flex flex-wrap gap-3 text-xs uppercase tracking-wider text-white/40 md:gap-5 lg:gap-6 font-bold">
-                        {post.categories?.map((c) => (
-                          <span key={c.slug.current}>{c.title}</span>
-                        ))}
-                        {post.tags?.slice(0, 2).map((t) => (
-                          <span key={t.title}>{t.title}</span>
-                        ))}
+                <Link
+                  href={`/blog/${post.slug.current}`}
+                  className="block shrink-0"
+                  onClick={() =>
+                    track('blog_post_clicked', {
+                      post_id: post._id,
+                      post_title: post.title,
+                      post_tags: post.tags?.map((t) => t.title) || [],
+                      post_author: post.author?.name || '',
+                      destination_url: `/blog/${post.slug.current}`,
+                      click_target: 'image',
+                    })
+                  }
+                >
+                  <div className="aspect-[16/10] overflow-hidden border-b border-border">
+                    {post.mainImage ? (
+                      <Image
+                        src={urlFor(post.mainImage).width(640).height(400).url()}
+                        alt={post.title}
+                        width={640}
+                        height={400}
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full min-h-[140px] w-full items-center justify-center bg-muted/70 text-sm text-foreground/30">
+                        No image
                       </div>
-                    </div>
-                    <h3 className="text-xl font-bold md:text-2xl lg:text-3xl text-white font-poppins">
-                      <Link
-                        href={`/blog/${post.slug.current}`}
-                        className="hover:text-sky-blue transition-colors"
-                        onClick={() =>
-                          track('blog_post_clicked', {
-                            post_id: post._id,
-                            post_title: post.title,
-                            post_tags: post.tags?.map((t) => t.title) || [],
-                            post_author: post.author?.name || '',
-                            destination_url: `/blog/${post.slug.current}`,
-                            click_target: 'title',
-                          })
-                        }
-                      >
-                        {post.title}
-                      </Link>
-                    </h3>
-                    {post.excerpt && (
-                      <p className="mt-4 text-white/50 md:mt-5 leading-relaxed">
-                        {post.excerpt}
-                      </p>
                     )}
-                    <div className="mt-6 flex items-center space-x-4 text-sm md:mt-8">
-                      {post.author && (
-                        <span className="text-white/40 font-medium">{post.author.name}</span>
-                      )}
-                      <span className="text-white/20">&bull;</span>
-                      {post.publishedAt && (
-                        <span className="text-white/40">
-                          {format(new Date(post.publishedAt), 'd MMM yyyy')}
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-6 flex items-center space-x-2 md:mt-8">
-                      <Link
-                        href={`/blog/${post.slug.current}`}
-                        className="inline-flex items-center font-bold text-white hover:text-sky-blue transition-colors md:text-base"
-                        onClick={() =>
-                          track('blog_post_clicked', {
-                            post_id: post._id,
-                            post_title: post.title,
-                            post_tags: post.tags?.map((t) => t.title) || [],
-                            post_author: post.author?.name || '',
-                            destination_url: `/blog/${post.slug.current}`,
-                            click_target: 'read_more',
-                          })
-                        }
-                      >
-                        <span>Read more</span>
-                        <ArrowRight className="ml-2 size-4 transition-transform" />
-                      </Link>
-                    </div>
                   </div>
-                  <div className="order-1 sm:order-2 sm:col-span-5">
+                </Link>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="mb-3 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-wider text-foreground/45">
+                    {post.categories?.map((c) => (
+                      <span key={c.slug.current}>{c.title}</span>
+                    ))}
+                    {post.tags?.slice(0, 2).map((t) => (
+                      <span key={t.title}>{t.title}</span>
+                    ))}
+                  </div>
+                  <h3 className="line-clamp-3 text-lg font-bold leading-snug text-foreground font-poppins">
                     <Link
                       href={`/blog/${post.slug.current}`}
-                      className="block group"
+                      className="hover:text-sky-blue transition-colors"
                       onClick={() =>
                         track('blog_post_clicked', {
                           post_id: post._id,
@@ -269,27 +242,44 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                           post_tags: post.tags?.map((t) => t.title) || [],
                           post_author: post.author?.name || '',
                           destination_url: `/blog/${post.slug.current}`,
-                          click_target: 'image',
+                          click_target: 'title',
                         })
                       }
                     >
-                      <div className="aspect-[16/9] overflow-clip rounded-xl border border-white/10">
-                        {post.mainImage ? (
-                          <Image
-                            src={urlFor(post.mainImage).width(800).height(450).url()}
-                            alt={post.title}
-                            width={800}
-                            height={450}
-                            className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:opacity-80"
-                          />
-                        ) : (
-                          <div className="h-full w-full bg-white/5 flex items-center justify-center text-white/20 text-sm">
-                            No image
-                          </div>
-                        )}
-                      </div>
+                      {post.title}
                     </Link>
+                  </h3>
+                  {post.excerpt && (
+                    <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-foreground/55">
+                      {post.excerpt}
+                    </p>
+                  )}
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground/40">
+                    {post.author && <span className="font-medium">{post.author.name}</span>}
+                    {post.author && post.publishedAt && <span aria-hidden>&bull;</span>}
+                    {post.publishedAt && (
+                      <time dateTime={post.publishedAt}>
+                        {format(new Date(post.publishedAt), 'd MMM yyyy')}
+                      </time>
+                    )}
                   </div>
+                  <Link
+                    href={`/blog/${post.slug.current}`}
+                    className="mt-4 inline-flex items-center text-sm font-bold text-foreground hover:text-sky-blue"
+                    onClick={() =>
+                      track('blog_post_clicked', {
+                        post_id: post._id,
+                        post_title: post.title,
+                        post_tags: post.tags?.map((t) => t.title) || [],
+                        post_author: post.author?.name || '',
+                        destination_url: `/blog/${post.slug.current}`,
+                        click_target: 'read_more',
+                      })
+                    }
+                  >
+                    Read more
+                    <ArrowRight className="ml-2 size-4" />
+                  </Link>
                 </div>
               </Card>
             ))}
@@ -297,7 +287,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
         </section>
       ) : (
         <div className="text-center py-20">
-          <p className="text-white/30 text-xl font-medium">
+          <p className="text-foreground/30 text-xl font-medium">
             No articles found matching your search.
           </p>
           <button

@@ -63,7 +63,7 @@ export const CanvasRevealEffect = ({
         />
       </div>
       {showGradient && (
-        <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none" />
       )}
     </div>
   );
@@ -349,11 +349,11 @@ const AnimatedNavLink = ({ href, children }: { href: string; children: React.Rea
   return (
     <Link
       href={href}
-      className="group relative inline-block overflow-hidden h-5 flex items-center text-sm text-gray-300 hover:text-white transition-colors"
+      className="group relative inline-block overflow-hidden h-5 flex items-center text-sm text-gray-300 hover:text-foreground transition-colors"
     >
       <div className="flex flex-col transition-transform duration-400 ease-out transform group-hover:-translate-y-1/2">
         <span className="text-gray-300">{children}</span>
-        <span className="text-white">{children}</span>
+        <span className="text-foreground">{children}</span>
       </div>
     </Link>
   );
@@ -396,7 +396,7 @@ function MiniNavbar() {
   const loginButtonElement = (
     <Link
       href="/cloud/auth"
-      className="px-4 py-2 sm:px-3 text-xs sm:text-sm border border-[#333] bg-[rgba(31,31,31,0.62)] text-gray-300 rounded-full hover:border-white/50 hover:text-white transition-colors duration-200 w-full sm:w-auto inline-block text-center"
+      className="px-4 py-2 sm:px-3 text-xs sm:text-sm border border-[#333] bg-[rgba(31,31,31,0.62)] text-gray-300 rounded-full hover:border-border/500 hover:text-foreground transition-colors duration-200 w-full sm:w-auto inline-block text-center"
     >
       Log In
     </Link>
@@ -461,7 +461,7 @@ function MiniNavbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-gray-300 hover:text-white transition-colors w-full text-center"
+              className="text-gray-300 hover:text-foreground transition-colors w-full text-center"
             >
               {link.label}
             </Link>
@@ -528,13 +528,13 @@ export const SignInPage = ({ className }: SignInPageProps) => {
   };
 
   return (
-    <div className={cn("flex w-full flex-col min-h-screen bg-black relative", className)}>
+    <div className={cn("flex w-full flex-col min-h-screen bg-background relative", className)}>
       <div className="absolute inset-0 z-0">
         {initialCanvasVisible && (
           <div className="absolute inset-0">
             <CanvasRevealEffect
               animationSpeed={3}
-              containerClassName="bg-black"
+              containerClassName="bg-background"
               colors={[[255, 255, 255], [255, 255, 255]]}
               dotSize={6}
               reverse={false}
@@ -546,7 +546,7 @@ export const SignInPage = ({ className }: SignInPageProps) => {
           <div className="absolute inset-0">
             <CanvasRevealEffect
               animationSpeed={4}
-              containerClassName="bg-black"
+              containerClassName="bg-background"
               colors={[[255, 255, 255], [255, 255, 255]]}
               dotSize={6}
               reverse={true}
@@ -555,7 +555,7 @@ export const SignInPage = ({ className }: SignInPageProps) => {
         )}
 
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,1)_0%,_transparent_100%)] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-background to-transparent pointer-events-none" />
       </div>
 
       <div className="relative z-10 flex flex-col flex-1">
@@ -575,25 +575,25 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     className="space-y-6 text-center"
                   >
                     <div className="space-y-1">
-                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground">
                         Welcome Developer
                       </h1>
-                      <p className="text-[1.8rem] text-white/70 font-light">Your sign in component</p>
+                      <p className="text-[1.8rem] text-foreground/70 font-light">Your sign in component</p>
                     </div>
 
                     <div className="space-y-4">
                       <button
                         type="button"
-                        className="backdrop-blur-[2px] w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-full py-3 px-4 transition-colors"
+                        className="backdrop-blur-[2px] w-full flex items-center justify-center gap-2 bg-muted/70 hover:bg-muted/90 text-foreground border border-border rounded-full py-3 px-4 transition-colors"
                       >
                         <span className="text-lg">G</span>
                         <span>Sign in with Google</span>
                       </button>
 
                       <div className="flex items-center gap-4">
-                        <div className="h-px bg-white/10 flex-1" />
-                        <span className="text-white/40 text-sm">or</span>
-                        <div className="h-px bg-white/10 flex-1" />
+                        <div className="h-px bg-muted/90 flex-1" />
+                        <span className="text-foreground/40 text-sm">or</span>
+                        <div className="h-px bg-muted/90 flex-1" />
                       </div>
 
                       <form onSubmit={handleEmailSubmit}>
@@ -603,12 +603,12 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                             placeholder="info@gmail.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full backdrop-blur-[1px] text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center bg-transparent"
+                            className="w-full backdrop-blur-[1px] text-foreground border border-border rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center bg-transparent"
                             required
                           />
                           <button
                             type="submit"
-                            className="absolute right-1.5 top-1.5 text-white w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors group overflow-hidden"
+                            className="absolute right-1.5 top-1.5 text-foreground w-9 h-9 flex items-center justify-center rounded-full bg-muted/90 hover:bg-white/20 transition-colors group overflow-hidden"
                           >
                             <span className="relative w-full h-full block overflow-hidden">
                               <span className="absolute inset-0 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-full">
@@ -623,25 +623,25 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                       </form>
                     </div>
 
-                    <p className="text-xs text-white/40 pt-10">
+                    <p className="text-xs text-foreground/40 pt-10">
                       By signing up, you agree to the{" "}
-                      <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         MSA
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Product Terms
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Policies
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Privacy Notice
                       </Link>
                       , and{" "}
-                      <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Cookie Notice
                       </Link>
                       .
@@ -657,14 +657,14 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     className="space-y-6 text-center"
                   >
                     <div className="space-y-1">
-                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground">
                         We sent you a code
                       </h1>
-                      <p className="text-[1.25rem] text-white/50 font-light">Please enter it</p>
+                      <p className="text-[1.25rem] text-foreground/50 font-light">Please enter it</p>
                     </div>
 
                     <div className="w-full">
-                      <div className="relative rounded-full py-4 px-5 border border-white/10 bg-transparent">
+                      <div className="relative rounded-full py-4 px-5 border border-border bg-transparent">
                         <div className="flex items-center justify-center">
                           {code.map((digit, i) => (
                             <div key={i} className="flex items-center">
@@ -680,16 +680,16 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                                   value={digit}
                                   onChange={(e) => handleCodeChange(i, e.target.value)}
                                   onKeyDown={(e) => handleKeyDown(i, e)}
-                                  className="w-8 text-center text-xl bg-transparent text-white border-none focus:outline-none focus:ring-0 appearance-none"
+                                  className="w-8 text-center text-xl bg-transparent text-foreground border-none focus:outline-none focus:ring-0 appearance-none"
                                   style={{ caretColor: "transparent" }}
                                 />
                                 {!digit && (
                                   <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none">
-                                    <span className="text-xl text-white">0</span>
+                                    <span className="text-xl text-foreground">0</span>
                                   </div>
                                 )}
                               </div>
-                              {i < 5 && <span className="text-white/20 text-xl">|</span>}
+                              {i < 5 && <span className="text-foreground/20 text-xl">|</span>}
                             </div>
                           ))}
                         </div>
@@ -698,7 +698,7 @@ export const SignInPage = ({ className }: SignInPageProps) => {
 
                     <div>
                       <motion.p
-                        className="text-white/50 hover:text-white/70 transition-colors cursor-pointer text-sm"
+                        className="text-foreground/50 hover:text-foreground/70 transition-colors cursor-pointer text-sm"
                         whileHover={{ scale: 1.02 }}
                         transition={{ duration: 0.2 }}
                       >
@@ -721,7 +721,7 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                         type="button"
                         className={`flex-1 rounded-full font-medium py-3 border transition-all duration-300 ${code.every((d) => d !== "")
                           ? "bg-white text-black border-transparent hover:bg-white/90 cursor-pointer"
-                          : "bg-[#111] text-white/50 border-white/10 cursor-not-allowed"
+                          : "bg-[#111] text-foreground/50 border-border cursor-not-allowed"
                           }`}
                         disabled={!code.every((d) => d !== "")}
                       >
@@ -730,25 +730,25 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     </div>
 
                     <div className="pt-16">
-                      <p className="text-xs text-white/40">
+                      <p className="text-xs text-foreground/40">
                         By signing up, you agree to the{" "}
-                        <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           MSA
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Product Terms
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Policies
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Privacy Notice
                         </Link>
                         , and{" "}
-                        <Link href="#" className="underline text-white/40 hover:text-white/60 transition-colors">
+                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Cookie Notice
                         </Link>
                         .
@@ -764,10 +764,10 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     className="space-y-6 text-center"
                   >
                     <div className="space-y-1">
-                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">
+                      <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground">
                         You&apos;re in!
                       </h1>
-                      <p className="text-[1.25rem] text-white/50 font-light">Welcome</p>
+                      <p className="text-[1.25rem] text-foreground/50 font-light">Welcome</p>
                     </div>
 
                     <motion.div

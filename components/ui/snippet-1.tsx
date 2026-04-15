@@ -92,7 +92,7 @@ export const Snippet = ({
             <div
                 className={clsx(
                     "flex px-3 py-2.5 rounded-md border border-gray-alpha-400",
-                    transparent ? "bg-transparent border-white/15" : colors.background
+                    transparent ? "bg-transparent border-border" : colors.background
                 )}
             >
                 <div className="mr-3">
@@ -102,7 +102,7 @@ export const Snippet = ({
                             className={clsx(
                                 "font-mono text-[13px]",
                                 prompt && "before:content-['$_']",
-                                colors.text
+                                transparent ? "text-foreground" : colors.text
                             )}>
                             {item}
                         </div>
@@ -117,7 +117,7 @@ export const Snippet = ({
                         className={clsx(
                             "absolute right-0 z-10",
                             _text.length > 1 ? "top-0" : "top-1/2 -translate-y-1/2",
-                            colors.fill,
+                            transparent ? "fill-foreground" : colors.fill,
                             animation && "animate-fade-out"
                         )}
                         onClick={onClick}
@@ -135,7 +135,7 @@ export const Snippet = ({
                         width="16"
                         className={clsx(
                             "absolute top-0 right-0 opacity-0",
-                            colors.fill,
+                            transparent ? "fill-foreground" : colors.fill,
                             animation && "animate-fade-in"
                         )}
                     >

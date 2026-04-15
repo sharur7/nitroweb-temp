@@ -294,7 +294,7 @@ export default function HorizonHeroSection({
 
       <div className="relative z-10 mx-auto grid min-h-[92vh] w-full max-w-7xl items-center gap-12 px-6 pt-28 pb-24 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
         <div className="text-left">
-          <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-poppins backdrop-blur-sm">
+          <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-2 font-poppins backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#187CF4] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#187CF4]" />
@@ -302,7 +302,7 @@ export default function HorizonHeroSection({
             <span className="text-xs whitespace-nowrap text-[#9ca3af]">48-Hour Build Sprint · March 2026</span>
           </div>
 
-          <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-white md:text-6xl lg:text-7xl">
+          <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-foreground md:text-6xl lg:text-7xl">
             Build Real MCP Integrations.
             <br />
             <span className="text-[#05A3FD]">Ship Them in 48 Hours.</span>
@@ -313,7 +313,7 @@ export default function HorizonHeroSection({
             This is for developers who want to ship working systems, not demos.
           </p>
 
-          <div className="mb-10 flex flex-wrap items-center gap-4 text-xs text-white/70 font-poppins">
+          <div className="mb-10 flex flex-wrap items-center gap-4 text-xs text-foreground/70 font-poppins">
             <span className="flex items-center gap-1.5">
               <Rocket className="size-3.5 text-[#187CF4]" /> Deploy in minutes
             </span>
@@ -332,7 +332,7 @@ export default function HorizonHeroSection({
               href={registerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg bg-white px-10 font-poppins text-lg font-semibold text-black shadow-xl shadow-white/10 transition-all hover:bg-[#187CF4] hover:text-white active:scale-95"
+              className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg bg-white px-10 font-poppins text-lg font-semibold text-black shadow-xl shadow-white/10 transition-all hover:bg-[#187CF4] hover:text-foreground active:scale-95"
             >
               Apply for Register
               <ArrowRight className="ml-2 size-4" />
@@ -341,7 +341,7 @@ export default function HorizonHeroSection({
               href={docsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg border border-white/15 px-10 font-poppins text-lg font-medium text-white transition-all hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white"
+              className="inline-flex h-14 cursor-pointer items-center justify-center rounded-lg border border-border px-10 font-poppins text-lg font-medium text-foreground transition-all hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-foreground"
             >
               Early Access
             </a>
@@ -353,7 +353,7 @@ export default function HorizonHeroSection({
             borderWidth={1.5}
             duration={12}
             color={["rgba(24,124,244,0)", "#187CF4", "#05A3FD", "rgba(24,124,244,0)"]}
-            className="overflow-hidden rounded-[28px] border border-white/10 bg-black/45 p-0 shadow-[0_20px_80px_rgba(0,0,0,0.35)]"
+            className="overflow-hidden rounded-[28px] border border-border bg-background/45 p-0 shadow-[0_20px_80px_rgba(0,0,0,0.35)]"
           >
             <div className="relative w-full rounded-[28px] border border-white/6 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] p-6">
               <div className="mb-5">
@@ -361,12 +361,12 @@ export default function HorizonHeroSection({
                   <p className="truncate font-poppins text-xs uppercase tracking-[0.22em] text-[#05A3FD]">
                     Prizes & Recognition
                   </p>
-                  <div className="shrink-0 whitespace-nowrap rounded-full border border-[#187CF4]/25 bg-[#187CF4]/10 px-3 py-1 text-xs font-medium text-white/80">
+                  <div className="shrink-0 whitespace-nowrap rounded-full border border-[#187CF4]/25 bg-[#187CF4]/10 px-3 py-1 text-xs font-medium text-foreground/80">
                     Ship real
                   </div>
                 </div>
                 <div>
-                  <h3 className="mt-2 font-poppins text-2xl font-semibold text-white">
+                  <h3 className="mt-2 font-poppins text-2xl font-semibold text-foreground">
                     Rewarding execution
                   </h3>
                 </div>
@@ -381,12 +381,12 @@ export default function HorizonHeroSection({
                 {prizeStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-4 text-center"
+                    className="rounded-2xl border border-border bg-white/[0.03] px-3 py-4 text-center"
                   >
-                    <div className="font-poppins text-lg font-semibold text-white md:text-xl">
+                    <div className="font-poppins text-lg font-semibold text-foreground md:text-xl">
                       {stat.value}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-white/50">
+                    <p className="mt-1 text-[11px] leading-relaxed text-foreground/50">
                       {stat.label}
                     </p>
                   </div>

@@ -113,7 +113,7 @@ export function HeroLanding(props: HeroLandingProps) {
                 <a
                     key={index}
                     href={cta.href}
-                    className="rounded-xl bg-signal-blue px-8 py-4 text-base font-bold text-white shadow-xl shadow-signal-blue/20 hover:scale-105 transition-all"
+                    className="rounded-xl bg-signal-blue px-8 py-4 text-base font-bold text-foreground shadow-xl shadow-signal-blue/20 hover:scale-105 transition-all"
                 >
                     {cta.text}
                 </a>
@@ -123,7 +123,7 @@ export function HeroLanding(props: HeroLandingProps) {
                 <a
                     key={index}
                     href={cta.href}
-                    className="text-base font-bold text-white/50 hover:text-white transition-colors flex items-center"
+                    className="text-base font-bold text-foreground/50 hover:text-foreground transition-colors flex items-center"
                 >
                     {cta.text} <span aria-hidden="true" className="ml-2">→</span>
                 </a>
@@ -132,7 +132,7 @@ export function HeroLanding(props: HeroLandingProps) {
     }
 
     return (
-        <div className={cn("min-h-screen w-full relative bg-black overflow-hidden flex flex-col", className)}>
+        <div className={cn("min-h-screen w-full relative bg-background overflow-hidden flex flex-col", className)}>
             {/* Top gradient background */}
             <div
                 aria-hidden="true"
@@ -152,14 +152,14 @@ export function HeroLanding(props: HeroLandingProps) {
                 <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-12">
                     <div className="flex lg:flex-1">
                         <a href="/" className="flex items-center gap-2">
-                            <span className="text-xl font-bold font-heading text-white">NitroStudio</span>
+                            <span className="text-xl font-bold font-heading text-foreground">NitroStudio</span>
                         </a>
                     </div>
                     <div className="flex lg:hidden">
                         <button
                             type="button"
                             onClick={() => setMobileMenuOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md p-2.5 text-white/70 hover:text-white transition-colors"
+                            className="inline-flex items-center justify-center rounded-md p-2.5 text-foreground/70 hover:text-foreground transition-colors"
                         >
                             <span className="sr-only">Open main menu</span>
                             <Menu aria-hidden="true" className="size-6" />
@@ -168,7 +168,7 @@ export function HeroLanding(props: HeroLandingProps) {
                     {navigation && navigation.length > 0 && (
                         <div className="hidden lg:flex lg:gap-x-12">
                             {navigation.map((item) => (
-                                <a key={item.name} href={item.href} className="text-sm font-bold uppercase tracking-widest text-white/50 hover:text-white transition-colors">
+                                <a key={item.name} href={item.href} className="text-sm font-bold uppercase tracking-widest text-foreground/50 hover:text-foreground transition-colors">
                                     {item.name}
                                 </a>
                             ))}
@@ -176,31 +176,31 @@ export function HeroLanding(props: HeroLandingProps) {
                     )}
                     {loginText && loginHref && (
                         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-                            <a href={loginHref} className="text-sm font-bold uppercase tracking-widest text-white hover:text-signal-blue transition-colors">
+                            <a href={loginHref} className="text-sm font-bold uppercase tracking-widest text-foreground hover:text-signal-blue transition-colors">
                                 {loginText} <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     )}
                 </nav>
                 <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                    <DialogContent className="sm:max-w-sm bg-black border-white/10 p-10">
+                    <DialogContent className="sm:max-w-sm bg-background border-border p-10">
                         <div className="flex items-center justify-between mb-8">
-                            <span className="text-xl font-bold font-heading text-white">NitroStudio</span>
+                            <span className="text-xl font-bold font-heading text-foreground">NitroStudio</span>
                         </div>
                         <div className="flex flex-col gap-y-6">
                             {navigation && navigation.map((item) => (
                                 <a
                                     key={item.name}
                                     href={item.href}
-                                    className="text-lg font-bold text-white/50 hover:text-white"
+                                    className="text-lg font-bold text-foreground/50 hover:text-foreground"
                                 >
                                     {item.name}
                                 </a>
                             ))}
-                            <div className="pt-6 border-t border-white/10">
+                            <div className="pt-6 border-t border-border">
                                 <a
                                     href={loginHref}
-                                    className="text-lg font-bold text-white"
+                                    className="text-lg font-bold text-foreground"
                                 >
                                     {loginText}
                                 </a>
@@ -219,7 +219,7 @@ export function HeroLanding(props: HeroLandingProps) {
                             animate={{ opacity: 1, y: 0 }}
                             className="mb-8 flex justify-center"
                         >
-                            <div className="relative rounded-full px-4 py-1.5 text-sm font-medium text-white/50 ring-1 ring-white/10 hover:ring-white/20 transition-all bg-white/5 backdrop-blur-sm">
+                            <div className="relative rounded-full px-4 py-1.5 text-sm font-medium text-foreground/50 ring-1 ring-white/10 hover:ring-white/20 transition-all bg-muted/70 backdrop-blur-sm">
                                 {announcementBanner.text}{' '}
                                 <a href={announcementBanner.linkHref} className="font-bold text-signal-blue hover:text-sky-blue ml-2">
                                     <span aria-hidden="true" className="absolute inset-0" />
@@ -232,7 +232,7 @@ export function HeroLanding(props: HeroLandingProps) {
                     <motion.h1
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className={cn(getTitleSizeClasses(), "font-bold tracking-tighter text-white font-heading leading-[0.9] mb-8")}
+                        className={cn(getTitleSizeClasses(), "font-bold tracking-tighter text-foreground font-heading leading-[0.9] mb-8")}
                     >
                         {title}
                     </motion.h1>
@@ -241,7 +241,7 @@ export function HeroLanding(props: HeroLandingProps) {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="mt-8 text-xl sm:text-2xl font-medium text-white/50 max-w-3xl mx-auto font-body leading-relaxed"
+                        className="mt-8 text-xl sm:text-2xl font-medium text-foreground/50 max-w-3xl mx-auto font-body leading-relaxed"
                     >
                         {description}
                     </motion.p>

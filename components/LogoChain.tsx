@@ -20,10 +20,10 @@ const LogoChain = ({ logos }: LogoChainProps) => {
     const displayLogos = logos && logos.length > 0 ? logos : fallbackLogos;
 
     return (
-        <section className="relative py-8 bg-black border-y border-white/5">
+        <section className="relative py-8 bg-background border-y border-border/50">
             <div className="max-w-7xl mx-auto px-4 mb-8 text-center">
-                <h2 className="text-base md:text-lg font-medium text-white/30 tracking-tight">
-                    Trusted by <span className="text-white/60">engineers at top companies</span>
+                <h2 className="text-base md:text-lg font-medium text-foreground/30 tracking-tight">
+                    Trusted by <span className="text-foreground/60">engineers at top companies</span>
                 </h2>
             </div>
 
@@ -34,7 +34,7 @@ const LogoChain = ({ logos }: LogoChainProps) => {
                             key={logo.alt}
                             src={logo.src}
                             alt={logo.alt}
-                            className="pointer-events-none h-5 md:h-6 select-none brightness-0 invert opacity-40 hover:opacity-70 transition-opacity"
+                            className="pointer-events-none h-5 md:h-6 select-none brightness-0 opacity-40 transition-opacity hover:opacity-70 dark:invert"
                             loading="lazy"
                         />
                     ))}

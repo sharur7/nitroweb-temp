@@ -16,7 +16,7 @@ import { MacDownloadModal } from '@/components/ui/mac-download-modal'
 function RayBackground() {
   return (
     <div className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none">
-      <div className="absolute inset-0 bg-black" />
+      <div className="absolute inset-0 bg-background" />
       <div
         className="absolute left-1/2 -translate-x-1/2 w-[4000px] h-[1800px] sm:w-[6000px]"
         style={{
@@ -31,7 +31,7 @@ function RayBackground() {
 function AnnouncementBadge({ text }: { text: string }) {
   return (
     <div
-      className="relative inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 overflow-hidden rounded-full px-4 py-1.5 text-xs text-white transition-all duration-300"
+      className="relative inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 overflow-hidden rounded-full px-4 py-1.5 text-xs text-foreground transition-all duration-300"
       style={{
         background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))',
         backdropFilter: 'blur(20px) saturate(140%)',
@@ -39,7 +39,7 @@ function AnnouncementBadge({ text }: { text: string }) {
           'inset 0 1px rgba(255,255,255,0.2), inset 0 -1px rgba(0,0,0,0.1), 0 8px 32px -8px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.08)',
       }}
     >
-      <Bolt className="relative z-10 size-3 text-white" />
+      <Bolt className="relative z-10 size-3 text-foreground" />
       <span className="relative z-10 font-medium">{text}</span>
     </div>
   )
@@ -100,7 +100,7 @@ export function BoltStyleChat({
   }, [])
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-black">
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background">
       <RayBackground />
 
       <div className="absolute top-[110px] z-10">
@@ -109,7 +109,7 @@ export function BoltStyleChat({
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 pt-48 pb-0">
         <div className="mb-6 text-center scale-[0.92] origin-top">
-          <h1 className="mb-3 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">
+          <h1 className="mb-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-7xl">
             {headlinePrefix}{' '}
             <span className="bg-gradient-to-b from-[#4da5fc] via-[#4da5fc] to-white bg-clip-text text-transparent">
               {headlineSuffix}
@@ -125,7 +125,7 @@ export function BoltStyleChat({
             <button
               type="button"
               onClick={handleMacDownload}
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-base font-bold tracking-wider text-black uppercase transition-all duration-300 hover:bg-[#187CF4] hover:text-white sm:px-8"
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-base font-bold tracking-wider text-black uppercase transition-all duration-300 hover:bg-[#187CF4] hover:text-foreground sm:px-8"
             >
               <AppleIcon className="h-5 w-5" />
               Download for Mac
@@ -135,31 +135,31 @@ export function BoltStyleChat({
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'windows' ? null : 'windows')}
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-6 py-4 text-base font-bold tracking-wider text-foreground uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-foreground sm:px-8"
               >
                 <WindowsIcon className="h-5 w-5" />
                 Windows
               </button>
               {activeDropdown === 'windows' && (
-                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-white/15 bg-black shadow-xl">
+                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-border bg-background shadow-xl">
                   <a
                     href={release.downloads.windows}
                     download
                     onClick={() => handleWindowsClick('exe')}
-                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-foreground transition-colors hover:bg-[#187CF4]"
                   >
                     <span>.exe</span>
-                    <span className="text-xs text-white/50 font-normal">x64</span>
+                    <span className="text-xs text-foreground/50 font-normal">x64</span>
                   </a>
-                  <div className="border-t border-white/10" />
+                  <div className="border-t border-border" />
                   <a
                     href={release.downloads.windowsMsi}
                     download
                     onClick={() => handleWindowsClick('msi')}
-                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-foreground transition-colors hover:bg-[#187CF4]"
                   >
                     <span>.msi</span>
-                    <span className="text-xs text-white/50 font-normal">x64</span>
+                    <span className="text-xs text-foreground/50 font-normal">x64</span>
                   </a>
                 </div>
               )}
@@ -169,31 +169,31 @@ export function BoltStyleChat({
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'linux' ? null : 'linux')}
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-transparent px-6 py-4 text-base font-bold tracking-wider text-white uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white sm:px-8"
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-6 py-4 text-base font-bold tracking-wider text-foreground uppercase transition-all duration-300 hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-foreground sm:px-8"
               >
                 <LinuxIcon className="h-5 w-5" />
                 Linux
               </button>
               {activeDropdown === 'linux' && (
-                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-white/15 bg-black shadow-xl">
+                <div className="absolute top-full left-0 mt-2 w-full min-w-[180px] overflow-hidden rounded-xl border border-border bg-background shadow-xl">
                   <a
                     href={release.downloads.linux}
                     download
                     onClick={() => handleLinuxClick('deb')}
-                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-foreground transition-colors hover:bg-[#187CF4]"
                   >
                     <span>.deb</span>
-                    <span className="text-xs text-white/50 font-normal">x64</span>
+                    <span className="text-xs text-foreground/50 font-normal">x64</span>
                   </a>
-                  <div className="border-t border-white/10" />
+                  <div className="border-t border-border" />
                   <a
                     href={release.downloads.linuxAppImage}
                     download
                     onClick={() => handleLinuxClick('appimage')}
-                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#187CF4]"
+                    className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-bold text-foreground transition-colors hover:bg-[#187CF4]"
                   >
                     <span>.AppImage</span>
-                    <span className="text-xs text-white/50 font-normal">x64</span>
+                    <span className="text-xs text-foreground/50 font-normal">x64</span>
                   </a>
                 </div>
               )}
@@ -214,7 +214,7 @@ export function BoltStyleChat({
           <div className="relative mx-auto w-full max-w-5xl">
             <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.03] backdrop-blur-sm px-4 py-2.5">
               <div className="flex items-center gap-4">
-                <span className="font-heading text-sm font-bold text-white">Studio</span>
+                <span className="font-heading text-sm font-bold text-foreground">Studio</span>
                 <div className="hidden items-center gap-4 font-body text-sm sm:flex">
                   {tabs.map((tab) => (
                     <button
@@ -223,7 +223,7 @@ export function BoltStyleChat({
                       onClick={() => setActiveTab(tab.name)}
                       className={cn(
                         'cursor-pointer transition-colors',
-                        activeTab === tab.name ? 'font-medium text-white' : 'text-gray-400 hover:text-white'
+                        activeTab === tab.name ? 'font-medium text-foreground' : 'text-gray-400 hover:text-foreground'
                       )}
                     >
                       {tab.name}
@@ -238,7 +238,7 @@ export function BoltStyleChat({
                       onClick={() => setActiveTab(tab.name)}
                       className={cn(
                         'cursor-pointer whitespace-nowrap transition-colors',
-                        activeTab === tab.name ? 'font-medium text-white' : 'text-gray-400 hover:text-white'
+                        activeTab === tab.name ? 'font-medium text-foreground' : 'text-gray-400 hover:text-foreground'
                       )}
                     >
                       {tab.name}
@@ -272,9 +272,9 @@ export function BoltStyleChat({
               </video>
 
               {/* Side gradient masks to fade video edges into the background */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-black/60 to-transparent z-10" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black/60 to-transparent z-10" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-background/60 to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background/60 to-transparent z-10" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-background/70 to-transparent z-10" />
             </div>
           </div>
         </div>

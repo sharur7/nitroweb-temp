@@ -67,7 +67,7 @@ export function NitroChatFeatures() {
                                     MCP Tool: get_inventory
                                 </span>
                             </div>
-                            <div className="rounded-md mb-1 ml-auto w-[90%] bg-[var(--signal-blue)] p-4 text-sm text-white font-medium font-body shadow-brand-medium">
+                            <div className="rounded-md mb-1 ml-auto w-[90%] bg-[var(--signal-blue)] p-4 text-sm text-foreground font-medium font-body shadow-brand-medium">
                                 Checked inventory via MCP. We have 1,240 units available for the Q3 special edition.
                             </div>
                         </div>

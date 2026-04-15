@@ -133,10 +133,10 @@ export default function ChatPreview() {
             />
 
             {/* Inner card */}
-            <div className="relative flex flex-col w-full h-full rounded-xl border border-white/10 overflow-hidden bg-black/90 backdrop-blur-xl">
+            <div className="relative flex flex-col w-full h-full rounded-xl border border-border overflow-hidden bg-background/90 backdrop-blur-xl">
                 {/* Animated background */}
                 <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800"
+                    className="absolute inset-0 bg-gradient-to-br from-gray-900 via-background to-gray-800"
                     animate={{ backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                     style={{ backgroundSize: "200% 200%" }}
@@ -146,7 +146,7 @@ export default function ChatPreview() {
                 {PARTICLES.map((p, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-1 h-1 rounded-full bg-white/5"
+                        className="absolute w-1 h-1 rounded-full bg-muted/70"
                         animate={{ y: ["0%", "-140%"], x: [p.xStart, p.xEnd], opacity: [0, 1, 0] }}
                         transition={{ duration: p.dur, repeat: Infinity, delay: i * 0.5, ease: "easeInOut" }}
                         style={{ left: `${p.left}%`, bottom: "-10%" }}
@@ -154,12 +154,12 @@ export default function ChatPreview() {
                 ))}
 
                 {/* Header */}
-                <div className="px-4 py-2 border-b border-white/10 relative z-10 flex items-center gap-2 bg-black/40">
+                <div className="px-4 py-2 border-b border-border relative z-10 flex items-center gap-2 bg-background/40">
                     <div className="size-1.5 rounded-full bg-[#187CF4] animate-pulse" />
-                    <h2 style={{ fontSize: HEADER_FONT_SIZE }} className="font-semibold text-white uppercase tracking-wider">
+                    <h2 style={{ fontSize: HEADER_FONT_SIZE }} className="font-semibold text-foreground uppercase tracking-wider">
                         Airline Chat
                     </h2>
-                    <span style={{ fontSize: POWERED_FONT_SIZE }} className="text-white/30 ml-auto font-mono">
+                    <span style={{ fontSize: POWERED_FONT_SIZE }} className="text-foreground/30 ml-auto font-mono">
                         powered by NitroStack
                     </span>
                 </div>
@@ -173,8 +173,8 @@ export default function ChatPreview() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             transition={{ duration: 0.35, ease: "easeOut" }}
                             className={`px-4 py-2.5 rounded-2xl shadow-sm ${msg.sender === "ai"
-                                    ? "bg-white/5 text-white/90 self-start border border-white/10 backdrop-blur-sm rounded-tl-sm"
-                                    : "bg-[#187CF4] text-white font-medium self-end rounded-tr-sm"
+                                    ? "bg-muted/70 text-foreground/90 self-start border border-border backdrop-blur-sm rounded-tl-sm"
+                                    : "bg-[#187CF4] text-foreground font-medium self-end rounded-tr-sm"
                                 }`}
                             style={{ maxWidth: "85%" }}
                         >
@@ -189,15 +189,15 @@ export default function ChatPreview() {
                                             initial={{ opacity: 0, x: -8 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ duration: 0.3, delay: f.id * 0.08 }}
-                                            className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex items-center justify-between gap-3"
+                                            className="p-2.5 bg-muted/70 rounded-xl border border-border flex items-center justify-between gap-3"
                                         >
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-bold text-white">{f.time}</span>
-                                                <span className="text-[10px] text-white/40">{f.flight}</span>
+                                                <span className="text-xs font-bold text-foreground">{f.time}</span>
+                                                <span className="text-[10px] text-foreground/40">{f.flight}</span>
                                             </div>
                                             <div className="text-right">
                                                 <span className="text-xs font-bold text-[#187CF4]">{f.price}</span>
-                                                <div className="text-[8px] text-white/30 uppercase tracking-wider">{f.type}</div>
+                                                <div className="text-[8px] text-foreground/30 uppercase tracking-wider">{f.type}</div>
                                             </div>
                                         </motion.div>
                                     ))}
@@ -208,7 +208,7 @@ export default function ChatPreview() {
 
                     {isTyping && (
                         <motion.div
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 self-start rounded-tl-sm"
+                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-muted/70 border border-border self-start rounded-tl-sm"
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                         >
@@ -220,9 +220,9 @@ export default function ChatPreview() {
                 </div>
 
                 {/* Input placeholder (visual only) */}
-                <div className="p-3 border-t border-white/10 relative z-10 bg-black/20 mt-auto">
-                    <div className="w-full h-9 rounded-xl bg-white/5 border border-white/10 flex items-center px-4">
-                        <span className="text-xs text-white/20 font-sans">NitroChat is active...</span>
+                <div className="p-3 border-t border-border relative z-10 bg-background/20 mt-auto">
+                    <div className="w-full h-9 rounded-xl bg-muted/70 border border-border flex items-center px-4">
+                        <span className="text-xs text-foreground/20 font-sans">NitroChat is active...</span>
                     </div>
                 </div>
             </div>

@@ -46,7 +46,7 @@ export function OrbitingCircles({
                 >
                     <circle
                         className={cn(
-                            'stroke-white/10 stroke-1',
+                            'stroke-border stroke-1 dark:stroke-white/10',
                             stroke && stroke
                         )}
                         strokeDasharray="5 5"
@@ -119,7 +119,7 @@ export default function CloudHeroSection({
     previewVideo
 }: CloudHeroSectionProps) {
     return (
-        <div className="relative flex flex-col items-center justify-center w-full py-20 pt-24 md:pt-38 bg-black overflow-hidden">
+        <div className="relative flex flex-col items-center justify-center w-full py-20 pt-24 md:pt-38 bg-background overflow-hidden">
             {/* Mobile glow */}
             <div className="absolute flex lg:hidden size-40 rounded-full bg-[#187CF4] blur-[10rem] top-0 left-1/2 -translate-x-1/2 -z-10" />
 
@@ -135,9 +135,9 @@ export default function CloudHeroSection({
                         <span>
                             <span className="spark mask-gradient absolute inset-0 h-[100%] w-[100%] animate-flip overflow-hidden rounded-full [mask:linear-gradient(white,_transparent_50%)] before:absolute before:aspect-square before:w-[200%] before:rotate-[-90deg] before:animate-rotate before:bg-[conic-gradient(from_0deg,transparent_0_340deg,white_360deg)] before:content-[''] before:[inset:0_auto_auto_50%] before:[translate:-50%_-15%]" />
                         </span>
-                        <span className="backdrop absolute inset-[1px] rounded-full bg-black transition-colors duration-200 group-hover:bg-neutral-800" />
-                        <span className="z-10 py-0.5 text-sm text-neutral-100 flex items-center">
-                            <span className="px-2 py-[0.5px] h-[18px] tracking-wide flex items-center justify-center rounded-full bg-gradient-to-r from-[#187CF4] to-[#05A3FD] text-[9px] font-medium mr-2 text-white">
+                        <span className="backdrop absolute inset-[1px] rounded-full bg-background transition-colors duration-200 group-hover:bg-neutral-800" />
+                        <span className="z-10 py-0.5 text-sm text-foreground flex items-center">
+                            <span className="px-2 py-[0.5px] h-[18px] tracking-wide flex items-center justify-center rounded-full bg-gradient-to-r from-[#187CF4] to-[#05A3FD] text-[9px] font-medium mr-2 text-foreground">
                                 {badge.text}
                             </span>
                             {badge.subtext}
@@ -145,7 +145,7 @@ export default function CloudHeroSection({
                     </button>
 
                     {/* Headline */}
-                    <h1 className="text-4xl md:text-4xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto">
+                    <h1 className="text-4xl md:text-4xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto text-foreground">
                         {title}
                     </h1>
 
@@ -159,26 +159,26 @@ export default function CloudHeroSection({
                         <Link href={ctaPrimary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group">
                             <Button
                                 size="lg"
-                                className="rounded-xl cursor-pointer bg-white text-black hover:bg-[#187CF4] hover:text-white"
+                                className="rounded-xl cursor-pointer bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground dark:bg-white dark:text-black"
                             >
                                 {ctaPrimary.text}
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
                         <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
-                            <Button size="lg" className="rounded-xl border border-white/15 bg-transparent text-white hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white cursor-pointer">
+                            <Button size="lg" className="rounded-xl border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-primary-foreground cursor-pointer">
                                 {ctaSecondary.text}
                             </Button>
                         </Link>
                     </div>
 
                     {/* Dashboard Screenshot with Glow */}
-                    <div className="relative rounded-xl lg:rounded-[32px] border border-white/10 p-2 backdrop-blur-lg mt-10 max-w-6xl mx-auto">
+                    <div className="relative rounded-xl lg:rounded-[32px] border border-border p-2 backdrop-blur-lg mt-10 max-w-6xl mx-auto">
                         {/* Glow Effects */}
                         <div className="absolute top-1/8 left-1/2 -z-10 bg-gradient-to-r from-[#05A3FD] to-[#187CF4] w-1/2 lg:w-3/4 -translate-x-1/2 h-1/4 -translate-y-1/2 inset-0 blur-[4rem] lg:blur-[10rem] animate-image-glow" />
                         <div className="hidden lg:block absolute -top-1/8 left-1/2 -z-20 bg-[#187CF4] w-1/4 -translate-x-1/2 h-1/4 -translate-y-1/2 inset-0 blur-[10rem] animate-image-glow" />
 
-                        <div className="rounded-lg lg:rounded-[22px] border border-white/10 bg-black overflow-hidden">
+                        <div className="rounded-lg lg:rounded-[22px] border border-border bg-background overflow-hidden">
                             {previewVideo ? (
                                 <video
                                     src={previewVideo}
@@ -201,7 +201,7 @@ export default function CloudHeroSection({
                     </div>
 
                     {/* Bottom Fade */}
-                    <div className="bg-gradient-to-t from-black to-transparent absolute bottom-0 inset-x-0 w-full h-1/2 pointer-events-none" />
+                    <div className="bg-gradient-to-t from-background to-transparent absolute bottom-0 inset-x-0 w-full h-1/2 pointer-events-none" />
                 </div>
             </div>
         </div>

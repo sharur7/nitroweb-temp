@@ -94,9 +94,9 @@ export const Card = ({
                 boxShadow:
                     "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
             }}
-            className="mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[30px] border-[10px] border-[#232323] bg-[#111111] p-1 md:h-[40rem] md:p-2 shadow-2xl"
+            className="mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[30px] border-[10px] border-border bg-muted dark:border-[#232323] dark:bg-[#111111] p-1 md:h-[40rem] md:p-2 shadow-2xl"
         >
-            <div className="h-full w-full overflow-hidden rounded-2xl bg-[#0a0a0a] md:rounded-2xl md:p-2">
+            <div className="h-full w-full overflow-hidden rounded-2xl bg-card md:rounded-2xl md:p-2">
                 {children}
             </div>
         </motion.div>

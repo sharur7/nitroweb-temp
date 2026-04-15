@@ -8,7 +8,6 @@ import { Box, ChevronDown, Cloud, Github, MessageSquare, Wrench } from 'lucide-r
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
-import { useScroll } from '@/components/ui/use-scroll';
 import { track, trackOutbound } from '@/lib/posthog';
 
 interface CloudNavbarProps {
@@ -97,7 +96,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
                             <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
                         </div>
-                        <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroStack</span>
+                        <span className="text-xl font-bold tracking-tight text-foreground group-hover:text-signal-blue transition-colors">NitroStack</span>
                     </Link>
                 </div>
 
@@ -109,7 +108,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                             onClick={() => setProductOpen((prev) => !prev)}
                             className={buttonVariants({
                                 variant: 'ghost',
-                                className: 'text-sm font-bold px-4 text-white/90 hover:text-white',
+                                className: 'text-sm font-bold px-4 text-foreground/90 hover:text-foreground',
                             })}
                         >
                             <span className="inline-flex items-center gap-1">
@@ -119,19 +118,19 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         </button>
 
                         {productOpen && (
-                            <div className="absolute top-14 left-1/2 z-[70] w-[360px] -translate-x-1/2 rounded-2xl border border-white/10 bg-black/95 p-3 shadow-2xl backdrop-blur-xl">
+                            <div className="absolute top-14 left-1/2 z-[70] w-[360px] -translate-x-1/2 rounded-2xl border border-border bg-background/95 p-3 shadow-2xl backdrop-blur-xl">
                                 {productItems.map((item) => (
                                     <Link
                                         key={item.name}
                                         href={item.href}
-                                        className="mb-1 block rounded-xl px-3 py-3 transition-colors hover:bg-white/5 last:mb-0"
+                                        className="mb-1 block rounded-xl px-3 py-3 transition-colors hover:bg-muted/70 last:mb-0"
                                         onClick={() => setProductOpen(false)}
                                     >
-                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
+                                        <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                                             <item.icon className="h-4 w-4 text-[#187CF4]" />
                                             {item.name}
                                         </div>
-                                        <div className="text-xs text-white/55">{item.description}</div>
+                                        <div className="text-xs text-foreground/55">{item.description}</div>
                                     </Link>
                                 ))}
                             </div>
@@ -146,7 +145,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                                     buttonVariants({ variant: 'ghost' }),
                                     isActiveLink(link.href)
                                         ? 'text-sm font-bold text-[#187CF4] bg-[#187CF4]/10 px-4'
-                                        : 'text-sm font-bold text-white/90 hover:text-white px-4'
+                                        : 'text-sm font-bold text-foreground/90 hover:text-foreground px-4'
                                 )}
                             >
                                 {link.name}
@@ -162,7 +161,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         href="https://cloud.nitrostack.ai/contact"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(buttonVariants({ variant: 'outline' }), 'text-sm font-bold h-9 px-5 rounded-full border-white/20 hover:bg-white/10')}
+                        className={cn(buttonVariants({ variant: 'outline' }), 'text-sm font-bold h-9 px-5 rounded-full border-border hover:bg-muted/90')}
                     >
                         Contact Us
                     </Link>
@@ -170,18 +169,19 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         href="https://github.com/nitrocloudofficial/nitrostack"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all group"
+                        className="flex items-center space-x-2 bg-muted/70 hover:bg-muted/90 border border-border rounded-full px-4 py-2 transition-all group"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
                     >
-                        <Github size={16} className="text-white/80 group-hover:text-white" />
-                        <span className="text-sm font-bold text-white/80 group-hover:text-white">GitHub</span>
+                        <Github size={16} className="text-foreground/80 group-hover:text-foreground" />
+                        <span className="text-sm font-bold text-foreground/80 group-hover:text-foreground">GitHub</span>
                     </Link>
                 </div>
 
-                {/* Mobile Toggle */}
-                <Button size="icon" variant="outline" onClick={() => setOpen(!open)} className="lg:hidden size-10 rounded-full border-white/10">
-                    <MenuToggleIcon open={open} className="size-6 text-white" duration={300} />
-                </Button>
+                <div className="flex items-center gap-2 lg:hidden">
+                    <Button size="icon" variant="outline" onClick={() => setOpen(!open)} className="size-10 rounded-full border-border">
+                        <MenuToggleIcon open={open} className="size-6 text-foreground" duration={300} />
+                    </Button>
+                </div>
             </nav>
 
             {/* Mobile Menu */}
@@ -198,7 +198,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                             onClick={() => setMobileProductOpen((prev) => !prev)}
                             className={buttonVariants({
                                 variant: 'ghost',
-                                className: 'justify-start text-lg font-bold text-white/80',
+                                className: 'justify-start text-lg font-bold text-foreground/80',
                             })}
                         >
                             <span className="inline-flex items-center gap-2">
@@ -208,22 +208,22 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         </button>
 
                         {mobileProductOpen && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                            <div className="rounded-xl border border-border bg-muted/70 p-3">
                                 {productItems.map((item) => (
                                     <Link
                                         key={item.name}
                                         href={item.href}
-                                        className="mb-1 block rounded-lg px-3 py-3 hover:bg-white/5 last:mb-0"
+                                        className="mb-1 block rounded-lg px-3 py-3 hover:bg-muted/70 last:mb-0"
                                         onClick={() => {
                                             setOpen(false);
                                             setMobileProductOpen(false);
                                         }}
                                     >
-                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
+                                        <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                                             <item.icon className="h-4 w-4 text-[#187CF4]" />
                                             {item.name}
                                         </div>
-                                        <div className="text-xs text-white/55">{item.description}</div>
+                                        <div className="text-xs text-foreground/55">{item.description}</div>
                                     </Link>
                                 ))}
                             </div>
@@ -240,7 +240,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                                         'justify-start text-lg font-bold',
                                         isActiveLink(link.href)
                                             ? 'text-[#187CF4] bg-[#187CF4]/10'
-                                            : 'text-white/80'
+                                            : 'text-foreground/80'
                                     ),
                                 })}
                                 onClick={() => {
@@ -257,7 +257,7 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                         ))}
                     </div>
                     <div className="flex flex-col gap-3 mb-10">
-                        <Button asChild variant="ghost" className="justify-start text-lg font-bold text-white/80">
+                        <Button asChild variant="ghost" className="justify-start text-lg font-bold text-foreground/80">
                             <Link href="https://cloud.nitrostack.ai/contact" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
                                 Contact Us
                             </Link>

@@ -38,7 +38,7 @@ export default function SDKWidgetCode() {
     const highlightWidget = (text: string) => {
         return text.split('\n').map((line, i) => (
             <div key={i} className="flex">
-                <span className="w-10 shrink-0 text-white/20 text-right pr-3 select-none font-mono text-[11px]">{i + 1}</span>
+                <span className="w-10 shrink-0 text-foreground/20 text-right pr-3 select-none font-mono text-[11px]">{i + 1}</span>
                 <span className="font-mono text-[11px] whitespace-pre">
                     {line.split(/(\s+|['"].*?['"]|@\w+|\w+\(|import|from|export|const|return)/).map((part, j) => {
                         if (['import', 'from', 'export', 'const', 'return'].includes(part)) {
@@ -50,7 +50,7 @@ export default function SDKWidgetCode() {
                         if (part.startsWith("'") || part.startsWith('"')) {
                             return <span key={j} className="text-green-400">{part}</span>;
                         }
-                        return <span key={j} className="text-white/80">{part}</span>;
+                        return <span key={j} className="text-foreground/80">{part}</span>;
                     })}
                 </span>
             </div>
@@ -58,7 +58,7 @@ export default function SDKWidgetCode() {
     };
 
     return (
-        <div className="w-full h-full bg-black flex flex-col">
+        <div className="w-full h-full bg-background flex flex-col">
             <div className="flex-1 p-5 overflow-auto">
                 <div className="space-y-0.5">
                     {highlightWidget(widgetCode)}

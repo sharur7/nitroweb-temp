@@ -40,7 +40,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
             <div
                 ref={ref}
                 className={cn(
-                    "flex flex-col gap-4 rounded-3xl border border-white/[0.08] bg-[#0E0F14] p-8 text-card-foreground shadow-2xl transition-all hover:border-white/20 hover:bg-[#121318]",
+                    "flex flex-col gap-4 rounded-3xl border border-white/[0.08] bg-[#0E0F14] p-8 text-card-foreground shadow-2xl transition-all hover:border-border hover:bg-[#121318]",
                     className
                 )}
                 aria-label={ariaLabel}
@@ -48,13 +48,13 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
                 {...props}
             >
                 <div className="flex items-baseline gap-2">
-                    <motion.h3 className="text-7xl md:text-8xl font-bold tracking-tighter text-white">
+                    <motion.h3 className="text-7xl md:text-8xl font-bold tracking-tighter text-foreground">
                         {displayValue}
                     </motion.h3>
-                    <span className="text-3xl font-bold text-white/30">%</span>
+                    <span className="text-3xl font-bold text-foreground/30">%</span>
                 </div>
 
-                <p className="text-lg font-medium text-white/50">{title}</p>
+                <p className="text-lg font-medium text-foreground/50">{title}</p>
 
                 <div className="mt-2 flex items-center gap-3">
                     <span
@@ -65,7 +65,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
                     >
                         {icon}
                     </span>
-                    <p className="text-base text-white/40">
+                    <p className="text-base text-foreground/40">
                         <span
                             className={cn(
                                 "font-bold",

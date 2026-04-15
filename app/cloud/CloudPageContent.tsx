@@ -42,7 +42,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
     const displayTestimonials = testimonials && testimonials.length > 0 ? testimonials : fallbackTestimonials;
 
     return (
-        <div className="bg-black text-white selection:bg-signal-blue selection:text-white min-h-screen">
+        <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
@@ -89,7 +89,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                     testimonials={displayTestimonials}
                 />
 
-                <section className="relative py-12 md:py-20 flex items-center justify-center border-t border-white/5 overflow-hidden" id="early-access">
+                <section className="relative py-12 md:py-20 flex items-center justify-center border-t border-border/50 overflow-hidden" id="early-access">
                     <CallToAction
                         title="Your MCP server, running in seconds."
                         description="Scale-to-zero, auto SSL, custom domains. Zero DevOps."

@@ -13,7 +13,7 @@ interface GalaxyInteractiveHeroSectionProps {
 function HeroSplineBackground() {
   return (
     <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
-      <Suspense fallback={<div className="h-full w-full bg-black" />}>
+      <Suspense fallback={<div className="h-full w-full bg-background" />}>
         <Spline
           style={{ width: "100%", height: "100%" }}
           scene="https://prod.spline.design/us3ALejTXl6usHZ7/scene.splinecode"
@@ -36,11 +36,11 @@ export default function GalaxyInteractiveHeroSection({
   docsUrl,
 }: GalaxyInteractiveHeroSectionProps) {
   return (
-    <section className="relative min-h-[92vh] overflow-hidden bg-black">
+    <section className="relative min-h-[92vh] overflow-hidden bg-background">
       <HeroSplineBackground />
 
       <div className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-center px-6 pt-28 pb-24 text-left">
-        <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-poppins backdrop-blur-sm">
+        <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-2 font-poppins backdrop-blur-sm">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#187CF4] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#187CF4]" />
@@ -50,7 +50,7 @@ export default function GalaxyInteractiveHeroSection({
           </span>
         </div>
 
-        <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-white md:text-6xl lg:text-7xl">
+        <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-foreground md:text-6xl lg:text-7xl">
           Build Production MCP.
           <br />
           <span className="text-[#187CF4]">Deploy It Live.</span>
@@ -61,7 +61,7 @@ export default function GalaxyInteractiveHeroSection({
           deploy them to production, and get judged on what actually ships.
         </p>
 
-        <div className="mb-10 flex flex-wrap items-center gap-4 text-xs text-white/70 font-poppins">
+        <div className="mb-10 flex flex-wrap items-center gap-4 text-xs text-foreground/70 font-poppins">
           <span className="flex items-center gap-1.5">
             <Rocket className="size-3.5 text-[#187CF4]" /> Deploy in minutes
           </span>
@@ -78,7 +78,7 @@ export default function GalaxyInteractiveHeroSection({
         <div className="flex flex-col items-start gap-4 sm:flex-row">
           <a
             href={registerUrl}
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg bg-white px-8 font-poppins text-base font-semibold text-black shadow-xl shadow-white/10 transition-all hover:bg-[#187CF4] hover:text-white active:scale-95"
+            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg bg-white px-8 font-poppins text-base font-semibold text-black shadow-xl shadow-white/10 transition-all hover:bg-[#187CF4] hover:text-foreground active:scale-95"
           >
             Register Now
             <ArrowRight className="ml-2 size-4" />
@@ -87,7 +87,7 @@ export default function GalaxyInteractiveHeroSection({
             href={docsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg border border-white/15 px-8 font-poppins text-base font-medium text-white transition-all hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white"
+            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-lg border border-border px-8 font-poppins text-base font-medium text-foreground transition-all hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-foreground"
           >
             <BookOpen className="mr-2 size-4" />
             View Docs

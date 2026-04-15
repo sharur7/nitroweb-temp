@@ -15,7 +15,7 @@ const products = [
 
 export default function PlatformDiagram() {
     return (
-        <section className="w-full py-16 lg:py-24 bg-black" id="platform">
+        <section className="w-full py-16 lg:py-24 bg-background" id="platform">
             <div className="container mx-auto px-4 max-w-5xl">
                 <svg
                     viewBox="0 0 520 340"

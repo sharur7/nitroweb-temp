@@ -72,19 +72,19 @@ const Blog7 = ({
     ],
 }: Blog7Props) => {
     return (
-        <section className="py-32 bg-black text-white">
+        <section className="py-32 bg-background text-foreground">
             <div className="container mx-auto flex flex-col items-center gap-16 lg:px-16">
                 <div className="text-center">
-                    <Badge variant="secondary" className="mb-6 bg-white/10 text-white border-white/20">
+                    <Badge variant="secondary" className="mb-6 bg-muted/90 text-foreground border-border">
                         {tagline}
                     </Badge>
                     <h2 className="mb-3 text-pretty text-3xl font-bold md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl font-poppins">
                         {heading}
                     </h2>
-                    <p className="mb-8 text-white/50 md:text-base lg:max-w-2xl lg:text-lg">
+                    <p className="mb-8 text-foreground/50 md:text-base lg:max-w-2xl lg:text-lg">
                         {description}
                     </p>
-                    <Button variant="link" className="w-full sm:w-auto text-white hover:text-sky-blue" asChild>
+                    <Button variant="link" className="w-full sm:w-auto text-foreground hover:text-sky-blue" asChild>
                         <a href={buttonUrl} target="_blank">
                             {buttonText}
                             <ArrowRight className="ml-2 size-4" />
@@ -93,7 +93,7 @@ const Blog7 = ({
                 </div>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                     {posts.map((post) => (
-                        <Card key={post.id} className="grid grid-rows-[auto_auto_1fr_auto] bg-[#0A0A0A] border-white/10 overflow-hidden group">
+                        <Card key={post.id} className="grid grid-rows-[auto_auto_1fr_auto] bg-[#0A0A0A] border-border overflow-hidden group">
                             <div className="aspect-[16/9] w-full overflow-hidden">
                                 <a
                                     href={post.url}
@@ -115,13 +115,13 @@ const Blog7 = ({
                                 </h3>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-white/50 text-sm line-clamp-3">{post.summary}</p>
+                                <p className="text-foreground/50 text-sm line-clamp-3">{post.summary}</p>
                             </CardContent>
                             <CardFooter>
                                 <a
                                     href={post.url}
                                     target="_blank"
-                                    className="flex items-center text-white text-sm font-bold hover:text-sky-blue transition-colors"
+                                    className="flex items-center text-foreground text-sm font-bold hover:text-sky-blue transition-colors"
                                 >
                                     Read more
                                     <ArrowRight className="ml-2 size-4" />

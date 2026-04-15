@@ -36,7 +36,7 @@ export function FAQSection({
         <p className="text-sm text-muted-foreground font-medium tracking-wide mb-2">
           {subtitle}
         </p>
-        <h2 className="text-3xl md:text-4xl font-semibold mb-3 text-white">
+        <h2 className="text-3xl md:text-4xl font-semibold mb-3 text-foreground">
           {title}
         </h2>
         <p className="text-muted-foreground max-w-xl mx-auto mb-6">
@@ -57,7 +57,7 @@ export function FAQSection({
           >
             {faqColumn.map((faq, i) => (
               <AccordionItem key={i} value={`item-${columnIndex}-${i}`}>
-                <AccordionTrigger className="text-base font-medium text-white">
+                <AccordionTrigger className="text-base font-medium text-foreground">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground leading-relaxed">

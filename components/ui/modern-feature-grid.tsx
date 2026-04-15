@@ -17,7 +17,7 @@ const FeatureCard = React.forwardRef<HTMLDivElement, FeatureCardProps>(
       <div
         ref={ref}
         className={cn(
-          "flex flex-col items-start gap-4 p-6 rounded-2xl border bg-black/5 shadow-lg backdrop-blur-lg transition-all duration-300 ease-in-out hover:scale-105 hover:border-accent-foreground/20 hover:bg-black/10 dark:bg-black/30 dark:hover:bg-black/50",
+          "flex flex-col items-start gap-4 p-6 rounded-2xl border bg-background/5 shadow-lg backdrop-blur-lg transition-all duration-300 ease-in-out hover:scale-105 hover:border-accent-foreground/20 hover:bg-background/10 dark:bg-background/30 dark:hover:bg-background/50",
           className
         )}
         aria-labelledby={titleId}

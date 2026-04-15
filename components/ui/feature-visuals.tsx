@@ -14,7 +14,7 @@ const BlueDot = ({ className = "" }: { className?: string }) => (
 const Tag = ({ children, blue = false }: { children: React.ReactNode; blue?: boolean }) => (
     <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] ${blue
         ? 'border-[#187CF4]/15 bg-[#187CF4]/[0.04] text-[#187CF4]/80'
-        : 'border-white/10 bg-white/[0.03] text-white/50'
+        : 'border-border bg-muted/90 dark:bg-white/[0.03] text-foreground/50'
         }`}>
         {children}
     </span>
@@ -22,12 +22,12 @@ const Tag = ({ children, blue = false }: { children: React.ReactNode; blue?: boo
 
 export function SDKVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.06),transparent_28%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(24,124,244,0.08),transparent_28%)] dark:bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.06),transparent_28%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Decorators</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Decorators</span>
                         <Tag blue>type-safe</Tag>
                     </div>
 
@@ -43,15 +43,15 @@ export function SDKVisual() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 transition={stagger(i)}
                                 viewport={{ once: true }}
-                                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
+                                className="flex items-center gap-3 rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] px-4 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
                             >
                                 <BlueDot />
-                                <span className="font-mono text-sm font-bold text-white">{item.decorator}</span>
-                                <motion.div className="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"
+                                <span className="font-mono text-sm font-bold text-foreground">{item.decorator}</span>
+                                <motion.div className="flex-1 h-px bg-gradient-to-r from-foreground/25 to-transparent dark:from-white/20"
                                     initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }}
                                     transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
                                     viewport={{ once: true }} style={{ transformOrigin: "left" }} />
-                                <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">{item.desc}</span>
+                                <span className="font-mono text-[10px] uppercase tracking-widest text-foreground/40">{item.desc}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -73,12 +73,12 @@ export function SDKVisual() {
 
 export function AuthVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(24,124,244,0.05),transparent_32%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(24,124,244,0.08),transparent_32%)] dark:bg-[radial-gradient(circle_at_50%_30%,rgba(24,124,244,0.05),transparent_32%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Security</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Security</span>
                         <Tag blue>compliant</Tag>
                     </div>
 
@@ -97,7 +97,7 @@ export function AuthVisual() {
                         ))}
 
                         {/* Static faint ring */}
-                        <div className="absolute w-[140px] h-[140px] rounded-full border border-white/[0.04]" />
+                        <div className="absolute w-[140px] h-[140px] rounded-full border border-border dark:border-white/[0.04]" />
 
                         {/* Lock icon */}
                         <motion.div
@@ -105,11 +105,11 @@ export function AuthVisual() {
                             animate={{ scale: [1, 1.04, 1] }}
                             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                         >
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-foreground" strokeWidth="2.2" strokeLinecap="round">
                                 <rect x="5" y="11" width="14" height="10" rx="2" />
                                 <path d="M7 11V7a5 5 0 0110 0v4" />
                                 {/* Keyhole dot */}
-                                <circle cx="12" cy="16" r="1.5" fill="white" fillOpacity="0.5" stroke="none" />
+                                <circle cx="12" cy="16" r="1.5" fill="currentColor" fillOpacity="0.5" stroke="none" />
                             </svg>
                         </motion.div>
 
@@ -146,13 +146,13 @@ export function AuthVisual() {
                             <motion.div key={item.label}
                                 initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                                 transition={stagger(i, 0.25)} viewport={{ once: true }}
-                                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
+                                className="rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] px-3 py-2.5 shadow-[0_8px_20px_rgba(0,0,0,0.18)]"
                             >
                                 <div className="flex items-center gap-2">
                                     <BlueDot />
-                                    <span className="font-mono text-xs font-bold text-white">{item.label}</span>
+                                    <span className="font-mono text-xs font-bold text-foreground">{item.label}</span>
                                 </div>
-                                <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-white/40">{item.tag}</span>
+                                <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-foreground/40">{item.tag}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -164,12 +164,12 @@ export function AuthVisual() {
 
 export function StudioVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.06),transparent_30%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(24,124,244,0.1),transparent_30%)] dark:bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.06),transparent_30%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Ops Canvas</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Ops Canvas</span>
                         <Tag blue>visual</Tag>
                     </div>
 
@@ -183,7 +183,7 @@ export function StudioVisual() {
                         </motion.div>
 
                         <motion.div
-                            className="w-px h-6 border-l border-dashed border-white/15"
+                            className="w-px h-6 border-l border-dashed border-border"
                             initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }}
                             transition={{ delay: 0.2, duration: 0.4 }}
                             viewport={{ once: true }}
@@ -199,19 +199,19 @@ export function StudioVisual() {
                                 <motion.div key={node.label}
                                     initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
                                     transition={stagger(i, 0.3)} viewport={{ once: true }}
-                                    className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                                    className="rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
                                 >
                                     <div className="flex items-center gap-1.5 mb-1">
                                         <motion.div
-                                            className="h-2 w-2 rounded-full bg-white/80"
+                                            className="h-2 w-2 rounded-full bg-foreground/50 dark:bg-white/80"
                                             animate={{ scale: [1, 1.4, 1], opacity: [0.4, 1, 0.4] }}
                                             transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
                                         />
-                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">
                                             {node.tag}
                                         </span>
                                     </div>
-                                    <span className="font-mono text-xs font-bold text-white">{node.label}</span>
+                                    <span className="font-mono text-xs font-bold text-foreground">{node.label}</span>
                                 </motion.div>
                             ))}
                         </div>
@@ -234,12 +234,12 @@ export function StudioVisual() {
 
 export function ChatVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_80%,rgba(255,255,255,0.05),transparent_28%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_80%,rgba(24,124,244,0.08),transparent_28%)] dark:bg-[radial-gradient(circle_at_30%_80%,rgba(255,255,255,0.05),transparent_28%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Chat UI</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Chat UI</span>
                         <Tag blue>white-label</Tag>
                     </div>
 
@@ -248,15 +248,15 @@ export function ChatVisual() {
                         <motion.div
                             initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
                             transition={stagger(0)} viewport={{ once: true }}
-                            className="w-[75%] rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.2)]"
+                            className="w-[75%] rounded-2xl rounded-tl-md border border-border bg-muted/90 dark:bg-white/[0.03] px-4 py-3 shadow-sm dark:shadow-[0_8px_20px_rgba(0,0,0,0.2)]"
                         >
                             <div className="flex items-center gap-2 mb-2">
                                 <BlueDot />
                                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#187CF4]/70">assistant</span>
                             </div>
                             <div className="space-y-1.5">
-                                <div className="h-2 w-[90%] rounded bg-white/8" />
-                                <div className="h-2 w-[60%] rounded bg-white/6" />
+                                <div className="h-2 w-[90%] rounded bg-foreground/10 dark:bg-white/8" />
+                                <div className="h-2 w-[60%] rounded bg-foreground/8 dark:bg-white/6" />
                             </div>
                         </motion.div>
 
@@ -264,11 +264,11 @@ export function ChatVisual() {
                         <motion.div
                             initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }}
                             transition={stagger(1)} viewport={{ once: true }}
-                            className="ml-auto w-[65%] rounded-2xl rounded-tr-md border border-white/8 bg-white/[0.02] px-4 py-3"
+                            className="ml-auto w-[65%] rounded-2xl rounded-tr-md border border-border dark:border-white/8 bg-muted/80 dark:bg-white/[0.02] px-4 py-3"
                         >
                             <div className="space-y-1.5">
-                                <div className="h-2 w-[80%] rounded bg-white/5" />
-                                <div className="h-2 w-[95%] rounded bg-white/4" />
+                                <div className="h-2 w-[80%] rounded bg-muted/70" />
+                                <div className="h-2 w-[95%] rounded bg-foreground/6 dark:bg-white/4" />
                             </div>
                         </motion.div>
 
@@ -304,12 +304,12 @@ export function ChatVisual() {
 
 export function CloudVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(255,255,255,0.06),transparent_28%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(24,124,244,0.1),transparent_28%)] dark:bg-[radial-gradient(circle_at_70%_25%,rgba(255,255,255,0.06),transparent_28%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Deploy</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Deploy</span>
                         <Tag blue>serverless</Tag>
                     </div>
 
@@ -322,20 +322,20 @@ export function CloudVisual() {
                             <motion.div key={pod.label}
                                 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
                                 transition={stagger(i)} viewport={{ once: true }}
-                                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
+                                className="rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] px-3 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.2)]"
                             >
                                 <div className="flex items-center gap-2 mb-1.5">
-                                    <div className={`h-2 w-2 rounded-full ${pod.active ? 'bg-[#187CF4]/80 shadow-[0_0_6px_rgba(24,124,244,0.3)]' : 'bg-white/25'}`} />
-                                    <span className="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                                    <div className={`h-2 w-2 rounded-full ${pod.active ? 'bg-[#187CF4]/80 shadow-[0_0_6px_rgba(24,124,244,0.3)]' : 'bg-foreground/25 dark:bg-white/25'}`} />
+                                    <span className="font-mono text-[10px] uppercase tracking-widest text-foreground/45">
                                         {pod.status}
                                     </span>
                                 </div>
-                                <span className="font-mono text-xs font-bold text-white">{pod.label}</span>
+                                <span className="font-mono text-xs font-bold text-foreground">{pod.label}</span>
                             </motion.div>
                         ))}
                     </div>
 
-                    <div className="mt-3 rounded-xl border border-white/8 bg-black/35 p-3 font-mono text-[10px] leading-relaxed text-white/45 space-y-0.5">
+                    <div className="mt-3 rounded-xl border border-border dark:border-white/8 bg-background/60 dark:bg-background/35 p-3 font-mono text-[10px] leading-relaxed text-foreground/45 space-y-0.5">
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.3 }} viewport={{ once: true }}>
                             <span className="text-[#27C93F]">✓</span> git push origin main
                         </motion.div>
@@ -355,10 +355,10 @@ export function CloudVisual() {
                             <motion.div key={stat.label}
                                 initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }}
                                 transition={stagger(i, 0.5)} viewport={{ once: true }}
-                                className="rounded-xl border border-white/10 bg-black/35 px-3 py-2"
+                                className="rounded-xl border border-border bg-background/35 px-3 py-2"
                             >
                                 <div className="font-mono text-sm font-bold text-[#187CF4]">{stat.value}</div>
-                                <div className="font-mono text-[9px] uppercase tracking-widest text-white/40">{stat.label}</div>
+                                <div className="font-mono text-[9px] uppercase tracking-widest text-foreground/40">{stat.label}</div>
                             </motion.div>
                         ))}
                     </div>
@@ -370,12 +370,12 @@ export function CloudVisual() {
 
 export function WidgetsVisual() {
     return (
-        <div className="w-full h-full bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
-            <div className="relative w-full h-full rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.05),transparent_28%)]" />
+        <div className="w-full h-full bg-zinc-200/90 dark:bg-[#050505] flex items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl border border-border bg-card dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(24,124,244,0.08),transparent_28%)] dark:bg-[radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.05),transparent_28%)]" />
                 <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Widgets</span>
+                    <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-2.5">
+                        <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Widgets</span>
                         <Tag blue>react</Tag>
                     </div>
 
@@ -384,11 +384,11 @@ export function WidgetsVisual() {
                         <motion.div
                             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
                             transition={stagger(0)} viewport={{ once: true }}
-                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                            className="rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
                         >
                             <div className="flex items-center gap-2 mb-3">
                                 <BlueDot />
-                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">telemetry</span>
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">telemetry</span>
                             </div>
                             <svg viewBox="0 0 100 40" className="w-full" fill="none">
                                 <path d="M5 35 L25 22 L45 28 L65 12 L85 18 L95 8"
@@ -403,17 +403,17 @@ export function WidgetsVisual() {
                         <motion.div
                             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
                             transition={stagger(1)} viewport={{ once: true }}
-                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
+                            className="rounded-xl border border-border bg-muted/90 dark:bg-white/[0.03] p-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
                         >
                             <div className="flex items-center gap-2 mb-3">
                                 <div className="h-2.5 w-2.5 rounded-full bg-white/70 shrink-0" />
-                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">action</span>
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">action</span>
                             </div>
                             <div className="space-y-2">
-                                <div className="h-3 rounded bg-white/5" />
-                                <div className="h-3 rounded bg-white/5" />
-                                <div className="flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] py-1.5">
-                                    <span className="font-mono text-[10px] font-bold text-white/75 uppercase tracking-widest">approve</span>
+                                <div className="h-3 rounded bg-muted/70" />
+                                <div className="h-3 rounded bg-muted/70" />
+                                <div className="flex items-center justify-center rounded-full border border-border bg-white/[0.04] py-1.5">
+                                    <span className="font-mono text-[10px] font-bold text-foreground/75 uppercase tracking-widest">approve</span>
                                 </div>
                             </div>
                         </motion.div>

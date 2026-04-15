@@ -134,25 +134,25 @@ const projectExamples = [
 // --- Section 3: How It Works (GlowingEffect cards) ---
 const howItWorksSteps = [
     {
-        icon: <Rocket className="h-4 w-4 text-white" />,
+        icon: <Rocket className="h-4 w-4 text-foreground" />,
         title: 'Register',
         description: 'Complete the registration form and lock your participation in the 48-hour build sprint. Get SDK access and hackathon resources.',
         area: 'md:[grid-area:1/1/2/7]',
     },
     {
-        icon: <Server className="h-4 w-4 text-white" />,
+        icon: <Server className="h-4 w-4 text-foreground" />,
         title: 'Scaffold / Connect',
         description: 'Create your MCP server with NitroStack SDK and connect real external integrations. Initialize project and connect APIs.',
         area: 'md:[grid-area:1/7/2/13]',
     },
     {
-        icon: <Zap className="h-4 w-4 text-white" />,
+        icon: <Zap className="h-4 w-4 text-foreground" />,
         title: 'Deploy',
         description: 'Deploy to NitroCloud so judges can validate live behavior. Production URL required. Validate end-to-end flow.',
         area: 'md:[grid-area:2/1/3/7]',
     },
     {
-        icon: <CheckCircle className="h-4 w-4 text-white" />,
+        icon: <CheckCircle className="h-4 w-4 text-foreground" />,
         title: 'Submit',
         description: 'Share your public repository and deployed endpoint before the submission deadline. Public GitHub repo and live deployment.',
         area: 'md:[grid-area:2/7/3/13]',
@@ -165,10 +165,10 @@ const timelineData = [
         title: 'Registration Opens',
         content: (
             <div className="space-y-3">
-                <p className="text-white text-sm md:text-base font-bold font-poppins">Apr 10, 2026</p>
-                <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+                <p className="text-foreground text-sm md:text-base font-bold font-poppins">Apr 10, 2026</p>
+                <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
-                        <p className="leading-relaxed text-white/60 font-poppins text-sm">
+                        <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
                             Sign up and lock your spot. Receive your builder kit with SDK access, docs, and Discord invite.
                         </p>
                     </CardContent>
@@ -180,10 +180,10 @@ const timelineData = [
         title: '48-Hour Sprint Begins',
         content: (
             <div className="space-y-3">
-                <p className="text-white text-sm md:text-base font-bold font-poppins">Apr 17, 2026</p>
-                <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+                <p className="text-foreground text-sm md:text-base font-bold font-poppins">Apr 17, 2026</p>
+                <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
-                        <p className="leading-relaxed text-white/60 font-poppins text-sm">
+                        <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
                             The clock starts. Scaffold your MCP server, connect integrations, and deploy. Build fast, ship real.
                         </p>
                     </CardContent>
@@ -195,10 +195,10 @@ const timelineData = [
         title: 'Submission Deadline',
         content: (
             <div className="space-y-3">
-                <p className="text-white text-sm md:text-base font-bold font-poppins">Apr 19, 2026</p>
-                <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+                <p className="text-foreground text-sm md:text-base font-bold font-poppins">Apr 19, 2026</p>
+                <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
-                        <p className="leading-relaxed text-white/60 font-poppins text-sm">
+                        <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
                             Push your code to a public repo and ensure your deployment is live and accessible for validation.
                         </p>
                     </CardContent>
@@ -210,10 +210,10 @@ const timelineData = [
         title: 'Winners Announced',
         content: (
             <div className="space-y-3">
-                <p className="text-white text-sm md:text-base font-bold font-poppins">Apr 20, 2026</p>
-                <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+                <p className="text-foreground text-sm md:text-base font-bold font-poppins">Apr 20, 2026</p>
+                <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
-                        <p className="leading-relaxed text-white/60 font-poppins text-sm">
+                        <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
                             Results are in. Grand prize, category prizes, and builder recognition announced across all channels.
                         </p>
                     </CardContent>
@@ -229,7 +229,7 @@ const heroPrizeEvents: TimelineEntry[] = [
         label: 'Grand Prize',
         message: (
             <>
-                <span className="font-semibold text-white">$5,000</span> cash + NitroCloud Pro + featured case study.
+                <span className="font-semibold text-foreground">$5,000</span> cash + NitroCloud Pro + featured case study.
             </>
         ),
         icon: {
@@ -242,7 +242,7 @@ const heroPrizeEvents: TimelineEntry[] = [
         label: 'Category Awards',
         message: (
             <>
-                <span className="font-semibold text-white">$1,000 each</span> for Integration, Architecture, and Creativity.
+                <span className="font-semibold text-foreground">$1,000 each</span> for Integration, Architecture, and Creativity.
             </>
         ),
         icon: {
@@ -255,12 +255,12 @@ const heroPrizeEvents: TimelineEntry[] = [
         label: 'Builder Recognition',
         message: (
             <>
-                <span className="font-semibold text-white">Gallery feature</span> + deployment opportunities.
+                <span className="font-semibold text-foreground">Gallery feature</span> + deployment opportunities.
             </>
         ),
         icon: {
             name: 'Check',
-            textColor: 'text-white',
+            textColor: 'text-foreground',
             borderColor: 'border-white/30',
         },
     },
@@ -320,7 +320,7 @@ interface GridItemProps {
 function ProjectCard({ area, icon, title, description }: GridItemProps) {
     return (
         <li className={cn('min-h-[12rem] list-none', area)}>
-            <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+            <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-border p-2 md:rounded-[1.5rem] md:p-3">
                 <GlowingEffect
                     spread={40}
                     glow
@@ -330,16 +330,16 @@ function ProjectCard({ area, icon, title, description }: GridItemProps) {
                     borderWidth={3}
                     variant="blue"
                 />
-                <div className="relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm md:p-8">
+                <div className="relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-xl border-[0.75px] border-border/50 bg-card p-6 shadow-sm md:p-8">
                     <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-3">
-                            <div className="w-fit shrink-0 rounded-lg border-[0.75px] border-white/20 bg-white/5 p-2">
+                            <div className="w-fit shrink-0 rounded-lg border-[0.75px] border-border bg-muted/70 p-2">
                                 {icon}
                             </div>
-                            <h3 className="text-xl font-bold tracking-tight text-white font-poppins">{title}</h3>
+                            <h3 className="text-xl font-bold tracking-tight text-foreground font-poppins">{title}</h3>
                         </div>
                     </div>
-                    <p className="text-sm leading-relaxed text-white/50 font-poppins">{description}</p>
+                    <p className="text-sm leading-relaxed text-foreground/50 font-poppins">{description}</p>
                 </div>
             </div>
         </li>
@@ -358,7 +358,7 @@ function ProjectShowcaseCard({ logo, title, description, featured }: ProjectShow
     const isNarrowLogo = title === 'Hack My Thon' || title === 'R 360' || title === 'Vulnera';
     return (
         <div className={cn(
-            'flex flex-col relative overflow-hidden rounded-xl border border-white/10 p-6 h-full',
+            'flex flex-col relative overflow-hidden rounded-xl border border-border p-6 h-full',
             featured ? 'bg-[#187CF4]/10' : 'bg-white/[0.02]'
         )}>
             {featured && (
@@ -378,7 +378,7 @@ function ProjectShowcaseCard({ logo, title, description, featured }: ProjectShow
                 </div>
 
                 {/* Line 2: Subtext */}
-                <p className="text-sm text-white/60 leading-relaxed font-poppins">{description}</p>
+                <p className="text-sm text-foreground/60 leading-relaxed font-poppins">{description}</p>
             </article>
         </div>
     );
@@ -388,7 +388,7 @@ export default function HackathonPage() {
     const [isContactOpen, setIsContactOpen] = useState(false);
 
     return (
-        <div className="bg-black text-white selection:bg-signal-blue selection:text-white">
+        <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
@@ -401,7 +401,7 @@ export default function HackathonPage() {
                 />
 
                 {/* SECTION 2 , WHAT MAKES THIS DIFFERENT */}
-                <section className="w-full pt-12 pb-10 lg:pt-16 lg:pb-12 bg-black" id="different">
+                <section className="w-full pt-12 pb-10 lg:pt-16 lg:pb-12 bg-background" id="different">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
                             initial="hidden"
@@ -411,10 +411,10 @@ export default function HackathonPage() {
                             custom={0}
                             className="flex flex-col items-center text-center gap-4 mb-10"
                         >
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
+                            <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 Not Your Typical Hackathon
                             </Badge>
-                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                                 What Makes This Different
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
@@ -428,7 +428,7 @@ export default function HackathonPage() {
                 </section>
 
                 {/* SECTION 3 , HOW IT WORKS (GlowingEffect cards) */}
-                <section className="w-full py-10 lg:py-12 bg-black" id="how-it-works">
+                <section className="w-full py-10 lg:py-12 bg-background" id="how-it-works">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
                             initial="hidden"
@@ -438,10 +438,10 @@ export default function HackathonPage() {
                             custom={0}
                             className="flex flex-col items-center text-center gap-4 mb-10"
                         >
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
+                            <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 4 Steps
                             </Badge>
-                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                                 How It Works
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
@@ -464,7 +464,7 @@ export default function HackathonPage() {
                 </section>
 
                 {/* SECTION 4 , WHAT OTHERS HAVE BUILT (Testimonial-style project showcase) */}
-                <section className="w-full py-10 lg:py-12 bg-black" id="projects">
+                <section className="w-full py-10 lg:py-12 bg-background" id="projects">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
                             initial="hidden"
@@ -474,10 +474,10 @@ export default function HackathonPage() {
                             custom={0}
                             className="flex flex-col items-center text-center gap-4 mb-10"
                         >
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
+                            <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 Project Examples
                             </Badge>
-                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                                 What Others Have Built
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
@@ -507,7 +507,7 @@ export default function HackathonPage() {
                 </section>
 
                 {/* SECTION 5 , TIMELINE (Aceternity scroll-animated) */}
-                <section className="w-full py-10 lg:py-12 bg-black" id="timeline">
+                <section className="w-full py-10 lg:py-12 bg-background" id="timeline">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <motion.div
                             initial="hidden"
@@ -517,10 +517,10 @@ export default function HackathonPage() {
                             custom={0}
                             className="flex flex-col items-center text-center gap-4 mb-10"
                         >
-                            <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
+                            <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
                                 Schedule
                             </Badge>
-                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                            <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                                 Timeline
                             </h2>
                         </motion.div>
@@ -529,12 +529,12 @@ export default function HackathonPage() {
                 </section>
 
                 {/* SECTION 8 , ACTIVATION BRIDGE (LinesPatternCard like Community) */}
-                <section className="w-full py-10 lg:py-12 bg-black" id="get-started">
+                <section className="w-full py-10 lg:py-12 bg-background" id="get-started">
                     <div className="mx-auto px-4 w-full max-w-[1400px]">
-                        <LinesPatternCard className="rounded-[2.5rem] border-white/10 bg-[#0E0F14]">
+                        <LinesPatternCard className="rounded-[2.5rem] border-border bg-card dark:bg-[#0E0F14]">
                             <LinesPatternCardBody className="py-12 md:py-16">
                                 <div className="relative flex flex-col items-center text-center space-y-10">
-                                    <h2 className="text-balance text-3xl font-bold leading-tight sm:text-4xl font-poppins text-white">
+                                    <h2 className="text-balance text-3xl font-bold leading-tight sm:text-4xl font-poppins text-foreground">
                                         Connect and validate in minutes
                                     </h2>
                                     <p className="max-w-xl text-sm text-muted-foreground font-poppins">
@@ -544,48 +544,48 @@ export default function HackathonPage() {
 
                                     <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
                                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <Github className="size-4 mr-2" />
                                                 GitHub
                                             </Button>
                                         </a>
                                         <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <DiscordIcon className="size-4 mr-2" />
                                                 Discord
                                             </Button>
                                         </a>
                                         <a href={X_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <XIcon className="size-4 mr-2" />
                                                 X
                                             </Button>
                                         </a>
                                         <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <YoutubeIcon className="size-4 mr-2" />
                                                 YouTube
                                             </Button>
                                         </a>
                                         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <LinkedinIcon className="size-4 mr-2" />
                                                 LinkedIn
                                             </Button>
                                         </a>
                                         <a href={REDDIT_URL} target="_blank" rel="noopener noreferrer" className="group/btn">
-                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all font-bold font-poppins">
+                                            <Button variant="secondary" size="lg" className="px-6 py-5 rounded-full border border-border hover:bg-white hover:text-black transition-all font-bold font-poppins">
                                                 <RedditIcon className="size-4 mr-2" />
                                                 Reddit
                                             </Button>
                                         </a>
                                     </div>
 
-                                    <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-white/40 font-poppins">
+                                    <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-foreground/40 font-poppins">
                                         <span className="flex items-center gap-1.5"><Clock className="size-3.5" /> ~5 min to first deploy</span>
-                                        <span className="w-px h-3 bg-white/10" />
+                                        <span className="w-px h-3 bg-muted/90" />
                                         <span className="flex items-center gap-1.5"><CheckCircle className="size-3.5" /> Free tier available</span>
-                                        <span className="w-px h-3 bg-white/10" />
+                                        <span className="w-px h-3 bg-muted/90" />
                                         <span className="flex items-center gap-1.5"><Terminal className="size-3.5" /> Full SDK + Cloud access</span>
                                     </div>
                                 </div>
@@ -595,7 +595,7 @@ export default function HackathonPage() {
                 </section>
 
                 {/* SECTION 9 , FAQ */}
-                <section className="w-full pt-10 pb-12 lg:pt-12 lg:pb-16 bg-black" id="faq">
+                <section className="w-full pt-10 pb-12 lg:pt-12 lg:pb-16 bg-background" id="faq">
                     <div className="container mx-auto -mt-6 px-4">
                         <FaqsSection
                             title="Frequently Asked Questions"

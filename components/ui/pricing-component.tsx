@@ -518,18 +518,18 @@ const Pricing = () => {
               className={cn(
                 'relative rounded-2xl border p-6 transition-all duration-300',
                 plan.highlighted
-                  ? 'border-white/10 bg-white/[0.02] md:scale-[1.02] shadow-xl shadow-black/20'
-                  : 'border-white/[0.08] hover:border-white/10'
+                  ? 'border-border bg-white/[0.02] md:scale-[1.02] shadow-xl shadow-black/20'
+                  : 'border-white/[0.08] hover:border-border'
               )}
             >
               {plan.highlighted && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                   <div className="relative">
-                    <div className="absolute inset-0 bg-white/10 rounded-full blur-[2px]" />
-                    <div className="relative px-4 py-1.5 bg-white/[0.03] backdrop-blur-sm rounded-full border border-white/10">
+                    <div className="absolute inset-0 bg-muted/90 rounded-full blur-[2px]" />
+                    <div className="relative px-4 py-1.5 bg-white/[0.03] backdrop-blur-sm rounded-full border border-border">
                       <div className="flex items-center gap-1.5">
                         <span className="inline-block w-1 h-1 rounded-full bg-signal-blue animate-pulse" />
-                        <span className="text-xs font-medium font-body text-white/80">
+                        <span className="text-xs font-medium font-body text-foreground/80">
                           Most Popular
                         </span>
                       </div>
@@ -599,7 +599,7 @@ const Pricing = () => {
                   'block w-full py-2.5 px-4 rounded-xl text-sm font-medium font-body text-center transition-colors',
                   plan.highlighted
                     ? 'bg-white text-black hover:bg-white/90'
-                    : 'border border-white/10 text-white hover:bg-white/[0.03]'
+                    : 'border border-border text-foreground hover:bg-white/[0.03]'
                 )}
                 onClick={() =>
                   track('biz_pricing_cta_clicked', {
@@ -627,7 +627,7 @@ const Pricing = () => {
             <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Compare all features</h2>
             <p className="text-muted-foreground">Every detail, side by side.</p>
           </div>
-          <div className="mx-auto w-fit rounded-lg border border-white/10 bg-white/[0.02] p-1">
+          <div className="mx-auto w-fit rounded-lg border border-border bg-white/[0.02] p-1">
             {(
               [
                 ['compute', 'Compute'],
@@ -648,20 +648,20 @@ const Pricing = () => {
               </button>
             ))}
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-white/10">
+          <div className="overflow-x-auto rounded-2xl border border-border">
             <table className="min-w-full border-separate border-spacing-0">
               <thead>
                 <tr>
-                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
                     Feature
                   </th>
-                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
                     Hobby
                   </th>
-                  <th className="bg-signal-blue/10 px-5 py-4 text-left text-sm font-medium border-b border-white/10 border-r border-white/10">
+                  <th className="bg-signal-blue/10 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
                     Pro
                   </th>
-                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-white/10">
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border">
                     Enterprise
                   </th>
                 </tr>
@@ -672,23 +672,23 @@ const Pricing = () => {
                     <tr>
                       <td
                         colSpan={4}
-                        className="bg-white/[0.03] px-5 py-2 text-[11px] uppercase tracking-wider text-muted-foreground border-b border-white/10"
+                        className="bg-white/[0.03] px-5 py-2 text-[11px] uppercase tracking-wider text-muted-foreground border-b border-border"
                       >
                         {category.title}
                       </td>
                     </tr>
                     {category.rows.map((row) => (
                       <tr key={row.label}>
-                        <td className="px-5 py-3.5 text-sm text-muted-foreground border-b border-white/10 border-r border-white/10">
+                        <td className="px-5 py-3.5 text-sm text-muted-foreground border-b border-border border-r border-border">
                           {row.label}
                         </td>
-                        <td className="px-5 py-3.5 text-sm border-b border-white/10 border-r border-white/10">
+                        <td className="px-5 py-3.5 text-sm border-b border-border border-r border-border">
                           {renderCell(row.hobby)}
                         </td>
-                        <td className="px-5 py-3.5 text-sm bg-signal-blue/5 border-b border-white/10 border-r border-white/10">
+                        <td className="px-5 py-3.5 text-sm bg-signal-blue/5 border-b border-border border-r border-border">
                           {renderCell(row.pro)}
                         </td>
-                        <td className="px-5 py-3.5 text-sm border-b border-white/10">{renderCell(row.enterprise)}</td>
+                        <td className="px-5 py-3.5 text-sm border-b border-border">{renderCell(row.enterprise)}</td>
                       </tr>
                     ))}
                   </React.Fragment>
@@ -705,7 +705,7 @@ const Pricing = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {overageCards.map((card) => (
-              <div key={card.label} className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+              <div key={card.label} className="rounded-2xl border border-border bg-white/[0.02] p-5">
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{card.label}</p>
                 <p className="font-heading text-3xl font-semibold">{card.price}</p>
                 <p className="text-sm text-muted-foreground mb-3">{card.unit}</p>
@@ -714,7 +714,7 @@ const Pricing = () => {
                   {card.tiers.map((tier) => (
                     <div
                       key={tier.range}
-                      className="flex items-center justify-between rounded-md bg-black/20 border border-white/5 px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between rounded-md bg-background/20 border border-border/50 px-2.5 py-1.5 text-xs"
                     >
                       <span className="text-muted-foreground">{tier.range}</span>
                       <span className="text-signal-blue font-medium">{tier.value}</span>
@@ -731,7 +731,7 @@ const Pricing = () => {
             <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Frequently asked questions</h2>
             <p className="text-muted-foreground">Everything you need to know before you deploy.</p>
           </div>
-          <div className="divide-y divide-white/10 border-y border-white/10">
+          <div className="divide-y divide-white/10 border-y border-border">
             {faqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
@@ -743,7 +743,7 @@ const Pricing = () => {
                     <span className="text-sm md:text-base">{faq.question}</span>
                     <span
                       className={cn(
-                        'h-6 w-6 rounded-full border border-white/10 flex items-center justify-center text-xs transition-transform',
+                        'h-6 w-6 rounded-full border border-border flex items-center justify-center text-xs transition-transform',
                         isOpen ? 'rotate-45 bg-white text-black' : 'text-muted-foreground'
                       )}
                     >
@@ -767,7 +767,7 @@ const Pricing = () => {
           <div className="flex gap-3">
             <a
               href="https://cloud.nitrostack.ai/contact"
-              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm hover:bg-white/[0.03] transition-colors"
+              className="rounded-xl border border-border px-4 py-2.5 text-sm hover:bg-white/[0.03] transition-colors"
             >
               Talk to Sales
             </a>

@@ -52,7 +52,7 @@ export function FeaturesSectionWithBentoGrid({
     return (
         <div className="relative z-20 py-8 lg:py-14 max-w-7xl mx-auto">
             <div className="relative">
-                <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-6 mt-6 xl:border rounded-md dark:border-neutral-800 border-white/10">
+                <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-6 mt-6 xl:border rounded-md dark:border-neutral-800 border-border">
                     {renderedFeatures.map((feature) => (
                         <FeatureCard key={feature.title} className={feature.className}>
                             <FeatureTitle>{feature.title}</FeatureTitle>
@@ -73,7 +73,7 @@ const FeatureCard = ({ children, className }: { children?: React.ReactNode; clas
 );
 
 const FeatureTitle = ({ children }: { children?: React.ReactNode }) => (
-    <p className="max-w-5xl mx-auto text-left tracking-tight text-white text-2xl md:text-3xl font-bold md:leading-snug">
+    <p className="max-w-5xl mx-auto text-left tracking-tight text-foreground text-2xl md:text-3xl font-bold md:leading-snug">
         {children}
     </p>
 );
@@ -91,11 +91,11 @@ const FeatureDescription = ({ children }: { children?: React.ReactNode }) => (
 );
 
 export const SkeletonOne = () => (
-    <div className="relative h-64 overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
+    <div className="relative h-64 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01))] p-4">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.08),transparent_28%),radial-gradient(circle_at_80%_80%,rgba(255,255,255,0.04),transparent_30%)]" />
         <div className="relative flex h-full flex-col justify-between">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-3">
-                <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Deploy flow</span>
+            <div className="flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-3">
+                <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Deploy flow</span>
                 <span className="rounded-full border border-[#187CF4]/12 bg-[#187CF4]/[0.035] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#187CF4]/80">
                     required
                 </span>
@@ -115,17 +115,17 @@ export const SkeletonOne = () => (
                         viewport={{ once: true }}
                         className="relative"
                     >
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 shadow-[0_12px_30px_rgba(0,0,0,0.24)]">
+                        <div className="rounded-2xl border border-border bg-white/[0.03] px-4 py-4 shadow-[0_12px_30px_rgba(0,0,0,0.24)]">
                             <div className="mb-3 flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-full bg-[#187CF4]/80 shadow-[0_0_8px_rgba(24,124,244,0.22)]" />
-                                <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-white/45">
+                                <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-foreground/45">
                                     step {i + 1}
                                 </span>
                             </div>
-                            <p className="font-mono text-sm text-white">
+                            <p className="font-mono text-sm text-foreground">
                                 {i === 0 ? "npx nitrostack-cli" : i === 2 ? "one click deploy" : "npx nitrostack-test"}
                             </p>
-                            <p className="mt-2 text-[11px] leading-relaxed text-white/50">{step.meta}</p>
+                            <p className="mt-2 text-[11px] leading-relaxed text-foreground/50">{step.meta}</p>
                         </div>
                         {i < 2 && (
                             <motion.div
@@ -149,7 +149,7 @@ export const SkeletonOne = () => (
                         whileInView={{ opacity: 1 }}
                         transition={{ delay: 0.4 + i * 0.1, duration: 0.35 }}
                         viewport={{ once: true }}
-                        className="rounded-xl border border-white/8 bg-black/35 px-3 py-2 text-center text-[10px] uppercase tracking-[0.22em] text-white/45"
+                        className="rounded-xl border border-white/8 bg-background/35 px-3 py-2 text-center text-[10px] uppercase tracking-[0.22em] text-foreground/45"
                     >
                         {item}
                     </motion.div>
@@ -160,17 +160,17 @@ export const SkeletonOne = () => (
 );
 
 export const SkeletonThree = () => (
-    <div className="relative h-64 overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01))] p-4">
+    <div className="relative h-64 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01))] p-4">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(255,255,255,0.08),transparent_24%),radial-gradient(circle_at_24%_84%,rgba(255,255,255,0.05),transparent_30%)]" />
         <div className="relative flex h-full flex-col justify-between">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 px-4 py-3">
-                <span className="font-mono text-xs uppercase tracking-[0.24em] text-white/55">Public repo</span>
+            <div className="flex items-center justify-between rounded-xl border border-border bg-background/35 px-4 py-3">
+                <span className="font-mono text-xs uppercase tracking-[0.24em] text-foreground/55">Public repo</span>
                 <span className="rounded-full border border-[#187CF4]/12 bg-[#187CF4]/[0.035] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#187CF4]/80">
                     required
                 </span>
             </div>
 
-            <div className="relative mt-4 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/35 p-4">
+            <div className="relative mt-4 flex-1 overflow-hidden rounded-2xl border border-border bg-background/35 p-4">
                 <motion.div
                     className="absolute inset-x-4 top-5 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
                     initial={{ scaleX: 0, opacity: 0 }}
@@ -182,10 +182,10 @@ export const SkeletonThree = () => (
 
                 <div className="grid h-full grid-cols-[minmax(0,1fr)_88px] gap-4">
                     <div className="flex flex-col justify-between">
-                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 shadow-[0_12px_30px_rgba(0,0,0,0.24)]">
+                        <div className="rounded-xl border border-border bg-white/[0.03] p-4 shadow-[0_12px_30px_rgba(0,0,0,0.24)]">
                             <div className="mb-3 flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-full bg-[#187CF4]/75 shadow-[0_0_8px_rgba(24,124,244,0.2)]" />
-                                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45">
+                                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-foreground/45">
                                     repo check
                                 </span>
                             </div>
@@ -202,10 +202,10 @@ export const SkeletonThree = () => (
                                         whileInView={{ opacity: 1, x: 0 }}
                                         transition={{ delay: 0.12 + i * 0.1, duration: 0.35 }}
                                         viewport={{ once: true }}
-                                        className="flex items-center justify-between rounded-lg border border-white/8 bg-black/30 px-3 py-2"
+                                        className="flex items-center justify-between rounded-lg border border-white/8 bg-background/30 px-3 py-2"
                                     >
-                                        <span className="truncate font-mono text-[11px] text-white/75">{file}</span>
-                                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
+                                        <span className="truncate font-mono text-[11px] text-foreground/75">{file}</span>
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/50">
                                             synced
                                         </span>
                                     </motion.div>
@@ -221,7 +221,7 @@ export const SkeletonThree = () => (
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.34 + i * 0.1, duration: 0.35 }}
                                     viewport={{ once: true }}
-                                    className="rounded-full border border-white/10 bg-black/35 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/50"
+                                    className="rounded-full border border-border bg-background/35 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50"
                                 >
                                     {item}
                                 </motion.div>
@@ -240,7 +240,7 @@ export const SkeletonThree = () => (
                         {[0, 1, 2].map((step) => (
                             <motion.div
                                 key={step}
-                                className="relative z-10 mb-5 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] shadow-[0_0_18px_rgba(255,255,255,0.08)] last:mb-0"
+                                className="relative z-10 mb-5 flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-white/[0.04] shadow-[0_0_18px_rgba(255,255,255,0.08)] last:mb-0"
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.2 + step * 0.12, duration: 0.35 }}
@@ -269,10 +269,10 @@ export const SkeletonTwo = () => {
     ];
 
     return (
-        <div className="relative flex h-64 flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] p-4">
+        <div className="relative flex h-64 flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] p-4">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.08),transparent_28%)]" />
             <motion.div
-                className="relative z-10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] shadow-[0_0_18px_rgba(255,255,255,0.08)]"
+                className="relative z-10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-white/[0.04] shadow-[0_0_18px_rgba(255,255,255,0.08)]"
                 initial={{ scale: 0.7, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -313,13 +313,13 @@ export const SkeletonTwo = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 + i * 0.12, duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
                         viewport={{ once: true }}
-                        className="flex flex-col gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)] backdrop-blur-sm"
+                        className="flex flex-col gap-1.5 rounded-xl border border-border bg-white/[0.03] px-4 py-3 shadow-[0_10px_25px_rgba(0,0,0,0.18)] backdrop-blur-sm"
                     >
                         <div className="flex items-center gap-2">
                             <div className="w-2.5 h-2.5 rounded-full bg-white/85 shrink-0 shadow-[0_0_8px_rgba(255,255,255,0.35)]" />
-                            <span className="text-xs text-white font-mono font-medium truncate">{api.name}</span>
+                            <span className="text-xs text-foreground font-mono font-medium truncate">{api.name}</span>
                         </div>
-                        <span className="text-[10px] text-white/50 font-mono uppercase tracking-widest">{api.tag}</span>
+                        <span className="text-[10px] text-foreground/50 font-mono uppercase tracking-widest">{api.tag}</span>
                     </motion.div>
                 ))}
             </div>
@@ -328,7 +328,7 @@ export const SkeletonTwo = () => {
 };
 
 export const SkeletonFour = () => (
-    <div className="relative mt-4 h-64 overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))]">
+    <div className="relative mt-4 h-64 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))]">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_60%_50%,rgba(255,255,255,0.05),transparent_36%)]" />
         <div className="pointer-events-none absolute inset-y-6 right-6 w-[250px] rounded-full border border-white/6 opacity-35" />
         <div className="pointer-events-none absolute right-12 top-1/2 h-[210px] w-[210px] -translate-y-1/2 rounded-full border border-white/8 opacity-60" />
@@ -354,7 +354,7 @@ export const SkeletonFour = () => (
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.15 + i * 0.1, duration: 0.4 }}
                     viewport={{ once: true }}
-                    className="rounded-full border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-white/60 backdrop-blur-sm"
+                    className="rounded-full border border-border bg-background/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-foreground/60 backdrop-blur-sm"
                 >
                     {item}
                 </motion.div>
@@ -371,10 +371,10 @@ export const SkeletonFour = () => (
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.35 + i * 0.1, duration: 0.35 }}
                     viewport={{ once: true }}
-                    className="rounded-xl border border-white/10 bg-black/35 px-3 py-2 backdrop-blur-sm"
+                    className="rounded-xl border border-border bg-background/35 px-3 py-2 backdrop-blur-sm"
                 >
-                    <div className="font-mono text-sm text-white">{stat.value}</div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">{stat.label}</div>
+                    <div className="font-mono text-sm text-foreground">{stat.value}</div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">{stat.label}</div>
                 </motion.div>
             ))}
         </div>

@@ -43,21 +43,11 @@ export default function MinimalModernHero({
 }: MinimalModernHeroProps) {
     return (
         <section
-            className={`relative min-h-screen w-full overflow-hidden flex items-center ${className}`}
-            style={{
-                background: "#000000",
-            }}
+            className={`relative flex min-h-screen w-full items-center overflow-hidden bg-background ${className}`}
         >
             {/* Subtle Grid */}
             <div
-                className="absolute inset-0"
-                style={{
-                    backgroundImage: `
-            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)
-          `,
-                    backgroundSize: "60px 60px",
-                }}
+                className="absolute inset-0 bg-[length:60px_60px] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)]"
             />
 
             {/* Floating Accent Circle */}
@@ -144,9 +134,7 @@ export default function MinimalModernHero({
                                         repeat: Infinity,
                                     }}
                                 />
-                                <span
-                                    className="text-xs font-bold uppercase tracking-widest text-[#E9E9F0]"
-                                >
+                                <span className="text-xs font-bold uppercase tracking-widest text-foreground">
                                     {badge}
                                 </span>
                             </motion.div>
@@ -157,7 +145,7 @@ export default function MinimalModernHero({
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3 }}
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black leading-[0.9] mb-8 font-heading text-[#E9E9F0] tracking-tighter"
+                            className="mb-8 font-heading text-4xl font-black leading-[0.9] tracking-tighter text-foreground sm:text-5xl md:text-6xl lg:text-8xl"
                         >
                             {title.split(" ").map((word, index) => (
                                 <React.Fragment key={index}>
@@ -175,7 +163,7 @@ export default function MinimalModernHero({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.7 }}
-                            className="text-lg md:text-xl mb-12 text-[#B4B4CC] leading-relaxed max-w-2xl font-body"
+                            className="mb-12 max-w-2xl font-body text-lg leading-relaxed text-muted-foreground md:text-xl"
                         >
                             {description}
                         </motion.p>
@@ -209,16 +197,10 @@ export default function MinimalModernHero({
                                 <motion.button
                                     whileHover={{
                                         scale: 1.05,
-                                        background: "rgba(255,255,255,0.05)",
                                     }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={secondaryButton.onClick}
-                                    className="px-10 py-5 rounded-2xl font-bold text-lg font-body"
-                                    style={{
-                                        background: "transparent",
-                                        color: "#FFFFFF",
-                                        border: "1px solid rgba(255,255,255,0.1)",
-                                    }}
+                                    className="rounded-2xl border border-border bg-background/60 px-10 py-5 font-body text-lg font-bold text-foreground backdrop-blur-sm transition-colors hover:bg-muted/80 dark:hover:bg-white/5"
                                 >
                                     {secondaryButton.label}
                                 </motion.button>
@@ -247,13 +229,11 @@ export default function MinimalModernHero({
                                         />
                                         <div className="pt-2">
                                             <div
-                                                className="text-3xl md:text-4xl font-black mb-1 font-heading text-white"
+                                                className="text-3xl md:text-4xl font-black mb-1 font-heading text-foreground"
                                             >
                                                 {stat.value}
                                             </div>
-                                            <div
-                                                className="text-xs font-bold uppercase tracking-widest text-[#B4B4CC] font-body"
-                                            >
+                                            <div className="font-body text-xs font-bold uppercase tracking-widest text-muted-foreground">
                                                 {stat.label}
                                             </div>
                                         </div>
@@ -277,7 +257,7 @@ export default function MinimalModernHero({
                                     {heroContent}
                                 </div>
                             ) : (
-                                <div className="relative rounded-3xl border border-white/10 p-2 overflow-hidden bg-black/50 backdrop-blur-xl">
+                                <div className="relative rounded-3xl border border-border p-2 overflow-hidden bg-background/50 backdrop-blur-xl">
                                     <img src={imageUrl} alt="Chat interface preview" className="w-full h-auto rounded-2xl object-cover shadow-2xl" />
                                 </div>
                             )}

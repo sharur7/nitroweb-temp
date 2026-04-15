@@ -17,25 +17,25 @@ import type { ReleaseData } from '@/lib/releases';
 
 const whyUseData = [
   {
-    icon: <Bug className="h-4 w-4 text-white" />,
+    icon: <Bug className="h-4 w-4 text-foreground" />,
     title: 'See Everything, Write Nothing',
     description: 'Browse every MCP tool, resource, prompt, and task your server exposes. Schema visualization, form-based execution, widget preview—test your entire stack without writing a single test.',
     area: 'md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/7]',
   },
   {
-    icon: <Monitor className="h-4 w-4 text-white" />,
+    icon: <Monitor className="h-4 w-4 text-foreground" />,
     title: 'Debug Multiple Servers at Once',
     description: 'Tabs, project switcher, and "All" mode let you connect to multiple MCP servers simultaneously. Independent sessions mean you debug, compare, and switch without losing context.',
     area: 'md:[grid-area:1/7/2/13] xl:[grid-area:1/7/2/13]',
   },
   {
-    icon: <BarChart3 className="h-4 w-4 text-white" />,
+    icon: <BarChart3 className="h-4 w-4 text-foreground" />,
     title: 'Watch AI Reason, Step by Step',
     description: 'Ops Canvas gives you a visual graph of every AI decision. Which tools were called, in what order, how long each took. The debugging experience you wished existed.',
     area: 'md:[grid-area:2/1/3/7] xl:[grid-area:2/1/3/7]',
   },
   {
-    icon: <Mic className="h-4 w-4 text-white" />,
+    icon: <Mic className="h-4 w-4 text-foreground" />,
     title: 'Talk to Your MCP Server',
     description: 'Voice-first mode with speech-to-text and ElevenLabs TTS in seven languages. Hands-free development for accessibility, rapid testing, or when your keyboard is buried under coffee cups.',
     area: 'md:[grid-area:2/7/3/13] xl:[grid-area:2/7/3/13]',
@@ -52,7 +52,7 @@ interface GridItemProps {
 const GridItem = ({ area, icon, title, description }: GridItemProps) => {
   return (
     <li className={cn("min-h-[14rem] list-none", area)}>
-      <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-white/10 p-2 md:rounded-[1.5rem] md:p-3">
+      <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-border p-2 md:rounded-[1.5rem] md:p-3">
         <GlowingEffect
           spread={40}
           glow={true}
@@ -62,16 +62,16 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
           borderWidth={3}
           variant="blue"
         />
-        <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-white/5 bg-[#0a0a0a] p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
+        <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] border-border/50 bg-card p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-8">
           <div className="relative flex flex-1 flex-col justify-between gap-3">
-            <div className="w-fit rounded-lg border-[0.75px] border-white/20 bg-white/5 p-2">
+            <div className="w-fit rounded-lg border-[0.75px] border-border bg-muted/70 p-2">
               {icon}
             </div>
             <div className="space-y-3">
-              <h3 className="pt-0.5 text-xl leading-[1.375rem] font-bold tracking-tight md:text-2xl text-white">
+              <h3 className="pt-0.5 text-xl leading-[1.375rem] font-bold tracking-tight md:text-2xl text-foreground">
                 {title}
               </h3>
-              <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-white/50">
+              <p className="text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-foreground/50">
                 {description}
               </p>
             </div>
@@ -91,7 +91,7 @@ export default function StudioPageContent({ testimonials, release }: StudioPageC
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="bg-black text-white selection:bg-signal-blue selection:text-white">
+    <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main>
@@ -107,16 +107,16 @@ export default function StudioPageContent({ testimonials, release }: StudioPageC
           <StudioBentoFeatures />
         </section>
 
-        <section className="w-full py-16 lg:py-24 bg-black" id="why-use">
+        <section className="w-full py-16 lg:py-24 bg-background" id="why-use">
           <div className="container mx-auto px-4">
             <div className="flex flex-col items-center text-center gap-8 mb-20">
-              <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold">
+              <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold">
                 Why NitroStudio
               </Badge>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground max-w-4xl leading-tight">
                 Why Developers Love NitroStudio
               </h2>
-              <p className="text-lg text-white/50 max-w-2xl leading-relaxed">
+              <p className="text-lg text-foreground/50 max-w-2xl leading-relaxed">
                 The debugging experience you wished existed for MCP. Every feature designed to save you time and give you clarity.
               </p>
             </div>

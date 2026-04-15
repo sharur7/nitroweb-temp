@@ -51,13 +51,13 @@ const features = [
 
 export default function Features() {
     return (
-        <section className="w-full py-12 lg:py-20 bg-black" id="features">
+        <section className="w-full py-12 lg:py-20 bg-background" id="features">
             <div className="container mx-auto px-4 max-w-7xl">
                 <div className="flex flex-col items-center text-center gap-8 mb-12">
-                    <Badge variant="outline" className="bg-white/5 text-white border-white/10 px-4 py-1 rounded-full text-sm font-bold font-poppins">
+                    <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
                         Features
                     </Badge>
-                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-white">
+                    <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
                         Everything You Need for MCP Development
                     </h2>
                     <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
@@ -69,25 +69,25 @@ export default function Features() {
                     {features.map((feature, idx) => (
                         <div
                             key={idx}
-                            className="group relative flex h-full flex-col items-start overflow-hidden rounded-[2rem] border border-white/[0.1] bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] transition-all duration-300 hover:border-white/[0.1] hover:shadow-[0_16px_40px_rgba(255,255,255,0.04)]"
+                            className="group relative flex h-full flex-col items-start overflow-hidden rounded-[2rem] border border-border bg-card/80 shadow-sm transition-all duration-300 hover:border-border hover:shadow-md dark:border-white/10 dark:bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] dark:hover:border-white/10 dark:hover:shadow-[0_16px_40px_rgba(255,255,255,0.04)]"
                         >
-                            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_40%)]" />
+                            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_40%)] bg-[radial-gradient(circle_at_top,rgba(24,124,244,0.06),transparent_40%)]" />
                             <div className="relative w-full aspect-[4/3] overflow-hidden">
                                 {feature.visual}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent pointer-events-none" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
                             </div>
 
                             <div className="p-8 space-y-3">
-                                <h3 className="text-white text-xl font-bold font-poppins">
+                                <h3 className="text-foreground text-xl font-bold font-poppins">
                                     {feature.title}
                                 </h3>
-                                <p className="text-white/50 text-sm font-medium leading-relaxed font-poppins">
+                                <p className="text-foreground/50 text-sm font-medium leading-relaxed font-poppins">
                                     {feature.description}
                                 </p>
                             </div>
 
                             <div className="px-8 pb-8 mt-auto">
-                                <p className="text-[10px] border font-bold border-[#187CF4]/20 rounded-full text-white px-3 py-1 bg-[#187CF4]/10 uppercase tracking-widest font-poppins">
+                                <p className="text-[10px] border font-bold border-[#187CF4]/20 rounded-full text-foreground px-3 py-1 bg-[#187CF4]/10 uppercase tracking-widest font-poppins">
                                     {feature.tag}
                                 </p>
                             </div>

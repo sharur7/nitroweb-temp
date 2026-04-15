@@ -114,7 +114,7 @@ export function FeatureShowcase({
                         <Badge
                             key={i}
                             variant="secondary"
-                            className="bg-white/5 text-foreground border-white/10 text-xs"
+                            className="bg-muted/70 text-foreground border-border text-xs"
                         >
                             {s}
                         </Badge>
@@ -137,7 +137,7 @@ export function FeatureShowcase({
                 </Accordion>
 
                 <div className="mt-6 flex flex-wrap gap-3 font-poppins">
-                    <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-[#187CF4] hover:text-white">
+                    <Button asChild size="default" className="rounded-full bg-white text-black hover:bg-[#187CF4] hover:text-foreground">
                         <Link href={ctaHref} onClick={() => handleCtaClick(ctaHref, ctaLabel)}>{ctaLabel}</Link>
                     </Button>
                     {secondaryCtaLabel && (
@@ -145,7 +145,7 @@ export function FeatureShowcase({
                             asChild
                             size="default"
                             variant="outline"
-                            className="rounded-full border border-white/10 bg-transparent text-white hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-white"
+                            className="rounded-full border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-foreground"
                         >
                             <Link href={secondaryCtaHref} onClick={() => handleCtaClick(secondaryCtaHref, secondaryCtaLabel)}>{secondaryCtaLabel}</Link>
                         </Button>
@@ -160,7 +160,7 @@ export function FeatureShowcase({
             <Card
                 className={cn(
                     "relative overflow-hidden rounded-2xl bg-white/[0.02] p-0 shadow-sm",
-                    hideCardBorder ? "border-0" : "border border-white/10"
+                    hideCardBorder ? "border-0" : "border border-border"
                 )}
                 style={{ minHeight: undefined }}
             >
@@ -194,12 +194,12 @@ export function FeatureShowcase({
 
                         {tabs.length > 1 && (
                             <div className="flex w-full justify-center py-4">
-                                <TabsList className="flex gap-1.5 rounded-2xl border border-white/10 bg-black/40 p-1.5 font-poppins shadow-lg backdrop-blur-md">
+                                <TabsList className="flex gap-1.5 rounded-2xl border border-border bg-background/40 p-1.5 font-poppins shadow-lg backdrop-blur-md">
                                     {tabs.map((t) => (
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-white data-[state=active]:shadow-[0_0_15px_rgba(24,124,244,0.3)] hover:text-white"
+                                            className="rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-foreground data-[state=active]:shadow-[0_0_15px_rgba(24,124,244,0.3)] hover:text-foreground"
                                         >
                                             {t.label}
                                         </TabsTrigger>
@@ -239,12 +239,12 @@ export function FeatureShowcase({
 
                         {tabs.length > 1 && (
                             <div className="flex w-full justify-center py-4">
-                                <TabsList className="flex gap-1 rounded-xl border border-white/10 bg-black/40 p-1 font-poppins backdrop-blur-sm">
+                                <TabsList className="flex gap-1 rounded-xl border border-border bg-background/40 p-1 font-poppins backdrop-blur-sm">
                                     {tabs.map((t) => (
                                         <TabsTrigger
                                             key={t.value}
                                             value={t.value}
-                                            className="rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-white"
+                                            className="rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer data-[state=active]:bg-[#187CF4] data-[state=active]:text-foreground"
                                         >
                                             {t.label}
                                         </TabsTrigger>

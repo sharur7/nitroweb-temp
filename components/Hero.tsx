@@ -20,7 +20,7 @@ const BEAMS = [
 
 const Hero = () => {
     return (
-        <section className="relative min-h-[85vh] bg-black overflow-hidden flex flex-col items-center">
+        <section className="relative min-h-[85vh] bg-background overflow-hidden flex flex-col items-center">
             {/* LASER BEAMS */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
                 {BEAMS.map((beam, i) => (
@@ -68,7 +68,7 @@ const Hero = () => {
                                 <motion.aside
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="group mb-8 inline-flex max-w-full cursor-pointer flex-wrap items-center justify-center gap-2 rounded-full border border-gray-800 bg-[#111111]/80 px-4 py-2 backdrop-blur-sm transition-all hover:border-white/15 hover:bg-[#151515] hover:shadow-[0_0_22px_rgba(255,255,255,0.08),0_0_32px_rgba(24,124,244,0.1)]"
+                                    className="group mb-8 inline-flex max-w-full cursor-pointer flex-wrap items-center justify-center gap-2 rounded-full border border-gray-800 bg-[#111111]/80 px-4 py-2 backdrop-blur-sm transition-all hover:border-border hover:bg-[#151515] hover:shadow-[0_0_22px_rgba(255,255,255,0.08),0_0_32px_rgba(24,124,244,0.1)]"
                                 >
                                     <span className="relative flex h-2 w-2">
                                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-blue opacity-75" />
@@ -76,9 +76,9 @@ const Hero = () => {
                                     </span>
                                     <AnimatedShinyText
                                         shimmerWidth={140}
-                                        className="inline-flex items-center justify-center whitespace-nowrap text-xs text-white"
+                                        className="inline-flex items-center justify-center whitespace-nowrap text-xs text-foreground"
                                     >
-                                        <span className="text-white">NitroStack Hackathon is Live.</span>
+                                        <span className="text-foreground">NitroStack Hackathon is Live.</span>
                                     </AnimatedShinyText>
                                     <span className="text-xs whitespace-nowrap text-[#187CF4] transition-colors duration-300 group-hover:text-[#05A3FD]">
                                         Join now
@@ -93,16 +93,12 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 }}
-                                className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-6 leading-[1.1] mb-6 font-poppins"
-                                style={{
-                                    background: "linear-gradient(to bottom, #ffffff, #ffffff, rgba(255, 255, 255, 0.6))",
-                                    WebkitBackgroundClip: "text",
-                                    WebkitTextFillColor: "transparent",
-                                    backgroundClip: "text",
-                                    letterSpacing: "-0.04em"
-                                }}
+                                className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-6 leading-[1.1] mb-6 font-poppins tracking-[-0.04em]"
                             >
-                                The Development Platform <br />
+                                <span className="text-hero-gradient">
+                                    The Development Platform
+                                </span>
+                                <br />
                                 <span className="text-sky-blue">for Production MCP</span>
                             </motion.h1>
 
@@ -111,7 +107,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="text-sm md:text-base text-center max-w-2xl px-6 mb-5 text-[#9ca3af] font-poppins"
+                                className="text-sm md:text-base text-center max-w-2xl px-6 mb-5 text-muted-foreground font-poppins"
                             >
                                 TypeScript framework, visual IDE, serverless cloud, and white-label chat. <br className="hidden md:block" />
                                 Build MCP servers with enterprise security and deploy to production in seconds.
@@ -129,7 +125,7 @@ const Hero = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => track('activation_docs_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
-                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-white text-black hover:bg-[#187CF4] hover:text-white active:scale-95 transition-all shadow-xl shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
+                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get started
                                 </a>
@@ -138,7 +134,7 @@ const Hero = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => track('activation_demo_clicked', { source_page: '/', source_section: 'hero' })}
-                                    className="h-12 px-8 text-base font-medium rounded-lg border border-white/10 text-white hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-white transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
+                                    className="h-12 px-8 text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Watch Demo
                                 </a>
@@ -165,7 +161,7 @@ const Hero = () => {
                         </div>
                     }
                 >
-                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-black">
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-background">
                         <div
                             className="pointer-events-none absolute inset-x-[12%] bottom-[-6%] z-0 h-[18%] opacity-60 blur-[46px]"
                             style={{

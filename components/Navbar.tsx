@@ -102,7 +102,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
                             <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
                         </div>
-                        <span className="text-xl font-bold tracking-tight text-white group-hover:text-signal-blue transition-colors">NitroStack</span>
+                        <span className="text-xl font-bold tracking-tight text-foreground group-hover:text-signal-blue transition-colors">NitroStack</span>
                     </Link>
                 </div>
 
@@ -124,7 +124,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                                 onClick={() => setProductOpen((prev) => !prev)}
                                 className={buttonVariants({
                                     variant: 'ghost',
-                                    className: cn('text-sm font-bold px-4 text-white/90 hover:text-white'),
+                                    className: cn('text-sm font-bold px-4 text-foreground/90 hover:text-foreground'),
                                 })}
                             >
                                 <span className="inline-flex items-center gap-1">
@@ -151,7 +151,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                                         'text-sm font-bold px-4',
                                         isActiveLink(link.href)
                                             ? 'text-[#187CF4] bg-[#187CF4]/10'
-                                            : 'text-white/90 hover:text-white'
+                                            : 'text-foreground/90 hover:text-foreground'
                                     ),
                                 })}
                                 onClick={() => {
@@ -176,7 +176,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         className={cn(
                             buttonVariants({
                                 variant: 'outline',
-                                className: 'text-sm font-bold h-10 px-5 rounded-full border-white/20 hover:bg-white/10',
+                                className: 'text-sm font-bold h-10 px-5 rounded-full border-border hover:bg-muted/90',
                             })
                         )}
                     >
@@ -186,18 +186,19 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         href="https://github.com/nitrocloudofficial/nitrostack"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all group"
+                        className="flex items-center space-x-2 bg-muted/70 hover:bg-muted/90 border border-border rounded-full px-4 py-2 transition-all group"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
                     >
-                        <Github size={16} className="text-white/80 group-hover:text-white" />
-                        <span className="text-sm font-bold text-white/80 group-hover:text-white">GitHub</span>
+                        <Github size={16} className="text-foreground/80 group-hover:text-foreground" />
+                        <span className="text-sm font-bold text-foreground/80 group-hover:text-foreground">GitHub</span>
                     </Link>
                 </div>
 
-                {/* Mobile Toggle */}
-                <Button size="icon" variant="outline" onClick={() => setOpen(!open)} className="md:hidden size-10 rounded-full">
+                <div className="flex items-center gap-2 md:hidden">
+                    <Button size="icon" variant="outline" onClick={() => setOpen(!open)} className="size-10 rounded-full">
                     <MenuToggleIcon open={open} className="size-6" duration={300} />
                 </Button>
+                </div>
             </nav>
 
             {/* Mobile Menu */}
@@ -220,7 +221,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                             onClick={() => setMobileProductOpen((prev) => !prev)}
                             className={buttonVariants({
                                 variant: 'ghost',
-                                className: 'justify-start text-lg font-bold text-white/80',
+                                className: 'justify-start text-lg font-bold text-foreground/80',
                             })}
                         >
                             <span className="inline-flex items-center gap-2">
@@ -230,22 +231,22 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         </button>
 
                         {mobileProductOpen && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                            <div className="rounded-xl border border-border bg-muted/70 p-3">
                                 {productItems.map((item) => (
                                     <Link
                                         key={item.name}
                                         href={item.href}
-                                        className="mb-1 block rounded-lg px-3 py-3 hover:bg-white/5 last:mb-0"
+                                        className="mb-1 block rounded-lg px-3 py-3 hover:bg-muted/70 last:mb-0"
                                         onClick={() => {
                                             setOpen(false);
                                             setMobileProductOpen(false);
                                         }}
                                     >
-                                        <div className="flex items-center gap-2 text-sm font-bold text-white">
+                                        <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                                             <item.icon className="h-4 w-4 text-[#187CF4]" />
                                             {item.name}
                                         </div>
-                                        <div className="text-xs text-white/55">{item.description}</div>
+                                        <div className="text-xs text-foreground/55">{item.description}</div>
                                     </Link>
                                 ))}
                             </div>
@@ -262,7 +263,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                                         'justify-start text-lg font-bold',
                                         isActiveLink(link.href)
                                             ? 'text-[#187CF4] bg-[#187CF4]/10'
-                                            : 'text-white/80'
+                                            : 'text-foreground/80'
                                     ),
                                 })}
                                 onClick={() => {
