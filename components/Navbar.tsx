@@ -170,17 +170,26 @@ export default function Navbar({ onContactClick }: NavbarProps) {
 
                 <div className="hidden md:flex w-[220px] items-center justify-end gap-2">
                     <Link
-                        href="https://cloud.nitrostack.ai/contact"
+                        href="https://wekan.nitrostack.ai/?contact_us=true"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="Book a call — WeKan x NitroStack"
                         className={cn(
                             buttonVariants({
                                 variant: 'outline',
-                                className: 'text-sm font-bold h-10 px-5 rounded-full border-border hover:bg-muted/90',
+                                className: 'gap-2 text-sm font-bold h-10 pl-2 pr-5 rounded-full bg-[#187CF4] border-[#187CF4] text-primary-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground',
                             })
                         )}
                     >
-                        Contact Us
+                        <span className="flex items-center">
+                            <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
+                                <Image src="/wekan-logo.png" alt="WeKan" width={16} height={16} className="object-contain" />
+                            </span>
+                            <span className="relative -ml-2 flex items-center justify-center w-6 h-6 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
+                                <Image src="/logo.png" alt="NitroStack" width={16} height={16} className="object-contain" />
+                            </span>
+                        </span>
+                        Book a call
                     </Link>
                     <Link
                         href="https://github.com/nitrocloudofficial/nitrostack"
@@ -280,9 +289,27 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         ))}
                     </div>
                     <div className="flex flex-col gap-3">
-                        <Button asChild variant="outline" className="w-full text-lg font-bold py-6 rounded-full">
-                            <Link href="https://cloud.nitrostack.ai/contact" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-                                Contact Us
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="w-full gap-3 text-lg font-bold py-6 rounded-full bg-[#187CF4] border-[#187CF4] text-primary-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground"
+                        >
+                            <Link
+                                href="https://wekan.nitrostack.ai/?contact_us=true"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Book a call — WeKan x NitroStack"
+                                onClick={() => setOpen(false)}
+                            >
+                                <span className="flex items-center">
+                                    <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
+                                        <Image src="/wekan-logo.png" alt="WeKan" width={18} height={18} className="object-contain" />
+                                    </span>
+                                    <span className="relative -ml-2 flex items-center justify-center w-7 h-7 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
+                                        <Image src="/logo.png" alt="NitroStack" width={18} height={18} className="object-contain" />
+                                    </span>
+                                </span>
+                                Book a call
                             </Link>
                         </Button>
                         <Button asChild className="w-full text-lg font-bold py-6 rounded-full">
