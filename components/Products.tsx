@@ -70,7 +70,7 @@ const Products = () => {
                 className="border-t border-border/50"
                 ctaHref="/sdk"
                 secondaryCtaLabel="Read docs"
-                secondaryCtaHref="https://docs.nitrostack.ai/sdk"
+                secondaryCtaHref="https://docs.nitrostack.ai"
             />
 
             {/* NitroStudio , visual left, text right , standalone visual */}
