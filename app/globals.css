@@ -1203,3 +1203,22 @@ body {
   background-repeat: repeat;
   background-size: 128px 128px;
 }
+
+/* Creator pass capabilities marquee (triplicated track = -33.333%) */
+@keyframes caps-track-a {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+@keyframes caps-track-b {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
