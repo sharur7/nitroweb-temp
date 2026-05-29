@@ -1096,3 +1096,110 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/* ── Quantum Pulse Loader ── */
+.generating-loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.generating-loader-text {
+  display: flex;
+  gap: 2px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: white;
+  perspective: 400px;
+}
+
+.generating-loader-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: generating-loader-letter-anim 2s ease-in-out infinite;
+}
+
+.generating-loader-letter:nth-child(1)  { animation-delay: 0.0s; }
+.generating-loader-letter:nth-child(2)  { animation-delay: 0.1s; }
+.generating-loader-letter:nth-child(3)  { animation-delay: 0.2s; }
+.generating-loader-letter:nth-child(4)  { animation-delay: 0.3s; }
+.generating-loader-letter:nth-child(5)  { animation-delay: 0.4s; }
+.generating-loader-letter:nth-child(6)  { animation-delay: 0.5s; }
+.generating-loader-letter:nth-child(7)  { animation-delay: 0.6s; }
+.generating-loader-letter:nth-child(8)  { animation-delay: 0.7s; }
+.generating-loader-letter:nth-child(9)  { animation-delay: 0.8s; }
+.generating-loader-letter:nth-child(10) { animation-delay: 0.9s; }
+
+.generating-loader-bar {
+  position: relative;
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.generating-loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #05A3FD, #187CF4, transparent);
+  border-radius: 999px;
+  animation: generating-loader-bar-anim 1.8s ease-in-out infinite;
+}
+
+@keyframes generating-loader-letter-anim {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-90deg);
+    text-shadow: 0 0 0px rgba(255, 255, 255, 0);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-20px) rotateX(90deg);
+    text-shadow: 0 0 0px rgba(255, 255, 255, 0);
+  }
+  100% { opacity: 0; }
+}
+
+@keyframes generating-loader-bar-anim {
+  0%   { left: -100%; }
+  50%  { left: 100%; }
+  100% { left: -100%; }
+}
+
+/* ── Card holographic shimmer ── */
+@keyframes holo-shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.holo-border {
+  background: linear-gradient(
+    135deg,
+    #a78bfa, #60a5fa, #34d399, #f59e0b, #f472b6, #818cf8, #a78bfa
+  );
+  background-size: 400% 400%;
+  animation: holo-shimmer 4s ease infinite;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
