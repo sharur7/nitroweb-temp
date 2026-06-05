@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import LeaderboardLanding from './LeaderboardLanding';
 import QuestionnaireWizard from './questionnaire/QuestionnaireWizard';
@@ -14,15 +15,26 @@ import {
   snapshot,
 } from './storage';
 import type {
+  BuildIdea,
   LeaderboardEntry,
   PassFlowStep,
   PassFormState,
   PassProfile,
+  PassStats,
   QuestionStep,
   PersistedPassState,
 } from './types';
-import { buildLeaderboardFromTestimonials } from './leaderboard-data';
 import { DEFAULT_FORM } from './types';
+import {
+  CreatorsApiError,
+  registerCreator,
+  type CreatorRegistrationResult,
+} from '@/lib/creators-api';
+import {
+  avatarIdToDataUrl,
+  avatarIdToPngBlob,
+  pickRandomAvatarId,
+} from '@/lib/pass-avatar-image';
 
 const PAGE_ANIM = {
   initial: { opacity: 0 },
@@ -33,110 +45,153 @@ const PAGE_ANIM = {
   exit: { opacity: 0, transition: { duration: 0.22 } },
 };
 
-function generateCreatorId(): string {
-  return `CR-${Math.floor(10000 + Math.random() * 90000)}`;
-}
-
-function generateRank(): string {
-  return `#${140 + Math.floor(Math.random() * 25)}`;
-}
-
 function hashName(name: string): number {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * (i + 1)) % 6;
   return (h % 6) + 1;
 }
 
-function buildProfile(form: PassFormState): PassProfile {
+function buildProfileFromRegistration(
+  form: PassFormState,
+  result: CreatorRegistrationResult,
+  avatarId: number,
+  avatarPreviewUrl: string,
+): PassProfile {
   return {
     ...form,
     buildIdeaId: form.buildIdeaId!,
     shipModeId: form.shipModeId!,
-    creatorId: generateCreatorId(),
-    avatarId: hashName(form.name),
+    id: result.id,
+    referralId: result.referralId,
+    creatorId: result.referralId,
+    avatarId,
     customPhotoUrl: form.customPhotoUrl,
-    rank: generateRank(),
-    status: 'Not Started',
+    avatarPreviewUrl,
+    pictureUrl: result.pictureUrl ?? avatarPreviewUrl ?? form.customPhotoUrl,
+    rank: 'Pending',
+    status: result.creditsGranted ? 'Active' : 'Pending signup',
     appsBuilt: '0 Apps',
     referralInvites: 0,
+    pendingTokenCredits: result.pendingTokenCredits,
+    creditsGranted: result.creditsGranted,
   };
 }
 
-/** Migrate profiles saved before creatorId field existed */
+/** Migrate profiles saved before API integration */
 function normalizeProfile(raw: unknown): PassProfile | null {
   if (!raw || typeof raw !== 'object') return null;
   const p = raw as Record<string, unknown>;
   if (!p.name || !p.email) return null;
 
-  const creatorId =
-    typeof p.creatorId === 'string'
-      ? p.creatorId
-      : typeof p.uniqueId === 'string'
-        ? p.uniqueId.replace(/^NS-/, 'CR-')
-        : generateCreatorId();
+  const referralId =
+    typeof p.referralId === 'string'
+      ? p.referralId
+      : typeof p.creatorId === 'string'
+        ? p.creatorId
+        : typeof p.uniqueId === 'string'
+          ? p.uniqueId.replace(/^NS-/, '')
+          : '';
+
+  if (!referralId) return null;
 
   return {
-    buildIdeaId: (p.buildIdeaId as string) ?? null,
+    buildIdeaId: (p.buildIdeaId as string) ?? '',
     shipModeId: (p.shipModeId as PassProfile['shipModeId']) ?? 'god',
     name: String(p.name),
     email: String(p.email),
-    creatorId,
-    avatarId: typeof p.avatarId === 'number' ? p.avatarId : 1,
-    rank: typeof p.rank === 'string' ? p.rank : generateRank(),
-    status: 'Not Started',
-    appsBuilt: '0 Apps',
+    id: typeof p.id === 'string' ? p.id : referralId,
+    referralId,
+    creatorId: referralId,
+    avatarId: typeof p.avatarId === 'number' ? p.avatarId : hashName(String(p.name)),
+    avatarPreviewUrl:
+      typeof p.avatarPreviewUrl === 'string' ? p.avatarPreviewUrl : null,
+    rank: typeof p.rank === 'string' ? p.rank : 'Pending',
+    status: typeof p.status === 'string' ? p.status : 'Pending signup',
+    appsBuilt: typeof p.appsBuilt === 'string' ? p.appsBuilt : '0 Apps',
     referralInvites: typeof p.referralInvites === 'number' ? p.referralInvites : 0,
+    pendingTokenCredits:
+      typeof p.pendingTokenCredits === 'number' ? p.pendingTokenCredits : 4_000_000,
+    creditsGranted: Boolean(p.creditsGranted),
+    pictureUrl: typeof p.pictureUrl === 'string' ? p.pictureUrl : null,
     customPhotoUrl:
       typeof p.customPhotoUrl === 'string' ? p.customPhotoUrl : null,
-  } as PassProfile;
+  };
 }
 
 function hydrateFromStorage(): PersistedPassState {
   const saved = loadPassState();
   if (!saved) return buildDefaultPersisted();
-  return {
-    ...saved,
-    profile: saved.profile ? normalizeProfile(saved.profile) : null,
-  };
+
+  const profile = saved.profile ? normalizeProfile(saved.profile) : null;
+
+  if (profile && saved.step === 'success') {
+    return {
+      ...saved,
+      profile,
+      step: 'success',
+    };
+  }
+
+  if (profile && saved.step === 'generating') {
+    return {
+      ...saved,
+      profile,
+      step: 'success',
+    };
+  }
+
+  return buildDefaultPersisted();
 }
 
 interface PassClientProps {
   leaderboard: LeaderboardEntry[];
+  ideas: BuildIdea[];
+  stats: PassStats;
+  initialReferralCode?: string;
 }
 
-export default function PassClient({ leaderboard }: PassClientProps) {
-  const leaderboardEntries =
-    leaderboard.length > 0 ? leaderboard : buildLeaderboardFromTestimonials([]);
+export default function PassClient({
+  leaderboard,
+  ideas: initialIdeas,
+  stats,
+  initialReferralCode,
+}: PassClientProps) {
+  const searchParams = useSearchParams();
+
+  const [ideas, setIdeas] = useState(initialIdeas);
+
+  useEffect(() => {
+    setIdeas(initialIdeas);
+  }, [initialIdeas]);
+
   const [hydrated, setHydrated] = useState(false);
   const [step, setStep] = useState<PassFlowStep>('leaderboard');
   const [questionStep, setQuestionStep] = useState<QuestionStep>(1);
   const [form, setForm] = useState<PassFormState>({ ...DEFAULT_FORM });
   const [profile, setProfile] = useState<PassProfile | null>(null);
   const [showMoreIdeas, setShowMoreIdeas] = useState(false);
+  const [referralCode, setReferralCode] = useState<string | undefined>();
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [registerError, setRegisterError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fromQuery = searchParams.get('ref')?.trim();
+    const code = initialReferralCode?.trim() || fromQuery;
+    if (code) setReferralCode(code);
+  }, [searchParams, initialReferralCode]);
 
   useEffect(() => {
     const data = hydrateFromStorage();
-    let nextStep = data.step;
-    let nextProfile = data.profile;
 
-    if ((nextStep === 'generating' || nextStep === 'success') && !nextProfile) {
-      nextStep = 'questionnaire';
-      nextProfile = null;
-    }
-    if (nextStep === 'generating' && nextProfile && !data.form.email) {
-      nextStep = 'questionnaire';
-      nextProfile = null;
-    }
-
-    setStep(nextStep);
-    setQuestionStep(data.questionStep);
+    setStep(data.step);
+    setQuestionStep(1);
     setForm({
       ...DEFAULT_FORM,
       ...data.form,
       customPhotoUrl: data.form.customPhotoUrl ?? null,
     });
-    setProfile(nextProfile);
-    setShowMoreIdeas(data.showMoreIdeas);
+    setProfile(data.profile);
+    setShowMoreIdeas(false);
     setHydrated(true);
   }, []);
 
@@ -155,7 +210,13 @@ export default function PassClient({ leaderboard }: PassClientProps) {
 
   useEffect(() => {
     if (!hydrated) return;
-    persist(step, questionStep, form, profile, showMoreIdeas);
+    if (step === 'success' && profile) {
+      persist(step, questionStep, form, profile, showMoreIdeas);
+      return;
+    }
+    if (step === 'leaderboard') {
+      clearPassState();
+    }
   }, [hydrated, step, questionStep, form, profile, showMoreIdeas, persist]);
 
   const scrollTop = () => {
@@ -164,40 +225,105 @@ export default function PassClient({ leaderboard }: PassClientProps) {
 
   const startQuestionnaire = useCallback(() => {
     scrollTop();
+    setRegisterError(null);
     setStep('questionnaire');
     setQuestionStep(1);
   }, []);
 
   const handleFormChange = useCallback((patch: Partial<PassFormState>) => {
     setForm((prev) => ({ ...prev, ...patch }));
-  }, []);
+    if (registerError) setRegisterError(null);
+  }, [registerError]);
+
+  const handleIdeaCreated = useCallback((idea: BuildIdea) => {
+    setIdeas((prev) => [idea, ...prev.filter((entry) => entry.id !== idea.id)]);
+    setForm((prev) => ({ ...prev, buildIdeaId: idea.id }));
+    if (registerError) setRegisterError(null);
+  }, [registerError]);
 
   const handleQuestionBack = useCallback(() => {
     setQuestionStep((s) => Math.max(1, s - 1) as QuestionStep);
   }, []);
 
-  const handleQuestionnaireComplete = useCallback(() => {
-    const nextProfile = buildProfile(form);
-    setProfile(nextProfile);
-    scrollTop();
-    setStep('generating');
-  }, [form]);
+  const handleQuestionnaireComplete = useCallback(async () => {
+    if (!form.buildIdeaId || !form.shipModeId || !form.name.trim() || !form.email.trim()) {
+      setRegisterError('Please complete all steps before minting your pass.');
+      return;
+    }
+
+    const selectedIdea = ideas.find((idea) => idea.id === form.buildIdeaId);
+    if (!selectedIdea) {
+      setRegisterError('Please select a build idea from the list.');
+      return;
+    }
+
+    setIsRegistering(true);
+    setRegisterError(null);
+
+    try {
+      const avatarId = pickRandomAvatarId();
+      const [picture, avatarPreviewUrl] = await Promise.all([
+        avatarIdToPngBlob(avatarId),
+        avatarIdToDataUrl(avatarId),
+      ]);
+
+      const result = await registerCreator({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        referralId: referralCode,
+        ideaId: selectedIdea.id,
+        picture,
+      });
+
+      const nextProfile = buildProfileFromRegistration(
+        form,
+        result,
+        avatarId,
+        avatarPreviewUrl,
+      );
+      setProfile(nextProfile);
+      scrollTop();
+      setStep('generating');
+    } catch (error) {
+      if (error instanceof CreatorsApiError) {
+        if (error.status === 409) {
+          setRegisterError('This email is already registered. Check your inbox for your pass.');
+        } else if (error.status === 400) {
+          setRegisterError(error.message || 'Invalid registration details. Please review and try again.');
+        } else {
+          setRegisterError(error.message || 'Registration failed. Please try again.');
+        }
+      } else {
+        setRegisterError('Unable to reach the server. Please try again in a moment.');
+      }
+    } finally {
+      setIsRegistering(false);
+    }
+  }, [form, ideas, referralCode]);
 
   const handleGeneratingComplete = useCallback(() => {
     scrollTop();
     setStep('success');
   }, []);
 
-  const handleReferralInvite = useCallback(() => {
-    setProfile((prev) => {
-      if (!prev || prev.referralInvites >= 2) return prev;
-      return { ...prev, referralInvites: prev.referralInvites + 1 };
-    });
-  }, []);
-
-  const handlePhotoChange = useCallback((customPhotoUrl: string | null) => {
-    setProfile((prev) => (prev ? { ...prev, customPhotoUrl } : prev));
-    setForm((prev) => ({ ...prev, customPhotoUrl }));
+  const handleAvatarUpdated = useCallback((update: {
+    avatarId: number;
+    avatarPreviewUrl: string | null;
+    customPhotoUrl: string | null;
+    pictureUrl: string;
+  }) => {
+    setProfile((prev) =>
+      prev
+        ? {
+            ...prev,
+            avatarId: update.avatarId,
+            avatarPreviewUrl: update.avatarPreviewUrl,
+            customPhotoUrl: update.customPhotoUrl,
+            pictureUrl: update.pictureUrl,
+          }
+        : prev,
+    );
+    setForm((prev) => ({ ...prev, customPhotoUrl: update.customPhotoUrl }));
   }, []);
 
   const handleRestart = useCallback(() => {
@@ -207,6 +333,7 @@ export default function PassClient({ leaderboard }: PassClientProps) {
     setForm({ ...DEFAULT_FORM });
     setProfile(null);
     setShowMoreIdeas(false);
+    setRegisterError(null);
     scrollTop();
     savePassState(buildDefaultPersisted());
   }, []);
@@ -225,7 +352,12 @@ export default function PassClient({ leaderboard }: PassClientProps) {
       <AnimatePresence mode="wait" initial={false}>
         {step === 'leaderboard' && (
           <motion.div key="leaderboard" {...PAGE_ANIM}>
-            <LeaderboardLanding entries={leaderboardEntries} onClaim={startQuestionnaire} />
+            <LeaderboardLanding
+              entries={leaderboard}
+              stats={stats}
+              referralCode={referralCode}
+              onClaim={startQuestionnaire}
+            />
           </motion.div>
         )}
 
@@ -234,10 +366,15 @@ export default function PassClient({ leaderboard }: PassClientProps) {
             <QuestionnaireWizard
               questionStep={questionStep}
               form={form}
+              ideas={ideas}
               showMoreIdeas={showMoreIdeas}
+              referralCode={referralCode}
+              isSubmitting={isRegistering}
+              submitError={registerError}
               onFormChange={handleFormChange}
               onQuestionStep={setQuestionStep}
               onToggleMore={() => setShowMoreIdeas(true)}
+              onIdeaCreated={handleIdeaCreated}
               onComplete={handleQuestionnaireComplete}
               onBack={questionStep > 1 ? handleQuestionBack : undefined}
             />
@@ -254,8 +391,7 @@ export default function PassClient({ leaderboard }: PassClientProps) {
           <motion.div key="success" {...PAGE_ANIM}>
             <PassSuccess
               profile={profile}
-              onReferralInvite={handleReferralInvite}
-              onPhotoChange={handlePhotoChange}
+              onAvatarUpdated={handleAvatarUpdated}
               onRestart={handleRestart}
             />
           </motion.div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type ChangeEvent } from 'react';
+import { useRef } from 'react';
 import { PassCameraIcon } from './PassIcons';
 import {
   motion,
@@ -18,7 +18,8 @@ import type { PassProfile } from './types';
 interface PassCreatorBadgeCardProps {
   profile: PassProfile;
   revealOnMount?: boolean;
-  onPhotoChange?: (dataUrl: string | null) => void;
+  onEditAvatar?: () => void;
+  isAvatarUpdating?: boolean;
 }
 
 function FieldRow({
@@ -50,32 +51,16 @@ function FieldRow({
   );
 }
 
-const MAX_PHOTO_BYTES = 2_500_000;
-
 export default function PassCreatorBadgeCard({
   profile,
   revealOnMount = true,
-  onPhotoChange,
+  onEditAvatar,
+  isAvatarUpdating = false,
 }: PassCreatorBadgeCardProps) {
   const reduce = useReducedMotion();
   const { passCardWidth, ready, preferLightMotion } = useDeviceMotion();
   const cardRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const avatar = getAvatarById(profile.avatarId);
-
-  const handlePhotoPick = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file || !file.type.startsWith('image/')) return;
-    if (file.size > MAX_PHOTO_BYTES) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result;
-      if (typeof result === 'string') onPhotoChange?.(result);
-    };
-    reader.readAsDataURL(file);
-  };
 
   const width = Math.min(ready ? passCardWidth : 300, 348);
   const enableTilt = !reduce && !preferLightMotion;
@@ -154,7 +139,7 @@ export default function PassCreatorBadgeCard({
         <div className="mt-6 flex flex-col items-center text-center sm:mt-7">
           <div className="relative">
             <div
-              className="h-[88px] w-[88px] overflow-hidden rounded-2xl ring-2 ring-[#05A3FD]/40 sm:h-[96px] sm:w-[96px]"
+              className="relative h-[88px] w-[88px] overflow-hidden rounded-2xl ring-2 ring-[#05A3FD]/40 sm:h-[96px] sm:w-[96px]"
               style={{
                 boxShadow:
                   '0 0 32px rgba(5,163,253,0.45), inset 0 0 0 1px rgba(255,255,255,0.15)',
@@ -167,26 +152,42 @@ export default function PassCreatorBadgeCard({
                   alt=""
                   className="h-full w-full object-cover"
                 />
+              ) : profile.avatarPreviewUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={profile.avatarPreviewUrl}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              ) : profile.pictureUrl &&
+                (profile.pictureUrl.startsWith('http://') ||
+                  profile.pictureUrl.startsWith('https://')) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={profile.pictureUrl}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
               ) : (
                 avatar.render({ className: 'h-full w-full' })
               )}
+              {isAvatarUpdating && (
+                <span className="absolute inset-0 flex items-center justify-center bg-black/50">
+                  <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/25 border-t-[#05A3FD]" />
+                </span>
+              )}
             </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              className="sr-only"
-              aria-label="Upload profile photo"
-              onChange={handlePhotoPick}
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#06070A] bg-[#05A3FD] text-[#07080C] shadow-[0_4px_12px_rgba(5,163,253,0.55)] transition-transform hover:scale-105 active:scale-95"
-              aria-label="Upload your photo"
-            >
-              <PassCameraIcon size={16} />
-            </button>
+            {onEditAvatar && (
+              <button
+                type="button"
+                onClick={onEditAvatar}
+                disabled={isAvatarUpdating}
+                className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#06070A] bg-[#05A3FD] text-[#07080C] shadow-[0_4px_12px_rgba(5,163,253,0.55)] transition-transform hover:scale-105 active:scale-95 disabled:opacity-60"
+                aria-label="Change photo or character"
+              >
+                <PassCameraIcon size={16} />
+              </button>
+            )}
           </div>
             <h2 className="pass-display mt-5 max-w-full px-2 text-[clamp(1.35rem,5vw,1.6rem)] leading-tight text-white">
               {profile.name}
@@ -197,7 +198,7 @@ export default function PassCreatorBadgeCard({
         <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-3.5">
           <FieldRow label="Status" value={profile.status} muted />
           <FieldRow label="Apps Built" value={profile.appsBuilt} muted />
-          <FieldRow label="Creator ID" value={profile.creatorId} />
+          <FieldRow label="Creator ID" value={profile.referralId} />
           <FieldRow label="Rank" value={profile.rank} />
         </div>
       </div>

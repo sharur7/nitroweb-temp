@@ -17,12 +17,14 @@ export default function StickyPassCTA({ onClaim }: StickyPassCTAProps) {
       role="region"
       aria-label="Claim creator pass"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-gradient-to-t from-[#06070A] to-transparent"
-      />
-      <GameButton onClick={onClaim}>Claim Your Creator Pass</GameButton>
-      <p className="mt-2 text-center text-[11px] leading-snug text-white/40">{disclaimer}</p>
+      <div className="pass-desktop-footer-inner">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-gradient-to-t from-[#06070A] to-transparent"
+        />
+        <GameButton onClick={onClaim}>Claim Your Creator Pass</GameButton>
+        <p className="mt-2 text-center text-[11px] leading-snug text-white/40">{disclaimer}</p>
+      </div>
     </div>
   );
 }

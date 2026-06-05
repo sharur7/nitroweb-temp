@@ -11,11 +11,19 @@ function isValidEmail(email: string): boolean {
 
 interface QuestionEmailProps {
   email: string;
+  isSubmitting?: boolean;
+  error?: string | null;
   onChange: (email: string) => void;
-  onSubmit: () => void;
+  onSubmit: () => void | Promise<void>;
 }
 
-export default function QuestionEmail({ email, onChange, onSubmit }: QuestionEmailProps) {
+export default function QuestionEmail({
+  email,
+  isSubmitting = false,
+  error = null,
+  onChange,
+  onSubmit,
+}: QuestionEmailProps) {
   const valid = isValidEmail(email);
 
   return (
@@ -48,11 +56,22 @@ export default function QuestionEmail({ email, onChange, onSubmit }: QuestionEma
           value={email}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && valid) onSubmit();
+            if (e.key === 'Enter' && valid && !isSubmitting) onSubmit();
           }}
           placeholder="you@company.com"
         />
       </motion.div>
+
+      {error && (
+        <motion.p
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-[13px] leading-relaxed text-red-200"
+          role="alert"
+        >
+          {error}
+        </motion.p>
+      )}
 
       {valid && (
         <motion.div
@@ -60,7 +79,9 @@ export default function QuestionEmail({ email, onChange, onSubmit }: QuestionEma
           animate={{ opacity: 1, y: 0 }}
           className="mt-6"
         >
-          <GameButton onClick={onSubmit}>Mint my pass</GameButton>
+          <GameButton disabled={isSubmitting} onClick={onSubmit}>
+            {isSubmitting ? 'Minting…' : 'Mint my pass'}
+          </GameButton>
         </motion.div>
       )}
     </div>

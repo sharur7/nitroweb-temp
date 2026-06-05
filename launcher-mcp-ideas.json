@@ -1,0 +1,613 @@
+{
+  "source": "lib/onboarding-idea-suggestions.ts",
+  "description": "Example MCP app ideas shown on the Studio launcher (shuffled, 6 visible at a time)",
+  "count": 101,
+  "ideas": [
+    {
+      "id": 1,
+      "text": "Swiggy / DoorDash — live order status and ETA for support agents",
+      "platform": "Swiggy / DoorDash",
+      "description": "live order status and ETA for support agents"
+    },
+    {
+      "id": 2,
+      "text": "Uber Eats restaurant dashboard — menu updates and busy-mode toggles",
+      "platform": "Uber Eats restaurant dashboard",
+      "description": "menu updates and busy-mode toggles"
+    },
+    {
+      "id": 3,
+      "text": "Zomato partner app — payout summaries and dispute lookups",
+      "platform": "Zomato partner app",
+      "description": "payout summaries and dispute lookups"
+    },
+    {
+      "id": 4,
+      "text": "hospital EMR (Epic-style) — patient chart search and appointment slots",
+      "platform": "hospital EMR (Epic-style)",
+      "description": "patient chart search and appointment slots"
+    },
+    {
+      "id": 5,
+      "text": "clinic scheduling (Practo) — doctor availability and rescheduling",
+      "platform": "clinic scheduling (Practo)",
+      "description": "doctor availability and rescheduling"
+    },
+    {
+      "id": 6,
+      "text": "pharmacy inventory — stock levels and substitute medicines",
+      "platform": "pharmacy inventory",
+      "description": "stock levels and substitute medicines"
+    },
+    {
+      "id": 7,
+      "text": "lab results portal — fetch reports and flag abnormal values",
+      "platform": "lab results portal",
+      "description": "fetch reports and flag abnormal values"
+    },
+    {
+      "id": 8,
+      "text": "telehealth queue — triage notes and visit handoff for nurses",
+      "platform": "telehealth queue",
+      "description": "triage notes and visit handoff for nurses"
+    },
+    {
+      "id": 9,
+      "text": "Shopify admin — orders, refunds, and fulfillment status",
+      "platform": "Shopify admin",
+      "description": "orders, refunds, and fulfillment status"
+    },
+    {
+      "id": 10,
+      "text": "WooCommerce store — product catalog and coupon management",
+      "platform": "WooCommerce store",
+      "description": "product catalog and coupon management"
+    },
+    {
+      "id": 11,
+      "text": "Amazon Seller Central — listing health and inventory alerts",
+      "platform": "Amazon Seller Central",
+      "description": "listing health and inventory alerts"
+    },
+    {
+      "id": 12,
+      "text": "Stripe Dashboard — charges, disputes, and payout reconciliation",
+      "platform": "Stripe Dashboard",
+      "description": "charges, disputes, and payout reconciliation"
+    },
+    {
+      "id": 13,
+      "text": "QuickBooks — invoices, expenses, and vendor balances",
+      "platform": "QuickBooks",
+      "description": "invoices, expenses, and vendor balances"
+    },
+    {
+      "id": 14,
+      "text": "Salesforce CRM — leads, opportunities, and activity logging",
+      "platform": "Salesforce CRM",
+      "description": "leads, opportunities, and activity logging"
+    },
+    {
+      "id": 15,
+      "text": "HubSpot — contacts, deals pipeline, and email sequences",
+      "platform": "HubSpot",
+      "description": "contacts, deals pipeline, and email sequences"
+    },
+    {
+      "id": 16,
+      "text": "Zendesk — ticket search, macros, and SLA breach warnings",
+      "platform": "Zendesk",
+      "description": "ticket search, macros, and SLA breach warnings"
+    },
+    {
+      "id": 17,
+      "text": "Intercom — conversation history and user attribute lookup",
+      "platform": "Intercom",
+      "description": "conversation history and user attribute lookup"
+    },
+    {
+      "id": 18,
+      "text": "Jira — sprint issues, blockers, and release notes draft",
+      "platform": "Jira",
+      "description": "sprint issues, blockers, and release notes draft"
+    },
+    {
+      "id": 19,
+      "text": "Linear — issue triage and project status for eng leads",
+      "platform": "Linear",
+      "description": "issue triage and project status for eng leads"
+    },
+    {
+      "id": 20,
+      "text": "Notion workspace — page search and database row updates",
+      "platform": "Notion workspace",
+      "description": "page search and database row updates"
+    },
+    {
+      "id": 21,
+      "text": "Slack enterprise — channel summaries and user presence",
+      "platform": "Slack enterprise",
+      "description": "channel summaries and user presence"
+    },
+    {
+      "id": 22,
+      "text": "Microsoft Teams — meeting recap and action items",
+      "platform": "Microsoft Teams",
+      "description": "meeting recap and action items"
+    },
+    {
+      "id": 23,
+      "text": "Google Workspace — calendar holds and Drive file search",
+      "platform": "Google Workspace",
+      "description": "calendar holds and Drive file search"
+    },
+    {
+      "id": 24,
+      "text": "Airbnb host app — reservations, pricing, and messaging",
+      "platform": "Airbnb host app",
+      "description": "reservations, pricing, and messaging"
+    },
+    {
+      "id": 25,
+      "text": "Booking.com extranet — availability blocks and rate plans",
+      "platform": "Booking.com extranet",
+      "description": "availability blocks and rate plans"
+    },
+    {
+      "id": 26,
+      "text": "OTA property manager — multi-listing calendar sync",
+      "platform": "OTA property manager",
+      "description": "multi-listing calendar sync"
+    },
+    {
+      "id": 27,
+      "text": "Marriott / hotel PMS — room status and housekeeping queue",
+      "platform": "Marriott / hotel PMS",
+      "description": "room status and housekeeping queue"
+    },
+    {
+      "id": 28,
+      "text": "airline ops desk — flight status, rebooking, and baggage traces",
+      "platform": "airline ops desk",
+      "description": "flight status, rebooking, and baggage traces"
+    },
+    {
+      "id": 29,
+      "text": "IRCTC / rail booking — PNR lookup and waitlist predictions",
+      "platform": "IRCTC / rail booking",
+      "description": "PNR lookup and waitlist predictions"
+    },
+    {
+      "id": 30,
+      "text": "fleet logistics (Delhivery) — shipment tracking and POD",
+      "platform": "fleet logistics (Delhivery)",
+      "description": "shipment tracking and POD"
+    },
+    {
+      "id": 31,
+      "text": "warehouse WMS — pick lists and bin locations",
+      "platform": "warehouse WMS",
+      "description": "pick lists and bin locations"
+    },
+    {
+      "id": 32,
+      "text": "last-mile courier app — route stops and failed delivery reasons",
+      "platform": "last-mile courier app",
+      "description": "route stops and failed delivery reasons"
+    },
+    {
+      "id": 33,
+      "text": "LinkedIn Recruiter — candidate search and InMail drafts",
+      "platform": "LinkedIn Recruiter",
+      "description": "candidate search and InMail drafts"
+    },
+    {
+      "id": 34,
+      "text": "Greenhouse ATS — pipeline stages and interview feedback",
+      "platform": "Greenhouse ATS",
+      "description": "pipeline stages and interview feedback"
+    },
+    {
+      "id": 35,
+      "text": "Workday HR — time-off balances and org chart lookup",
+      "platform": "Workday HR",
+      "description": "time-off balances and org chart lookup"
+    },
+    {
+      "id": 36,
+      "text": "BambooHR — onboarding checklist and PTO approvals",
+      "platform": "BambooHR",
+      "description": "onboarding checklist and PTO approvals"
+    },
+    {
+      "id": 37,
+      "text": "payroll (Gusto) — pay run preview and tax form status",
+      "platform": "payroll (Gusto)",
+      "description": "pay run preview and tax form status"
+    },
+    {
+      "id": 38,
+      "text": "learning LMS (Canvas) — course roster and assignment grades",
+      "platform": "learning LMS (Canvas)",
+      "description": "course roster and assignment grades"
+    },
+    {
+      "id": 39,
+      "text": "Coursera for Business — enrollment and completion reports",
+      "platform": "Coursera for Business",
+      "description": "enrollment and completion reports"
+    },
+    {
+      "id": 40,
+      "text": "internal wiki (Confluence) — policy search and page approvals",
+      "platform": "internal wiki (Confluence)",
+      "description": "policy search and page approvals"
+    },
+    {
+      "id": 41,
+      "text": "GitHub Enterprise — PR review queue and security alerts",
+      "platform": "GitHub Enterprise",
+      "description": "PR review queue and security alerts"
+    },
+    {
+      "id": 42,
+      "text": "GitLab — pipeline failures and merge request metrics",
+      "platform": "GitLab",
+      "description": "pipeline failures and merge request metrics"
+    },
+    {
+      "id": 43,
+      "text": "Datadog — incident timeline and monitor mute controls",
+      "platform": "Datadog",
+      "description": "incident timeline and monitor mute controls"
+    },
+    {
+      "id": 44,
+      "text": "PagerDuty — on-call schedule and incident acknowledge",
+      "platform": "PagerDuty",
+      "description": "on-call schedule and incident acknowledge"
+    },
+    {
+      "id": 45,
+      "text": "AWS Console ops — EC2/RDS status and cost anomaly hints",
+      "platform": "AWS Console ops",
+      "description": "EC2/RDS status and cost anomaly hints"
+    },
+    {
+      "id": 46,
+      "text": "Kubernetes dashboard — pod health and rollout status",
+      "platform": "Kubernetes dashboard",
+      "description": "pod health and rollout status"
+    },
+    {
+      "id": 47,
+      "text": "Cloudflare — DNS records and cache purge",
+      "platform": "Cloudflare",
+      "description": "DNS records and cache purge"
+    },
+    {
+      "id": 48,
+      "text": "Okta admin — user lifecycle and group membership",
+      "platform": "Okta admin",
+      "description": "user lifecycle and group membership"
+    },
+    {
+      "id": 49,
+      "text": "1Password Teams — vault item search for IT support",
+      "platform": "1Password Teams",
+      "description": "vault item search for IT support"
+    },
+    {
+      "id": 50,
+      "text": "legal matter management — case files and deadline calendar",
+      "platform": "legal matter management",
+      "description": "case files and deadline calendar"
+    },
+    {
+      "id": 51,
+      "text": "contract CLM (Ironclad) — agreement status and renewal dates",
+      "platform": "contract CLM (Ironclad)",
+      "description": "agreement status and renewal dates"
+    },
+    {
+      "id": 52,
+      "text": "insurance policy admin — coverage lookup and claim intake",
+      "platform": "insurance policy admin",
+      "description": "coverage lookup and claim intake"
+    },
+    {
+      "id": 53,
+      "text": "lending platform — application status and document checklist",
+      "platform": "lending platform",
+      "description": "application status and document checklist"
+    },
+    {
+      "id": 54,
+      "text": "neobank support — card freeze and transaction disputes",
+      "platform": "neobank support",
+      "description": "card freeze and transaction disputes"
+    },
+    {
+      "id": 55,
+      "text": "crypto exchange desk — balances and withdrawal limits",
+      "platform": "crypto exchange desk",
+      "description": "balances and withdrawal limits"
+    },
+    {
+      "id": 56,
+      "text": "property MLS — listing search and showing scheduler",
+      "platform": "property MLS",
+      "description": "listing search and showing scheduler"
+    },
+    {
+      "id": 57,
+      "text": "mortgage LOS — loan file conditions and doc requests",
+      "platform": "mortgage LOS",
+      "description": "loan file conditions and doc requests"
+    },
+    {
+      "id": 58,
+      "text": "co-working space app — desk booking and visitor passes",
+      "platform": "co-working space app",
+      "description": "desk booking and visitor passes"
+    },
+    {
+      "id": 59,
+      "text": "gym membership CRM — class bookings and freeze requests",
+      "platform": "gym membership CRM",
+      "description": "class bookings and freeze requests"
+    },
+    {
+      "id": 60,
+      "text": "salon booking (Fresha) — stylist schedule and client notes",
+      "platform": "salon booking (Fresha)",
+      "description": "stylist schedule and client notes"
+    },
+    {
+      "id": 61,
+      "text": "restaurant POS (Toast) — table turns and comp approvals",
+      "platform": "restaurant POS (Toast)",
+      "description": "table turns and comp approvals"
+    },
+    {
+      "id": 62,
+      "text": "cloud kitchen ops — aggregator order routing",
+      "platform": "cloud kitchen ops",
+      "description": "aggregator order routing"
+    },
+    {
+      "id": 63,
+      "text": "grocery delivery picker app — substitute items and refunds",
+      "platform": "grocery delivery picker app",
+      "description": "substitute items and refunds"
+    },
+    {
+      "id": 64,
+      "text": "farmer marketplace — mandi prices and buyer orders",
+      "platform": "farmer marketplace",
+      "description": "mandi prices and buyer orders"
+    },
+    {
+      "id": 65,
+      "text": "B2B wholesale portal — SKU pricing tiers and MOQ",
+      "platform": "B2B wholesale portal",
+      "description": "SKU pricing tiers and MOQ"
+    },
+    {
+      "id": 66,
+      "text": "SAP S/4HANA lite — purchase orders and goods receipt",
+      "platform": "SAP S/4HANA lite",
+      "description": "purchase orders and goods receipt"
+    },
+    {
+      "id": 67,
+      "text": "Oracle NetSuite — SO/PO status and inventory transfers",
+      "platform": "Oracle NetSuite",
+      "description": "SO/PO status and inventory transfers"
+    },
+    {
+      "id": 68,
+      "text": "manufacturing MES — work order progress and downtime",
+      "platform": "manufacturing MES",
+      "description": "work order progress and downtime"
+    },
+    {
+      "id": 69,
+      "text": "quality inspection — defect codes and batch holds",
+      "platform": "quality inspection",
+      "description": "defect codes and batch holds"
+    },
+    {
+      "id": 70,
+      "text": "energy utility portal — meter reads and outage map",
+      "platform": "energy utility portal",
+      "description": "meter reads and outage map"
+    },
+    {
+      "id": 71,
+      "text": "telecom BSS — plan change and usage buckets",
+      "platform": "telecom BSS",
+      "description": "plan change and usage buckets"
+    },
+    {
+      "id": 72,
+      "text": "ISP NOC — ticket correlation and CPE reboot",
+      "platform": "ISP NOC",
+      "description": "ticket correlation and CPE reboot"
+    },
+    {
+      "id": 73,
+      "text": "municipal 311 — service requests and ward routing",
+      "platform": "municipal 311",
+      "description": "service requests and ward routing"
+    },
+    {
+      "id": 74,
+      "text": "parking enforcement — permit lookup and citation status",
+      "platform": "parking enforcement",
+      "description": "permit lookup and citation status"
+    },
+    {
+      "id": 75,
+      "text": "public transit ops — headway alerts and detour publishing",
+      "platform": "public transit ops",
+      "description": "headway alerts and detour publishing"
+    },
+    {
+      "id": 76,
+      "text": "EV charging network — station status and session receipts",
+      "platform": "EV charging network",
+      "description": "station status and session receipts"
+    },
+    {
+      "id": 77,
+      "text": "car dealership DMS — inventory VIN search and test drives",
+      "platform": "car dealership DMS",
+      "description": "inventory VIN search and test drives"
+    },
+    {
+      "id": 78,
+      "text": "auto insurance FNOL — claim photos and adjuster queue",
+      "platform": "auto insurance FNOL",
+      "description": "claim photos and adjuster queue"
+    },
+    {
+      "id": 79,
+      "text": "fleet rental (Hertz) — reservation modify and damage reports",
+      "platform": "fleet rental (Hertz)",
+      "description": "reservation modify and damage reports"
+    },
+    {
+      "id": 80,
+      "text": "university registrar — enrollment and transcript requests",
+      "platform": "university registrar",
+      "description": "enrollment and transcript requests"
+    },
+    {
+      "id": 81,
+      "text": "alumni CRM — event RSVP and donation history",
+      "platform": "alumni CRM",
+      "description": "event RSVP and donation history"
+    },
+    {
+      "id": 82,
+      "text": "NGO donor platform — campaign totals and receipt resend",
+      "platform": "NGO donor platform",
+      "description": "campaign totals and receipt resend"
+    },
+    {
+      "id": 83,
+      "text": "event ticketing (BookMyShow) — seat holds and refund rules",
+      "platform": "event ticketing (BookMyShow)",
+      "description": "seat holds and refund rules"
+    },
+    {
+      "id": 84,
+      "text": "sports league admin — fixtures, scores, and roster eligibility",
+      "platform": "sports league admin",
+      "description": "fixtures, scores, and roster eligibility"
+    },
+    {
+      "id": 85,
+      "text": "media CMS — publish schedule and rights metadata",
+      "platform": "media CMS",
+      "description": "publish schedule and rights metadata"
+    },
+    {
+      "id": 86,
+      "text": "ad ops (Google Ad Manager) — line item delivery and pacing",
+      "platform": "ad ops (Google Ad Manager)",
+      "description": "line item delivery and pacing"
+    },
+    {
+      "id": 87,
+      "text": "influencer CRM — campaign briefs and deliverable tracking",
+      "platform": "influencer CRM",
+      "description": "campaign briefs and deliverable tracking"
+    },
+    {
+      "id": 88,
+      "text": "customer data platform — segment counts and export jobs",
+      "platform": "customer data platform",
+      "description": "segment counts and export jobs"
+    },
+    {
+      "id": 89,
+      "text": "email marketing (Mailchimp) — list health and campaign stats",
+      "platform": "email marketing (Mailchimp)",
+      "description": "list health and campaign stats"
+    },
+    {
+      "id": 90,
+      "text": "product analytics (Mixpanel) — funnel drop-off and cohort size",
+      "platform": "product analytics (Mixpanel)",
+      "description": "funnel drop-off and cohort size"
+    },
+    {
+      "id": 91,
+      "text": "A/B testing platform — experiment results and feature flags",
+      "platform": "A/B testing platform",
+      "description": "experiment results and feature flags"
+    },
+    {
+      "id": 92,
+      "text": "subscription billing (Chargebee) — MRR and churn saves",
+      "platform": "subscription billing (Chargebee)",
+      "description": "MRR and churn saves"
+    },
+    {
+      "id": 93,
+      "text": "marketplace seller (Flipkart) — returns and listing violations",
+      "platform": "marketplace seller (Flipkart)",
+      "description": "returns and listing violations"
+    },
+    {
+      "id": 94,
+      "text": "food safety audits — checklist scores and corrective actions",
+      "platform": "food safety audits",
+      "description": "checklist scores and corrective actions"
+    },
+    {
+      "id": 95,
+      "text": "construction project app — RFI log and daily progress photos",
+      "platform": "construction project app",
+      "description": "RFI log and daily progress photos"
+    },
+    {
+      "id": 96,
+      "text": "architecture permit portal — application status by parcel",
+      "platform": "architecture permit portal",
+      "description": "application status by parcel"
+    },
+    {
+      "id": 97,
+      "text": "facilities maintenance — work orders and asset warranties",
+      "platform": "facilities maintenance",
+      "description": "work orders and asset warranties"
+    },
+    {
+      "id": 98,
+      "text": "IT asset management — laptop assignment and refresh cycle",
+      "platform": "IT asset management",
+      "description": "laptop assignment and refresh cycle"
+    },
+    {
+      "id": 99,
+      "text": "procurement portal — RFQ responses and vendor scorecards",
+      "platform": "procurement portal",
+      "description": "RFQ responses and vendor scorecards"
+    },
+    {
+      "id": 100,
+      "text": "travel corporate booking — policy compliance and approvals",
+      "platform": "travel corporate booking",
+      "description": "policy compliance and approvals"
+    },
+    {
+      "id": 101,
+      "text": "solar installer CRM — site survey and permit milestones",
+      "platform": "solar installer CRM",
+      "description": "site survey and permit milestones"
+    }
+  ]
+}

@@ -6,14 +6,21 @@ import LeaderboardList from './LeaderboardList';
 import StickyPassCTA from './StickyPassCTA';
 import PassTopBar from './PassTopBar';
 
-import type { LeaderboardEntry } from './types';
+import type { LeaderboardEntry, PassStats } from './types';
 
 interface LeaderboardLandingProps {
   entries: LeaderboardEntry[];
+  stats: PassStats;
+  referralCode?: string;
   onClaim: () => void;
 }
 
-export default function LeaderboardLanding({ entries, onClaim }: LeaderboardLandingProps) {
+export default function LeaderboardLanding({
+  entries,
+  stats,
+  referralCode,
+  onClaim,
+}: LeaderboardLandingProps) {
   return (
     <div className="relative min-h-[100svh] w-full overflow-x-hidden bg-[#06070A] pb-40">
       <div
@@ -23,12 +30,18 @@ export default function LeaderboardLanding({ entries, onClaim }: LeaderboardLand
 
       <PassTopBar />
 
-      <header className="relative z-10 px-5 pb-8 sm:px-8 sm:pb-10">
+      {referralCode && (
+        <p className="pass-mono relative z-10 mx-auto mb-2 max-w-lg px-5 text-center text-[11px] text-[#9BD0FF]/85 sm:px-8">
+          Invited by <span className="text-[#9BD0FF]">{referralCode}</span> — earn 5M tokens on signup
+        </p>
+      )}
+
+      <header className="pass-page-shell relative z-10 px-5 pb-8 sm:px-8 sm:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT_EXPO }}
-          className="mx-auto max-w-lg text-center"
+          className="pass-desktop-hero mx-auto max-w-lg text-center lg:max-w-2xl"
         >
           <h1 className="pass-display text-[clamp(2rem,8vw,2.75rem)] leading-[1.02] text-white">
             Build MCP in{' '}
@@ -46,7 +59,7 @@ export default function LeaderboardLanding({ entries, onClaim }: LeaderboardLand
         transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT_EXPO }}
         className="relative z-10"
       >
-        <LeaderboardList entries={entries} />
+        <LeaderboardList entries={entries} stats={stats} />
       </motion.div>
 
       <StickyPassCTA onClaim={onClaim} />

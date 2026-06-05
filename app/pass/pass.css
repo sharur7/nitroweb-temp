@@ -92,3 +92,69 @@
     linear-gradient(90deg, rgba(5, 163, 253, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+/* Desktop layout — mobile styles unchanged below lg */
+@media (min-width: 1024px) {
+  .pass-flow .pass-page-shell {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .pass-flow .pass-page-shell-narrow {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .pass-flow .pass-desktop-footer-inner {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .pass-flow .pass-leaderboard-card {
+    padding: 2rem 2.5rem;
+  }
+
+  .pass-flow .pass-idea-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .pass-flow .pass-desktop-hero h1 {
+    font-size: 3.25rem;
+  }
+
+  .pass-flow .pass-desktop-hero p {
+    font-size: 1.05rem;
+  }
+
+  .pass-flow .pass-desktop-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .pass-flow .pass-ship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .pass-flow .pass-success-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding-top: 1rem;
+  }
+
+  .pass-flow .pass-success-layout > .pass-success-actions {
+    margin-top: 0;
+    max-width: none;
+  }
+}

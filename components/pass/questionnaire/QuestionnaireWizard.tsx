@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import PassTopBar from '../PassTopBar';
-import type { PassFormState, QuestionStep } from '../types';
+import type { BuildIdea, PassFormState, QuestionStep } from '../types';
 import type { ShipModeId } from '../types';
 import ProgressBar from './ProgressBar';
 import QuestionBuild from './QuestionBuild';
@@ -20,21 +20,31 @@ const SLIDE = {
 interface QuestionnaireWizardProps {
   questionStep: QuestionStep;
   form: PassFormState;
+  ideas: BuildIdea[];
   showMoreIdeas: boolean;
+  referralCode?: string;
+  isSubmitting?: boolean;
+  submitError?: string | null;
   onFormChange: (patch: Partial<PassFormState>) => void;
   onQuestionStep: (step: QuestionStep) => void;
   onToggleMore: () => void;
-  onComplete: () => void;
+  onIdeaCreated: (idea: BuildIdea) => void;
+  onComplete: () => void | Promise<void>;
   onBack?: () => void;
 }
 
 export default function QuestionnaireWizard({
   questionStep,
   form,
+  ideas,
   showMoreIdeas,
+  referralCode,
+  isSubmitting = false,
+  submitError = null,
   onFormChange,
   onQuestionStep,
   onToggleMore,
+  onIdeaCreated,
   onComplete,
   onBack,
 }: QuestionnaireWizardProps) {
@@ -43,6 +53,7 @@ export default function QuestionnaireWizard({
   return (
     <div className="flex min-h-[100svh] flex-col bg-[#06070A]">
       <PassTopBar />
+      <div className="pass-page-shell-narrow flex flex-1 flex-col">
       {questionStep > 1 && onBack && (
         <div className="px-4 pb-1 sm:px-5">
           <button
@@ -56,16 +67,24 @@ export default function QuestionnaireWizard({
         </div>
       )}
 
+      {referralCode && questionStep === 1 && (
+        <p className="pass-mono mx-4 mb-1 text-center text-[11px] text-[#9BD0FF]/80 sm:mx-5">
+          Referred by <span className="text-[#9BD0FF]">{referralCode}</span> — you&apos;ll get 5M tokens
+        </p>
+      )}
+
       <ProgressBar step={questionStep} />
 
       <AnimatePresence mode="wait">
         <motion.div key={questionStep} className="flex flex-1 flex-col" {...SLIDE}>
           {questionStep === 1 && (
             <QuestionBuild
+              ideas={ideas}
               selectedId={form.buildIdeaId}
               showMore={showMoreIdeas}
               onSelect={(id) => onFormChange({ buildIdeaId: id })}
               onToggleMore={onToggleMore}
+              onIdeaCreated={onIdeaCreated}
               onNext={goNext}
             />
           )}
@@ -87,12 +106,15 @@ export default function QuestionnaireWizard({
           {questionStep === 4 && (
             <QuestionEmail
               email={form.email}
+              isSubmitting={isSubmitting}
+              error={submitError}
               onChange={(email) => onFormChange({ email })}
               onSubmit={onComplete}
             />
           )}
         </motion.div>
       </AnimatePresence>
+      </div>
     </div>
   );
 }

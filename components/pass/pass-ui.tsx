@@ -32,7 +32,7 @@ export function PassInput(props: InputHTMLAttributes<HTMLInputElement>) {
 export function PassStickyFooter({ children }: { children: ReactNode }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.08] bg-[#06070A]/96 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:px-5">
-      {children}
+      <div className="pass-desktop-footer-inner">{children}</div>
     </div>
   );
 }

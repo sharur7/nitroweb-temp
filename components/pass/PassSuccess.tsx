@@ -1,36 +1,57 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { EASE_OUT_EXPO } from '@/components/creator-pass/motion-primitives';
 import { useDeviceMotion } from '@/lib/use-device-motion';
+import { formatTokenCredits } from '@/lib/creators-api';
+import { buildPassReferralUrl } from '@/lib/creators-pass-data';
 import type { PassProfile } from './types';
 import PassCreatorBadgeCard from './PassCreatorBadgeCard';
 import BuildKitModal from './modals/BuildKitModal';
 import ReferralModal from './modals/ReferralModal';
+import PassAvatarModal, { type PassAvatarUpdate } from './modals/PassAvatarModal';
 import PassTopBar from './PassTopBar';
 import GameButton from './GameButton';
 
 interface PassSuccessProps {
   profile: PassProfile;
-  onReferralInvite: () => void;
-  onPhotoChange: (dataUrl: string | null) => void;
+  onAvatarUpdated: (update: PassAvatarUpdate) => void;
   onRestart: () => void;
 }
 
 export default function PassSuccess({
   profile,
-  onReferralInvite,
-  onPhotoChange,
+  onAvatarUpdated,
   onRestart,
 }: PassSuccessProps) {
   const reduce = useReducedMotion();
   const { preferLightMotion } = useDeviceMotion();
   const [showBuildKit, setShowBuildKit] = useState(false);
   const [showReferral, setShowReferral] = useState(false);
+  const [showAvatarModal, setShowAvatarModal] = useState(false);
+  const [isAvatarUpdating, setIsAvatarUpdating] = useState(false);
+
+  const referralUrl = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return buildPassReferralUrl(profile.referralId);
+    }
+    return buildPassReferralUrl(profile.referralId, window.location.origin);
+  }, [profile.referralId]);
+
+  const tokenLabel = formatTokenCredits(profile.pendingTokenCredits);
+
+  const handleCopyReferral = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(referralUrl);
+    } catch {
+      /* clipboard unavailable */
+    }
+  }, [referralUrl]);
 
   return (
     <div className="relative flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-[#06070A] pb-12">
+      <div className="pass-success-shell flex flex-1 flex-col">
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div
           className="absolute left-1/2 top-0 h-[70vh] w-[90vw] -translate-x-1/2"
@@ -79,8 +100,12 @@ export default function PassSuccess({
           key={profile.creatorId}
           profile={profile}
           revealOnMount
-          onPhotoChange={onPhotoChange}
+          onEditAvatar={() => setShowAvatarModal(true)}
+          isAvatarUpdating={isAvatarUpdating}
         />
+        <p className="pass-mono mt-3 text-center text-[11px] text-white/35">
+          Tap the camera to change character or upload a photo
+        </p>
       </div>
 
       <motion.div
@@ -92,7 +117,7 @@ export default function PassSuccess({
         <GameButton onClick={() => setShowBuildKit(true)}>Get Started</GameButton>
 
         <GameButton variant="secondary" onClick={() => setShowReferral(true)}>
-          Get 5 Million Free Tokens
+          Get {tokenLabel} Free Tokens
         </GameButton>
 
         <button
@@ -108,12 +133,25 @@ export default function PassSuccess({
         {showBuildKit && <BuildKitModal onClose={() => setShowBuildKit(false)} />}
         {showReferral && (
           <ReferralModal
-            invites={profile.referralInvites}
-            onInvite={onReferralInvite}
+            referralCode={profile.referralId}
+            referralUrl={referralUrl}
+            tokenCredits={profile.pendingTokenCredits}
+            referralCount={profile.referralInvites}
+            onCopyLink={handleCopyReferral}
             onClose={() => setShowReferral(false)}
           />
         )}
+        {showAvatarModal && (
+          <PassAvatarModal
+            creatorId={profile.id}
+            currentAvatarId={profile.avatarId}
+            onClose={() => setShowAvatarModal(false)}
+            onUpdated={onAvatarUpdated}
+            onSavingChange={setIsAvatarUpdating}
+          />
+        )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }

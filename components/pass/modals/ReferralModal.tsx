@@ -1,23 +1,29 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { EASE_OUT_EXPO } from '@/components/creator-pass/motion-primitives';
+import { formatTokenCredits } from '@/lib/creators-api';
+import ReferralQR from '../ReferralQR';
 import GameButton from '../GameButton';
 
 const REFERRAL_GOAL = 2;
 
 interface ReferralModalProps {
-  invites: number;
-  onInvite: () => void;
+  referralCode: string;
+  referralUrl: string;
+  tokenCredits: number;
+  referralCount: number;
+  onCopyLink: () => void | Promise<void>;
   onClose: () => void;
 }
 
-function TokensRankIllustration() {
+function TokensRankIllustration({ tokenLabel }: { tokenLabel: string }) {
   return (
     <div aria-hidden className="relative mx-auto h-28 w-full max-w-[240px]">
       <div className="absolute inset-x-6 top-4 h-14 rounded-full bg-[#05A3FD]/20 blur-2xl" />
       <div className="absolute left-1/2 top-2 flex -translate-x-1/2 gap-1">
-        {['·', '5M', '·'].map((label, i) => (
+        {['·', tokenLabel, '·'].map((label, i) => (
           <div
             key={i}
             className="pass-display flex h-12 w-10 items-center justify-center rounded-lg border border-[#05A3FD]/35 bg-gradient-to-b from-[#05A3FD]/30 to-transparent text-[10px] text-[#9BD0FF]"
@@ -57,8 +63,39 @@ function TokensRankIllustration() {
   );
 }
 
-export default function ReferralModal({ invites, onInvite, onClose }: ReferralModalProps) {
-  const complete = invites >= REFERRAL_GOAL;
+export default function ReferralModal({
+  referralCode,
+  referralUrl,
+  tokenCredits,
+  referralCount,
+  onCopyLink,
+  onClose,
+}: ReferralModalProps) {
+  const [copied, setCopied] = useState(false);
+  const tokenLabel = formatTokenCredits(tokenCredits);
+  const complete = referralCount >= REFERRAL_GOAL;
+
+  const handleCopy = async () => {
+    await onCopyLink();
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleShare = async () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: 'NitroStack Creator Pass',
+          text: `Join me on NitroStack and get ${tokenLabel} free Studio tokens.`,
+          url: referralUrl,
+        });
+        return;
+      } catch {
+        /* user cancelled or share failed */
+      }
+    }
+    await handleCopy();
+  };
 
   return (
     <motion.div
@@ -82,9 +119,9 @@ export default function ReferralModal({ invites, onInvite, onClose }: ReferralMo
         className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-white/[0.1] bg-[#0A0B10] shadow-2xl"
       >
         <div className="px-6 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8">
-          <TokensRankIllustration />
+          <TokensRankIllustration tokenLabel={tokenLabel} />
 
-          <p className="pass-mono mt-4 text-center text-[#9BD0FF]">5M free tokens</p>
+          <p className="pass-mono mt-4 text-center text-[#9BD0FF]">{tokenLabel} free tokens</p>
           <h2
             id="referral-modal-title"
             className="pass-display mt-1 text-center text-[22px] leading-tight text-white"
@@ -92,41 +129,51 @@ export default function ReferralModal({ invites, onInvite, onClose }: ReferralMo
             Gain the unfair edge
           </h2>
           <p className="pass-body mx-auto mt-3 max-w-[280px] text-center text-[14px] leading-relaxed text-white/60">
-            Stack <span className="font-medium text-white">5 million tokens</span> to ship faster
-            than other devs and{' '}
-            <span className="font-medium text-[#9BD0FF]">push your rank</span> on the leaderboard.
+            Share your referral link. Each creator who joins with code{' '}
+            <span className="font-medium text-[#9BD0FF]">{referralCode}</span> earns you{' '}
+            <span className="font-medium text-white">+1M tokens</span> when they sign up.
           </p>
+
+          <div className="mt-5">
+            <ReferralQR url={referralUrl} invites={referralCount} />
+          </div>
+
+          <div className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
+            <p className="pass-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+              Your link
+            </p>
+            <p className="pass-body mt-1 break-all text-[12px] text-white/70">{referralUrl}</p>
+          </div>
 
           <ul className="mt-4 space-y-2 text-[13px] text-white/55" role="list">
             <li className="flex items-start gap-2.5">
               <span className="mt-0.5 text-[#05A3FD]" aria-hidden>
                 ↑
               </span>
-              <span>More builds, more deploys — climb past the competition.</span>
+              <span>More referrals — climb past the competition on the leaderboard.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="mt-0.5 text-[#05A3FD]" aria-hidden>
                 ◆
               </span>
               <span>
-                Invite <strong className="font-medium text-white">2 builders</strong> to unlock
-                your allocation.
+                Tokens unlock when you verify your email on NitroStack Studio.
               </span>
             </li>
           </ul>
 
           <div className="mt-5">
             <div className="flex items-center justify-between">
-              <span className="pass-mono text-white/40">Invites</span>
+              <span className="pass-mono text-white/40">Referrals</span>
               <span className="pass-display text-[18px] tabular-nums text-white">
-                {invites}
+                {referralCount}
                 <span className="text-white/35">/{REFERRAL_GOAL}</span>
               </span>
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-[#187CF4] to-[#05A3FD]"
-                animate={{ width: `${Math.min(100, (invites / REFERRAL_GOAL) * 100)}%` }}
+                animate={{ width: `${Math.min(100, (referralCount / REFERRAL_GOAL) * 100)}%` }}
                 transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
               />
             </div>
@@ -138,11 +185,14 @@ export default function ReferralModal({ invites, onInvite, onClose }: ReferralMo
               animate={{ opacity: 1, y: 0 }}
               className="mt-5 rounded-xl border border-[#05A3FD]/25 bg-[#05A3FD]/10 px-4 py-3 text-center text-[14px] font-medium text-[#9BD0FF]"
             >
-              Tokens unlock when both creators join.
+              Referral bonuses apply when your invites verify their email.
             </motion.p>
           ) : (
-            <div className="mt-5">
-              <GameButton onClick={onInvite}>Invite builders</GameButton>
+            <div className="mt-5 flex flex-col gap-2">
+              <GameButton onClick={handleShare}>Share referral link</GameButton>
+              <GameButton variant="secondary" onClick={handleCopy}>
+                {copied ? 'Copied!' : 'Copy link'}
+              </GameButton>
             </div>
           )}
 

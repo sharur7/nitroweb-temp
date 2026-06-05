@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:creator-ideas": "node scripts/seed-creator-ideas.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^4.0.3",

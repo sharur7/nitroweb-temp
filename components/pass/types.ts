@@ -22,7 +22,12 @@ export interface BuildIdea {
 export interface LeaderboardEntry {
   rank: number;
   name: string;
-  avatar: string;
+  /** @deprecated Prefer avatarId + imageUrl — kept for testimonial fallback data */
+  avatar?: string;
+  creatorId: string;
+  avatarId: number;
+  /** API pictureUrl — character avatar shown on load error */
+  imageUrl: string | null;
   /** What they're building */
   building: string;
 }
@@ -45,15 +50,24 @@ export interface PassFormState {
 export interface PassProfile extends PassFormState {
   buildIdeaId: string;
   shipModeId: ShipModeId;
+  /** Backend creator document id */
+  id: string;
+  /** Referral code shared with other creators */
+  referralId: string;
+  /** Display id on the pass card (alias of referralId) */
   creatorId: string;
   avatarId: number;
   rank: string;
   status: string;
   appsBuilt: string;
   referralInvites: number;
+  pendingTokenCredits: number;
+  creditsGranted: boolean;
+  pictureUrl?: string | null;
+  avatarPreviewUrl?: string | null;
 }
 
-export const PASS_STORAGE_KEY = 'nitro-pass-flow-v2';
+export const PASS_STORAGE_KEY = 'nitro-pass-flow-v3';
 
 export interface PersistedPassState {
   step: PassFlowStep;

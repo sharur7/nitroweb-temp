@@ -1,4 +1,5 @@
 import type { LeaderboardEntry } from './types';
+import { avatarIdForCreator } from '@/lib/creator-picture-url';
 
 type TestimonialLike = {
   author: { name: string; handle: string; avatar: string };
@@ -111,6 +112,9 @@ export function buildLeaderboardFromTestimonials(
         rank: rank++,
         name: firstName(t.author.name),
         avatar: t.author.avatar,
+        creatorId: `testimonial-${rank}`,
+        avatarId: avatarIdForCreator(t.author.name, t.author.name),
+        imageUrl: t.author.avatar,
         building: buildingForAuthor(t.author.name, variant),
       });
     }
