@@ -1,0 +1,94 @@
+/* Nitro Pass — scoped design system (not site-wide tokens) */
+
+.pass-flow {
+  --pass-bg: #06070a;
+  --pass-surface: #0c0e14;
+  --pass-surface-raised: #12151e;
+  --pass-border: rgba(255, 255, 255, 0.09);
+  --pass-border-active: rgba(5, 163, 253, 0.55);
+  --pass-blue: #05a3fd;
+  --pass-blue-soft: #9bd0ff;
+  --pass-blue-dim: rgba(5, 163, 253, 0.14);
+  --pass-amber: #f5b942;
+  --pass-radius-sm: 10px;
+  --pass-radius-md: 14px;
+  --pass-radius-lg: 18px;
+  --pass-radius-pill: 999px;
+
+  font-family: var(--pass-font-poppins), ui-sans-serif, system-ui, sans-serif;
+  color: #f4f6f8;
+  background-color: var(--pass-bg);
+}
+
+.pass-flow .pass-display {
+  font-family: var(--pass-font-poppins), ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.pass-flow .pass-body {
+  font-family: var(--pass-font-poppins), ui-sans-serif, sans-serif;
+  font-weight: 500;
+}
+
+.pass-flow .pass-mono {
+  font-family: var(--pass-font-poppins), ui-sans-serif, sans-serif;
+  font-feature-settings: 'tnum' on;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.pass-flow .pass-panel {
+  border: 1px solid var(--pass-border);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border-radius: var(--pass-radius-lg);
+}
+
+.pass-flow .pass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--pass-radius-pill);
+  border: 1px solid var(--pass-border);
+  background: var(--pass-blue-dim);
+  color: var(--pass-blue-soft);
+  font-family: var(--pass-font-poppins), ui-sans-serif, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pass-flow .pass-input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border-radius: var(--pass-radius-md);
+  border: 1px solid var(--pass-border);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-family: var(--pass-font-poppins), ui-sans-serif, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pass-flow .pass-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.pass-flow .pass-input:focus {
+  border-color: var(--pass-border-active);
+  box-shadow: 0 0 0 3px rgba(5, 163, 253, 0.18);
+}
+
+.pass-flow .pass-grid-bg {
+  background-image:
+    linear-gradient(rgba(5, 163, 253, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 163, 253, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
