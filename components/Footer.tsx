@@ -39,6 +39,8 @@ const productLinks = [
 const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
+    { text: 'Creators', href: '/creators' },
+    { text: 'Creator Builds', href: '/creator-builds' },
     { text: 'API Reference', href: '#' },
     { text: 'Contact us', href: `mailto:${data.contact.email}` },
     { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
