@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import LeaderboardLanding from './LeaderboardLanding';
@@ -30,6 +30,7 @@ import {
   registerCreator,
   type CreatorRegistrationResult,
 } from '@/lib/creators-api';
+import { AVATARS } from '@/components/creator-pass/avatars';
 import {
   avatarIdToDataUrl,
   avatarIdToPngBlob,
@@ -46,9 +47,34 @@ const PAGE_ANIM = {
 };
 
 function hashName(name: string): number {
+  const count = AVATARS.length;
   let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * (i + 1)) % 6;
-  return (h % 6) + 1;
+  for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * (i + 1)) % count;
+  return (h % count) + 1;
+}
+
+function buildOptimisticProfile(form: PassFormState): PassProfile {
+  const avatarId = pickRandomAvatarId();
+  return {
+    ...form,
+    buildIdeaId: form.buildIdeaId!,
+    shipModeId: form.shipModeId!,
+    name: form.name.trim(),
+    email: form.email.trim(),
+    id: 'pending',
+    referralId: 'pending',
+    creatorId: 'pending',
+    avatarId,
+    avatarPreviewUrl: null,
+    customPhotoUrl: form.customPhotoUrl,
+    pictureUrl: null,
+    rank: 'No Rank',
+    status: 'Not started',
+    appsBuilt: '0 Apps',
+    referralInvites: 0,
+    pendingTokenCredits: 0,
+    creditsGranted: false,
+  };
 }
 
 function buildProfileFromRegistration(
@@ -68,8 +94,8 @@ function buildProfileFromRegistration(
     customPhotoUrl: form.customPhotoUrl,
     avatarPreviewUrl,
     pictureUrl: result.pictureUrl ?? avatarPreviewUrl ?? form.customPhotoUrl,
-    rank: 'Pending',
-    status: result.creditsGranted ? 'Active' : 'Pending signup',
+    rank: 'No Rank',
+    status: result.creditsGranted ? 'Active' : 'Not started',
     appsBuilt: '0 Apps',
     referralInvites: 0,
     pendingTokenCredits: result.pendingTokenCredits,
@@ -105,8 +131,18 @@ function normalizeProfile(raw: unknown): PassProfile | null {
     avatarId: typeof p.avatarId === 'number' ? p.avatarId : hashName(String(p.name)),
     avatarPreviewUrl:
       typeof p.avatarPreviewUrl === 'string' ? p.avatarPreviewUrl : null,
-    rank: typeof p.rank === 'string' ? p.rank : 'Pending',
-    status: typeof p.status === 'string' ? p.status : 'Pending signup',
+    rank:
+      typeof p.rank === 'string'
+        ? p.rank === 'Pending'
+          ? 'No Rank'
+          : p.rank
+        : 'No Rank',
+    status:
+      typeof p.status === 'string'
+        ? p.status === 'Pending signup'
+          ? 'Not started'
+          : p.status
+        : 'Not started',
     appsBuilt: typeof p.appsBuilt === 'string' ? p.appsBuilt : '0 Apps',
     referralInvites: typeof p.referralInvites === 'number' ? p.referralInvites : 0,
     pendingTokenCredits:
@@ -242,10 +278,17 @@ export default function PassClient({
   }, [registerError]);
 
   const handleQuestionBack = useCallback(() => {
+    if (questionStep === 1) {
+      scrollTop();
+      setStep('leaderboard');
+      return;
+    }
     setQuestionStep((s) => Math.max(1, s - 1) as QuestionStep);
-  }, []);
+  }, [questionStep]);
 
-  const handleQuestionnaireComplete = useCallback(async () => {
+  const registrationRef = useRef<Promise<void> | null>(null);
+
+  const handleQuestionnaireComplete = useCallback(() => {
     if (!form.buildIdeaId || !form.shipModeId || !form.name.trim() || !form.email.trim()) {
       setRegisterError('Please complete all steps before minting your pass.');
       return;
@@ -257,51 +300,62 @@ export default function PassClient({
       return;
     }
 
-    setIsRegistering(true);
     setRegisterError(null);
+    setProfile(buildOptimisticProfile(form));
+    scrollTop();
+    setStep('generating');
 
-    try {
-      const avatarId = pickRandomAvatarId();
-      const [picture, avatarPreviewUrl] = await Promise.all([
-        avatarIdToPngBlob(avatarId),
-        avatarIdToDataUrl(avatarId),
-      ]);
+    registrationRef.current = (async () => {
+      setIsRegistering(true);
+      try {
+        const avatarId = pickRandomAvatarId();
+        const [picture, avatarPreviewUrl] = await Promise.all([
+          avatarIdToPngBlob(avatarId),
+          avatarIdToDataUrl(avatarId),
+        ]);
 
-      const result = await registerCreator({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        referralId: referralCode,
-        ideaId: selectedIdea.id,
-        picture,
-      });
+        const result = await registerCreator({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          referralId: referralCode,
+          ideaId: selectedIdea.id,
+          picture,
+        });
 
-      const nextProfile = buildProfileFromRegistration(
-        form,
-        result,
-        avatarId,
-        avatarPreviewUrl,
-      );
-      setProfile(nextProfile);
-      scrollTop();
-      setStep('generating');
-    } catch (error) {
-      if (error instanceof CreatorsApiError) {
-        if (error.status === 409) {
-          setRegisterError('This email is already registered. Check your inbox for your pass.');
-        } else if (error.status === 400) {
-          setRegisterError(error.message || 'Invalid registration details. Please review and try again.');
+        setProfile(
+          buildProfileFromRegistration(form, result, avatarId, avatarPreviewUrl),
+        );
+      } catch (error) {
+        if (error instanceof CreatorsApiError) {
+          if (error.status === 409) {
+            setRegisterError('This email is already registered. Check your inbox for your pass.');
+          } else if (error.status === 400) {
+            setRegisterError(
+              error.message || 'Invalid registration details. Please review and try again.',
+            );
+          } else {
+            setRegisterError(error.message || 'Registration failed. Please try again.');
+          }
         } else {
-          setRegisterError(error.message || 'Registration failed. Please try again.');
+          setRegisterError('Unable to reach the server. Please try again in a moment.');
         }
-      } else {
-        setRegisterError('Unable to reach the server. Please try again in a moment.');
+        setStep('questionnaire');
+        setQuestionStep(4);
+        throw error;
+      } finally {
+        setIsRegistering(false);
       }
-    } finally {
-      setIsRegistering(false);
-    }
+    })();
   }, [form, ideas, referralCode]);
 
-  const handleGeneratingComplete = useCallback(() => {
+  const handleGeneratingComplete = useCallback(async () => {
+    try {
+      if (registrationRef.current) {
+        await registrationRef.current;
+      }
+    } catch {
+      return;
+    }
     scrollTop();
     setStep('success');
   }, []);
@@ -367,16 +421,14 @@ export default function PassClient({
               questionStep={questionStep}
               form={form}
               ideas={ideas}
-              showMoreIdeas={showMoreIdeas}
               referralCode={referralCode}
               isSubmitting={isRegistering}
               submitError={registerError}
               onFormChange={handleFormChange}
               onQuestionStep={setQuestionStep}
-              onToggleMore={() => setShowMoreIdeas(true)}
               onIdeaCreated={handleIdeaCreated}
               onComplete={handleQuestionnaireComplete}
-              onBack={questionStep > 1 ? handleQuestionBack : undefined}
+              onBack={handleQuestionBack}
             />
           </motion.div>
         )}

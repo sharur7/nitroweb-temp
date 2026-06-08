@@ -59,7 +59,7 @@ export default async function Home() {
   const logos = transformLogos(sanityLogos);
 
   return (
-    <PageShell>
+    <PageShell topTicker>
       <main>
         <Hero />
         <LogoChain logos={logos} />

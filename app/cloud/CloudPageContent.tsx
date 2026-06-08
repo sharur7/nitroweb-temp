@@ -42,7 +42,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
     const displayTestimonials = testimonials && testimonials.length > 0 ? testimonials : fallbackTestimonials;
 
     return (
-        <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+        <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
@@ -53,7 +53,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                         <>
                             The Serverless Platform for{' '}
                             <span
-                                className="whitespace-nowrap"
+                                className="sm:whitespace-nowrap"
                                 style={{
                                     background: 'linear-gradient(135deg, #187CF4, #05A3FD)',
                                     WebkitBackgroundClip: 'text',

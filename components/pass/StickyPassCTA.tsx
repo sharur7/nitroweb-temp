@@ -1,7 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
-import { pickDisclaimer } from './mock-data';
+import { motion, useReducedMotion } from 'framer-motion';
 import GameButton from './GameButton';
 
 interface StickyPassCTAProps {
@@ -9,7 +8,7 @@ interface StickyPassCTAProps {
 }
 
 export default function StickyPassCTA({ onClaim }: StickyPassCTAProps) {
-  const disclaimer = useMemo(() => pickDisclaimer(), []);
+  const reduce = useReducedMotion();
 
   return (
     <div
@@ -17,13 +16,26 @@ export default function StickyPassCTA({ onClaim }: StickyPassCTAProps) {
       role="region"
       aria-label="Claim creator pass"
     >
-      <div className="pass-desktop-footer-inner">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-gradient-to-t from-[#06070A] to-transparent"
-        />
-        <GameButton onClick={onClaim}>Claim Your Creator Pass</GameButton>
-        <p className="mt-2 text-center text-[11px] leading-snug text-white/40">{disclaimer}</p>
+      <div className="pass-desktop-footer-inner mx-auto w-full">
+        <motion.div
+          animate={
+            reduce
+              ? undefined
+              : {
+                  scale: [1, 1.008, 1],
+                }
+          }
+          transition={{
+            duration: 2.8,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className="rounded-[14px]"
+        >
+          <GameButton type="button" variant="primary" shine onClick={onClaim}>
+            Claim your pass
+          </GameButton>
+        </motion.div>
       </div>
     </div>
   );

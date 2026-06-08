@@ -10,7 +10,7 @@ export default function CloudPricingPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main>

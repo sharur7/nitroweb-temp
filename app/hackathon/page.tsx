@@ -388,7 +388,7 @@ export default function HackathonPage() {
     const [isContactOpen, setIsContactOpen] = useState(false);
 
     return (
-        <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
+        <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>
@@ -581,11 +581,11 @@ export default function HackathonPage() {
                                         </a>
                                     </div>
 
-                                    <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-foreground/40 font-poppins">
+                                    <div className="flex flex-col items-center justify-center gap-3 text-xs text-foreground/40 font-poppins sm:flex-row sm:flex-wrap sm:gap-4">
                                         <span className="flex items-center gap-1.5"><Clock className="size-3.5" /> ~5 min to first deploy</span>
-                                        <span className="w-px h-3 bg-muted/90" />
+                                        <span className="hidden h-3 w-px bg-muted/90 sm:block" />
                                         <span className="flex items-center gap-1.5"><CheckCircle className="size-3.5" /> Free tier available</span>
-                                        <span className="w-px h-3 bg-muted/90" />
+                                        <span className="hidden h-3 w-px bg-muted/90 sm:block" />
                                         <span className="flex items-center gap-1.5"><Terminal className="size-3.5" /> Full SDK + Cloud access</span>
                                     </div>
                                 </div>

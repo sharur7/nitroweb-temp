@@ -2,15 +2,16 @@ import {
   listCreatorBuilds,
   listCreatorIdeas,
   listCreators,
-  type CreatorBuild,
   type CreatorIdea,
-  type CreatorListItem,
 } from '@/lib/creators-api';
-import type { BuildIdea, LeaderboardEntry, PassStats } from '@/components/pass/types';
-import { PASS_STATS } from '@/components/pass/mock-data';
 import {
-  resolveLeaderboardAvatar,
-} from '@/lib/creator-picture-url';
+  categoryLabelFor,
+  classifyIdea,
+  ideaShortText,
+} from '@/lib/idea-categories';
+import { displayPassIdeaTitle } from '@/lib/pass-idea-display';
+import type { BuildIdea, PassStats } from '@/components/pass/types';
+import { PASS_STATS } from '@/components/pass/mock-data';
 
 const REVALIDATE_SECONDS = 60;
 
@@ -38,61 +39,17 @@ export function ideaIconIdForKey(key: string): string {
 }
 
 export function mapCreatorIdeaToBuildIdea(idea: CreatorIdea): BuildIdea {
+  const category = classifyIdea(idea.idea, idea.domain);
+  const title = displayPassIdeaTitle(idea.idea, ideaIconIdForKey(idea.id).length + idea.id.length);
   return {
     id: idea.id,
-    title: idea.idea,
-    desc: `${idea.domain} · ${idea.type}`,
+    title,
+    desc: ideaShortText(title, 96),
     icon: ideaIconIdForKey(idea.id),
-  };
-}
-
-function firstName(full: string): string {
-  return full.split(' ')[0] ?? full;
-}
-
-function buildingLabelFromCreator(creator: CreatorListItem): string {
-  if (creator.customIdea?.idea) return creator.customIdea.idea;
-  if (creator.idea?.idea) return creator.idea.idea;
-  return 'MCP builder project';
-}
-
-function buildingLabelFromBuild(build: CreatorBuild): string {
-  if (build.ideaText) return build.ideaText;
-  if (build.idea?.idea) return build.idea.idea;
-  if (build.creator?.name) return `${firstName(build.creator.name)}'s build`;
-  return 'MCP builder project';
-}
-
-function entryFromCreator(creator: CreatorListItem, rank: number): LeaderboardEntry {
-  const avatar = resolveLeaderboardAvatar(creator);
-  return {
-    rank,
-    name: firstName(creator.name),
-    creatorId: avatar.creatorId,
-    avatarId: avatar.avatarId,
-    imageUrl: avatar.imageUrl,
-    building: buildingLabelFromCreator(creator),
-  };
-}
-
-function entryFromBuild(build: CreatorBuild, rank: number): LeaderboardEntry | null {
-  const creator = build.creator;
-  const name = creator?.name;
-  if (!name || !creator?.id) return null;
-
-  const avatar = resolveLeaderboardAvatar({
-    id: creator.id,
-    name,
-    pictureUrl: creator.pictureUrl,
-  });
-
-  return {
-    rank,
-    name: firstName(name),
-    creatorId: avatar.creatorId,
-    avatarId: avatar.avatarId,
-    imageUrl: avatar.imageUrl,
-    building: buildingLabelFromBuild(build),
+    domain: idea.domain,
+    type: idea.type,
+    category,
+    categoryLabel: categoryLabelFor(category),
   };
 }
 
@@ -100,30 +57,6 @@ export async function fetchPassIdeas(): Promise<BuildIdea[]> {
   try {
     const result = await listCreatorIdeas({ limit: 100 }, fetchInit);
     return result.data.map(mapCreatorIdeaToBuildIdea);
-  } catch {
-    return [];
-  }
-}
-
-export async function fetchPassLeaderboard(): Promise<LeaderboardEntry[]> {
-  try {
-    const creators = await listCreators(
-      { limit: 10, sortBy: 'referralCount', sortOrder: 'desc' },
-      fetchInit,
-    );
-
-    if (creators.data.length > 0) {
-      return creators.data.map((creator, index) => entryFromCreator(creator, index + 1));
-    }
-
-    const builds = await listCreatorBuilds(
-      { limit: 10, sortBy: 'upvoteCount', sortOrder: 'desc' },
-      fetchInit,
-    );
-
-    return builds.data
-      .map((build, index) => entryFromBuild(build, index + 1))
-      .filter((entry): entry is LeaderboardEntry => entry !== null);
   } catch {
     return [];
   }

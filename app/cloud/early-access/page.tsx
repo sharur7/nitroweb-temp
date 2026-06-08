@@ -18,7 +18,7 @@ export default function EarlyAccessPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground relative">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       {/* Same background as sign-in flow - do not change */}
       <div className="absolute inset-0 z-0">
         <CanvasRevealEffect

@@ -27,7 +27,7 @@ export function AuthPage() {
   const allPasswordCriteriaMet = passwordChecks.every((c) => c.met);
 
   return (
-    <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
+    <main className="relative lg:grid lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
       {/* Left: FallingPattern (prompt design) + logo + NitroStack */}
       <div className="relative hidden h-full flex-col border-r border-border overflow-hidden lg:flex">
         <FallingPattern

@@ -319,7 +319,7 @@ export default async function BlogPostPage({ params }: Props) {
           }),
         }}
       />
-      <article className="mx-auto w-full min-w-0 max-w-4xl overflow-x-auto px-4 py-12 sm:px-6">
+      <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-12 sm:px-6">
         {post.mainImage && (
           <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-xl border border-border">
             <Image

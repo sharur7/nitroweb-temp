@@ -17,7 +17,7 @@ export default function HackathonRegisterPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       <div className="absolute inset-0 z-0">
         <CanvasRevealEffect
           animationSpeed={3}

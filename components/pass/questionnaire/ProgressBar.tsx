@@ -1,25 +1,44 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import { ChevronLeft } from 'lucide-react';
 import MiniPassCardIcon from '../MiniPassCardIcon';
 
-export default function ProgressBar({ step, total = 4 }: { step: number; total?: number }) {
+interface ProgressBarProps {
+  step: number;
+  total?: number;
+  onBack?: () => void;
+}
+
+export default function ProgressBar({ step, total = 4, onBack }: ProgressBarProps) {
   const reduce = useReducedMotion();
   const pct = Math.min(100, (step / total) * 100);
 
   return (
     <div
-      className="px-4 pt-6 sm:px-5"
+      className="px-4 pt-[calc(1.75rem*1.15)] pb-[calc(1.5rem*1.24)] sm:px-5"
       role="progressbar"
       aria-valuenow={step}
       aria-valuemin={1}
       aria-valuemax={total}
     >
-      <div className="mb-2.5 flex items-center justify-between">
-        <span className="pass-mono text-white/45">
-          Step {step} of {total}
+      <div className="mb-2.5 flex min-h-7 items-center justify-between gap-3">
+        <div className="min-w-[4.5rem]">
+          {onBack ? (
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg px-1 font-poppins text-[13px] font-semibold text-white/55 transition-colors hover:text-white"
+              aria-label="Go back"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={2.75} aria-hidden />
+              Back
+            </button>
+          ) : null}
+        </div>
+        <span className="font-poppins text-sm font-semibold tabular-nums text-white/80">
+          {step} of {total}
         </span>
-        <span className="pass-mono tabular-nums text-white/35">{Math.round(pct)}%</span>
       </div>
       <div className="relative h-2 overflow-visible rounded-full bg-white/[0.08]">
         <motion.div

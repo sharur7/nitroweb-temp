@@ -54,8 +54,7 @@ export function AnimatedStat({
           initial={{ opacity: 0, y: 6 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.5 }}
-          className={`bg-gradient-to-br ${accent} bg-clip-text pass-display text-[clamp(1.75rem,7vw,2.25rem)] font-bold tabular-nums leading-none text-transparent`}
-          style={{ textShadow: '0 0 40px rgba(5,163,253,0.25)' }}
+          className="pass-display text-[clamp(1.75rem,7vw,2.25rem)] font-bold tabular-nums leading-none text-white"
         >
           {display.toLocaleString()}
           {suffix}

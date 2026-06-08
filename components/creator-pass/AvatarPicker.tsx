@@ -3,7 +3,8 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { AVATARS, getAvatarById } from './avatars';
-import { Magnetic, SPRING_BOUNCY, EASE_OUT_EXPO } from './motion-primitives';
+import ShinyButton from '@/components/ui/shiny-button';
+import { SPRING_BOUNCY, EASE_OUT_EXPO } from './motion-primitives';
 
 interface AvatarPickerProps {
   selectedId: number;
@@ -144,25 +145,16 @@ export default function AvatarPicker({ selectedId, onSelect, photoDataUrl, onPho
       </div>
 
       {/* PRIMARY: Upload Photo — always the main CTA */}
-      <div className="flex flex-col items-center gap-2 w-full">
-        <Magnetic strength={0.22}>
-          <motion.button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            whileHover={{ scale: 1.022 }}
-            whileTap={{ scale: 0.97 }}
-            transition={SPRING_BOUNCY}
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-white px-6 py-2.5 text-[13px] font-semibold text-black shadow-[0_12px_36px_-8px_rgba(5,163,253,0.45)]"
-          >
-            <span aria-hidden
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-black/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <div className="flex w-full flex-col items-center gap-2">
+        <ShinyButton variant="white" onClick={() => fileRef.current?.click()}>
+          <span className="inline-flex items-center justify-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden>
               <path d="M7.5 2V11M7.5 2L4 5.5M7.5 2L11 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M2 12H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
-            <span className="relative z-10">Upload Photo</span>
-          </motion.button>
-        </Magnetic>
+            Upload Photo
+          </span>
+        </ShinyButton>
 
         {/* Drop hint */}
         <span className="text-[10px] text-white/30">or drag a photo here</span>

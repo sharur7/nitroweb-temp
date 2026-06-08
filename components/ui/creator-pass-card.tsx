@@ -7,10 +7,10 @@ import {
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
-  useSpring,
   useTransform,
 } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { useInteractiveCardTilt } from '@/components/ui/card-7';
 import NitroLogo from '@/components/creator-pass/NitroLogo';
 import { getAvatarById } from '@/components/creator-pass/avatars';
 import { useDeviceMotion } from '@/lib/use-device-motion';
@@ -84,21 +84,11 @@ export function CreatorPassCard({
   const cardRef = React.useRef<HTMLDivElement>(null);
 
   const width = sizePx ?? (ready ? passCardWidth : 300);
-  const enableTilt = interactive && !reduce && !preferLightMotion;
+  const enableTilt = interactive && !reduce;
   const isPremium = tier.id === 'premium';
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-
-  const tiltMax = preferLightMotion ? 4 : 9;
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [tiltMax, -tiltMax]), {
-    stiffness: preferLightMotion ? 320 : 240,
-    damping: preferLightMotion ? 32 : 28,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-tiltMax, tiltMax]), {
-    stiffness: preferLightMotion ? 320 : 240,
-    damping: preferLightMotion ? 32 : 28,
-  });
 
   const holoAngle = useTransform(mouseX, [-0.5, 0.5], [120, 240]);
   const holoBg = useMotionTemplate`linear-gradient(${holoAngle}deg, transparent 0%, rgba(5,163,253,0.14) 45%, rgba(155,208,255,0.20) 55%, transparent 100%)`;
@@ -109,36 +99,41 @@ export function CreatorPassCard({
     return `radial-gradient(60% 55% at ${cx}% ${cy}%, rgba(255,255,255,0.22) 0%, transparent 70%)`;
   });
 
-  const setPointer = (clientX: number, clientY: number) => {
-    if (!cardRef.current || !enableTilt) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const reset = () => {
+  const resetPointer = React.useCallback(() => {
     mouseX.set(0);
     mouseY.set(0);
-  };
+  }, [mouseX, mouseY]);
+
+  const { cardRef: tiltRef, style: tiltStyle, handlers: tiltHandlers } = useInteractiveCardTilt({
+    enabled: enableTilt,
+    maxRotate: preferLightMotion ? 6 : 8,
+    scale: preferLightMotion ? 1.03 : 1.05,
+    onMove: (nx, ny) => {
+      mouseX.set(nx);
+      mouseY.set(ny);
+    },
+    onLeave: resetPointer,
+  });
+
+  const mergeCardRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      cardRef.current = node;
+      tiltRef.current = node;
+    },
+    [tiltRef],
+  );
 
   const card = (
     <motion.div
-      ref={cardRef}
-      onPointerMove={(e) => setPointer(e.clientX, e.clientY)}
-      onPointerLeave={reset}
-      onPointerCancel={reset}
-      onPointerDown={(e) => setPointer(e.clientX, e.clientY)}
+      ref={mergeCardRef}
+      {...tiltHandlers}
       style={{
-        rotateX: enableTilt ? rotateX : 0,
-        rotateY: enableTilt ? rotateY : 0,
-        transformStyle: enableTilt ? 'preserve-3d' : undefined,
+        ...tiltStyle,
         width: '100%',
         maxWidth: width,
         aspectRatio: '9 / 12',
-        touchAction: 'pan-y',
+        touchAction: enableTilt ? 'none' : 'pan-y',
       }}
-      whileTap={enableTilt ? { scale: 0.99 } : undefined}
-      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
       className={cn(
         'relative mx-auto overflow-hidden rounded-[24px] border sm:rounded-[28px]',
         isPremium

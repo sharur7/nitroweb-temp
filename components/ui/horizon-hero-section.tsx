@@ -292,14 +292,14 @@ export default function HorizonHeroSection({
       />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_right,rgba(0,0,0,.82),transparent_32%,transparent_68%,rgba(0,0,0,.82)),linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,.92))]" />
 
-      <div className="relative z-10 mx-auto grid min-h-[92vh] w-full max-w-7xl items-center gap-12 px-6 pt-28 pb-24 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
+      <div className="relative z-10 mx-auto grid min-h-[92vh] w-full max-w-7xl items-center gap-10 px-4 pt-24 pb-20 sm:gap-12 sm:px-6 sm:pt-28 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
         <div className="text-left">
           <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-2 font-poppins backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#187CF4] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#187CF4]" />
             </span>
-            <span className="text-xs whitespace-nowrap text-[#9ca3af]">48-Hour Build Sprint · March 2026</span>
+            <span className="text-xs leading-snug text-[#9ca3af]">48-Hour Build Sprint · March 2026</span>
           </div>
 
           <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-foreground md:text-6xl lg:text-7xl">
@@ -313,15 +313,15 @@ export default function HorizonHeroSection({
             This is for developers who want to ship working systems, not demos.
           </p>
 
-          <div className="mb-10 flex flex-wrap items-center gap-4 text-xs text-foreground/70 font-poppins">
+          <div className="mb-10 flex flex-col gap-3 text-xs text-foreground/70 font-poppins sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <span className="flex items-center gap-1.5">
               <Rocket className="size-3.5 text-[#187CF4]" /> Deploy in minutes
             </span>
-            <span className="h-3 w-px bg-white/25" />
+            <span className="hidden h-3 w-px bg-white/25 sm:block" />
             <span className="flex items-center gap-1.5">
               <Shield className="size-3.5 text-[#187CF4]" /> Production-ready judging
             </span>
-            <span className="h-3 w-px bg-white/25" />
+            <span className="hidden h-3 w-px bg-white/25 sm:block" />
             <span className="flex items-center gap-1.5">
               <Globe className="size-3.5 text-[#187CF4]" /> Real-world integrations
             </span>
@@ -374,10 +374,7 @@ export default function HorizonHeroSection({
 
               <Timeline events={prizeEvents} className="max-w-none" />
 
-              <div
-                className="mt-6 grid gap-3"
-                style={{ gridTemplateColumns: `repeat(${prizeStats.length}, minmax(0, 1fr))` }}
-              >
+              <div className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3">
                 {prizeStats.map((stat) => (
                   <div
                     key={stat.label}

@@ -2,10 +2,8 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { ContainerScroll } from './ui/container-scroll-animation';
-import { AnimatedShinyText } from './ui/animated-shiny-text';
-import { Snippet } from './ui/snippet-1';
 import { track } from '@/lib/posthog';
 
 /* Concentrated laser beams */
@@ -56,37 +54,12 @@ const Hero = () => {
             <div className="relative z-10 w-full">
                 <ContainerScroll
                     titleComponent={
-                        <div className="flex flex-col items-center justify-center text-center px-4 pt-20 md:pt-10">
+                        <div className="flex flex-col items-center justify-center text-center px-4 pt-28 md:pt-14">
                             {/* Poppins font injected via style for this section as requested */}
                             <style>{`
                                 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
                                 .font-poppins { font-family: 'Poppins', sans-serif; }
                             `}</style>
-
-                            {/* Badge — Hackathon (commented out for now)
-                            <a href="/hackathon">
-                                <motion.aside
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className="group mb-8 inline-flex max-w-full cursor-pointer flex-wrap items-center justify-center gap-2 rounded-full border border-gray-800 bg-[#111111]/80 px-4 py-2 backdrop-blur-sm transition-all hover:border-border hover:bg-[#151515] hover:shadow-[0_0_22px_rgba(255,255,255,0.08),0_0_32px_rgba(24,124,244,0.1)]"
-                                >
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-blue opacity-75" />
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-blue" />
-                                    </span>
-                                    <AnimatedShinyText
-                                        shimmerWidth={140}
-                                        className="inline-flex items-center justify-center whitespace-nowrap text-xs text-foreground"
-                                    >
-                                        <span className="text-foreground">NitroStack Hackathon is Live.</span>
-                                    </AnimatedShinyText>
-                                    <span className="text-xs whitespace-nowrap text-[#187CF4] transition-colors duration-300 group-hover:text-[#05A3FD]">
-                                        Join now
-                                    </span>
-                                    <ArrowRight className="size-3 text-sky-blue transition-transform duration-300 group-hover:translate-x-0.5" />
-                                </motion.aside>
-                            </a>
-                            */}
 
                             {/* Headline with SaaS template gradient */}
                             <motion.h1
@@ -109,7 +82,6 @@ const Hero = () => {
                                 transition={{ delay: 0.2 }}
                                 className="text-sm md:text-base text-center max-w-2xl px-6 mb-5 text-muted-foreground font-poppins"
                             >
-                                TypeScript framework, visual IDE, serverless cloud, and white-label chat. <br className="hidden md:block" />
                                 Build MCP servers with enterprise security and deploy to production in seconds.
                             </motion.p>
 
@@ -118,17 +90,15 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="relative z-50 mb-5 flex flex-col items-center gap-4 sm:flex-row"
+                                className="relative z-50 mb-12 flex flex-col items-center gap-4 sm:mb-16 sm:flex-row"
                             >
-                                <a
-                                    href="https://docs.nitrostack.ai/quick-start"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => track('activation_docs_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
+                                <Link
+                                    href="/studio"
+                                    onClick={() => track('activation_studio_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
                                     className="h-12 px-8 text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get started
-                                </a>
+                                </Link>
                                 <a
                                     href="https://www.youtube.com/@nitrostack"
                                     target="_blank"
@@ -138,15 +108,6 @@ const Hero = () => {
                                 >
                                     Watch Demo
                                 </a>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.38 }}
-                                className="mb-20 w-full max-w-[22.5rem]"
-                            >
-                                <Snippet text="npx @nitrostack/cli init my-mcp-server" dark transparent />
                             </motion.div>
 
                             {/* Glow at dashboard top edge , moves with scroll for the parallax effect */}

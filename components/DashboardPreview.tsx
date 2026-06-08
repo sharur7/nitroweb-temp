@@ -25,7 +25,7 @@ const TOP_TOOLS = [
 const DashboardPreview = () => {
     return (
         <div className="bg-[#13131A] border border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
-            <div className="flex min-h-[560px]">
+            <div className="flex min-h-0 md:min-h-[560px]">
                 {/* === SIDEBAR === */}
                 <div className="hidden md:flex flex-col w-[220px] border-r border-white/[0.06] bg-[#111118] shrink-0">
                     {/* Logo */}
@@ -79,28 +79,29 @@ const DashboardPreview = () => {
                 {/* === MAIN CONTENT === */}
                 <div className="flex-1 flex flex-col min-w-0">
                     {/* Header */}
-                    <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
+                    <div className="flex flex-col gap-3 border-b border-white/[0.06] px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4 md:px-6">
                         <div>
                             <p className="text-[10px] text-foreground/30 font-medium uppercase tracking-widest">Overview</p>
                             <p className="text-sm font-bold text-foreground font-heading">Dashboard</p>
                         </div>
-                        <div className="flex items-center space-x-3">
-                            <div className="flex items-center space-x-1.5 bg-muted/70 border border-white/[0.08] rounded-full px-3 py-1.5">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <div className="flex items-center space-x-1.5 bg-muted/70 border border-white/[0.08] rounded-full px-2.5 py-1.5 sm:px-3">
                                 <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                                <span className="text-[11px] font-medium text-foreground/60">Live Updates</span>
+                                <span className="text-[10px] font-medium text-foreground/60 sm:text-[11px]">Live</span>
                             </div>
                             <button className="p-2 bg-muted/70 border border-white/[0.08] rounded-lg text-foreground/40">
                                 <Bell size={14} />
                             </button>
-                            <button className="flex items-center space-x-1.5 bg-muted/70 border border-white/[0.08] rounded-lg px-3 py-1.5 text-foreground/70 text-[11px] font-medium">
+                            <button className="flex items-center space-x-1.5 bg-muted/70 border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-foreground/70 text-[10px] font-medium sm:px-3 sm:text-[11px]">
                                 <Plus size={12} />
-                                <span>New Server</span>
+                                <span className="hidden sm:inline">New Server</span>
+                                <span className="sm:hidden">New</span>
                             </button>
                         </div>
                     </div>
 
                     {/* Stats Row */}
-                    <div className="grid grid-cols-3 gap-4 p-6">
+                    <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-3 sm:gap-4 sm:p-5 md:p-6">
                         {/* Stat 1 */}
                         <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
                             <div className="flex items-center justify-between mb-3">
@@ -149,12 +150,12 @@ const DashboardPreview = () => {
                     </div>
 
                     {/* Charts Row */}
-                    <div className="grid grid-cols-5 gap-4 px-6 pb-4">
+                    <div className="grid grid-cols-1 gap-3 px-3 pb-3 sm:gap-4 sm:px-5 sm:pb-4 md:px-6 lg:grid-cols-5">
                         {/* Bar Chart - Request Volume */}
-                        <div className="col-span-3 bg-white/[0.03] border border-white/[0.06] rounded-xl p-5">
-                            <div className="flex items-center justify-between mb-1">
+                        <div className="col-span-full bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 sm:p-5 lg:col-span-3">
+                            <div className="mb-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                 <h3 className="text-sm font-bold text-foreground font-heading">Request Volume</h3>
-                                <div className="flex items-center space-x-1.5 bg-green-400/10 border border-green-400/20 rounded-full px-2.5 py-0.5">
+                                <div className="flex w-fit items-center space-x-1.5 bg-green-400/10 border border-green-400/20 rounded-full px-2.5 py-0.5">
                                     <span className="text-[10px] text-green-400 font-medium">+24% vs last month</span>
                                 </div>
                             </div>
@@ -180,7 +181,7 @@ const DashboardPreview = () => {
                         </div>
 
                         {/* Top Tools */}
-                        <div className="col-span-2 bg-white/[0.03] border border-white/[0.06] rounded-xl p-5">
+                        <div className="col-span-full bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 sm:p-5 lg:col-span-2">
                             <div className="flex items-center justify-between mb-1">
                                 <h3 className="text-sm font-bold text-foreground font-heading">Top Tools</h3>
                                 <span className="text-foreground/20 text-lg leading-none">···</span>
@@ -214,8 +215,8 @@ const DashboardPreview = () => {
                     </div>
 
                     {/* Bottom Bar - Quick Deploy */}
-                    <div className="mx-6 mb-4 bg-white/[0.03] border border-white/[0.06] rounded-xl px-5 py-3 flex items-center justify-between">
-                        <div className="flex items-center space-x-3">
+                    <div className="mx-3 mb-3 flex flex-col gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 sm:mx-5 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 md:mx-6">
+                        <div className="flex items-center space-x-3 min-w-0">
                             <div className="w-8 h-8 rounded-full bg-signal-blue/10 flex items-center justify-center text-signal-blue">
                                 <Send size={14} />
                             </div>
@@ -224,8 +225,8 @@ const DashboardPreview = () => {
                                 <p className="text-[10px] text-foreground/30">Deploy to NitroCloud instantly</p>
                             </div>
                         </div>
-                        <div className="flex items-center space-x-3">
-                            <div className="flex -space-x-2">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <div className="hidden sm:flex -space-x-2">
                                 {['#3B82F6', '#8B5CF6', '#EC4899', '#F59E0B'].map((c, i) => (
                                     <div key={i} className="w-7 h-7 rounded-full border-2 border-[#13131A]" style={{ backgroundColor: c }} />
                                 ))}

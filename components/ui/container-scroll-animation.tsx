@@ -36,7 +36,7 @@ export const ContainerScroll = ({
 
     return (
         <div
-            className="h-[60rem] md:h-[80rem] flex items-start md:items-center justify-center relative p-2 pt-4 md:p-20"
+            className="relative flex h-[44rem] items-start justify-center p-2 pt-4 sm:h-[52rem] md:h-[80rem] md:items-center md:p-20"
             ref={containerRef}
         >
             <div

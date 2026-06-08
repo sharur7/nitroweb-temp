@@ -13,9 +13,11 @@ import { track } from '@/lib/posthog';
 
 interface NavbarProps {
     onContactClick: () => void;
+    /** Offset nav below the home-page creator program ticker */
+    withTopTicker?: boolean;
 }
 
-export default function Navbar({ onContactClick }: NavbarProps) {
+export default function Navbar({ onContactClick, withTopTicker = false }: NavbarProps) {
     const [open, setOpen] = React.useState(false);
     const [productOpen, setProductOpen] = React.useState(false);
     const [mobileProductOpen, setMobileProductOpen] = React.useState(false);
@@ -91,18 +93,19 @@ export default function Navbar({ onContactClick }: NavbarProps) {
     return (
         <header
             className={cn(
-                'fixed top-0 left-0 right-0 z-[60] w-full border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 backdrop-blur-lg',
+                'fixed left-0 right-0 z-[60] w-full border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 backdrop-blur-lg',
+                withTopTicker ? 'top-9' : 'top-0',
                 open && 'bg-background/90',
             )}
         >
-            <nav className="flex h-16 w-full max-w-6xl mx-auto items-center justify-between px-6 md:h-14">
+            <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 md:h-14">
                 {/* Brand */}
-                <div className="w-[220px]">
-                    <Link href="/" className="flex items-center space-x-2 group shrink-0">
-                        <div className="relative w-8 h-8 transition-transform group-hover:scale-110">
+                <div className="min-w-0 shrink">
+                    <Link href="/" className="group flex min-w-0 items-center space-x-2">
+                        <div className="relative h-8 w-8 shrink-0 transition-transform group-hover:scale-110">
                             <Image src="/logo.png" alt="NitroStack Logo" fill sizes="32px" className="object-contain" />
                         </div>
-                        <span className="text-xl font-bold tracking-tight text-foreground group-hover:text-signal-blue transition-colors">NitroStack</span>
+                        <span className="truncate text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-signal-blue sm:text-xl">NitroStack</span>
                     </Link>
                 </div>
 
@@ -168,34 +171,21 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                     </div>
                 </div>
 
-                <div className="hidden md:flex w-[220px] items-center justify-end gap-2">
+                <div className="hidden shrink-0 md:flex md:items-center md:justify-end md:gap-2">
                     <Link
                         href="https://wekan.nitrostack.ai/?contact_us=true"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Book a call — WeKan x NitroStack"
-                        className={cn(
-                            buttonVariants({
-                                variant: 'outline',
-                                className: 'gap-2 text-sm font-bold h-10 pl-2 pr-5 rounded-full bg-[#187CF4] border-[#187CF4] text-primary-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground',
-                            })
-                        )}
+                        aria-label="Book a call"
+                        className="flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#187CF4] bg-[#187CF4] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:opacity-90"
                     >
-                        <span className="flex items-center">
-                            <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
-                                <Image src="/wekan-logo.png" alt="WeKan" width={16} height={16} className="object-contain" />
-                            </span>
-                            <span className="relative -ml-2 flex items-center justify-center w-6 h-6 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
-                                <Image src="/logo.png" alt="NitroStack" width={16} height={16} className="object-contain" />
-                            </span>
-                        </span>
                         Book a call
                     </Link>
                     <Link
                         href="https://github.com/nitrocloudofficial/nitrostack"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-2 bg-muted/70 hover:bg-muted/90 border border-border rounded-full px-4 py-2 transition-all group"
+                        className="flex shrink-0 items-center space-x-2 whitespace-nowrap rounded-full border border-border bg-muted/70 px-4 py-2 transition-all hover:bg-muted/90 group"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
                     >
                         <Github size={16} className="text-foreground/80 group-hover:text-foreground" />
@@ -213,7 +203,10 @@ export default function Navbar({ onContactClick }: NavbarProps) {
             {/* Mobile Menu */}
             <div
                 className={cn(
-                    'bg-background/95 fixed top-16 left-0 right-0 z-50 h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-y md:hidden',
+                    'bg-background/95 fixed left-0 right-0 z-50 flex-col overflow-y-auto border-y md:hidden',
+                    withTopTicker
+                        ? 'top-[calc(2.25rem+4rem)] h-[calc(100dvh-2.25rem-4rem)] md:top-[calc(2.25rem+3.5rem)] md:h-[calc(100dvh-2.25rem-3.5rem)]'
+                        : 'top-16 h-[calc(100dvh-4rem)]',
                     open ? 'flex' : 'hidden',
                 )}
             >
@@ -292,23 +285,15 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         <Button
                             asChild
                             variant="outline"
-                            className="w-full gap-3 text-lg font-bold py-6 rounded-full bg-[#187CF4] border-[#187CF4] text-primary-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground"
+                            className="w-full rounded-full border-[#187CF4] bg-[#187CF4] py-6 text-lg font-bold text-primary-foreground hover:bg-[#187CF4] hover:opacity-90"
                         >
                             <Link
                                 href="https://wekan.nitrostack.ai/?contact_us=true"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Book a call — WeKan x NitroStack"
+                                aria-label="Book a call"
                                 onClick={() => setOpen(false)}
                             >
-                                <span className="flex items-center">
-                                    <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
-                                        <Image src="/wekan-logo.png" alt="WeKan" width={18} height={18} className="object-contain" />
-                                    </span>
-                                    <span className="relative -ml-2 flex items-center justify-center w-7 h-7 rounded-full bg-white ring-2 ring-[#187CF4] overflow-hidden">
-                                        <Image src="/logo.png" alt="NitroStack" width={18} height={18} className="object-contain" />
-                                    </span>
-                                </span>
                                 Book a call
                             </Link>
                         </Button>

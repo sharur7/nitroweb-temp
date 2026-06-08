@@ -91,7 +91,7 @@ export default function StudioPageContent({ testimonials, release }: StudioPageC
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main>

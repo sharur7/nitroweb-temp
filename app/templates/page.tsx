@@ -65,7 +65,7 @@ export default function TemplatesPage() {
   };
 
   return (
-    <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main className="pt-24 pb-16">

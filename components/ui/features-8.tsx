@@ -6,7 +6,7 @@ export function Features() {
         <section className="bg-background py-16 md:py-32">
             <div className="mx-auto max-w-3xl lg:max-w-5xl px-6">
                 <div className="relative">
-                    <div className="relative z-10 grid grid-cols-6 gap-3">
+                    <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-6">
                         {/* ── Card 1: 100% Type-Safe ── */}
                         <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-white/[0.03] border-border">
                             <CardContent className="relative m-auto size-fit pt-6">

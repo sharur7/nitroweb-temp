@@ -627,7 +627,8 @@ const Pricing = () => {
             <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Compare all features</h2>
             <p className="text-muted-foreground">Every detail, side by side.</p>
           </div>
-          <div className="mx-auto w-fit rounded-lg border border-border bg-white/[0.02] p-1">
+          <div className="mx-auto w-full max-w-full overflow-x-auto [-webkit-overflow-scrolling:touch] sm:w-fit">
+            <div className="mx-auto grid min-w-[min(100%,36rem)] grid-cols-2 gap-1 rounded-lg border border-border bg-white/[0.02] p-1 sm:inline-flex sm:min-w-0 sm:grid-cols-none">
             {(
               [
                 ['compute', 'Compute'],
@@ -639,7 +640,7 @@ const Pricing = () => {
               <button
                 key={key}
                 className={cn(
-                  'rounded-md px-4 py-2 text-sm transition-colors',
+                  'rounded-md px-3 py-2 text-xs transition-colors sm:px-4 sm:text-sm',
                   activeTab === key ? 'bg-white text-black' : 'text-muted-foreground hover:text-foreground'
                 )}
                 onClick={() => setActiveTab(key)}
@@ -647,6 +648,7 @@ const Pricing = () => {
                 {label}
               </button>
             ))}
+            </div>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-border">
             <table className="min-w-full border-separate border-spacing-0">

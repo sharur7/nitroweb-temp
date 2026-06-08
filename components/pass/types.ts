@@ -1,6 +1,10 @@
+import type { IdeaCategoryId } from '@/lib/idea-categories';
+
 export type PassFlowStep = 'leaderboard' | 'questionnaire' | 'generating' | 'success';
 
 export type QuestionStep = 1 | 2 | 3 | 4;
+
+export type IdeaPath = 'own' | 'explore';
 
 export type ShipModeId = 'god' | 'legend' | 'mediocre' | 'baby';
 
@@ -17,6 +21,10 @@ export interface BuildIdea {
   title: string;
   desc: string;
   icon: string;
+  domain: string;
+  type: 'app' | 'server';
+  category: IdeaCategoryId;
+  categoryLabel: string;
 }
 
 export interface LeaderboardEntry {
@@ -28,8 +36,14 @@ export interface LeaderboardEntry {
   avatarId: number;
   /** API pictureUrl — character avatar shown on load error */
   imageUrl: string | null;
-  /** What they're building */
-  building: string;
+  /** @deprecated Use ideaLabel */
+  building?: string;
+  fullName: string;
+  buildId?: string | null;
+  ideaLabel: string;
+  ideaShort: string;
+  ideaDetail: string;
+  ideaCategory: IdeaCategoryId;
 }
 
 export interface PassStats {
@@ -39,6 +53,7 @@ export interface PassStats {
 }
 
 export interface PassFormState {
+  ideaPath: IdeaPath | null;
   buildIdeaId: string | null;
   shipModeId: ShipModeId | null;
   name: string;
@@ -78,6 +93,7 @@ export interface PersistedPassState {
 }
 
 export const DEFAULT_FORM: PassFormState = {
+  ideaPath: null,
   buildIdeaId: null,
   shipModeId: null,
   name: '',

@@ -55,7 +55,7 @@ export default function TemplateDetailPage() {
 
   if (loading) {
     return (
-      <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+      <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
         <Navbar onContactClick={() => setIsContactOpen(true)} />
         <div className="min-h-screen flex items-center justify-center pt-24">
           <div className="flex flex-col items-center gap-4">
@@ -72,7 +72,7 @@ export default function TemplateDetailPage() {
 
   if (!template) {
     return (
-      <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+      <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
         <Navbar onContactClick={() => setIsContactOpen(true)} />
         <div className="min-h-screen flex items-center justify-center pt-24">
           <div className="text-center">
@@ -116,7 +116,7 @@ export default function TemplateDetailPage() {
   };
 
   return (
-    <div className="bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground min-h-screen">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
       <main className="pt-24 pb-16">
@@ -160,7 +160,7 @@ export default function TemplateDetailPage() {
                   <Input
                     readOnly
                     value={template.url}
-                    className="flex-1 rounded-xl border-border bg-muted/70 text-foreground/90 text-sm font-mono"
+                    className="min-w-0 flex-1 truncate rounded-xl border-border bg-muted/70 text-xs font-mono text-foreground/90 sm:text-sm"
                   />
                   <Button
                     type="button"

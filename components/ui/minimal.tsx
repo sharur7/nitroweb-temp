@@ -94,8 +94,8 @@ export default function MinimalModernHero({
             />
 
             {/* Content Container */}
-            <div className="relative z-10 w-full px-6 pt-28 pb-16 md:py-32">
-                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div className="relative z-10 w-full px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 md:py-32">
+                <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 lg:flex-row lg:gap-16">
                     <div className="flex-1 max-w-3xl">
                         {/* Logo */}
                         {logo && (
@@ -173,7 +173,7 @@ export default function MinimalModernHero({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.9 }}
-                            className="flex flex-col sm:flex-row items-start gap-4 mb-20"
+                            className="mb-12 flex w-full flex-col items-stretch gap-3 sm:mb-20 sm:w-auto sm:flex-row sm:items-start sm:gap-4"
                         >
                             {primaryButton && (
                                 <motion.button
@@ -183,7 +183,7 @@ export default function MinimalModernHero({
                                     }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={primaryButton.onClick}
-                                    className="px-10 py-5 rounded-2xl font-bold text-lg font-body transition-colors cursor-pointer"
+                                    className="w-full rounded-2xl px-8 py-4 font-body text-base font-bold transition-colors cursor-pointer sm:w-auto sm:px-10 sm:py-5 sm:text-lg"
                                     style={{
                                         background: accentColor,
                                         color: "#FFFFFF",
@@ -213,7 +213,7 @@ export default function MinimalModernHero({
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 1.1 }}
-                                className="grid grid-cols-2 lg:grid-cols-4 gap-12"
+                                className="grid grid-cols-3 gap-4 sm:gap-8 lg:grid-cols-4 lg:gap-12"
                             >
                                 {stats.map((stat, index) => (
                                     <motion.div
@@ -253,7 +253,7 @@ export default function MinimalModernHero({
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-signal-blue to-sky-blue blur-[100px] opacity-20" />
                             {heroContent ? (
-                                <div className="relative h-[420px] md:h-[500px] lg:h-[540px]">
+                                <div className="relative h-[min(420px,70vw)] min-h-[280px] sm:h-[420px] md:h-[500px] lg:h-[540px]">
                                     {heroContent}
                                 </div>
                             ) : (

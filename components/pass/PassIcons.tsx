@@ -46,6 +46,20 @@ export function PassCameraIcon(props: IconProps) {
   );
 }
 
+export function PassPenIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path
+        d="M4 20h4l10-10-4-4L4 16v4z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path d="M13 7l4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </Base>
+  );
+}
+
 export function PassArrowIcon(props: IconProps) {
   return (
     <Base {...props}>
@@ -225,10 +239,32 @@ export function PassIdeaIcon({ id, size = 22, ...props }: IconProps & { id: stri
 export function ShipModeIcon({ id, size = 24, ...props }: IconProps & { id: string }) {
   const stroke = '#9BD0FF';
   const icons: Record<string, ReactNode> = {
-    god: <path d="M12 4l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6l2-6z" stroke={stroke} strokeWidth="1.4" fill="rgba(5,163,253,0.2)" />,
-    legend: <path d="M6 18L12 6l6 12H6z" stroke={stroke} strokeWidth="1.5" fill="rgba(5,163,253,0.12)" />,
-    mediocre: <path d="M5 14h14M7 10h10M9 6h6" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />,
-    baby: <circle cx="12" cy="12" r="6" stroke={stroke} strokeWidth="1.5" fill="rgba(5,163,253,0.1)" />,
+    god: (
+      <path
+        d="M13 3L8 13h4l-1 8 7-11h-4l1-7z"
+        stroke={stroke}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    ),
+    legend: (
+      <path
+        d="M12 19V7M12 7l-4 4M12 7l4 4"
+        stroke={stroke}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    ),
+    mediocre: (
+      <>
+        <path d="M6 15h12" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M8 11h8" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M10 7h4" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+      </>
+    ),
+    baby: <circle cx="12" cy="12" r="3.5" stroke={stroke} strokeWidth="1.5" />,
   };
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden {...props}>

@@ -1,93 +1,111 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-interface PointerHighlightProps {
-    children: React.ReactNode;
-    rectangleClassName?: string;
-    pointerClassName?: string;
-    containerClassName?: string;
-}
+import { motion } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export function PointerHighlight({
-    children,
-    rectangleClassName,
-    pointerClassName,
-    containerClassName,
-}: PointerHighlightProps) {
-    const [isHovered, setIsHovered] = useState(false);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
-    const containerRef = useRef<HTMLSpanElement>(null);
+  children,
+  rectangleClassName,
+  pointerClassName,
+  containerClassName,
+  delay = 0.5,
+}: {
+  children: React.ReactNode;
+  rectangleClassName?: string;
+  pointerClassName?: string;
+  containerClassName?: string;
+  delay?: number;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const [ready, setReady] = useState(false);
 
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            if (containerRef.current) {
-                const rect = containerRef.current.getBoundingClientRect();
-                setPosition({
-                    x: e.clientX - rect.left,
-                    y: e.clientY - rect.top,
-                });
-            }
-        };
+  useLayoutEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
 
-        const el = containerRef.current;
-        if (el) {
-            el.addEventListener("mousemove", handleMouseMove);
-            return () => el.removeEventListener("mousemove", handleMouseMove);
-        }
-    }, []);
+    const measure = () => {
+      const { width, height } = node.getBoundingClientRect();
+      if (width > 0 && height > 0) {
+        setDimensions({ width, height });
+        setReady(true);
+      }
+    };
 
-    return (
-        <span
-            ref={containerRef}
-            className={cn("relative cursor-pointer", containerClassName)}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+    measure();
+
+    const resizeObserver = new ResizeObserver(() => measure());
+    resizeObserver.observe(node);
+    void document.fonts?.ready?.then(measure);
+
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  return (
+    <span
+      className={cn("relative inline-block w-fit overflow-visible", containerClassName)}
+      ref={containerRef}
+    >
+      <span className="relative z-10 inline-block">{children}</span>
+      {ready && dimensions.width > 0 && dimensions.height > 0 ? (
+        <motion.span
+          className="pointer-events-none absolute left-0 top-0 z-0 block"
+          style={{ width: dimensions.width, height: dimensions.height }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut", delay }}
+          aria-hidden
         >
-            <AnimatePresence>
-                {isHovered && (
-                    <>
-                        {/* Background highlight */}
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className={cn(
-                                "absolute inset-0 rounded-md border px-1",
-                                rectangleClassName
-                            )}
-                        />
-                        {/* Pointer dot */}
-                        <motion.span
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0 }}
-                            className={cn(
-                                "pointer-events-none absolute z-20 rounded-full",
-                                pointerClassName
-                            )}
-                            style={{
-                                left: position.x,
-                                top: position.y,
-                                transform: "translate(-50%, -50%)",
-                            }}
-                        >
-                            <svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path d="M5.65376 12.3673H5.46026L5.31717 12.4976L0.500002 16.8829L0.500002 1.19841L11.7841 12.3673H5.65376Z" />
-                            </svg>
-                        </motion.span>
-                    </>
-                )}
-            </AnimatePresence>
-            {children}
-        </span>
-    );
+          <motion.span
+            className={cn(
+              "absolute left-0 top-0 block border border-neutral-800 dark:border-neutral-200",
+              rectangleClassName,
+            )}
+            initial={{ width: 0, height: 0 }}
+            animate={{ width: dimensions.width, height: dimensions.height }}
+            transition={{ duration: 1.15, ease: "easeInOut", delay: delay + 0.08 }}
+          />
+          <motion.span
+            className="pointer-events-none absolute left-0 top-0 block"
+            initial={{ opacity: 0, x: 0, y: 0 }}
+            animate={{
+              opacity: 1,
+              x: dimensions.width + 4,
+              y: dimensions.height + 4,
+            }}
+            style={{ rotate: -90 }}
+            transition={{
+              opacity: { duration: 0.15, delay: delay + 0.9 },
+              x: { duration: 1.15, ease: "easeInOut", delay: delay + 0.08 },
+              y: { duration: 1.15, ease: "easeInOut", delay: delay + 0.08 },
+            }}
+          >
+            <Pointer
+              className={cn("h-5 w-5 text-blue-500", pointerClassName)}
+            />
+          </motion.span>
+        </motion.span>
+      ) : null}
+    </span>
+  );
 }
+
+const Pointer = ({ ...props }: React.SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="currentColor"
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 16 16"
+      height="1em"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z" />
+    </svg>
+  );
+};

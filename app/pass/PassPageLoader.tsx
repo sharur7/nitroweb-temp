@@ -1,10 +1,7 @@
 import { Suspense } from 'react';
 import PassClient from '@/components/pass/PassClient';
-import {
-  fetchPassIdeas,
-  fetchPassLeaderboard,
-  fetchPassStats,
-} from '@/lib/creators-pass-data';
+import { getPassLeaderboardEntries } from '@/components/pass/leaderboard-data';
+import { fetchPassIdeas, fetchPassStats } from '@/lib/creators-pass-data';
 
 export const revalidate = 60;
 
@@ -22,11 +19,8 @@ interface PassPageLoaderProps {
 }
 
 export default async function PassPageLoader({ referralId }: PassPageLoaderProps) {
-  const [ideas, leaderboard, stats] = await Promise.all([
-    fetchPassIdeas(),
-    fetchPassLeaderboard(),
-    fetchPassStats(),
-  ]);
+  const leaderboard = getPassLeaderboardEntries();
+  const [ideas, stats] = await Promise.all([fetchPassIdeas(), fetchPassStats()]);
 
   return (
     <Suspense fallback={<PassPageFallback />}>

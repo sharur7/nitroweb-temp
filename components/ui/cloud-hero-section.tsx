@@ -125,9 +125,9 @@ export default function CloudHeroSection({
 
             <div className="flex flex-col items-center justify-center gap-y-8 relative">
                 {/* Orbiting Circles , direct children so absolute SVGs fill relative parent */}
-                <OrbitingCircles speed={0.5} radius={300} />
-                <OrbitingCircles speed={0.25} radius={400} />
-                <OrbitingCircles speed={0.1} radius={500} />
+                <OrbitingCircles speed={0.5} radius={300} className="hidden md:flex" />
+                <OrbitingCircles speed={0.25} radius={400} className="hidden md:flex" />
+                <OrbitingCircles speed={0.1} radius={500} className="hidden md:flex" />
 
                 <div className="flex flex-col items-center justify-center text-center gap-y-4 bg-transparent">
                     {/* Spark Badge */}
@@ -136,16 +136,16 @@ export default function CloudHeroSection({
                             <span className="spark mask-gradient absolute inset-0 h-[100%] w-[100%] animate-flip overflow-hidden rounded-full [mask:linear-gradient(white,_transparent_50%)] before:absolute before:aspect-square before:w-[200%] before:rotate-[-90deg] before:animate-rotate before:bg-[conic-gradient(from_0deg,transparent_0_340deg,white_360deg)] before:content-[''] before:[inset:0_auto_auto_50%] before:[translate:-50%_-15%]" />
                         </span>
                         <span className="backdrop absolute inset-[1px] rounded-full bg-background transition-colors duration-200 group-hover:bg-neutral-800" />
-                        <span className="z-10 py-0.5 text-sm text-foreground flex items-center">
-                            <span className="px-2 py-[0.5px] h-[18px] tracking-wide flex items-center justify-center rounded-full bg-gradient-to-r from-[#187CF4] to-[#05A3FD] text-[9px] font-medium mr-2 text-foreground">
+                        <span className="z-10 flex max-w-[min(100vw-2rem,28rem)] flex-wrap items-center justify-center gap-x-2 gap-y-1 px-1 py-0.5 text-sm text-foreground">
+                            <span className="flex h-[18px] shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#187CF4] to-[#05A3FD] px-2 py-[0.5px] text-[9px] font-medium tracking-wide text-foreground">
                                 {badge.text}
                             </span>
-                            {badge.subtext}
+                            <span className="text-center text-[13px] leading-snug sm:text-sm">{badge.subtext}</span>
                         </span>
                     </button>
 
                     {/* Headline */}
-                    <h1 className="text-4xl md:text-4xl lg:text-7xl font-bold text-center !leading-tight max-w-4xl mx-auto text-foreground">
+                    <h1 className="mx-auto max-w-4xl px-2 text-center text-3xl font-bold !leading-tight text-foreground sm:text-4xl lg:text-7xl">
                         {title}
                     </h1>
 
@@ -155,18 +155,18 @@ export default function CloudHeroSection({
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex items-center justify-center mt-6 gap-x-4 z-20">
-                        <Link href={ctaPrimary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group">
+                    <div className="z-20 mt-6 flex w-full max-w-md flex-col items-stretch justify-center gap-3 px-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+                        <Link href={ctaPrimary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto">
                             <Button
                                 size="lg"
-                                className="rounded-xl cursor-pointer bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground dark:bg-white dark:text-black"
+                                className="w-full rounded-xl cursor-pointer bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground dark:bg-white dark:text-black sm:w-auto"
                             >
                                 {ctaPrimary.text}
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
-                            <Button size="lg" className="rounded-xl border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-primary-foreground cursor-pointer">
+                        <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
+                            <Button size="lg" className="w-full rounded-xl border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-primary-foreground cursor-pointer sm:w-auto">
                                 {ctaSecondary.text}
                             </Button>
                         </Link>
