@@ -7,6 +7,8 @@ import LeaderboardList from './LeaderboardList';
 import PassTopBar from './PassTopBar';
 import Vid from './Vid';
 import GameButton from './GameButton';
+import PassPartnershipBanner from './PassPartnershipBanner';
+import { usePassBrand } from './PassBrandProvider';
 import { InfiniteGridBackground } from '@/components/ui/the-infinite-grid';
 import type { LeaderboardEntry, PassStats } from './types';
 
@@ -33,6 +35,7 @@ export default function LeaderboardLandingDesktop({
   onClaim,
 }: LeaderboardLandingDesktopProps) {
   const [profileOpen, setProfileOpen] = useState(false);
+  const brand = usePassBrand();
 
   return (
     <div className="relative min-h-[100svh] w-full overflow-x-hidden bg-[#06070A]">
@@ -58,31 +61,37 @@ export default function LeaderboardLandingDesktop({
             animate="show"
             className="pass-desktop-hero flex flex-col justify-center text-left"
           >
+            {brand.partner && (
+              <motion.div custom={0} variants={HERO_STAGGER} className="mb-5">
+                <PassPartnershipBanner />
+              </motion.div>
+            )}
+
             <motion.h1
-              custom={0}
+              custom={1}
               variants={HERO_STAGGER}
               className="pass-display text-[clamp(2.5rem,3.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.04em]"
             >
-              <span className="pass-hero-gradient">Build and Deploy MCPs under </span>
-              <span className="text-[#05A3FD]">10 mins</span>
+              <span className="pass-hero-gradient">{brand.heroTitle}</span>
+              <span className="text-[#05A3FD]">{brand.heroHighlight}</span>
             </motion.h1>
 
             <motion.p
-              custom={1}
+              custom={2}
               variants={HERO_STAGGER}
               className="pass-body mt-5 max-w-[42ch] text-[1.05rem] leading-relaxed text-white/58"
             >
-              Claim your creator pass, pick an MCP idea, and join builders shipping on NitroStack.
+              {brand.heroSubtitle}
             </motion.p>
 
-            <motion.div custom={2} variants={HERO_STAGGER} className="mt-8 max-w-[520px]">
+            <motion.div custom={3} variants={HERO_STAGGER} className="mt-8 w-full max-w-[520px]">
               <Vid />
             </motion.div>
 
             {!profileOpen && (
-              <motion.div custom={3} variants={HERO_STAGGER} className="mt-10 max-w-[420px]">
+              <motion.div custom={4} variants={HERO_STAGGER} className="mt-8 w-full max-w-[520px]">
                 <GameButton type="button" variant="primary" shine onClick={onClaim}>
-                  Claim your pass
+                  {brand.ctaLabel}
                 </GameButton>
               </motion.div>
             )}

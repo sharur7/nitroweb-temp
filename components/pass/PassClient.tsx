@@ -7,6 +7,8 @@ import LeaderboardLanding from './LeaderboardLanding';
 import QuestionnaireWizard from './questionnaire/QuestionnaireWizard';
 import PassGenerating from './PassGenerating';
 import PassSuccess from './PassSuccess';
+import { PassBrandProvider } from './PassBrandProvider';
+import { PASS_BRANDS, type PassBrandKey, type PassBrand } from './brand';
 import {
   buildDefaultPersisted,
   clearPassState,
@@ -184,6 +186,8 @@ interface PassClientProps {
   ideas: BuildIdea[];
   stats: PassStats;
   initialReferralCode?: string;
+  /** Brand skin for the flow (defaults to NitroStack). */
+  brand?: PassBrandKey | PassBrand;
 }
 
 export default function PassClient({
@@ -191,7 +195,10 @@ export default function PassClient({
   ideas: initialIdeas,
   stats,
   initialReferralCode,
+  brand = 'nitrostack',
 }: PassClientProps) {
+  const resolvedBrand: PassBrand =
+    typeof brand === 'string' ? PASS_BRANDS[brand] : brand;
   const searchParams = useSearchParams();
 
   const [ideas, setIdeas] = useState(initialIdeas);
@@ -402,53 +409,55 @@ export default function PassClient({
   }
 
   return (
-    <div className="relative bg-[#06070A] text-white antialiased">
-      <AnimatePresence mode="wait" initial={false}>
-        {step === 'leaderboard' && (
-          <motion.div key="leaderboard" {...PAGE_ANIM}>
-            <LeaderboardLanding
-              entries={leaderboard}
-              stats={stats}
-              referralCode={referralCode}
-              onClaim={startQuestionnaire}
-            />
-          </motion.div>
-        )}
+    <PassBrandProvider brand={resolvedBrand}>
+      <div className="relative bg-[#06070A] text-white antialiased">
+        <AnimatePresence mode="wait" initial={false}>
+          {step === 'leaderboard' && (
+            <motion.div key="leaderboard" {...PAGE_ANIM}>
+              <LeaderboardLanding
+                entries={leaderboard}
+                stats={stats}
+                referralCode={referralCode}
+                onClaim={startQuestionnaire}
+              />
+            </motion.div>
+          )}
 
-        {step === 'questionnaire' && (
-          <motion.div key="questionnaire" {...PAGE_ANIM}>
-            <QuestionnaireWizard
-              questionStep={questionStep}
-              form={form}
-              ideas={ideas}
-              referralCode={referralCode}
-              isSubmitting={isRegistering}
-              submitError={registerError}
-              onFormChange={handleFormChange}
-              onQuestionStep={setQuestionStep}
-              onIdeaCreated={handleIdeaCreated}
-              onComplete={handleQuestionnaireComplete}
-              onBack={handleQuestionBack}
-            />
-          </motion.div>
-        )}
+          {step === 'questionnaire' && (
+            <motion.div key="questionnaire" {...PAGE_ANIM}>
+              <QuestionnaireWizard
+                questionStep={questionStep}
+                form={form}
+                ideas={ideas}
+                referralCode={referralCode}
+                isSubmitting={isRegistering}
+                submitError={registerError}
+                onFormChange={handleFormChange}
+                onQuestionStep={setQuestionStep}
+                onIdeaCreated={handleIdeaCreated}
+                onComplete={handleQuestionnaireComplete}
+                onBack={handleQuestionBack}
+              />
+            </motion.div>
+          )}
 
-        {step === 'generating' && profile && (
-          <motion.div key="generating" {...PAGE_ANIM}>
-            <PassGenerating name={profile.name} onComplete={handleGeneratingComplete} />
-          </motion.div>
-        )}
+          {step === 'generating' && profile && (
+            <motion.div key="generating" {...PAGE_ANIM}>
+              <PassGenerating name={profile.name} onComplete={handleGeneratingComplete} />
+            </motion.div>
+          )}
 
-        {step === 'success' && profile && (
-          <motion.div key="success" {...PAGE_ANIM}>
-            <PassSuccess
-              profile={profile}
-              onAvatarUpdated={handleAvatarUpdated}
-              onRestart={handleRestart}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          {step === 'success' && profile && (
+            <motion.div key="success" {...PAGE_ANIM}>
+              <PassSuccess
+                profile={profile}
+                onAvatarUpdated={handleAvatarUpdated}
+                onRestart={handleRestart}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </PassBrandProvider>
   );
 }

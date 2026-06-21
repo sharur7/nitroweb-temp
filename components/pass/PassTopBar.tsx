@@ -10,8 +10,8 @@ import { Button } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
 import { PassExternalIcon } from './PassIcons';
 import { EASE_OUT_EXPO } from '@/components/creator-pass/motion-primitives';
+import { usePassBrand } from './PassBrandProvider';
 
-const SITE_URL = 'https://nitrostack.ai';
 const GITHUB_URL = 'https://github.com/nitrocloudofficial/nitrostack';
 const CONTACT_URL = '/contact';
 
@@ -90,6 +90,7 @@ interface PassTopBarProps {
 }
 
 export default function PassTopBar({ minimal = false, onRestart }: PassTopBarProps) {
+  const brand = usePassBrand();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -120,12 +121,19 @@ export default function PassTopBar({ minimal = false, onRestart }: PassTopBarPro
   return (
     <header className="relative z-50 w-full">
       <nav className="relative flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6 md:h-14">
-        <Link href={SITE_URL} className="group flex shrink-0 items-center space-x-2">
-          <div className="relative h-[1.7rem] w-[1.7rem] transition-transform group-hover:scale-110">
-            <Image src="/logo.png" alt="" fill sizes="27px" className="object-contain" />
+        <Link href={brand.siteUrl} className="group flex shrink-0 items-center space-x-2">
+          <div className="relative h-[1.7rem] w-[1.7rem] overflow-hidden rounded-full transition-transform group-hover:scale-110">
+            <Image
+              src={brand.logoUrl}
+              alt=""
+              fill
+              sizes="27px"
+              className="object-contain"
+              unoptimized={brand.logoUrl.startsWith('http')}
+            />
           </div>
           <span className="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#05A3FD]">
-            NitroStack
+            {brand.name}
           </span>
         </Link>
 

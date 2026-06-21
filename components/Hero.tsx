@@ -130,7 +130,7 @@ const Hero = () => {
                             }}
                         />
                         <video
-                            src="/assets/main_page.mp4"
+                            src="https://res.cloudinary.com/dbtfmldin/video/upload/v1781934370/NitrostackPromo_fmzeat.mp4"
                             autoPlay
                             loop
                             muted
@@ -138,7 +138,10 @@ const Hero = () => {
                             preload="auto"
                             className="relative z-[1] h-full w-full object-cover"
                         >
-                            <source src="/assets/main_page.mp4" type="video/mp4" />
+                            <source
+                                src="https://res.cloudinary.com/dbtfmldin/video/upload/v1781934370/NitrostackPromo_fmzeat.mp4"
+                                type="video/mp4"
+                            />
                             Your browser does not support the video tag.
                         </video>
                     </div>

@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import PassClient from '@/components/pass/PassClient';
+import type { PassBrandKey } from '@/components/pass/brand';
 import { getPassLeaderboardEntries } from '@/components/pass/leaderboard-data';
 import { fetchPassIdeas, fetchPassStats } from '@/lib/creators-pass-data';
 
@@ -16,9 +17,13 @@ function PassPageFallback() {
 
 interface PassPageLoaderProps {
   referralId?: string;
+  brand?: PassBrandKey;
 }
 
-export default async function PassPageLoader({ referralId }: PassPageLoaderProps) {
+export default async function PassPageLoader({
+  referralId,
+  brand = 'nitrostack',
+}: PassPageLoaderProps) {
   const leaderboard = getPassLeaderboardEntries();
   const [ideas, stats] = await Promise.all([fetchPassIdeas(), fetchPassStats()]);
 
@@ -29,6 +34,7 @@ export default async function PassPageLoader({ referralId }: PassPageLoaderProps
         ideas={ideas}
         stats={stats}
         initialReferralCode={referralId}
+        brand={brand}
       />
     </Suspense>
   );

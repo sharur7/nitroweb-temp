@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { EASE_OUT_EXPO } from '@/components/creator-pass/motion-primitives';
 import PassCreatorBadgeCard from './PassCreatorBadgeCard';
 import PassTopBar from './PassTopBar';
+import PassPartnershipBanner from './PassPartnershipBanner';
+import { usePassBrand } from './PassBrandProvider';
 import { type PassSuccessViewProps, PassSuccessActions } from './PassSuccessMobile';
 
 export default function PassSuccessDesktop({
@@ -16,6 +18,7 @@ export default function PassSuccessDesktop({
   onRestart,
 }: PassSuccessViewProps) {
   const firstName = profile.name.split(' ')[0];
+  const brand = usePassBrand();
 
   return (
     <>
@@ -44,6 +47,12 @@ export default function PassSuccessDesktop({
             transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT_EXPO }}
             className="pass-success-actions flex flex-col justify-center text-left"
           >
+            {brand.partner && (
+              <div className="mb-4">
+                <PassPartnershipBanner />
+              </div>
+            )}
+
             <h1
               className="pass-display text-[clamp(2rem,2.8vw,2.75rem)] leading-[1.06] text-white"
               style={{ textShadow: '0 0 60px rgba(5,163,253,0.35)' }}
@@ -51,8 +60,8 @@ export default function PassSuccessDesktop({
               You&apos;re in, {firstName}.
             </h1>
             <p className="pass-body mt-4 max-w-[36ch] text-[16px] leading-relaxed text-white/55">
-              Your creator pass is live. Start building with your starter kit or share your link to
-              earn more tokens.
+              Your {brand.name} pass is live. Start building with your starter kit or share your
+              link to earn more tokens.
             </p>
 
             <PassSuccessActions

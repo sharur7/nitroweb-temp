@@ -7,6 +7,8 @@ import LeaderboardList from './LeaderboardList';
 import StickyPassCTA from './StickyPassCTA';
 import PassTopBar from './PassTopBar';
 import Vid from './Vid';
+import PassPartnershipBanner from './PassPartnershipBanner';
+import { usePassBrand } from './PassBrandProvider';
 import { InfiniteGridBackground } from '@/components/ui/the-infinite-grid';
 import type { LeaderboardEntry, PassStats } from './types';
 
@@ -33,6 +35,7 @@ export default function LeaderboardLandingMobile({
   onClaim,
 }: LeaderboardLandingMobileProps) {
   const [profileOpen, setProfileOpen] = useState(false);
+  const brand = usePassBrand();
 
   return (
     <div className="relative min-h-[100svh] w-full overflow-x-hidden bg-[#06070A] pb-40">
@@ -52,16 +55,22 @@ export default function LeaderboardLandingMobile({
 
       <header className="relative z-10 pr-4 pt-8 pl-[calc(1rem*1.21)] sm:pr-5 sm:pt-10 sm:pl-[calc(1.25rem*1.21)]">
         <motion.div initial="hidden" animate="show" className="pass-desktop-footer-inner mx-auto w-full text-left">
+          {brand.partner && (
+            <motion.div custom={0} variants={HERO_STAGGER} className="mb-4">
+              <PassPartnershipBanner />
+            </motion.div>
+          )}
+
           <motion.h1
-            custom={0}
+            custom={1}
             variants={HERO_STAGGER}
             className="pass-display text-3xl font-semibold leading-[1.1] tracking-[-0.04em] sm:text-4xl md:text-5xl"
           >
-            <span className="pass-hero-gradient">Build and Deploy MCPs under </span>
-            <span className="text-[#05A3FD]">10 mins</span>
+            <span className="pass-hero-gradient">{brand.heroTitle}</span>
+            <span className="text-[#05A3FD]">{brand.heroHighlight}</span>
           </motion.h1>
 
-          <motion.div custom={1} variants={HERO_STAGGER} className="mt-10 sm:mt-12">
+          <motion.div custom={2} variants={HERO_STAGGER} className="mt-10 sm:mt-12">
             <Vid />
           </motion.div>
         </motion.div>

@@ -46,6 +46,14 @@ const resourceLinks = [
     { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
+const programLinks = [
+    { text: 'University Program', href: '/university' },
+    { text: 'Students Program', href: '/students-program' },
+    { text: 'Creator Pass', href: '/pass' },
+    { text: 'MoonPack', href: '/moonpack' },
+    { text: 'NitroStack × MCP To The Moon', href: '/mcptothemoon' },
+];
+
 const contactInfo = [
     { icon: Mail, text: data.contact.email },
     { icon: MapPin, text: data.contact.address, isAddress: true },
@@ -100,7 +108,7 @@ export default function Footer() {
                     </div>
 
                     {/* Link Columns */}
-                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-2">
+                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-4">
                         <div className="text-center sm:text-left">
                             <p className="text-sm font-medium text-foreground">Product</p>
                             <ul className="mt-6 space-y-4 text-sm">
@@ -109,6 +117,30 @@ export default function Footer() {
                                         <Link
                                             className="text-secondary-foreground/70 hover:text-foreground transition"
                                             href={href}
+                                        >
+                                            {text}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="text-center sm:text-left">
+                            <p className="text-sm font-medium text-foreground">Programs</p>
+                            <ul className="mt-6 space-y-4 text-sm">
+                                {programLinks.map(({ text, href }) => (
+                                    <li key={text}>
+                                        <Link
+                                            className="text-secondary-foreground/70 hover:text-foreground transition"
+                                            href={href}
+                                            onClick={() => {
+                                                track('footer_program_link_clicked', {
+                                                    source_page: typeof window !== 'undefined' ? window.location.pathname : '',
+                                                    source_section: 'footer',
+                                                    link_text: text,
+                                                    destination: href,
+                                                });
+                                            }}
                                         >
                                             {text}
                                         </Link>

@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 
-export const LANDING_PAGE_VIDEO_SRC = '/assets/main_page.mp4';
+export const LANDING_PAGE_VIDEO_SRC =
+  'https://res.cloudinary.com/dbtfmldin/video/upload/v1781934370/NitrostackPromo_fmzeat.mp4';
 
 /** Landing-page hero video with pass glow border */
 export default function Vid() {

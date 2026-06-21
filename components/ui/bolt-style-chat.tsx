@@ -61,11 +61,16 @@ export function BoltStyleChat({
   release,
 }: BoltStyleChatProps) {
   const [macModalOpen, setMacModalOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState('App')
+  const [activeTab, setActiveTab] = useState('Vibe code MCP apps')
   const [activeDropdown, setActiveDropdown] = useState<'windows' | 'linux' | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   const tabs = [
+    {
+      name: 'Vibe code MCP apps',
+      video:
+        'https://res.cloudinary.com/dbtfmldin/video/upload/v1781934370/NitrostackPromo_fmzeat.mp4',
+    },
     { name: 'App', video: '/assets/studio_canvas.mp4' },
     { name: 'Tools', video: '/assets/studio_tools.mp4' },
     { name: 'Chat', video: '/assets/studio_chat.mp4' },

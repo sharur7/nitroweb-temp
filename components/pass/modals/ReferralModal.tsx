@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import PixelGateReveal from '../PixelGateReveal';
 import GameButton from '../GameButton';
+import { usePassBrand } from '../PassBrandProvider';
 import {
   ModalContent,
   ModalDescription,
@@ -33,6 +34,7 @@ export default function ReferralModal({
   onClose,
 }: ReferralModalProps) {
   const [copied, setCopied] = useState(false);
+  const brand = usePassBrand();
   const canNativeShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
@@ -46,8 +48,8 @@ export default function ReferralModal({
     if (canNativeShare) {
       try {
         await navigator.share({
-          title: 'NitroStack',
-          text: 'Join me on NitroStack and build MCP apps.',
+          title: brand.name,
+          text: `Join me on ${brand.name} and build MCP apps.`,
           url: referralUrl,
         });
         return;

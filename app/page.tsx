@@ -8,6 +8,7 @@ import Features from '@/components/Features';
 import UseCases from '@/components/UseCases';
 import Testimonials from '@/components/Testimonials';
 import Community from '@/components/Community';
+import MoonshotPartnership from '@/components/MoonshotPartnership';
 import FinalCTA from '@/components/FinalCTA';
 import { client } from '@/sanity/lib/client';
 import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
@@ -66,6 +67,7 @@ export default async function Home() {
         <Products />
         <Features />
         <UseCases />
+        <MoonshotPartnership />
         <Community />
         <Testimonials testimonials={testimonials} />
         <FinalCTA />

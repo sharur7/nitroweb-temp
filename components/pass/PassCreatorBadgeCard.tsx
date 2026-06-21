@@ -7,6 +7,7 @@ import { getAvatarById } from '@/components/creator-pass/avatars';
 import { useInteractiveCardTilt } from '@/components/ui/card-7';
 import { useDeviceMotion } from '@/lib/use-device-motion';
 import PixelGateReveal from './PixelGateReveal';
+import { usePassBrand } from './PassBrandProvider';
 import type { PassProfile } from './types';
 
 interface PassCreatorBadgeCardProps {
@@ -54,6 +55,7 @@ export default function PassCreatorBadgeCard({
   const reduce = useReducedMotion();
   const { passCardWidth, ready, preferLightMotion } = useDeviceMotion();
   const avatar = getAvatarById(profile.avatarId);
+  const brand = usePassBrand();
 
   const width = Math.min(ready ? passCardWidth : 300, 348);
   const enableTilt = !reduce;
@@ -122,10 +124,37 @@ export default function PassCreatorBadgeCard({
         )}
 
         <div className="relative z-10 flex flex-col px-5 pb-7 pt-5 font-poppins sm:px-6 sm:pb-8 sm:pt-6">
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between">
+            {brand.partner ? (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#9BD0FF]/90 backdrop-blur-md"
+                aria-label={`${brand.name} × ${brand.partner.name} edition`}
+              >
+                <span className="relative h-3 w-3 overflow-hidden rounded-full bg-black ring-1 ring-white/15">
+                  <Image
+                    src={brand.partner.logoUrl}
+                    alt=""
+                    fill
+                    sizes="12px"
+                    className="object-contain p-[1px]"
+                    unoptimized={brand.partner.logoUrl.startsWith('http')}
+                  />
+                </span>
+                <span>{brand.partner.name} edition</span>
+              </span>
+            ) : (
+              <span />
+            )}
             <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black p-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.35)] ring-1 ring-white/10">
               <span className="relative h-full w-full">
-                <Image src="/logo.png" alt="NitroStack" fill sizes="24px" className="object-contain" />
+                <Image
+                  src={brand.logoUrl}
+                  alt={brand.name}
+                  fill
+                  sizes="24px"
+                  className="object-contain"
+                  unoptimized={brand.logoUrl.startsWith('http')}
+                />
               </span>
             </span>
           </div>
@@ -189,7 +218,7 @@ export default function PassCreatorBadgeCard({
             <h2 className="mt-5 max-w-full px-2 font-poppins text-[clamp(1.35rem,5vw,1.6rem)] font-bold leading-tight tracking-[-0.02em] text-white">
               {profile.name}
             </h2>
-            <p className="pass-creator-card-subtitle mt-2.5">NitroStack Creator</p>
+            <p className="pass-creator-card-subtitle mt-2.5">{brand.cardSubtitle}</p>
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-3.5">
