@@ -6,7 +6,6 @@ import type { ReleaseData } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { track } from "@/lib/posthog"
-import { MacDownloadModal } from "@/components/ui/mac-download-modal"
 
 interface CardButton {
     text: string
@@ -62,14 +61,6 @@ const DownloadCard: React.FC<DownloadCardProps> = ({ title, description, buttons
 
 export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
     const v = release.version
-    const [macModalOpen, setMacModalOpen] = React.useState(false)
-    const [macPlatform, setMacPlatform] = React.useState('mac')
-
-    const handleMacDownload = (platform: string, format: string) => {
-        track('activation_studio_download_clicked', { platform, format, source_section: 'download', source_page: '/studio' })
-        setMacPlatform(platform)
-        setMacModalOpen(true)
-    }
 
     const downloadOptions: DownloadCardProps[] = [
         {
@@ -80,7 +71,8 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
                     text: "Download",
                     icon: <AppleIcon className="h-4 w-4" />,
                     variant: "default",
-                    onClick: () => handleMacDownload('mac', 'dmg'),
+                    href: release.downloads.mac,
+                    onClick: () => track('activation_studio_download_clicked', { platform: 'mac', format: 'dmg', source_section: 'download', source_page: '/studio' }),
                 },
             ],
         },
@@ -177,13 +169,6 @@ export const DownloadShowcase = ({ release }: { release: ReleaseData }) => {
                     </div>
                 </div>
             </div>
-
-            <MacDownloadModal
-                open={macModalOpen}
-                onOpenChange={setMacModalOpen}
-                downloadUrl={release.downloads.mac}
-                platform={macPlatform}
-            />
         </section>
     )
 }
