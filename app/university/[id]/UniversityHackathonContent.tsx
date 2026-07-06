@@ -61,6 +61,15 @@ function parseUniversityDates(dateStr: string) {
   };
 }
 
+// Per-university prize pool overrides. Add an entry keyed by the Mongo id
+// to display a different prize amount for that specific university page.
+// `full` is used in body copy, `short` in badges and stat blocks.
+const PRIZE_POOL_OVERRIDES: Record<string, { full: string; short: string }> = {
+  '6a4a2243c305f1c3b0341da2': { full: '₹7,00,000', short: '₹7L' },
+};
+
+const DEFAULT_PRIZE_POOL = { full: '₹10,00,000', short: '₹10L' } as const;
+
 export default function UniversityHackathonContent({
   university,
   apiBase,
@@ -74,6 +83,7 @@ export default function UniversityHackathonContent({
   const [successData, setSuccessData] = useState<any | null>(null);
 
   const { day1, day2 } = parseUniversityDates(university.date);
+  const prizePool = PRIZE_POOL_OVERRIDES[university.id] ?? DEFAULT_PRIZE_POOL;
 
   const timelineData = [
     {
@@ -283,7 +293,7 @@ export default function UniversityHackathonContent({
           >
             <Trophy className="h-4 w-4 text-yellow-400" />
             <span className="font-poppins text-sm font-bold text-yellow-300">
-              ₹10,00,000 in cash, credits & goodies
+              {prizePool.full} in cash, credits & goodies
             </span>
           </motion.div>
 
@@ -357,7 +367,7 @@ export default function UniversityHackathonContent({
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
               <div className="shrink-0">
                 <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-yellow-400 mb-2">Prize Pool</p>
-                <p className="font-poppins text-5xl font-black text-white tracking-tight sm:text-6xl">₹10L</p>
+                <p className="font-poppins text-5xl font-black text-white tracking-tight sm:text-6xl">{prizePool.short}</p>
                 <p className="mt-1 font-poppins text-sm text-white/50">in cash, credits & rewards</p>
               </div>
               <div className="h-px w-full bg-white/10 sm:h-20 sm:w-px" />
@@ -416,7 +426,7 @@ export default function UniversityHackathonContent({
             {/* FOMO stat block */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
-                { stat: '₹10L', label: 'total prize pool — cash, credits & goodies' },
+                { stat: prizePool.short, label: 'total prize pool — cash, credits & goodies' },
                 { stat: '48hrs', label: 'to build and ship a real MCP integration' },
               ].map((item, i) => (
                 <motion.div
