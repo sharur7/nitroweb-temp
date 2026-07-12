@@ -37,6 +37,8 @@ interface University {
   name: string;
   logo?: string;
   date: string;
+  registrationClosed?: boolean;
+  discordInviteUrl?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -84,6 +86,7 @@ export default function UniversityHackathonContent({
 
   const { day1, day2 } = parseUniversityDates(university.date);
   const prizePool = PRIZE_POOL_OVERRIDES[university.id] ?? DEFAULT_PRIZE_POOL;
+  const registrationClosed = university.registrationClosed === true;
 
   const timelineData = [
     {
@@ -145,6 +148,7 @@ export default function UniversityHackathonContent({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (registrationClosed) return;
     setErrorMsg(null);
     setIsSubmitting(true);
 
@@ -218,15 +222,25 @@ export default function UniversityHackathonContent({
       <Background />
 
       {/* Urgency Banner */}
-      <div className="relative z-10 border-b border-[#FF4444]/30 bg-[#FF4444]/[0.08] py-3 px-4 text-center backdrop-blur-md">
-        <p className="font-poppins text-xs font-bold uppercase tracking-[0.18em] text-[#FF9999] sm:text-sm">
-          <AlertTriangle className="inline h-3.5 w-3.5 mr-1.5 mb-0.5" />
-          Registrations closing soon — only a limited number of teams will be accepted.{' '}
-          <button onClick={scrollToRegister} className="underline text-white hover:text-[#FF9999] transition-colors">
-            Secure your spot now →
-          </button>
-        </p>
-      </div>
+      {!registrationClosed && (
+        <div className="relative z-10 border-b border-[#FF4444]/30 bg-[#FF4444]/[0.08] py-3 px-4 text-center backdrop-blur-md">
+          <p className="font-poppins text-xs font-bold uppercase tracking-[0.18em] text-[#FF9999] sm:text-sm">
+            <AlertTriangle className="inline h-3.5 w-3.5 mr-1.5 mb-0.5" />
+            Registrations closing soon — only a limited number of teams will be accepted.{' '}
+            <button onClick={scrollToRegister} className="underline text-white hover:text-[#FF9999] transition-colors">
+              Secure your spot now →
+            </button>
+          </p>
+        </div>
+      )}
+      {registrationClosed && (
+        <div className="relative z-10 border-b border-white/10 bg-white/[0.04] py-3 px-4 text-center backdrop-blur-md">
+          <p className="font-poppins text-xs font-bold uppercase tracking-[0.18em] text-white/70 sm:text-sm">
+            <AlertCircle className="inline h-3.5 w-3.5 mr-1.5 mb-0.5" />
+            Registrations are closed for this hackathon
+          </p>
+        </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
@@ -297,32 +311,35 @@ export default function UniversityHackathonContent({
             </span>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.4, ease: EASE }}
-            className="mt-10"
-          >
-            <Button
-              onClick={scrollToRegister}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-poppins text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#187CF4] hover:text-white h-auto"
-            >
-              <Users className="h-4 w-4" />
-              Register Your Team
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </Button>
-          </motion.div>
+          {!registrationClosed && (
+            <>
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.4, ease: EASE }}
+                className="mt-10"
+              >
+                <Button
+                  onClick={scrollToRegister}
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-poppins text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#187CF4] hover:text-white h-auto"
+                >
+                  <Users className="h-4 w-4" />
+                  Register Your Team
+                  <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                </Button>
+              </motion.div>
 
-          {/* Fear statement */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.55, ease: EASE }}
-            className="mt-5 font-poppins text-xs text-white/40"
-          >
-            <Clock className="inline h-3 w-3 mr-1 mb-0.5" />
-            Teams that don't register in time will lose their slot to a waitlisted team.
-          </motion.p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.55, ease: EASE }}
+                className="mt-5 font-poppins text-xs text-white/40"
+              >
+                <Clock className="inline h-3 w-3 mr-1 mb-0.5" />
+                Teams that don&apos;t register in time will lose their slot to a waitlisted team.
+              </motion.p>
+            </>
+          )}
         </div>
       </section>
 
@@ -513,40 +530,62 @@ export default function UniversityHackathonContent({
         </div>
       </section>
 
-      {/* Second FOMO block before form */}
-      <section className="relative px-4 py-8 sm:px-6">
-        <div className="mx-auto w-full max-w-[1200px]">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="rounded-2xl border border-[#FF4444]/20 bg-gradient-to-r from-[#FF4444]/[0.05] to-transparent p-6 sm:p-7 backdrop-blur-md"
-          >
-            <p className="font-poppins text-sm font-bold text-white sm:text-base">
-              ⚠️ Still deciding? Here's the reality:
-            </p>
-            <p className="mt-2 font-poppins text-sm text-white/65 leading-relaxed">
-              The engineers who land jobs at top AI companies in 2026 won't be the ones who took the most courses. They'll be the ones who built things in high-pressure environments, shipped real products, and have stories to tell in interviews. This hackathon is that story. Every team that doesn't register today gives that spot to someone who will.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      {!registrationClosed && (
+        <section className="relative px-4 py-8 sm:px-6">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, ease: EASE }}
+              className="rounded-2xl border border-[#FF4444]/20 bg-gradient-to-r from-[#FF4444]/[0.05] to-transparent p-6 sm:p-7 backdrop-blur-md"
+            >
+              <p className="font-poppins text-sm font-bold text-white sm:text-base">
+                ⚠️ Still deciding? Here&apos;s the reality:
+              </p>
+              <p className="mt-2 font-poppins text-sm text-white/65 leading-relaxed">
+                The engineers who land jobs at top AI companies in 2026 won&apos;t be the ones who took the most courses. They&apos;ll be the ones who built things in high-pressure environments, shipped real products, and have stories to tell in interviews. This hackathon is that story. Every team that doesn&apos;t register today gives that spot to someone who will.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* Registration Section */}
       <section id="register-form-section" className="relative px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto w-full max-w-[800px]">
           <div className="mb-10 text-center">
             <h2 className="font-poppins text-3xl font-bold leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
-              Register Your Team
+              {registrationClosed ? 'Registration Closed' : 'Register Your Team'}
             </h2>
             <p className="mt-3 font-poppins text-sm text-white/65 sm:text-base">
-              Fill in your team details below. Confirmation emails will be sent to all participants instantly upon registration.
+              {registrationClosed
+                ? 'Team registration for this hackathon is no longer open.'
+                : 'Fill in your team details below. Confirmation emails will be sent to all participants instantly upon registration.'}
             </p>
           </div>
 
           <AnimatePresence mode="wait">
-            {successData ? (
+            {registrationClosed ? (
+              <motion.div
+                key="closed"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, ease: EASE }}
+                className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 sm:p-10 text-center backdrop-blur-md"
+              >
+                <AlertCircle className="mx-auto h-12 w-12 text-[#FF9999]" aria-hidden />
+                <h3 className="mt-5 font-poppins text-2xl font-bold tracking-tight text-foreground">
+                  Registrations are closed
+                </h3>
+                <p className="mt-3 font-poppins text-sm text-white/65 max-w-md mx-auto">
+                  Team registration for the {university.name} hackathon has closed.
+                  If your team already registered, check your inbox for onboarding
+                  instructions.
+                </p>
+              </motion.div>
+            ) : successData ? (
               <motion.div
                 key="success"
                 initial={{ opacity: 0, scale: 0.95 }}
