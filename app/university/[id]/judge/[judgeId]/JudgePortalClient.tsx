@@ -18,6 +18,8 @@ import {
   Film,
   Sparkles,
   User,
+  LogOut,
+  Lock,
 } from 'lucide-react';
 import {
   judgeApi,
@@ -83,13 +85,16 @@ function formatDate(value?: string | null): string | null {
 export default function JudgePortalClient({
   judge,
   token,
+  onSignOut,
 }: {
   judge: JudgeInfo;
   token: string;
+  onSignOut?: () => void;
 }) {
   const [tab, setTab] = useState<Tab>('review');
   const [criteria, setCriteria] = useState<JudgeCriterion[]>([]);
   const [projects, setProjects] = useState<JudgeProjectSummary[]>([]);
+  const [hackathonClosed, setHackathonClosed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -100,6 +105,7 @@ export default function JudgePortalClient({
       const bundle = await judgeApi.projects(token);
       setCriteria(bundle.criteria);
       setProjects(bundle.projects);
+      setHackathonClosed(!!bundle.hackathonClosed);
       setError(null);
     } catch (err) {
       setError(
@@ -125,6 +131,7 @@ export default function JudgePortalClient({
         token={token}
         submissionId={openId}
         criteria={criteria}
+        hackathonClosed={hackathonClosed}
         onBack={() => setOpenId(null)}
         onSaved={() => {
           setOpenId(null);
@@ -163,11 +170,22 @@ export default function JudgePortalClient({
               </p>
             </div>
           </div>
-          {judge.track?.name && (
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#187CF4]/30 bg-[#187CF4]/10 px-4 py-2 text-sm font-medium text-[#9BD0FF]">
-              <Trophy className="h-4 w-4" /> {judge.track.name}
-            </span>
-          )}
+          <div className="flex items-center gap-2">
+            {judge.track?.name && (
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#187CF4]/30 bg-[#187CF4]/10 px-4 py-2 text-sm font-medium text-[#9BD0FF]">
+                <Trophy className="h-4 w-4" /> {judge.track.name}
+              </span>
+            )}
+            {onSignOut && (
+              <button
+                onClick={onSignOut}
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/60 transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300"
+                title="Sign out of this device"
+              >
+                <LogOut className="h-4 w-4" /> Sign out
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Stat strip */}
@@ -191,6 +209,16 @@ export default function JudgePortalClient({
               icon={<CheckCircle2 className="h-4 w-4" />}
               tone="#4ADE80"
             />
+          </div>
+        )}
+
+        {hackathonClosed && (
+          <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+            <Lock className="mt-0.5 h-5 w-5 shrink-0" />
+            <p>
+              This hackathon has been closed. Judging is now locked and scores
+              can no longer be changed.
+            </p>
           </div>
         )}
 
@@ -396,12 +424,14 @@ function ProjectDetail({
   token,
   submissionId,
   criteria,
+  hackathonClosed,
   onBack,
   onSaved,
 }: {
   token: string;
   submissionId: string;
   criteria: JudgeCriterion[];
+  hackathonClosed?: boolean;
   onBack: () => void;
   onSaved: () => void;
 }) {
@@ -463,6 +493,7 @@ function ProjectDetail({
   };
 
   const activeCriteria = criteria.length ? criteria : (detail?.criteria ?? []);
+  const locked = !!hackathonClosed || !!detail?.hackathonClosed;
   const p = detail?.project;
   const submitted = formatDate(p?.submittedAt);
 
@@ -654,9 +685,16 @@ function ProjectDetail({
                   </p>
                 )}
 
+                {locked && (
+                  <p className="mt-4 flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                    <Lock className="h-4 w-4 shrink-0" /> The hackathon is closed
+                    — ratings can no longer be submitted or changed.
+                  </p>
+                )}
+
                 <button
                   onClick={save}
-                  disabled={saving}
+                  disabled={saving || locked}
                   className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#187CF4] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1567cf] disabled:opacity-60"
                 >
                   {saving ? (

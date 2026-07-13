@@ -249,6 +249,7 @@ export interface VolunteerTeam {
   reviewReason?: string | null;
   provisioningStatus?: TeamProvisioningStatus;
   organizationId?: string | null;
+  assignedToMe?: boolean;
   createdAt: string;
 }
 
@@ -390,10 +391,12 @@ export interface JudgeProjectSummary {
 export interface JudgeProjectsBundle {
   criteria: JudgeCriterion[];
   projects: JudgeProjectSummary[];
+  hackathonClosed?: boolean;
 }
 
 export interface JudgeProjectDetail {
   criteria: JudgeCriterion[];
+  hackathonClosed?: boolean;
   project: {
     id: string;
     teamName: string;
@@ -498,7 +501,32 @@ export const volunteerApi = {
       { decision, reason, memberIds },
       token,
     ),
+  chatMessages: (token: string, teamId: string, after?: string) =>
+    request<{ messages: ChatMessage[]; teamName: string }>(
+      `/chat/volunteer/team/${teamId}${
+        after ? `?after=${encodeURIComponent(after)}` : ''
+      }`,
+      { token },
+    ),
+  chatSend: (token: string, teamId: string, body: string) =>
+    jsonRequest<ChatMessage>(
+      `/chat/volunteer/team/${teamId}`,
+      'POST',
+      { body },
+      token,
+    ),
+  chatUnread: (token: string) =>
+    request<Record<string, number>>('/chat/volunteer/unread', { token }),
 };
+
+export interface ChatMessage {
+  id: string;
+  senderRole: 'volunteer' | 'member';
+  senderId: string;
+  senderName: string;
+  body: string;
+  createdAt: string;
+}
 
 export function dataUrlToBlob(dataUrl: string): Blob | null {
   const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);

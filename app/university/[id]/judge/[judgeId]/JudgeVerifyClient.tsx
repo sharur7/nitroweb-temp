@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, Gavel, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Loader2, Gavel, CheckCircle2, AlertCircle, LogOut } from 'lucide-react';
 import {
   judgeApi,
   loadScopedToken,
   saveScopedToken,
+  clearScopedToken,
   type JudgeInfo,
   HackathonApiError,
 } from '@/lib/hackathon-onboarding-api';
@@ -23,6 +24,7 @@ export default function JudgeVerifyClient({
   const [error, setError] = useState<string | null>(null);
   const [judge, setJudge] = useState<JudgeInfo | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [signedOut, setSignedOut] = useState(false);
   const ran = useRef(false);
 
   useEffect(() => {
@@ -68,8 +70,16 @@ export default function JudgeVerifyClient({
     }
   };
 
+  const signOut = () => {
+    clearScopedToken(tokenKey);
+    setJudge(null);
+    setToken(null);
+    setError(null);
+    setSignedOut(true);
+  };
+
   if (!loading && !error && judge && token) {
-    return <JudgePortalClient judge={judge} token={token} />;
+    return <JudgePortalClient judge={judge} token={token} onSignOut={signOut} />;
   }
 
   return (
@@ -80,6 +90,17 @@ export default function JudgeVerifyClient({
             <div className="flex flex-col items-center gap-4 py-8">
               <Loader2 className="h-8 w-8 animate-spin text-[#187CF4]" />
               <p className="text-sm text-white/60">Verifying your invitation…</p>
+            </div>
+          ) : signedOut ? (
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
+                <LogOut className="h-7 w-7 text-white/50" />
+              </div>
+              <h1 className="font-poppins text-2xl font-bold">Signed out</h1>
+              <p className="max-w-md text-sm text-white/60">
+                Your session has been cleared. Open the link from your invitation
+                email again to sign back in.
+              </p>
             </div>
           ) : error ? (
             <div className="flex flex-col items-center gap-4">

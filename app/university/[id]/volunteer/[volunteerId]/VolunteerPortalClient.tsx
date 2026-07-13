@@ -19,6 +19,8 @@ import {
   User,
   ListChecks,
   Trophy,
+  LogOut,
+  Send,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -35,6 +37,7 @@ import {
   volunteerApi,
   loadScopedToken,
   saveScopedToken,
+  clearScopedToken,
   type VolunteerInfo,
   type VolunteerTeam,
   type VolunteerTeamDetail,
@@ -42,6 +45,7 @@ import {
   type VolunteerVerification,
   type ReviewDecision,
   type TeamReviewStatus,
+  type ChatMessage,
   HackathonApiError,
 } from '@/lib/hackathon-onboarding-api';
 
@@ -57,6 +61,7 @@ export default function VolunteerPortalClient({
   const [token, setToken] = useState<string | null>(null);
   const [volunteer, setVolunteer] = useState<VolunteerInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [signedOut, setSignedOut] = useState(false);
   const ran = useRef(false);
 
   useEffect(() => {
@@ -100,6 +105,14 @@ export default function VolunteerPortalClient({
     }
   };
 
+  const signOut = () => {
+    clearScopedToken(tokenKey);
+    setToken(null);
+    setVolunteer(null);
+    setError(null);
+    setSignedOut(true);
+  };
+
   if (booting) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
@@ -111,7 +124,18 @@ export default function VolunteerPortalClient({
   return (
     <main className="relative min-h-screen bg-background text-foreground">
       <div className="mx-auto w-full max-w-[960px] px-4 py-24 sm:py-28">
-        {error && !volunteer ? (
+        {signedOut ? (
+          <div className="rounded-[2rem] border border-white/10 bg-[#0A0A0A]/70 p-10 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
+              <LogOut className="h-7 w-7 text-white/50" />
+            </div>
+            <h1 className="mt-4 font-poppins text-2xl font-bold">Signed out</h1>
+            <p className="mt-2 text-sm text-white/60">
+              Your session has been cleared. Open the link from your invitation
+              email again to sign back in.
+            </p>
+          </div>
+        ) : error && !volunteer ? (
           <div className="rounded-[2rem] border border-white/10 bg-[#0A0A0A]/70 p-10 text-center">
             <AlertCircle className="mx-auto h-12 w-12 text-red-400" />
             <h1 className="mt-4 font-poppins text-2xl font-bold">Access error</h1>
@@ -124,7 +148,7 @@ export default function VolunteerPortalClient({
             onDone={setVolunteer}
           />
         ) : (
-          <Portal token={token} volunteer={volunteer} />
+          <Portal token={token} volunteer={volunteer} onSignOut={signOut} />
         )}
       </div>
     </main>
@@ -244,9 +268,18 @@ type PortalTab =
   | 'onboarded'
   | 'resubmit'
   | 'passed'
+  | 'assigned'
   | 'verifications';
 
-function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo }) {
+function Portal({
+  token,
+  volunteer,
+  onSignOut,
+}: {
+  token: string;
+  volunteer: VolunteerInfo;
+  onSignOut?: () => void;
+}) {
   const [tab, setTab] = useState<PortalTab>('teams');
   const [teams, setTeams] = useState<VolunteerTeam[]>([]);
   const [loading, setLoading] = useState(true);
@@ -327,11 +360,18 @@ function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo 
   );
   const resubmitTeams = teams.filter((t) => t.reviewStatus === 'resubmit');
   const passedTeams = teams.filter((t) => t.reviewStatus === 'passed');
+  // Teams personally assigned to this volunteer (they ran the review on them).
+  const assignedTeams = teams.filter((t) => t.assignedToMe);
   const showSearch =
     tab === 'teams' ||
     tab === 'onboarded' ||
     tab === 'resubmit' ||
-    tab === 'passed';
+    tab === 'passed' ||
+    tab === 'assigned';
+
+  // Two top-level sidebar pages group the underlying tabs.
+  const section: 'verify' | 'assigned' =
+    tab === 'assigned' || tab === 'verifications' ? 'assigned' : 'verify';
 
   return (
     <div>
@@ -344,64 +384,113 @@ function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo 
             {volunteer.university?.name} · Hi {volunteer.name}
           </p>
         </div>
-        {showSearch && (
-          <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
-            <Input
-              placeholder="Search teams by name…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={`${FIELD_CLASS} pl-9`}
-            />
-          </div>
-        )}
-      </div>
-
-      <div className="mb-6 flex flex-wrap gap-2">
-        <TabButton
-          active={tab === 'teams'}
-          onClick={() => selectTab('teams')}
-          icon={<Users className="h-4 w-4" />}
-          label="All Teams"
-        />
-        <TabButton
-          active={tab === 'onboarded'}
-          onClick={() => selectTab('onboarded')}
-          icon={<Trophy className="h-4 w-4" />}
-          label="Onboarded Teams"
-          count={onboardedTeams.length}
-        />
-        <TabButton
-          active={tab === 'resubmit'}
-          onClick={() => selectTab('resubmit')}
-          icon={<RotateCcw className="h-4 w-4" />}
-          label="Re-onboarding"
-          count={resubmitTeams.length}
-        />
-        <TabButton
-          active={tab === 'passed'}
-          onClick={() => selectTab('passed')}
-          icon={<CheckCircle2 className="h-4 w-4" />}
-          label="Passed Teams"
-          count={passedTeams.length}
-        />
-        <TabButton
-          active={tab === 'verifications'}
-          onClick={() => selectTab('verifications')}
-          icon={<ListChecks className="h-4 w-4" />}
-          label="My Verifications"
-          count={verificationsLoaded ? verifications.length : undefined}
-        />
-      </div>
-
-      {error && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-          <p>{error}</p>
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          {showSearch && (
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+              <Input
+                placeholder="Search teams by name…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className={`${FIELD_CLASS} pl-9`}
+              />
+            </div>
+          )}
+          {onSignOut && (
+            <button
+              onClick={onSignOut}
+              className="inline-flex flex-shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/60 transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300"
+              title="Sign out of this device"
+            >
+              <LogOut className="h-4 w-4" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
+          )}
         </div>
-      )}
+      </div>
 
-      {tab === 'verifications' ? (
+      <div className="flex flex-col gap-6 lg:flex-row">
+        {/* Sidebar */}
+        <aside className="lg:w-60 lg:flex-shrink-0">
+          <nav className="flex gap-2 lg:flex-col">
+            <SideNavItem
+              active={section === 'verify'}
+              onClick={() => selectTab('teams')}
+              icon={<ListChecks className="h-5 w-5" />}
+              label="Team Verifications"
+              hint="Review & verify teams"
+            />
+            <SideNavItem
+              active={section === 'assigned'}
+              onClick={() => selectTab('assigned')}
+              icon={<CheckCircle2 className="h-5 w-5" />}
+              label="Assigned Teams"
+              hint="Teams assigned to you"
+            />
+          </nav>
+        </aside>
+
+        {/* Content column */}
+        <div className="min-w-0 flex-1">
+          <div className="mb-6 flex flex-wrap gap-2">
+            {section === 'verify' ? (
+              <>
+                <TabButton
+                  active={tab === 'teams'}
+                  onClick={() => selectTab('teams')}
+                  icon={<Users className="h-4 w-4" />}
+                  label="All Teams"
+                />
+                <TabButton
+                  active={tab === 'onboarded'}
+                  onClick={() => selectTab('onboarded')}
+                  icon={<Trophy className="h-4 w-4" />}
+                  label="Onboarded Teams"
+                  count={onboardedTeams.length}
+                />
+                <TabButton
+                  active={tab === 'resubmit'}
+                  onClick={() => selectTab('resubmit')}
+                  icon={<RotateCcw className="h-4 w-4" />}
+                  label="Re-onboarding"
+                  count={resubmitTeams.length}
+                />
+                <TabButton
+                  active={tab === 'passed'}
+                  onClick={() => selectTab('passed')}
+                  icon={<CheckCircle2 className="h-4 w-4" />}
+                  label="Passed Teams"
+                  count={passedTeams.length}
+                />
+              </>
+            ) : (
+              <>
+                <TabButton
+                  active={tab === 'assigned'}
+                  onClick={() => selectTab('assigned')}
+                  icon={<CheckCircle2 className="h-4 w-4" />}
+                  label="Assigned Teams"
+                  count={assignedTeams.length}
+                />
+                <TabButton
+                  active={tab === 'verifications'}
+                  onClick={() => selectTab('verifications')}
+                  icon={<ListChecks className="h-4 w-4" />}
+                  label="My Verifications"
+                  count={verificationsLoaded ? verifications.length : undefined}
+                />
+              </>
+            )}
+          </div>
+
+          {error && (
+            <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <p>{error}</p>
+            </div>
+          )}
+
+          {tab === 'verifications' ? (
         verificationsLoading ? (
           <div className="flex justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-[#187CF4]" />
@@ -459,7 +548,9 @@ function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo 
                 ? resubmitTeams
                 : tab === 'passed'
                   ? passedTeams
-                  : teams;
+                  : tab === 'assigned'
+                    ? assignedTeams
+                    : teams;
           if (list.length === 0) {
             return (
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center text-sm text-white/50">
@@ -469,7 +560,9 @@ function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo 
                     ? 'No teams awaiting re-onboarding.'
                     : tab === 'passed'
                       ? 'No passed teams yet.'
-                      : 'No teams found.'}
+                      : tab === 'assigned'
+                        ? 'No teams have been assigned to you yet.'
+                        : 'No teams found.'}
               </div>
             );
           }
@@ -514,9 +607,50 @@ function Portal({ token, volunteer }: { token: string; volunteer: VolunteerInfo 
               ))}
             </div>
           );
-        })()
-      )}
+          })()
+        )}
+        </div>
+      </div>
     </div>
+  );
+}
+
+function SideNavItem({
+  active,
+  onClick,
+  icon,
+  label,
+  hint,
+}: {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+  hint?: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+        active
+          ? 'border-[#187CF4]/50 bg-[#187CF4]/10 text-white'
+          : 'border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20 hover:text-white'
+      }`}
+    >
+      <span
+        className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${
+          active ? 'bg-[#187CF4]/20 text-[#9BD0FF]' : 'bg-white/5 text-white/50'
+        }`}
+      >
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold">{label}</span>
+        {hint && (
+          <span className="block truncate text-xs text-white/40">{hint}</span>
+        )}
+      </span>
+    </button>
   );
 }
 
@@ -554,6 +688,208 @@ function TabButton({
         </span>
       )}
     </button>
+  );
+}
+
+function mergeMessages(
+  prev: ChatMessage[],
+  incoming: ChatMessage[],
+): ChatMessage[] {
+  const seen = new Set(prev.map((m) => m.id));
+  const next = [...prev];
+  for (const m of incoming) {
+    if (!seen.has(m.id)) {
+      seen.add(m.id);
+      next.push(m);
+    }
+  }
+  return next;
+}
+
+function formatChatTime(iso: string): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+/**
+ * Polling chat between the volunteer and one of their verified teams.
+ * The volunteer's own messages are right-aligned; the team's are left-aligned.
+ */
+function TeamChat({
+  token,
+  teamId,
+  teamName,
+}: {
+  token: string;
+  teamId: string;
+  teamName: string;
+}) {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState('');
+  const [sending, setSending] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const lastAtRef = useRef<string | undefined>(undefined);
+
+  const scrollToBottom = () => {
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    });
+  };
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    volunteerApi
+      .chatMessages(token, teamId)
+      .then((res) => {
+        if (!active) return;
+        setMessages(res.messages);
+        lastAtRef.current = res.messages[res.messages.length - 1]?.createdAt;
+        scrollToBottom();
+      })
+      .catch((err) => {
+        if (active)
+          setError(
+            err instanceof HackathonApiError
+              ? err.message
+              : 'Failed to load chat',
+          );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [token, teamId]);
+
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      try {
+        const res = await volunteerApi.chatMessages(
+          token,
+          teamId,
+          lastAtRef.current,
+        );
+        if (res.messages.length) {
+          setMessages((prev) => mergeMessages(prev, res.messages));
+          lastAtRef.current =
+            res.messages[res.messages.length - 1]?.createdAt ??
+            lastAtRef.current;
+          scrollToBottom();
+        }
+      } catch {
+        /* keep polling */
+      }
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [token, teamId]);
+
+  const send = async () => {
+    const body = input.trim();
+    if (!body || sending) return;
+    setSending(true);
+    setError(null);
+    try {
+      const msg = await volunteerApi.chatSend(token, teamId, body);
+      setInput('');
+      setMessages((prev) => mergeMessages(prev, [msg]));
+      lastAtRef.current = msg.createdAt;
+      scrollToBottom();
+    } catch (err) {
+      setError(
+        err instanceof HackathonApiError ? err.message : 'Failed to send',
+      );
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+      <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+        <MessageSquare className="h-4 w-4 text-[#187CF4]" />
+        <h3 className="font-poppins text-sm font-semibold text-white">
+          Team chat
+        </h3>
+        <span className="truncate text-xs text-white/40">· {teamName}</span>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="max-h-[360px] min-h-[160px] space-y-3 overflow-y-auto px-5 py-4"
+      >
+        {loading ? (
+          <div className="flex justify-center py-10">
+            <Loader2 className="h-6 w-6 animate-spin text-[#187CF4]" />
+          </div>
+        ) : messages.length === 0 ? (
+          <p className="py-10 text-center text-sm text-white/40">
+            No messages yet. Say hello to the team.
+          </p>
+        ) : (
+          messages.map((m) => {
+            const mine = m.senderRole === 'volunteer';
+            return (
+              <div
+                key={m.id}
+                className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}
+              >
+                <div
+                  className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${
+                    mine
+                      ? 'bg-[#187CF4] text-white'
+                      : 'border border-white/10 bg-white/[0.04] text-white/90'
+                  }`}
+                >
+                  {!mine && (
+                    <p className="mb-0.5 text-xs font-semibold text-[#9BD0FF]">
+                      {m.senderName}
+                    </p>
+                  )}
+                  <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                </div>
+                <span className="mt-1 text-[10px] text-white/30">
+                  {formatChatTime(m.createdAt)}
+                </span>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {error && <p className="px-5 pb-2 text-xs text-red-400">{error}</p>}
+
+      <div className="flex items-center gap-2 border-t border-white/10 p-3">
+        <Input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              void send();
+            }
+          }}
+          placeholder="Message the team…"
+          className={FIELD_CLASS}
+        />
+        <Button
+          onClick={() => void send()}
+          disabled={sending || !input.trim()}
+          className="h-10 shrink-0 bg-[#187CF4] px-4 text-white hover:bg-[#1567cf]"
+        >
+          {sending ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Send className="h-4 w-4" />
+          )}
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -655,6 +991,14 @@ function TeamReview({
 
   const selecting = panel === 'resubmit';
 
+  // A team can only be passed once at least MIN_ONBOARDED_TO_PASS members have
+  // fully onboarded (submitted). Mirrors the backend guard.
+  const MIN_ONBOARDED_TO_PASS = 4;
+  const onboardedCount = team.members.filter(
+    (m) => m.status === 'submitted',
+  ).length;
+  const canPass = onboardedCount >= MIN_ONBOARDED_TO_PASS;
+
   return (
     <div>
       <button
@@ -677,6 +1021,10 @@ function TeamReview({
           <span className="font-semibold text-white/80">Last review note:</span>{' '}
           {team.reviewReason}
         </div>
+      )}
+
+      {team.reviewStatus === 'passed' && (
+        <TeamChat token={token} teamId={team.id} teamName={team.teamName} />
       )}
 
       {team.reviewStatus === 'passed' && (
@@ -742,10 +1090,16 @@ function TeamReview({
         {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
 
         {panel === null ? (
+          <>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button
               onClick={() => setPassConfirmOpen(true)}
-              disabled={loading !== null}
+              disabled={loading !== null || !canPass}
+              title={
+                canPass
+                  ? undefined
+                  : `A team needs at least ${MIN_ONBOARDED_TO_PASS} onboarded members to be passed.`
+              }
               className="h-9 bg-green-600 text-white hover:bg-green-500"
             >
               {loading === 'pass' ? (
@@ -773,6 +1127,15 @@ function TeamReview({
               <XCircle className="mr-1.5 h-4 w-4" /> Reject team
             </Button>
           </div>
+          {!canPass && (
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-amber-300/80">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" /> This team has{' '}
+              {onboardedCount} onboarded member
+              {onboardedCount === 1 ? '' : 's'} — at least{' '}
+              {MIN_ONBOARDED_TO_PASS} are required before it can be passed.
+            </p>
+          )}
+          </>
         ) : (
           <div className="mt-4 space-y-3">
             {panel === 'resubmit' && (
