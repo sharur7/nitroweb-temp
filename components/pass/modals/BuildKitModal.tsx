@@ -10,6 +10,7 @@ import {
   ModalTopPill,
 } from './ModalJourneyFlow';
 import PassModalShell from './PassModalShell';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from '../pass-config';
 
 interface BuildKitModalProps {
   onClose: () => void;
@@ -44,8 +45,17 @@ export default function BuildKitModal({ onClose, onLinkSent }: BuildKitModalProp
           <ModalContent>
             <ModalHeadline id="build-kit-modal-title">Your Starter Kit is ready</ModalHeadline>
             <ModalLead>
-              We&apos;ll send 1M tokens and free deployments to your mail. Open it when you&apos;re
-              back at your desk.
+              {CREATOR_EXTRA_CREDITS_ENABLED ? (
+                <>
+                  We&apos;ll send 1M tokens and free deployments to your mail. Open it when
+                  you&apos;re back at your desk.
+                </>
+              ) : (
+                <>
+                  We&apos;ll send your NitroStack Studio download link to your mail. Sign up to
+                  start building with your free NitroStack credits.
+                </>
+              )}
             </ModalLead>
 
             <div className="mt-8">

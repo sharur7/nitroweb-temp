@@ -20,6 +20,8 @@ import {
   User,
   LogOut,
   Lock,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import {
   judgeApi,
@@ -98,6 +100,7 @@ export default function JudgePortalClient({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const load = async () => {
     try {
@@ -124,6 +127,10 @@ export default function JudgePortalClient({
   const reviewList = projects.filter((p) => !p.ratedByMe);
   const ratedList = projects.filter((p) => p.ratedByMe);
   const list = tab === 'review' ? reviewList : ratedList;
+
+  useEffect(() => {
+    setPage(1);
+  }, [tab]);
 
   if (openId) {
     return (
@@ -265,20 +272,72 @@ export default function JudgePortalClient({
               </p>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((p, i) => (
-                <ProjectCard
-                  key={p.id}
-                  project={p}
-                  accent={CARD_ACCENTS[i % CARD_ACCENTS.length]}
-                  onOpen={() => setOpenId(p.id)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {paginate(list, page).map((p, i) => (
+                  <ProjectCard
+                    key={p.id}
+                    project={p}
+                    accent={CARD_ACCENTS[i % CARD_ACCENTS.length]}
+                    onOpen={() => setOpenId(p.id)}
+                  />
+                ))}
+              </div>
+              <Pagination page={page} total={list.length} onPage={setPage} />
+            </>
           )}
         </div>
       </div>
     </main>
+  );
+}
+
+const PAGE_SIZE = 12;
+
+/** Return the slice of `items` for the given 1-based page. */
+function paginate<T>(items: T[], page: number): T[] {
+  const start = (page - 1) * PAGE_SIZE;
+  return items.slice(start, start + PAGE_SIZE);
+}
+
+function Pagination({
+  page,
+  total,
+  onPage,
+}: {
+  page: number;
+  total: number;
+  onPage: (p: number) => void;
+}) {
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (totalPages <= 1) return null;
+  const from = (page - 1) * PAGE_SIZE + 1;
+  const to = Math.min(page * PAGE_SIZE, total);
+  return (
+    <div className="mt-8 flex flex-col items-center justify-between gap-3 sm:flex-row">
+      <p className="text-xs text-white/40">
+        Showing {from}–{to} of {total}
+      </p>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => onPage(Math.max(1, page - 1))}
+          disabled={page <= 1}
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" /> Prev
+        </button>
+        <span className="px-1 text-sm text-white/60">
+          {page} / {totalPages}
+        </span>
+        <button
+          onClick={() => onPage(Math.min(totalPages, page + 1))}
+          disabled={page >= totalPages}
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Next <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }
 

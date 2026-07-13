@@ -18,6 +18,15 @@ import {
   DomainChip,
   IdeaTypeBadge,
 } from '@/components/creator/CreatorBadges';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  CORE_KEYWORDS,
+  organizationNode,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+  toMetaDescription,
+} from '@/lib/seo';
 import { isMongoObjectId } from '@/lib/mongo-id';
 import { getCreatorBuildDetail } from '@/sanity/lib/creator-queries';
 
@@ -39,22 +48,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = build.ideaText ?? 'Creator build';
-  const description =
-    build.descriptionMd?.replace(/[#*`_[\]()>-]/g, ' ').trim().slice(0, 160) ??
-    build.idea?.descriptionMd?.replace(/[#*`_[\]()>-]/g, ' ').trim().slice(0, 160) ??
-    undefined;
+  const creatorName = build.creator?.name ?? build.creatorName ?? 'a NitroStack creator';
+  const description = toMetaDescription(
+    build.descriptionMd ?? build.idea?.descriptionMd,
+    `${title} — an MCP ${build.ideaType === 'server' ? 'server' : 'app'} on the Model Context Protocol built by ${creatorName} and deployed on NitroStack.`,
+  );
 
   return {
-    title: `${title} | NitroStack`,
+    title: `${title} — MCP App by ${creatorName} | NitroStack`,
     description,
+    keywords: [...CORE_KEYWORDS, title, build.domain ?? '', 'MCP app example'].filter(Boolean),
     alternates: {
       canonical: `https://nitrostack.ai/creator/${creatorId}/builds/${buildId}`,
     },
     openGraph: {
-      title: `${title} | NitroStack`,
+      type: 'article',
+      title: `${title} — MCP App by ${creatorName}`,
       description,
       url: `https://nitrostack.ai/creator/${creatorId}/builds/${buildId}`,
+      siteName: SITE_NAME,
       images: build.images?.[0] ? [{ url: build.images[0] }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} — MCP App by ${creatorName}`,
+      description,
+      site: TWITTER_HANDLE,
     },
   };
 }
@@ -93,9 +112,70 @@ export default async function CreatorBuildPage({ params }: Props) {
   const creatorPicture = build.creator?.pictureUrl ?? build.creatorPictureUrl;
   const markdown = build.descriptionMd ?? build.idea?.descriptionMd ?? null;
   const title = build.ideaText ?? 'Untitled build';
+  const buildUrl = `${SITE_URL}/creator/${creatorId}/builds/${buildId}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${buildUrl}#app`,
+        name: title,
+        url: buildUrl,
+        description: toMetaDescription(
+          markdown,
+          `${title} — an MCP ${build.ideaType === 'server' ? 'server' : 'app'} built on NitroStack.`,
+        ),
+        applicationCategory: 'DeveloperApplication',
+        applicationSubCategory: build.ideaType === 'server' ? 'MCP server' : 'MCP app',
+        operatingSystem: 'Web, MCP',
+        keywords: ['MCP app', 'MCP server', 'agentic AI', 'Model Context Protocol'],
+        image: build.images?.length ? build.images : undefined,
+        ...(build.repositoryLink ? { codeRepository: build.repositoryLink } : {}),
+        ...(build.deployedLink ? { installUrl: build.deployedLink } : {}),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: {
+          '@type': 'Person',
+          name: creatorName,
+          url: `${SITE_URL}/creator/${creatorId}`,
+        },
+        isPartOf: { '@id': `${SITE_URL}/#organization` },
+        ...(typeof build.upvoteCount === 'number' && build.upvoteCount > 0
+          ? {
+              interactionStatistic: {
+                '@type': 'InteractionCounter',
+                interactionType: 'https://schema.org/LikeAction',
+                userInteractionCount: build.upvoteCount,
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Creator Builds',
+            item: `${SITE_URL}/creator-builds`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: creatorName,
+            item: `${SITE_URL}/creator/${creatorId}`,
+          },
+          { '@type': 'ListItem', position: 4, name: title, item: buildUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <CreatorPageShell>
+      <JsonLd data={jsonLd} />
       <section className="relative border-b border-border pt-28 pb-10">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-signal-blue/10 to-transparent" />
         <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6">

@@ -250,6 +250,10 @@ export interface VolunteerTeam {
   provisioningStatus?: TeamProvisioningStatus;
   organizationId?: string | null;
   assignedToMe?: boolean;
+  /** Team leader is on an admin-configured priority email domain. */
+  isPriority?: boolean;
+  /** Team onboarding link; only present once onboarding has started. */
+  onboardingUrl?: string | null;
   createdAt: string;
 }
 
@@ -285,6 +289,8 @@ export interface VolunteerTeamDetail {
   organizationId?: string | null;
   provisioningStatus?: TeamProvisioningStatus;
   provisioningError?: string | null;
+  /** Team onboarding link; only present once onboarding has started. */
+  onboardingUrl?: string | null;
   members: VolunteerTeamMember[];
 }
 

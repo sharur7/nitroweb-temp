@@ -22,13 +22,17 @@ const poppins = Poppins({
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://nitrostack.ai/#organization",
   name: "NitroStack",
   url: "https://nitrostack.ai",
   logo: "https://nitrostack.ai/logo.png",
   description:
     "NitroStack is the full-stack Model Context Protocol (MCP) platform for building, testing, deploying, and serving production-ready MCP servers, MCP apps, and agentic AI applications.",
   sameAs: [
+    "https://x.com/nitrostack",
+    "https://www.linkedin.com/company/nitrostack",
     "https://github.com/nitrocloudofficial/nitrostack",
+    "https://www.reddit.com/r/mcptothemoon/",
     "https://docs.nitrostack.ai",
   ],
   contactPoint: {
@@ -41,10 +45,12 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://nitrostack.ai/#website",
   name: "NitroStack",
   url: "https://nitrostack.ai",
   description:
     "The full-stack MCP platform — build MCP servers, MCP apps, and agentic AI with the NitroStack SDK, CLI, Studio, and Cloud.",
+  publisher: { "@id": "https://nitrostack.ai/#organization" },
   potentialAction: {
     "@type": "SearchAction",
     target: {

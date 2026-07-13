@@ -21,6 +21,12 @@ import {
   Trophy,
   LogOut,
   Send,
+  Copy,
+  ExternalLink,
+  ShieldCheck,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -280,12 +286,13 @@ function Portal({
   volunteer: VolunteerInfo;
   onSignOut?: () => void;
 }) {
-  const [tab, setTab] = useState<PortalTab>('teams');
+  const [tab, setTab] = useState<PortalTab>('onboarded');
   const [teams, setTeams] = useState<VolunteerTeam[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [openTeam, setOpenTeam] = useState<VolunteerTeamDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const [verifications, setVerifications] = useState<VolunteerVerification[]>([]);
   const [verificationsLoading, setVerificationsLoading] = useState(false);
@@ -324,6 +331,11 @@ function Portal({
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
+
+  // Reset to the first page whenever the active list or search term changes.
+  useEffect(() => {
+    setPage(1);
+  }, [tab, search]);
 
   const openTeamDetail = async (teamId: string) => {
     try {
@@ -436,17 +448,17 @@ function Portal({
             {section === 'verify' ? (
               <>
                 <TabButton
-                  active={tab === 'teams'}
-                  onClick={() => selectTab('teams')}
-                  icon={<Users className="h-4 w-4" />}
-                  label="All Teams"
-                />
-                <TabButton
                   active={tab === 'onboarded'}
                   onClick={() => selectTab('onboarded')}
                   icon={<Trophy className="h-4 w-4" />}
                   label="Onboarded Teams"
                   count={onboardedTeams.length}
+                />
+                <TabButton
+                  active={tab === 'teams'}
+                  onClick={() => selectTab('teams')}
+                  icon={<Users className="h-4 w-4" />}
+                  label="All Teams"
                 />
                 <TabButton
                   active={tab === 'resubmit'}
@@ -490,6 +502,8 @@ function Portal({
             </div>
           )}
 
+          {section === 'verify' && <VerificationGuidelines />}
+
           {tab === 'verifications' ? (
         verificationsLoading ? (
           <div className="flex justify-center py-16">
@@ -500,8 +514,9 @@ function Portal({
             You haven&apos;t passed any members yet.
           </div>
         ) : (
+          <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {verifications.map((v) => (
+            {paginate(verifications, page).map((v) => (
               <button
                 key={v.id}
                 onClick={() => openTeamDetail(v.teamId)}
@@ -534,6 +549,12 @@ function Portal({
               </button>
             ))}
           </div>
+          <Pagination
+            page={page}
+            total={verifications.length}
+            onPage={setPage}
+          />
+          </>
         )
       ) : loading ? (
         <div className="flex justify-center py-16">
@@ -567,15 +588,29 @@ function Portal({
             );
           }
           return (
+            <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {list.map((t) => (
+              {paginate(list, page).map((t) => (
                 <button
                   key={t.id}
                   onClick={() => openTeamDetail(t.id)}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left transition-colors hover:border-[#187CF4]/50"
+                  className={`group rounded-2xl border p-5 text-left transition-colors hover:border-[#187CF4]/50 ${
+                    t.isPriority
+                      ? 'border-amber-400/40 bg-amber-400/[0.06]'
+                      : 'border-white/10 bg-white/[0.03]'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-poppins font-bold text-white">{t.teamName}</h3>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <h3 className="truncate font-poppins font-bold text-white">
+                        {t.teamName}
+                      </h3>
+                      {t.isPriority && (
+                        <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                          <Star className="h-3 w-3 fill-current" /> Priority
+                        </span>
+                      )}
+                    </div>
                     <TeamStatusBadge
                       reviewStatus={t.reviewStatus}
                       fullyOnboarded={t.fullyOnboarded}
@@ -606,11 +641,77 @@ function Portal({
                 </button>
               ))}
             </div>
+            <Pagination page={page} total={list.length} onPage={setPage} />
+            </>
           );
           })()
         )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function VerificationGuidelines() {
+  const guidelines = [
+    {
+      title: 'Same campus only',
+      body: 'Every member must be a current student at this university. Reject or ask to resubmit if the student ID, email domain, or any detail suggests they are from another institution.',
+    },
+    {
+      title: 'Genuine student ID',
+      body: 'Each participant must upload a clear, valid student ID card from this campus. The ID should be legible, unedited, and not expired. Ask to resubmit if the document is blurry, cropped, or looks tampered with.',
+    },
+    {
+      title: 'Genuine name & photo',
+      body: 'The profile name and photo must match the student ID and look like a real person. Flag mismatched names, stock images, avatars, or photos that clearly do not match the ID.',
+    },
+    {
+      title: 'Verified contact details',
+      body: 'Confirm the member has verified their email and completed onboarding honestly. Social links (GitHub, LinkedIn, etc.) should belong to the same person when provided.',
+    },
+    {
+      title: 'Minimum team size to pass',
+      body: 'A team can only be passed once at least 4 members have fully onboarded. Do not pass teams with fewer verified participants.',
+    },
+    {
+      title: 'When in doubt, resubmit',
+      body: 'If anything looks suspicious — fake ID, wrong campus, mismatched identity — use Ask to resubmit with a clear reason instead of passing. You can target specific members who need to fix their details.',
+    },
+  ];
+
+  return (
+    <div className="mb-6 overflow-hidden rounded-2xl border border-[#187CF4]/35 bg-gradient-to-br from-[#187CF4]/15 via-[#0A0A0A]/80 to-[#0A0A0A]/90">
+      <div className="flex items-start gap-4 border-b border-[#187CF4]/20 px-5 py-4 sm:px-6">
+        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-[#187CF4]/30 bg-[#187CF4]/20">
+          <ShieldCheck className="h-6 w-6 text-[#9BD0FF]" />
+        </div>
+        <div className="min-w-0">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9BD0FF]">
+            <BookOpen className="h-3.5 w-3.5" />
+            Verification guidelines
+          </div>
+          <h2 className="mt-1 font-poppins text-lg font-bold text-white sm:text-xl">
+            Review carefully before you pass a team
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-white/60">
+            These checks protect the hackathon. Only pass teams when every member
+            meets the standards below.
+          </p>
+        </div>
+      </div>
+
+      <ul className="grid gap-3 px-5 py-4 sm:grid-cols-2 sm:px-6 sm:py-5">
+        {guidelines.map((g) => (
+          <li
+            key={g.title}
+            className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+          >
+            <p className="text-sm font-semibold text-white">{g.title}</p>
+            <p className="mt-1 text-xs leading-relaxed text-white/55">{g.body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -688,6 +789,55 @@ function TabButton({
         </span>
       )}
     </button>
+  );
+}
+
+const PAGE_SIZE = 12;
+
+/** Return the slice of `items` for the given 1-based page. */
+function paginate<T>(items: T[], page: number): T[] {
+  const start = (page - 1) * PAGE_SIZE;
+  return items.slice(start, start + PAGE_SIZE);
+}
+
+function Pagination({
+  page,
+  total,
+  onPage,
+}: {
+  page: number;
+  total: number;
+  onPage: (p: number) => void;
+}) {
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (totalPages <= 1) return null;
+  const from = (page - 1) * PAGE_SIZE + 1;
+  const to = Math.min(page * PAGE_SIZE, total);
+  return (
+    <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+      <p className="text-xs text-white/40">
+        Showing {from}–{to} of {total}
+      </p>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => onPage(Math.max(1, page - 1))}
+          disabled={page <= 1}
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" /> Prev
+        </button>
+        <span className="px-1 text-sm text-white/60">
+          {page} / {totalPages}
+        </span>
+        <button
+          onClick={() => onPage(Math.min(totalPages, page + 1))}
+          disabled={page >= totalPages}
+          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Next <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -912,6 +1062,7 @@ function TeamReview({
   );
   const [loading, setLoading] = useState<ReviewDecision | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   // Poll for the background workspace provisioning to finish so the volunteer
   // sees it flip from "provisioning" to "ready" without a manual refresh.
@@ -1015,6 +1166,41 @@ function TeamReview({
       <p className="mt-1 text-sm text-white/60">
         Led by {team.teamLeaderName} ({team.teamLeaderEmail})
       </p>
+
+      {team.onboardingUrl && (
+        <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/50">
+            <ListChecks className="h-3.5 w-3.5" /> Team onboarding link
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <code className="flex-1 min-w-0 truncate rounded-lg bg-black/30 px-3 py-2 text-xs text-white/80">
+              {team.onboardingUrl}
+            </code>
+            <button
+              onClick={() => {
+                navigator.clipboard?.writeText(team.onboardingUrl ?? '');
+                setLinkCopied(true);
+                setTimeout(() => setLinkCopied(false), 2000);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 hover:bg-white/5"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              {linkCopied ? 'Copied' : 'Copy'}
+            </button>
+            <a
+              href={team.onboardingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 hover:bg-white/5"
+            >
+              <ExternalLink className="h-3.5 w-3.5" /> Open
+            </a>
+          </div>
+          <p className="mt-2 text-xs text-white/40">
+            Share this with the team so they can complete their onboarding.
+          </p>
+        </div>
+      )}
 
       {team.reviewReason && team.reviewStatus !== 'passed' && (
         <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/70">

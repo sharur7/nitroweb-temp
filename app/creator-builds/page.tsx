@@ -4,6 +4,15 @@ import { ChevronRight } from 'lucide-react';
 import CreatorPageShell from '@/components/creator/CreatorPageShell';
 import CreatorBuildCard from '@/components/creator/CreatorBuildCard';
 import CreatorPagination from '@/components/creator/CreatorPagination';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  absoluteUrl,
+  CORE_KEYWORDS,
+  organizationNode,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from '@/lib/seo';
 import { listCreatorBuildsPaginated } from '@/sanity/lib/creator-queries';
 
 export const revalidate = 60;
@@ -13,18 +22,38 @@ type Props = {
 };
 
 export const metadata: Metadata = {
-  title: 'Creator Builds | NitroStack',
+  title: 'Creator Builds — MCP Apps & Servers | NitroStack',
   description:
-    'Browse MCP apps and servers shipped by NitroStack creators. Discover projects from the Creator Program.',
+    'Browse a gallery of MCP apps and servers shipped by NitroStack creators. Discover real agentic AI projects on the Model Context Protocol from the Creator Program.',
+  keywords: [...CORE_KEYWORDS, 'MCP app gallery', 'MCP server examples', 'MCP projects'],
   alternates: {
     canonical: 'https://nitrostack.ai/creator-builds',
   },
   openGraph: {
-    title: 'Creator Builds | NitroStack',
+    type: 'website',
+    title: 'Creator Builds — MCP Apps & Servers | NitroStack',
     description: 'Browse MCP apps and servers shipped by NitroStack creators.',
     url: 'https://nitrostack.ai/creator-builds',
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Creator Builds — MCP Apps & Servers | NitroStack',
+    description: 'Browse MCP apps and servers shipped by NitroStack creators.',
+    site: TWITTER_HANDLE,
   },
 };
+
+const BUILDS_FAQ = [
+  {
+    q: 'What are these creator builds?',
+    a: 'These are MCP apps and MCP servers built and deployed by creators on NitroStack. Each build is a real agentic AI project on the Model Context Protocol (MCP) — the open standard that lets AI agents connect to tools, data, and APIs. Browse them for inspiration, open the live demo, or read the source.',
+  },
+  {
+    q: 'How do I build and ship my own MCP app?',
+    a: 'You can build and ship your own MCP app on NitroStack (nitrostack.ai). NitroStack gives you the SDK, cloud deployment, and studio to go from idea to a live MCP server. Join the Creator Program at nitrostack.ai/pass, read the docs at docs.nitrostack.ai, and publish your build to this gallery.',
+  },
+];
 
 function parsePage(value: string | undefined): number {
   const parsed = Number.parseInt(value ?? '1', 10);
@@ -42,8 +71,64 @@ export default async function CreatorBuildsPage({ searchParams }: Props) {
   const data =
     page === requestedPage ? result : await listCreatorBuildsPaginated(page);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/creator-builds#collection`,
+        url: `${SITE_URL}/creator-builds`,
+        name: 'NitroStack Creator Builds — MCP apps & servers',
+        description:
+          'A gallery of MCP apps and servers built and deployed on NitroStack by Creator Program members.',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: [
+          { '@type': 'Thing', name: 'MCP apps' },
+          { '@type': 'Thing', name: 'MCP servers' },
+          { '@type': 'Thing', name: 'Agentic AI' },
+        ],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Creator Builds',
+            item: `${SITE_URL}/creator-builds`,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'MCP apps and servers built on NitroStack',
+        numberOfItems: data.total,
+        itemListElement: data.builds
+          .filter((b) => Boolean(b.mongoCreatorId))
+          .map((build, i) => ({
+            '@type': 'ListItem',
+            position: (data.page - 1) * data.limit + i + 1,
+            url: absoluteUrl(`/creator/${build.mongoCreatorId}/builds/${build.mongoId}`),
+            name: build.ideaText ?? 'MCP build',
+          })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: BUILDS_FAQ.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <CreatorPageShell>
+      <JsonLd data={jsonLd} />
       <section className="relative border-b border-border pt-28 pb-12">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-signal-blue/10 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -131,6 +216,26 @@ export default async function CreatorBuildsPage({ searchParams }: Props) {
             </Link>
           </div>
         )}
+      </section>
+
+      <section className="border-t border-border bg-muted/10">
+        <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+          <h2 className="font-poppins text-2xl font-bold tracking-tight text-foreground">
+            Building MCP apps on NitroStack
+          </h2>
+          <dl className="mt-8 space-y-8">
+            {BUILDS_FAQ.map((f) => (
+              <div key={f.q}>
+                <dt className="font-poppins text-lg font-semibold text-foreground">
+                  {f.q}
+                </dt>
+                <dd className="mt-2 text-base leading-relaxed text-foreground/60">
+                  {f.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
     </CreatorPageShell>
   );

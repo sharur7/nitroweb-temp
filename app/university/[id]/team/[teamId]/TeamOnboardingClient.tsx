@@ -675,6 +675,12 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
         placeholder="https://github.com/username"
         required
       />
+      <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm text-blue-100">
+        <span className="mr-1">💡</span>
+        We&apos;d love to <span className="font-semibold">tag you</span> when we
+        share your work — drop your socials below so we can shout you out in our
+        posts and highlights.
+      </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="X (optional)" value={xUrl} onChange={setXUrl} />
         <Field label="LinkedIn (optional)" value={linkedinUrl} onChange={setLinkedinUrl} />

@@ -9,6 +9,7 @@ import QuestionBuild from './QuestionBuild';
 import QuestionShipSpeed from './QuestionShipSpeed';
 import QuestionName from './QuestionName';
 import QuestionEmail from './QuestionEmail';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from '../pass-config';
 
 const SLIDE = {
   initial: { opacity: 0, x: 24 },
@@ -55,8 +56,8 @@ export default function QuestionnaireWizardCore({
       <div className="flex min-h-0 flex-1 flex-col">
         {referralCode && questionStep === 1 && (
           <p className="pass-mono mx-4 mb-1 text-center text-[11px] text-[#9BD0FF]/80 sm:mx-5">
-            Referred by <span className="text-[#9BD0FF]">{referralCode}</span>, you&apos;ll get 5M
-            tokens
+            Referred by <span className="text-[#9BD0FF]">{referralCode}</span>
+            {CREATOR_EXTRA_CREDITS_ENABLED ? ", you'll get 5M tokens" : ''}
           </p>
         )}
 

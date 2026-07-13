@@ -9,6 +9,12 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/',
           '/cloud/auth/', // Keep auth routes private for safety
+          // Token-gated hackathon flows: thin/private, keep out of the index.
+          // Public showcase pages (/university/*/submissions and
+          // /university/*/certificate) remain crawlable.
+          '/university/*/team/',
+          '/university/*/judge/',
+          '/university/*/volunteer/',
         ],
       },
     ],

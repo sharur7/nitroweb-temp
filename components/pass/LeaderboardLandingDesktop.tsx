@@ -10,6 +10,7 @@ import GameButton from './GameButton';
 import PassPartnershipBanner from './PassPartnershipBanner';
 import { usePassBrand } from './PassBrandProvider';
 import { InfiniteGridBackground } from '@/components/ui/the-infinite-grid';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from './pass-config';
 import type { LeaderboardEntry, PassStats } from './types';
 
 interface LeaderboardLandingDesktopProps {
@@ -50,8 +51,8 @@ export default function LeaderboardLandingDesktop({
             animate={{ opacity: 1 }}
             className="mb-6 text-left text-[12px] text-[#9BD0FF]/85"
           >
-            Invited by <span className="text-[#9BD0FF]">{referralCode}</span>, earn 5M tokens on
-            signup
+            Invited by <span className="text-[#9BD0FF]">{referralCode}</span>
+            {CREATOR_EXTRA_CREDITS_ENABLED ? ', earn 5M tokens on signup' : ''}
           </motion.p>
         )}
 

@@ -9,6 +9,11 @@
 - [NitroCloud](https://nitrostack.ai/cloud): Managed hosting platform for deploying MCP servers and agentic AI agents at scale.
 - [NitroChat](https://nitrostack.ai/nitrochat): White-label, OpenAI-compatible chat frontend for any MCP server.
 
+## Community & Showcase
+- [Creators](https://nitrostack.ai/creators): Directory of developers building MCP apps and servers in the NitroStack Creator Program.
+- [Creator Builds](https://nitrostack.ai/creator-builds): Gallery of real MCP apps and MCP servers shipped on NitroStack — browse for examples of agentic AI on the Model Context Protocol.
+- [Hackathons](https://nitrostack.ai/hackathon): NitroStack × MCP To The Moon campus buildathons. Each university has a public project showcase at /university/{id}/submissions listing every submitted MCP app with demos, source, and write-ups.
+
 ## Resources & Documentation
 - [Documentation](https://docs.nitrostack.ai): Comprehensive guides and API reference for the NitroStack ecosystem.
 - [MCP Templates](https://nitrostack.ai/templates): Starter templates and community examples for MCP servers.

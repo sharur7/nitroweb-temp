@@ -6,6 +6,7 @@ import type { PassProfile } from './types';
 import PassCreatorBadgeCard from './PassCreatorBadgeCard';
 import PassTopBar from './PassTopBar';
 import GameButton from './GameButton';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from './pass-config';
 
 export interface PassSuccessViewProps {
   profile: PassProfile;
@@ -107,9 +108,16 @@ export function PassSuccessActions({
           </GameButton>
         )}
 
-        <GameButton variant="secondary" onClick={onReferral}>
-          Get 100M free tokens
-        </GameButton>
+        {CREATOR_EXTRA_CREDITS_ENABLED ? (
+          <GameButton variant="secondary" onClick={onReferral}>
+            Get 100M free tokens
+          </GameButton>
+        ) : (
+          <p className="mt-1 rounded-[12px] border border-white/10 bg-white/[0.03] px-4 py-3 text-center font-poppins text-[13px] leading-relaxed text-white/55">
+            Extra creator credits are paused for now. Download NitroStack Studio from your email
+            and build with your free NitroStack credits.
+          </p>
+        )}
       </div>
     </div>
   );

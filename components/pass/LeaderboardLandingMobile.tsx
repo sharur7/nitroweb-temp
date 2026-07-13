@@ -10,6 +10,7 @@ import Vid from './Vid';
 import PassPartnershipBanner from './PassPartnershipBanner';
 import { usePassBrand } from './PassBrandProvider';
 import { InfiniteGridBackground } from '@/components/ui/the-infinite-grid';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from './pass-config';
 import type { LeaderboardEntry, PassStats } from './types';
 
 interface LeaderboardLandingMobileProps {
@@ -49,7 +50,8 @@ export default function LeaderboardLandingMobile({
           animate={{ opacity: 1 }}
           className="relative z-10 mb-2 px-6 text-left text-[11px] text-[#9BD0FF]/85"
         >
-          Invited by <span className="text-[#9BD0FF]">{referralCode}</span>, earn 5M tokens on signup
+          Invited by <span className="text-[#9BD0FF]">{referralCode}</span>
+          {CREATOR_EXTRA_CREDITS_ENABLED ? ', earn 5M tokens on signup' : ''}
         </motion.p>
       )}
 
