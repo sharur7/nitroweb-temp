@@ -6,6 +6,15 @@ import CreatorPageShell from '@/components/creator/CreatorPageShell';
 import CreatorAvatar from '@/components/creator/CreatorAvatar';
 import CreatorBuildCard from '@/components/creator/CreatorBuildCard';
 import CopyReferralButton from '@/components/creator/CopyReferralButton';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  absoluteUrl,
+  CORE_KEYWORDS,
+  organizationNode,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from '@/lib/seo';
 import { isMongoObjectId } from '@/lib/mongo-id';
 import { getCreatorProfile } from '@/sanity/lib/creator-queries';
 
@@ -27,18 +36,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const displayName = creator.name ?? 'Creator';
+  const buildCount = creator.builds?.length ?? 0;
+  const description = `${displayName} is a NitroStack creator building MCP apps and servers${buildCount ? ` — ${buildCount} build${buildCount === 1 ? '' : 's'}` : ''}. Explore their agentic AI projects on the Model Context Protocol, shipped on NitroStack.`;
 
   return {
-    title: `${displayName} | NitroStack Creator Program`,
-    description: `Projects by ${displayName} on NitroStack.`,
+    title: `${displayName} — MCP Apps & Builds | NitroStack Creator`,
+    description,
+    keywords: [...CORE_KEYWORDS, displayName, `${displayName} MCP`, 'MCP developer'],
     alternates: {
       canonical: `https://nitrostack.ai/creator/${creatorId}`,
     },
     openGraph: {
-      title: `${displayName} | NitroStack Creator Program`,
-      description: `Projects by ${displayName} on NitroStack.`,
+      type: 'profile',
+      title: `${displayName} — NitroStack Creator`,
+      description,
       url: `https://nitrostack.ai/creator/${creatorId}`,
+      siteName: SITE_NAME,
       images: creator.pictureUrl ? [{ url: creator.pictureUrl }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${displayName} — NitroStack Creator`,
+      description,
+      site: TWITTER_HANDLE,
     },
   };
 }
@@ -52,9 +72,63 @@ export default async function CreatorProfilePage({ params }: Props) {
 
   const displayName = creator.name ?? 'Creator';
   const builds = creator.builds ?? [];
+  const profileUrl = `${SITE_URL}/creator/${creatorId}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      {
+        '@type': 'ProfilePage',
+        '@id': `${profileUrl}#profile`,
+        url: profileUrl,
+        name: `${displayName} — NitroStack Creator`,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${profileUrl}#person`,
+          name: displayName,
+          url: profileUrl,
+          image: creator.pictureUrl ?? undefined,
+          description: `NitroStack creator building MCP apps and servers on the Model Context Protocol.`,
+          memberOf: { '@id': `${SITE_URL}/#organization` },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Creators',
+            item: `${SITE_URL}/creators`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: displayName,
+            item: profileUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: `Builds by ${displayName}`,
+        numberOfItems: builds.length,
+        itemListElement: builds.map((build, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: absoluteUrl(`/creator/${creatorId}/builds/${build.mongoId}`),
+          name: build.ideaText ?? 'MCP build',
+        })),
+      },
+    ],
+  };
 
   return (
     <CreatorPageShell>
+      <JsonLd data={jsonLd} />
       <section className="relative border-b border-border pt-28 pb-12">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-signal-blue/10 to-transparent" />
         <div className="relative mx-auto w-full max-w-5xl px-4 sm:px-6">

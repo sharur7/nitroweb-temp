@@ -4,7 +4,7 @@ import PageShell from '@/components/PageShell';
 import { isMongoObjectId } from '@/lib/mongo-id';
 import UniversityHackathonContent from './UniversityHackathonContent';
 
-export const revalidate = 0; // dynamic page
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -20,7 +20,7 @@ async function getUniversityDetails(id: string) {
   try {
     const base = getApiBase();
     const res = await fetch(`${base}/hackathon/university/${id}`, {
-      next: { revalidate: 10 }, // cache for 10 seconds
+      cache: 'no-store',
     });
     if (!res.ok) return null;
     const body = await res.json();

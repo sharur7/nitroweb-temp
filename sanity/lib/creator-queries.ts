@@ -126,6 +126,47 @@ export const CREATOR_BUILD_DETAIL_QUERY = groq`*[_type == "creatorBuild" && mong
 
 const fetchOptions = { next: { revalidate: 60 } } as const;
 
+const CREATOR_SITEMAP_QUERY = groq`*[_type == "creator" && defined(mongoId)]{ mongoId, _updatedAt }`;
+const BUILD_SITEMAP_QUERY = groq`*[_type == "creatorBuild" && defined(mongoId) && defined(mongoCreatorId)]{ mongoId, mongoCreatorId, _updatedAt }`;
+
+export interface CreatorSitemapEntry {
+  mongoId: string;
+  _updatedAt?: string;
+}
+export interface BuildSitemapEntry {
+  mongoId: string;
+  mongoCreatorId: string;
+  _updatedAt?: string;
+}
+
+/** Minimal creator refs for the sitemap (all creators, no pagination). */
+export async function listAllCreatorSitemapEntries(): Promise<CreatorSitemapEntry[]> {
+  try {
+    const rows = await client.fetch<CreatorSitemapEntry[]>(
+      CREATOR_SITEMAP_QUERY,
+      {},
+      fetchOptions,
+    );
+    return rows ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/** Minimal build refs for the sitemap (all builds, no pagination). */
+export async function listAllBuildSitemapEntries(): Promise<BuildSitemapEntry[]> {
+  try {
+    const rows = await client.fetch<BuildSitemapEntry[]>(
+      BUILD_SITEMAP_QUERY,
+      {},
+      fetchOptions,
+    );
+    return (rows ?? []).filter((r) => r.mongoCreatorId);
+  } catch {
+    return [];
+  }
+}
+
 export async function getCreatorProfile(
   creatorId: string,
 ): Promise<SanityCreatorProfile | null> {

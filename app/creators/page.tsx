@@ -4,6 +4,15 @@ import { ChevronRight } from 'lucide-react';
 import CreatorPageShell from '@/components/creator/CreatorPageShell';
 import CreatorCard from '@/components/creator/CreatorCard';
 import CreatorPagination from '@/components/creator/CreatorPagination';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  absoluteUrl,
+  CORE_KEYWORDS,
+  organizationNode,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from '@/lib/seo';
 import { listCreatorsPaginated } from '@/sanity/lib/creator-queries';
 
 export const revalidate = 60;
@@ -15,16 +24,36 @@ type Props = {
 export const metadata: Metadata = {
   title: 'Creators | NitroStack',
   description:
-    'Meet NitroStack creators building MCP apps and servers. Browse the Creator Program community.',
+    'Meet the NitroStack creators building MCP apps and servers. Browse the Creator Program community shipping agentic AI on the Model Context Protocol.',
+  keywords: [...CORE_KEYWORDS, 'MCP creators', 'MCP developers', 'Creator Program'],
   alternates: {
     canonical: 'https://nitrostack.ai/creators',
   },
   openGraph: {
+    type: 'website',
     title: 'Creators | NitroStack',
     description: 'Meet NitroStack creators building MCP apps and servers.',
     url: 'https://nitrostack.ai/creators',
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Creators | NitroStack',
+    description: 'Meet NitroStack creators building MCP apps and servers.',
+    site: TWITTER_HANDLE,
   },
 };
+
+const CREATORS_FAQ = [
+  {
+    q: 'What is the NitroStack Creator Program?',
+    a: 'The NitroStack Creator Program is a community of developers building and shipping MCP apps and servers on NitroStack. Creators build agentic AI applications on the Model Context Protocol (MCP), publish their builds, earn credits, and grow through referrals. Anyone can join at nitrostack.ai/pass and start shipping MCP apps.',
+  },
+  {
+    q: 'What do NitroStack creators build?',
+    a: 'NitroStack creators build MCP apps and MCP servers — applications on the Model Context Protocol that let AI agents connect to tools, data, and APIs. These are real, deployed agentic AI projects, from developer tools to industry-specific integrations, all shipped on NitroStack.',
+  },
+];
 
 function parsePage(value: string | undefined): number {
   const parsed = Number.parseInt(value ?? '1', 10);
@@ -41,8 +70,62 @@ export default async function CreatorsPage({ searchParams }: Props) {
 
   const data = page === requestedPage ? result : await listCreatorsPaginated(page);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/creators#collection`,
+        url: `${SITE_URL}/creators`,
+        name: 'NitroStack Creators',
+        description:
+          'Developers building MCP apps and servers on NitroStack in the Creator Program.',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: [
+          { '@type': 'Thing', name: 'MCP apps' },
+          { '@type': 'Thing', name: 'Agentic AI' },
+          { '@type': 'Thing', name: 'Model Context Protocol' },
+        ],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Creators',
+            item: `${SITE_URL}/creators`,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: 'NitroStack creators',
+        numberOfItems: data.total,
+        itemListElement: data.creators.map((creator, i) => ({
+          '@type': 'ListItem',
+          position: (data.page - 1) * data.limit + i + 1,
+          url: absoluteUrl(`/creator/${creator.mongoId}`),
+          name: creator.name ?? 'Creator',
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: CREATORS_FAQ.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <CreatorPageShell>
+      <JsonLd data={jsonLd} />
       <section className="relative border-b border-border pt-28 pb-12">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-signal-blue/10 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
@@ -119,6 +202,26 @@ export default async function CreatorsPage({ searchParams }: Props) {
             </Link>
           </div>
         )}
+      </section>
+
+      <section className="border-t border-border bg-muted/10">
+        <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+          <h2 className="font-poppins text-2xl font-bold tracking-tight text-foreground">
+            About the NitroStack Creator Program
+          </h2>
+          <dl className="mt-8 space-y-8">
+            {CREATORS_FAQ.map((f) => (
+              <div key={f.q}>
+                <dt className="font-poppins text-lg font-semibold text-foreground">
+                  {f.q}
+                </dt>
+                <dd className="mt-2 text-base leading-relaxed text-foreground/60">
+                  {f.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
     </CreatorPageShell>
   );

@@ -7,6 +7,7 @@ import PassTopBar from './PassTopBar';
 import PassPartnershipBanner from './PassPartnershipBanner';
 import { usePassBrand } from './PassBrandProvider';
 import { type PassSuccessViewProps, PassSuccessActions } from './PassSuccessMobile';
+import { CREATOR_EXTRA_CREDITS_ENABLED } from './pass-config';
 
 export default function PassSuccessDesktop({
   profile,
@@ -60,8 +61,17 @@ export default function PassSuccessDesktop({
               You&apos;re in, {firstName}.
             </h1>
             <p className="pass-body mt-4 max-w-[36ch] text-[16px] leading-relaxed text-white/55">
-              Your {brand.name} pass is live. Start building with your starter kit or share your
-              link to earn more tokens.
+              {CREATOR_EXTRA_CREDITS_ENABLED ? (
+                <>
+                  Your {brand.name} pass is live. Start building with your starter kit or share
+                  your link to earn more tokens.
+                </>
+              ) : (
+                <>
+                  Your {brand.name} pass is live. Download NitroStack Studio from your email and
+                  start building with your free NitroStack credits.
+                </>
+              )}
             </p>
 
             <PassSuccessActions
