@@ -27,7 +27,9 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Award,
 } from 'lucide-react';
+import { HackathonCertificate } from '@/components/HackathonCertificate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -54,6 +56,13 @@ import {
   type ChatMessage,
   HackathonApiError,
 } from '@/lib/hackathon-onboarding-api';
+
+/** Build a stable, human-readable credential ID from a Mongo id. */
+function creatorCredentialId(rawId?: string | null): string {
+  const clean = (rawId || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+  const tail = clean.slice(-8).padStart(8, '0');
+  return `NS-MCP-${tail}`;
+}
 
 export default function VolunteerPortalClient({
   volunteerId,
@@ -275,7 +284,8 @@ type PortalTab =
   | 'resubmit'
   | 'passed'
   | 'assigned'
-  | 'verifications';
+  | 'verifications'
+  | 'certificate';
 
 function Portal({
   token,
@@ -381,9 +391,19 @@ function Portal({
     tab === 'passed' ||
     tab === 'assigned';
 
-  // Two top-level sidebar pages group the underlying tabs.
-  const section: 'verify' | 'assigned' =
-    tab === 'assigned' || tab === 'verifications' ? 'assigned' : 'verify';
+  // Top-level sidebar pages group the underlying tabs.
+  const section: 'verify' | 'assigned' | 'certificate' =
+    tab === 'certificate'
+      ? 'certificate'
+      : tab === 'assigned' || tab === 'verifications'
+        ? 'assigned'
+        : 'verify';
+
+  const hackathonClosed = !!volunteer.university?.hackathonClosed;
+  const certificateVerifyUrl =
+    typeof window !== 'undefined' && volunteer.university?.id
+      ? `${window.location.origin}/university/${volunteer.university.id}/certificate/volunteer/${volunteer.id}`
+      : null;
 
   return (
     <div>
@@ -439,12 +459,19 @@ function Portal({
               label="Assigned Teams"
               hint="Teams assigned to you"
             />
+            <SideNavItem
+              active={section === 'certificate'}
+              onClick={() => selectTab('certificate')}
+              icon={<Award className="h-5 w-5" />}
+              label="Certificate"
+              hint="Your volunteer certificate"
+            />
           </nav>
         </aside>
 
         {/* Content column */}
         <div className="min-w-0 flex-1">
-          <div className="mb-6 flex flex-wrap gap-2">
+          <div className={`mb-6 flex flex-wrap gap-2 ${section === 'certificate' ? 'hidden' : ''}`}>
             {section === 'verify' ? (
               <>
                 <TabButton
@@ -504,7 +531,20 @@ function Portal({
 
           {section === 'verify' && <VerificationGuidelines />}
 
-          {tab === 'verifications' ? (
+          {tab === 'certificate' ? (
+            <HackathonCertificate
+              unlocked={hackathonClosed}
+              recipientName={volunteer.name || volunteer.email}
+              title="Certificate of Appreciation"
+              contributionLine="for volunteering their time and effort at the"
+              universityName={volunteer.university?.name || 'Hackathon'}
+              hackathonDates={volunteer.university?.hackathonDates}
+              verifyUrl={certificateVerifyUrl}
+              lockedHint="Once the hackathon is closed by the organizers, your volunteer certificate will unlock here, ready to download and share."
+              credentialId={creatorCredentialId(volunteer.id)}
+              badgeRoleLabel="Volunteer"
+            />
+          ) : tab === 'verifications' ? (
         verificationsLoading ? (
           <div className="flex justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-[#187CF4]" />

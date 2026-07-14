@@ -226,7 +226,55 @@ export interface VolunteerInfo {
   name?: string | null;
   imageUrl?: string | null;
   verified: boolean;
+  university?: {
+    id: string;
+    name: string;
+    hackathonClosed?: boolean;
+    hackathonDates?: string;
+  } | null;
+}
+
+export interface UniversityAdminInfo {
+  id: string;
+  email: string;
+  name?: string | null;
+  verified: boolean;
   university?: { id: string; name: string } | null;
+}
+
+export interface UniversityAdminTeam {
+  id: string;
+  teamName: string;
+  teamLeaderName: string;
+  teamLeaderEmail: string;
+  participantCount: number;
+  submittedCount: number;
+  verifiedCount: number;
+  fullyOnboarded: boolean;
+  reviewStatus: 'pending' | 'passed' | 'rejected' | 'resubmit';
+  createdAt: string;
+}
+
+export interface UniversityAdminTeamMember {
+  id: string;
+  email: string;
+  isLeader: boolean;
+  emailVerified: boolean;
+  fullName?: string | null;
+  imageUrl?: string | null;
+  githubUsername?: string | null;
+  status: string;
+  reviewStatus: 'pending' | 'passed' | 'rejected' | 'resubmit';
+}
+
+export interface UniversityAdminTeamDetail {
+  id: string;
+  teamName: string;
+  teamLeaderName: string;
+  teamLeaderEmail: string;
+  reviewStatus: 'pending' | 'passed' | 'rejected' | 'resubmit';
+  createdAt: string;
+  members: UniversityAdminTeamMember[];
 }
 
 export type TeamReviewStatus = 'pending' | 'passed' | 'rejected' | 'resubmit';
@@ -523,6 +571,30 @@ export const volunteerApi = {
     ),
   chatUnread: (token: string) =>
     request<Record<string, number>>('/chat/volunteer/unread', { token }),
+};
+
+// ─── University Admin ───
+
+export const universityAdminApi = {
+  verify: (adminId: string, token: string) =>
+    jsonRequest<{ token: string; admin: UniversityAdminInfo }>(
+      `/university-admin/${adminId}/verify`,
+      'POST',
+      { token },
+    ),
+  me: (token: string) =>
+    request<UniversityAdminInfo>('/university-admin/me', { token }),
+  listTeams: (token: string, search?: string) =>
+    request<UniversityAdminTeam[]>(
+      `/university-admin/teams${
+        search ? `?search=${encodeURIComponent(search)}` : ''
+      }`,
+      { token },
+    ),
+  getTeam: (token: string, teamId: string) =>
+    request<UniversityAdminTeamDetail>(`/university-admin/team/${teamId}`, {
+      token,
+    }),
 };
 
 export interface ChatMessage {
