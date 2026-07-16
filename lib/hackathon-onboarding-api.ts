@@ -205,7 +205,7 @@ export interface MemberState {
 
 export interface GeneralInfoInput {
   fullName: string;
-  githubUrl: string;
+  githubUrl?: string;
   xUrl?: string;
   linkedinUrl?: string;
   instagramUrl?: string;
