@@ -72,7 +72,7 @@ const SECTION_ORDER: Section[] = ['general', 'discord', 'star', 'studentId'];
 function isSectionComplete(id: Section, member: MemberState): boolean {
   switch (id) {
     case 'general':
-      return !!member.fullName && !!member.githubUrl;
+      return !!member.fullName?.trim();
     case 'discord':
       return member.discordJoined;
     case 'star':
@@ -542,7 +542,6 @@ interface StepProps {
 
 function GeneralStep({ token, member, setMember, onError, onStepComplete }: StepProps) {
   const [fullName, setFullName] = useState(member.fullName ?? '');
-  const [githubUrl, setGithubUrl] = useState(member.githubUrl ?? '');
   const [xUrl, setXUrl] = useState(member.xUrl ?? '');
   const [linkedinUrl, setLinkedinUrl] = useState(member.linkedinUrl ?? '');
   const [instagramUrl, setInstagramUrl] = useState(member.instagramUrl ?? '');
@@ -555,12 +554,15 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     onError(null);
+    if (!fullName.trim()) {
+      onError('Please enter your full name.');
+      return;
+    }
     setSaving(true);
     setSaved(false);
     try {
       const updated = await memberApi.updateGeneral(token, {
         fullName: fullName.trim(),
-        githubUrl: githubUrl.trim(),
         xUrl: xUrl.trim() || undefined,
         linkedinUrl: linkedinUrl.trim() || undefined,
         instagramUrl: instagramUrl.trim() || undefined,
@@ -601,7 +603,7 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
     <form onSubmit={save} className="space-y-5">
       <StepHeader
         title="Your profile"
-        desc="Tell us who you are. GitHub is required; photo is optional — we'll use a fun character if you skip it."
+        desc="Only your name is required. Photo is optional — we'll pick a character if you skip. GitHub comes in the star step."
       />
 
       <div className="flex items-center gap-4">
@@ -648,13 +650,6 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
       </div>
 
       <Field label="Full name *" value={fullName} onChange={setFullName} required />
-      <Field
-        label="GitHub profile *"
-        value={githubUrl}
-        onChange={setGithubUrl}
-        placeholder="https://github.com/username"
-        required
-      />
       <div className="flex items-start gap-3 rounded-xl border border-[#187CF4]/50 bg-[#0d1929] px-4 py-3.5 text-sm leading-relaxed text-[#c8e6ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
         <span className="shrink-0 text-base leading-none pt-0.5" aria-hidden>
           💡
