@@ -28,6 +28,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Award,
+  UserPlus,
+  Mail,
 } from 'lucide-react';
 import { HackathonCertificate } from '@/components/HackathonCertificate';
 import { Button } from '@/components/ui/button';
@@ -287,6 +289,153 @@ type PortalTab =
   | 'verifications'
   | 'certificate';
 
+function RegisterTeamDialog({
+  open,
+  onOpenChange,
+  token,
+  onRegistered,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  token: string;
+  onRegistered: (team: VolunteerTeamDetail) => void;
+}) {
+  const [teamName, setTeamName] = useState('');
+  const [leaderName, setLeaderName] = useState('');
+  const [leaderEmail, setLeaderEmail] = useState('');
+  const [memberEmails, setMemberEmails] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const reset = () => {
+    setTeamName('');
+    setLeaderName('');
+    setLeaderEmail('');
+    setMemberEmails('');
+    setError(null);
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const normalizedLeaderEmail = leaderEmail.trim().toLowerCase();
+    const additional = memberEmails
+      .split(/[\n,;]+/)
+      .map((v) => v.trim().toLowerCase())
+      .filter(Boolean);
+    const participants = Array.from(
+      new Set([normalizedLeaderEmail, ...additional]),
+    );
+    if (!teamName.trim() || !leaderName.trim() || !normalizedLeaderEmail) {
+      setError('Team name, leader name, and leader email are required.');
+      return;
+    }
+    if (participants.length < 4) {
+      setError('A team needs at least 4 participant emails (leader + 3 members).');
+      return;
+    }
+    setLoading(true);
+    try {
+      const team = await volunteerApi.registerTeam(token, {
+        teamName: teamName.trim(),
+        teamLeaderName: leaderName.trim(),
+        teamLeaderEmail: normalizedLeaderEmail,
+        participants,
+      });
+      reset();
+      onOpenChange(false);
+      onRegistered(team);
+    } catch (err) {
+      setError(err instanceof HackathonApiError ? err.message : 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) reset();
+        onOpenChange(next);
+      }}
+    >
+      <DialogContent className="max-w-lg border-white/10 bg-[#0A0A0A] text-white">
+        <DialogHeader>
+          <DialogTitle>Register a new team</DialogTitle>
+          <DialogDescription className="text-white/60">
+            Add a walk-in team on-site. Registration confirmation emails go out
+            automatically. Use resend onboarding from the team page when ready.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={submit} className="space-y-4">
+          <div className="space-y-2">
+            <Label className="text-sm font-bold text-white/60">Team name *</Label>
+            <Input
+              value={teamName}
+              onChange={(e) => setTeamName(e.target.value)}
+              className={FIELD_CLASS}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label className="text-sm font-bold text-white/60">Team leader name *</Label>
+            <Input
+              value={leaderName}
+              onChange={(e) => setLeaderName(e.target.value)}
+              className={FIELD_CLASS}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label className="text-sm font-bold text-white/60">Team leader email *</Label>
+            <Input
+              type="email"
+              value={leaderEmail}
+              onChange={(e) => setLeaderEmail(e.target.value)}
+              className={FIELD_CLASS}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label className="text-sm font-bold text-white/60">
+              Other member emails *
+            </Label>
+            <textarea
+              value={memberEmails}
+              onChange={(e) => setMemberEmails(e.target.value)}
+              placeholder="One email per line (minimum 3 more members)"
+              rows={4}
+              className={`${FIELD_CLASS} min-h-[100px] w-full resize-y px-3 py-2`}
+            />
+            <p className="text-xs text-white/40">
+              Include at least 3 additional emails. The leader email is added
+              automatically.
+            </p>
+          </div>
+          {error && (
+            <p className="text-sm text-red-400">{error}</p>
+          )}
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              type="button"
+              variant="outline"
+              className="border-white/10"
+              onClick={() => onOpenChange(false)}
+              disabled={loading}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" disabled={loading} className="bg-[#187CF4] text-white hover:bg-[#187CF4]/90">
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Register team'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function Portal({
   token,
   volunteer,
@@ -307,6 +456,8 @@ function Portal({
   const [verifications, setVerifications] = useState<VolunteerVerification[]>([]);
   const [verificationsLoading, setVerificationsLoading] = useState(false);
   const [verificationsLoaded, setVerificationsLoaded] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const loadTeams = async (q?: string) => {
     setLoading(true);
@@ -417,6 +568,14 @@ function Portal({
           </p>
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setRegisterOpen(true)}
+            className="inline-flex flex-shrink-0 items-center gap-2 rounded-xl border border-[#187CF4]/40 bg-[#187CF4]/10 px-4 py-2 text-sm font-medium text-[#9BD0FF] transition-colors hover:bg-[#187CF4]/20"
+          >
+            <UserPlus className="h-4 w-4" />
+            <span className="hidden sm:inline">Register team</span>
+          </button>
           {showSearch && (
             <div className="relative w-full sm:w-72">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
@@ -526,6 +685,13 @@ function Portal({
             <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
               <p>{error}</p>
+            </div>
+          )}
+
+          {notice && (
+            <div className="mb-6 flex items-start gap-3 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+              <p>{notice}</p>
             </div>
           )}
 
@@ -688,6 +854,18 @@ function Portal({
         )}
         </div>
       </div>
+
+      <RegisterTeamDialog
+        open={registerOpen}
+        onOpenChange={setRegisterOpen}
+        token={token}
+        onRegistered={(team) => {
+          setNotice(`Team "${team.teamName}" registered. Open the team to resend onboarding emails.`);
+          setError(null);
+          void loadTeams(search);
+          setOpenTeam(team);
+        }}
+      />
     </div>
   );
 }
@@ -1103,6 +1281,52 @@ function TeamReview({
   const [loading, setLoading] = useState<ReviewDecision | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [resendLoading, setResendLoading] = useState<
+    null | 'onboarding' | 'credentials'
+  >(null);
+  const [credsConfirmOpen, setCredsConfirmOpen] = useState(false);
+  const [emailNotice, setEmailNotice] = useState<string | null>(null);
+
+  const resendOnboarding = async () => {
+    setError(null);
+    setEmailNotice(null);
+    setResendLoading('onboarding');
+    try {
+      const res = await volunteerApi.resendOnboarding(token, team.id);
+      setEmailNotice(
+        `Onboarding email queued for ${res.sent} participant${res.sent === 1 ? '' : 's'}.`,
+      );
+      const fresh = await volunteerApi.getTeam(token, team.id);
+      onUpdated(fresh);
+    } catch (err) {
+      setError(
+        err instanceof HackathonApiError ? err.message : 'Failed to resend onboarding',
+      );
+    } finally {
+      setResendLoading(null);
+    }
+  };
+
+  const resendCredentials = async () => {
+    setError(null);
+    setEmailNotice(null);
+    setResendLoading('credentials');
+    try {
+      const res = await volunteerApi.resendCredentials(token, team.id);
+      setCredsConfirmOpen(false);
+      setEmailNotice(
+        `Workspace credentials resent to ${res.sent} member${res.sent === 1 ? '' : 's'}.`,
+      );
+    } catch (err) {
+      setError(
+        err instanceof HackathonApiError
+          ? err.message
+          : 'Failed to resend credentials',
+      );
+    } finally {
+      setResendLoading(null);
+    }
+  };
 
   // Poll for the background workspace provisioning to finish so the volunteer
   // sees it flip from "provisioning" to "ready" without a manual refresh.
@@ -1239,6 +1463,29 @@ function TeamReview({
           <p className="mt-2 text-xs text-white/40">
             Share this with the team so they can complete their onboarding.
           </p>
+          {team.reviewStatus !== 'passed' && (
+            <Button
+              type="button"
+              onClick={() => void resendOnboarding()}
+              disabled={resendLoading !== null}
+              variant="outline"
+              className="mt-3 h-9 border-white/10 text-white/80 hover:bg-white/5"
+            >
+              {resendLoading === 'onboarding' ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <>
+                  <Mail className="mr-1.5 h-4 w-4" /> Resend onboarding email
+                </>
+              )}
+            </Button>
+          )}
+        </div>
+      )}
+
+      {emailNotice && (
+        <div className="mt-4 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300">
+          {emailNotice}
         </div>
       )}
 
@@ -1288,6 +1535,21 @@ function TeamReview({
                 Their NitroCloud workspace is set up with Studio credits and all
                 members have been emailed their login details.
               </p>
+              <Button
+                type="button"
+                onClick={() => setCredsConfirmOpen(true)}
+                disabled={resendLoading !== null}
+                variant="outline"
+                className="mt-3 h-9 border-green-500/30 text-green-200 hover:bg-green-500/10"
+              >
+                {resendLoading === 'credentials' ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    <Mail className="mr-1.5 h-4 w-4" /> Resend workspace credentials
+                  </>
+                )}
+              </Button>
             </div>
           ) : (
             <div className="rounded-2xl border border-[#187CF4]/30 bg-[#187CF4]/10 p-5">
@@ -1527,6 +1789,48 @@ function TeamReview({
                 <>
                   <CheckCircle2 className="mr-1.5 h-4 w-4" /> Yes, pass team
                 </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={credsConfirmOpen}
+        onOpenChange={(o) => {
+          if (resendLoading === null) setCredsConfirmOpen(o);
+        }}
+      >
+        <DialogContent className="max-w-md border-white/10 bg-[#0b0f19] text-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-white">
+              <Mail className="h-5 w-5 text-[#9BD0FF]" />
+              Resend workspace credentials?
+            </DialogTitle>
+            <DialogDescription className="text-white/60">
+              This generates a new temporary password for each team member and
+              emails their NitroCloud login details again. Use this when someone
+              lost the original workspace email.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="mt-2 gap-2 sm:gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setCredsConfirmOpen(false)}
+              disabled={resendLoading !== null}
+              className="h-9 border-white/10 bg-transparent text-white/70 hover:bg-white/5 hover:text-white"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => void resendCredentials()}
+              disabled={resendLoading !== null}
+              className="h-9 bg-[#187CF4] text-white hover:bg-[#1567cf]"
+            >
+              {resendLoading === 'credentials' ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                'Send credentials'
               )}
             </Button>
           </DialogFooter>
