@@ -39,7 +39,6 @@ import {
   saveScopedToken,
   clearScopedToken,
   type MemberState,
-  type MemberUploadMethod,
   HackathonApiError,
 } from '@/lib/hackathon-onboarding-api';
 
@@ -480,7 +479,7 @@ function OnboardingWizard({
         })}
       </div>
 
-      <div className="rounded-[2rem] border border-white/10 bg-[#0A0A0A]/70 p-6 sm:p-8 backdrop-blur-md">
+      <div className="rounded-[2rem] border border-white/10 bg-[#0A0A0A] p-6 sm:p-8 shadow-xl">
         {section === 'general' && (
           <GeneralStep
             token={token}
@@ -532,35 +531,6 @@ interface StepProps {
   onStepComplete?: () => void;
 }
 
-function UploadMethodStatus({
-  method,
-  uploading,
-}: {
-  method: MemberUploadMethod | null;
-  uploading: boolean;
-}) {
-  if (!uploading && !method) return null;
-
-  const label =
-    method === 'server'
-      ? 'Server upload (fallback)'
-      : method === 'presigned'
-        ? 'Direct upload (S3)'
-        : 'Preparing upload…';
-
-  const tone =
-    method === 'server'
-      ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-      : 'border-white/10 bg-white/[0.03] text-white/55';
-
-  return (
-    <p className={`mt-2 inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs ${tone}`}>
-      {uploading && <Loader2 className="h-3 w-3 animate-spin shrink-0" />}
-      <span>Upload method: {label}</span>
-    </p>
-  );
-}
-
 function GeneralStep({ token, member, setMember, onError, onStepComplete }: StepProps) {
   const [fullName, setFullName] = useState(member.fullName ?? '');
   const [githubUrl, setGithubUrl] = useState(member.githubUrl ?? '');
@@ -569,7 +539,6 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
   const [instagramUrl, setInstagramUrl] = useState(member.instagramUrl ?? '');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [uploadMethod, setUploadMethod] = useState<MemberUploadMethod | null>(null);
   const [saved, setSaved] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -604,18 +573,14 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
     if (!file) return;
     onError(null);
     setUploading(true);
-    setUploadMethod(null);
     try {
-      const { member: updated } = await memberApi.uploadImage(token, file, {
-        onUploadMethod: setUploadMethod,
-      });
+      const { member: updated } = await memberApi.uploadImage(token, file);
       const wasComplete = isSectionComplete('general', member);
       setMember(updated);
       if (!wasComplete && isSectionComplete('general', updated)) {
         onStepComplete?.();
       }
     } catch (err) {
-      setUploadMethod(null);
       onError(err instanceof HackathonApiError ? err.message : 'Upload failed');
     } finally {
       setUploading(false);
@@ -663,7 +628,6 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
               </>
             )}
           </Button>
-          <UploadMethodStatus method={uploadMethod} uploading={uploading} />
         </div>
       </div>
 
@@ -675,11 +639,15 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
         placeholder="https://github.com/username"
         required
       />
-      <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm text-blue-100">
-        <span className="mr-1">💡</span>
-        We&apos;d love to <span className="font-semibold">tag you</span> when we
-        share your work — drop your socials below so we can shout you out in our
-        posts and highlights.
+      <div className="flex items-start gap-3 rounded-xl border border-[#187CF4]/50 bg-[#0d1929] px-4 py-3.5 text-sm leading-relaxed text-[#c8e6ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <span className="shrink-0 text-base leading-none pt-0.5" aria-hidden>
+          💡
+        </span>
+        <p>
+          We&apos;d love to <span className="font-semibold text-white">tag you</span>{' '}
+          when we share your work — drop your socials below so we can shout you out in
+          our posts and highlights.
+        </p>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="X (optional)" value={xUrl} onChange={setXUrl} />
@@ -1089,7 +1057,6 @@ function StudentIdStep({
   allDone: boolean;
 }) {
   const [uploading, setUploading] = useState(false);
-  const [uploadMethod, setUploadMethod] = useState<MemberUploadMethod | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1097,14 +1064,10 @@ function StudentIdStep({
     if (!file) return;
     onError(null);
     setUploading(true);
-    setUploadMethod(null);
     try {
-      const { member: updated } = await memberApi.uploadStudentId(token, file, {
-        onUploadMethod: setUploadMethod,
-      });
+      const { member: updated } = await memberApi.uploadStudentId(token, file);
       setMember(updated);
     } catch (err) {
-      setUploadMethod(null);
       onError(err instanceof HackathonApiError ? err.message : 'Upload failed');
     } finally {
       setUploading(false);
@@ -1146,7 +1109,6 @@ function StudentIdStep({
           </>
         )}
       </Button>
-      <UploadMethodStatus method={uploadMethod} uploading={uploading} />
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center">
         <p className="text-sm text-white/60">
@@ -1214,7 +1176,7 @@ function SubmittedView({
 function StepHeader({ title, desc }: { title: string; desc: string }) {
   return (
     <div>
-      <h2 className="font-poppins text-xl font-bold tracking-tight">{title}</h2>
+      <h2 className="font-poppins text-xl font-bold tracking-tight text-white">{title}</h2>
       <p className="mt-1 font-poppins text-sm text-white/55">{desc}</p>
     </div>
   );

@@ -571,6 +571,35 @@ export const volunteerApi = {
     ),
   chatUnread: (token: string) =>
     request<Record<string, number>>('/chat/volunteer/unread', { token }),
+  registerTeam: (
+    token: string,
+    input: {
+      teamName: string;
+      teamLeaderName: string;
+      teamLeaderEmail: string;
+      participants: string[];
+    },
+  ) =>
+    jsonRequest<VolunteerTeamDetail>(
+      '/volunteer/teams/register',
+      'POST',
+      input,
+      token,
+    ),
+  resendOnboarding: (token: string, teamId: string) =>
+    jsonRequest<{ sent: number }>(
+      `/volunteer/team/${teamId}/resend-onboarding`,
+      'POST',
+      {},
+      token,
+    ),
+  resendCredentials: (token: string, teamId: string) =>
+    jsonRequest<{ sent: number }>(
+      `/volunteer/team/${teamId}/resend-credentials`,
+      'POST',
+      {},
+      token,
+    ),
 };
 
 // ─── University Admin ───

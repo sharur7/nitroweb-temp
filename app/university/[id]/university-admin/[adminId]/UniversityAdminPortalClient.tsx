@@ -16,6 +16,8 @@ import {
   Copy,
   Check,
   User,
+  GraduationCap,
+  ShieldCheck,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
@@ -165,10 +167,10 @@ function Portal({
   );
   const [openTeamLoading, setOpenTeamLoading] = useState(false);
 
-  const loadTeams = async (q?: string) => {
+  const loadTeams = async () => {
     setLoading(true);
     try {
-      setTeams(await universityAdminApi.listTeams(token, q));
+      setTeams(await universityAdminApi.listTeams(token));
     } catch (err) {
       setError(
         err instanceof HackathonApiError ? err.message : 'Failed to load teams',
@@ -198,20 +200,31 @@ function Portal({
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => loadTeams(search), 300);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
-
-  useEffect(() => {
     setPage(1);
   }, [search]);
 
+  // Dashboard totals are always computed from the full team list so they stay
+  // accurate regardless of the search filter below.
   const totalParticipants = teams.reduce(
     (sum, t) => sum + (t.participantCount || 0),
     0,
   );
+  const verifiedStudents = teams.reduce(
+    (sum, t) => sum + (t.verifiedCount || 0),
+    0,
+  );
   const onboardedCount = teams.filter((t) => t.fullyOnboarded).length;
+
+  // Search filters the visible list client-side (all teams are already loaded).
+  const q = search.trim().toLowerCase();
+  const filteredTeams = q
+    ? teams.filter(
+        (t) =>
+          t.teamName.toLowerCase().includes(q) ||
+          t.teamLeaderName.toLowerCase().includes(q) ||
+          t.teamLeaderEmail.toLowerCase().includes(q),
+      )
+    : teams;
 
   return (
     <div>
@@ -245,21 +258,26 @@ function Portal({
         </div>
       </div>
 
-      {/* Stat cards */}
-      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {/* Mini dashboard */}
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
           icon={<Users className="h-5 w-5 text-[#9BD0FF]" />}
           label="Registered teams"
           value={teams.length}
         />
         <StatCard
-          icon={<Users className="h-5 w-5 text-[#9BD0FF]" />}
-          label="Total participants"
+          icon={<GraduationCap className="h-5 w-5 text-[#9BD0FF]" />}
+          label="Registered students"
           value={totalParticipants}
         />
         <StatCard
+          icon={<ShieldCheck className="h-5 w-5 text-[#9BD0FF]" />}
+          label="Verified students"
+          value={verifiedStudents}
+        />
+        <StatCard
           icon={<CheckCircle2 className="h-5 w-5 text-green-400" />}
-          label="Fully onboarded"
+          label="Fully onboarded teams"
           value={onboardedCount}
         />
       </div>
@@ -275,7 +293,7 @@ function Portal({
         <div className="flex justify-center py-16">
           <Loader2 className="h-8 w-8 animate-spin text-[#187CF4]" />
         </div>
-      ) : teams.length === 0 ? (
+      ) : filteredTeams.length === 0 ? (
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center text-sm text-white/50">
           {search
             ? 'No teams match your search.'
@@ -284,7 +302,7 @@ function Portal({
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {paginate(teams, page).map((t) => (
+            {paginate(filteredTeams, page).map((t) => (
               <button
                 key={t.id}
                 onClick={() => openTeamDetail(t.id)}
@@ -326,7 +344,7 @@ function Portal({
               </button>
             ))}
           </div>
-          <Pagination page={page} total={teams.length} onPage={setPage} />
+          <Pagination page={page} total={filteredTeams.length} onPage={setPage} />
         </>
       )}
 
