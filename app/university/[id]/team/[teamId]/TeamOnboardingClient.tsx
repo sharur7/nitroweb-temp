@@ -41,6 +41,11 @@ import {
   type MemberState,
   HackathonApiError,
 } from '@/lib/hackathon-onboarding-api';
+import { getAvatarById } from '@/components/creator-pass/avatars';
+import {
+  avatarIdForMember,
+  ensureMemberProfilePhoto,
+} from '@/lib/hackathon-member-avatar';
 
 const STAR_REPO_DEFAULT = 'nitrocloudofficial/nitrostack';
 const DISCORD_DEFAULT = 'https://discord.gg/vb5n9rjtBR';
@@ -67,7 +72,7 @@ const SECTION_ORDER: Section[] = ['general', 'discord', 'star', 'studentId'];
 function isSectionComplete(id: Section, member: MemberState): boolean {
   switch (id) {
     case 'general':
-      return !!member.fullName && !!member.imageUrl && !!member.githubUrl;
+      return !!member.fullName && !!member.githubUrl;
     case 'discord':
       return member.discordJoined;
     case 'star':
@@ -417,6 +422,10 @@ function OnboardingWizard({
     onError(null);
     setSubmitting(true);
     try {
+      const withPhoto = await ensureMemberProfilePhoto(token, member);
+      if (withPhoto !== member) {
+        setMember(withPhoto);
+      }
       const updated = await memberApi.submit(token);
       setMember(updated);
     } catch (err) {
@@ -541,6 +550,7 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
   const [uploading, setUploading] = useState(false);
   const [saved, setSaved] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const defaultAvatar = getAvatarById(avatarIdForMember(member));
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -591,17 +601,17 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
     <form onSubmit={save} className="space-y-5">
       <StepHeader
         title="Your profile"
-        desc="Tell us who you are. Your photo and GitHub are required."
+        desc="Tell us who you are. GitHub is required; photo is optional — we'll use a fun character if you skip it."
       />
 
       <div className="flex items-center gap-4">
-        <div className="relative h-20 w-20 overflow-hidden rounded-full border border-white/10 bg-white/5">
+        <div className="relative h-20 w-20 overflow-hidden rounded-full border border-white/10 bg-[#0d1929]">
           {member.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={member.imageUrl} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
-              <User className="h-8 w-8 text-white/30" />
+              {defaultAvatar.render({ className: 'h-full w-full' })}
             </div>
           )}
         </div>
@@ -624,10 +634,16 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <Upload className="h-4 w-4 mr-2" /> {member.imageUrl ? 'Change photo' : 'Upload photo'}
+                <Upload className="h-4 w-4 mr-2" />{' '}
+                {member.imageUrl ? 'Change photo' : 'Upload photo (optional)'}
               </>
             )}
           </Button>
+          {!member.imageUrl && (
+            <p className="mt-2 max-w-xs text-xs text-white/45">
+              No photo? We&apos;ll auto-pick this character for your profile.
+            </p>
+          )}
         </div>
       </div>
 
