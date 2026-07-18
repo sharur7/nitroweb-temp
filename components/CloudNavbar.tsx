@@ -4,7 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Box, ChevronDown, Cloud, Github, MessageSquare, Wrench } from 'lucide-react';
+import { Box, ChevronDown, Cloud, MessageSquare, Wrench } from 'lucide-react';
+import { GitHubStarLink } from '@/components/GitHubStarLink';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
@@ -165,16 +166,10 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                     >
                         Contact Us
                     </Link>
-                    <Link
-                        href="https://github.com/nitrocloudofficial/nitrostack"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-2 bg-muted/70 hover:bg-muted/90 border border-border rounded-full px-4 py-2 transition-all group"
+                    <GitHubStarLink
+                        className="group flex items-center space-x-2 rounded-full border border-border bg-muted/70 px-4 py-2 transition-all hover:bg-muted/90"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
-                    >
-                        <Github size={16} className="text-foreground/80 group-hover:text-foreground" />
-                        <span className="text-sm font-bold text-foreground/80 group-hover:text-foreground">GitHub</span>
-                    </Link>
+                    />
                 </div>
 
                 <div className="flex items-center gap-2 lg:hidden">
@@ -262,11 +257,17 @@ export default function CloudNavbar({ onContactClick }: CloudNavbarProps) {
                                 Contact Us
                             </Link>
                         </Button>
-                        <Button asChild className="w-full text-lg font-bold py-6 rounded-2xl">
-                            <Link href="https://github.com/nitrocloudofficial/nitrostack" target="_blank" rel="noopener noreferrer" onClick={() => { track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' }); setOpen(false); }}>
-                                <Github size={20} className="mr-2" /> GitHub
-                            </Link>
-                        </Button>
+                        <GitHubStarLink
+                            className="group flex w-full items-center justify-center space-x-2 rounded-2xl bg-primary px-4 py-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                            iconSize={20}
+                            iconClassName="text-primary-foreground group-hover:text-primary-foreground"
+                            labelClassName="text-lg font-bold text-primary-foreground group-hover:text-primary-foreground"
+                            countClassName="text-lg font-bold text-primary-foreground group-hover:text-primary-foreground"
+                            onClick={() => {
+                                track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' });
+                                setOpen(false);
+                            }}
+                        />
                     </div>
                 </div>
             </div>
