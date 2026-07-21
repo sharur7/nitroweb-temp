@@ -8,10 +8,11 @@ import jsPDF from 'jspdf';
 
 interface CertificateCardProps {
   memberName: string;
-  teamName: string;
+  teamName?: string | null;
   universityName: string;
   hackathonDates?: string | null;
   certificateUrl: string;
+  role?: 'Participant' | 'Volunteer' | 'Judge';
 }
 
 const LINKEDIN_TAGS = '@NitroStack @mcptothemoon @Wekan';
@@ -23,20 +24,18 @@ export function CertificateCard({
   universityName,
   hackathonDates,
   certificateUrl,
+  role = 'Participant',
 }: CertificateCardProps): React.ReactElement {
   const [generating, setGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // Build the suggested LinkedIn post
-  const linkedInText = `🚀 Proud to have participated in the NitroStack MCP to the Moon Hackathon!
-
-Built with MCP, Wekan & NitroStack cloud infrastructure as part of team "${teamName}".
-
-Grateful to ${LINKEDIN_TAGS} for an incredible hackathon experience — amazing mentors, real infra, and a great community. 🙌
-
-🏅 My verified certificate: ${certificateUrl}
-
-${HASHTAGS}`;
+  const linkedInText =
+    role === 'Judge'
+      ? `🚀 Proud to have served as a judge at the ${universityName} NitroStack MCP to the Moon Hackathon!\n\nAmazing experience reviewing agentic AI builds on the Model Context Protocol.\n\nGrateful to ${LINKEDIN_TAGS} for hosting this incredible builder community. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`
+      : role === 'Volunteer'
+        ? `🚀 Proud to have volunteered at the ${universityName} NitroStack MCP to the Moon Hackathon!\n\nGrateful to ${LINKEDIN_TAGS} for an incredible community experience. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`
+        : `🚀 Proud to have participated in the NitroStack MCP to the Moon Hackathon!\n\nBuilt with MCP, Wekan & NitroStack cloud infrastructure as part of team "${teamName}".\n\nGrateful to ${LINKEDIN_TAGS} for an incredible hackathon experience — amazing mentors, real infra, and a great community. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`;
 
   const openLinkedIn = () => {
     const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(certificateUrl)}&summary=${encodeURIComponent(linkedInText)}`;
@@ -113,7 +112,16 @@ ${HASHTAGS}`;
 
       // Title
       doc.setFont('helvetica', 'bold'); doc.setFontSize(34); doc.setTextColor(17, 24, 39);
-      doc.text('Certificate of Participation', cx, 172, { align: 'center' });
+      doc.text(
+        role === 'Participant'
+          ? 'Certificate of Participation'
+          : role === 'Volunteer'
+            ? 'Certificate of Volunteering'
+            : 'Certificate of Judging',
+        cx,
+        172,
+        { align: 'center' },
+      );
 
       // Divider
       doc.setDrawColor(24, 124, 244); doc.setLineWidth(2);
@@ -129,7 +137,10 @@ ${HASHTAGS}`;
 
       // Body
       doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.setTextColor(60, 70, 85);
-      doc.text(`for participating as a member of team "${teamName}" in the`, cx, 314, { align: 'center' });
+      let bodyText = `for participating as a member of team "${teamName}" in the`;
+      if (role === 'Volunteer') bodyText = 'for volunteering their time and effort at the';
+      if (role === 'Judge') bodyText = 'for serving as a member of the judging panel at the';
+      doc.text(bodyText, cx, 314, { align: 'center' });
       doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(17, 24, 39);
       doc.text(`${universityName} Hackathon`, cx, 338, { align: 'center' });
 
@@ -180,14 +191,26 @@ ${HASHTAGS}`;
         </div>
 
         <div className="px-8 py-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Certificate of Participation</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+            {role === 'Participant'
+              ? 'Certificate of Participation'
+              : role === 'Volunteer'
+                ? 'Certificate of Volunteering'
+                : 'Certificate of Judging'}
+          </p>
           <div className="mx-auto mt-3 h-0.5 w-14 rounded bg-signal-blue" />
           <p className="mt-6 text-sm text-slate-500">This certificate is proudly presented to</p>
           <p className="mt-2 text-3xl font-extrabold text-signal-blue">{memberName}</p>
           <p className="mt-4 text-sm text-slate-600">
-            for participating as a member of team{' '}
-            <span className="font-semibold text-slate-900">&ldquo;{teamName}&rdquo;</span>{' '}
-            in the
+            {role === 'Participant' && (
+              <>
+                for participating as a member of team{' '}
+                <span className="font-semibold text-slate-900">&ldquo;{teamName}&rdquo;</span>{' '}
+                in the
+              </>
+            )}
+            {role === 'Volunteer' && <>for volunteering their time and effort at the</>}
+            {role === 'Judge' && <>for serving as a member of the judging panel at the</>}
           </p>
           <p className="text-base font-bold text-slate-900">{universityName} Hackathon</p>
           {hackathonDates && <p className="mt-1 text-xs text-slate-400">{hackathonDates}</p>}

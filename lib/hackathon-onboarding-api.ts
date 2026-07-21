@@ -234,6 +234,45 @@ export interface VolunteerInfo {
   } | null;
 }
 
+export interface SocialUserInfo {
+  id: string;
+  email: string;
+  name?: string | null;
+  imageUrl?: string | null;
+  verified: boolean;
+  university?: {
+    id: string;
+    name: string;
+    hackathonClosed?: boolean;
+  } | null;
+}
+
+export interface SocialProjectMember {
+  id: string;
+  fullName?: string | null;
+  email: string;
+  imageUrl?: string | null;
+  githubUrl?: string | null;
+  xUrl?: string | null;
+  linkedinUrl?: string | null;
+  instagramUrl?: string | null;
+  isLeader: boolean;
+}
+
+export interface SocialProject {
+  id: string;
+  teamId: string;
+  teamName: string;
+  ideaTitle: string;
+  ideaDescription: string;
+  trackName?: string | null;
+  githubUrl?: string | null;
+  mcpUrl?: string | null;
+  videoUrl?: string | null;
+  members: SocialProjectMember[];
+  submittedAt: string;
+}
+
 export interface UniversityAdminInfo {
   id: string;
   email: string;
@@ -624,6 +663,19 @@ export const universityAdminApi = {
     request<UniversityAdminTeamDetail>(`/university-admin/team/${teamId}`, {
       token,
     }),
+};
+
+// ─── Social Portal ───
+
+export const socialApi = {
+  verify: (socialId: string, token: string) =>
+    jsonRequest<{ token: string; socialUser: SocialUserInfo }>(
+      `/social/${socialId}/verify`,
+      'POST',
+      { token },
+    ),
+  me: (token: string) => request<SocialUserInfo>('/social/me', { token }),
+  projects: (token: string) => request<SocialProject[]>('/social/projects', { token }),
 };
 
 export interface ChatMessage {

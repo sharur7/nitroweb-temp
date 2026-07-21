@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronRight, ExternalLink, Github, Trophy } from 'lucide-react';
+import { ChevronRight, Trophy } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import JsonLd from '@/components/seo/JsonLd';
 import { isMongoObjectId } from '@/lib/mongo-id';
@@ -18,6 +18,7 @@ import {
   listUniversitySubmissions,
   type SubmissionListItem,
 } from '@/lib/hackathon-submissions-api';
+import SubmissionListClient from './SubmissionListClient';
 
 // ISR: keeps the gallery crawlable and fast while refreshing hourly.
 export const revalidate = 3600;
@@ -69,60 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function SubmissionCard({
-  universityId,
-  submission,
-}: {
-  universityId: string;
-  submission: SubmissionListItem;
-}) {
-  const href = `/university/${universityId}/submissions/${submission.id}`;
-  return (
-    <article className="group flex flex-col rounded-2xl border border-border bg-muted/20 p-5 transition-colors hover:border-signal-blue/50">
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        {submission.trackName && (
-          <span className="inline-flex items-center rounded-full border border-signal-blue/30 bg-signal-blue/10 px-2.5 py-0.5 text-xs font-medium text-signal-blue">
-            {submission.trackName}
-          </span>
-        )}
-        <span className="text-xs text-foreground/45">{submission.teamName}</span>
-      </div>
 
-      <h2 className="font-poppins text-lg font-semibold leading-snug text-foreground">
-        <Link href={href} className="transition-colors hover:text-signal-blue">
-          {submission.ideaTitle || 'MCP project'}
-        </Link>
-      </h2>
-
-      {submission.ideaDescription && (
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground/55">
-          {submission.ideaDescription}
-        </p>
-      )}
-
-      <div className="mt-4 flex flex-wrap items-center gap-3 pt-1 text-xs text-foreground/50">
-        {submission.githubUrl && (
-          <span className="inline-flex items-center gap-1">
-            <Github className="h-3.5 w-3.5" aria-hidden /> Source
-          </span>
-        )}
-        {submission.mcpUrl && (
-          <span className="inline-flex items-center gap-1">
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden /> Live MCP
-          </span>
-        )}
-      </div>
-
-      <Link
-        href={href}
-        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-signal-blue transition-colors group-hover:gap-2"
-        aria-label={`View ${submission.ideaTitle || 'project'} details`}
-      >
-        View project <ChevronRight className="h-4 w-4" aria-hidden />
-      </Link>
-    </article>
-  );
-}
 
 export default async function UniversitySubmissionsPage({ params }: Props) {
   const { id } = await params;
@@ -261,11 +209,7 @@ export default async function UniversitySubmissionsPage({ params }: Props) {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         {submissions.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {submissions.map((s) => (
-              <SubmissionCard key={s.id} universityId={id} submission={s} />
-            ))}
-          </div>
+          <SubmissionListClient universityId={id} submissions={submissions} universityName={name} />
         ) : (
           <div className="rounded-2xl border border-dashed border-border bg-muted/20 px-6 py-16 text-center">
             <p className="font-poppins text-lg font-medium text-foreground/70">
