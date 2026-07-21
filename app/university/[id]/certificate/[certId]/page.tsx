@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import { isMongoObjectId } from '@/lib/mongo-id';
+import { CertificateCard } from './CertificateCard';
 
 export const revalidate = 0;
 
@@ -91,6 +92,16 @@ export default async function CertificateValidationPage({ params }: Props) {
   const cert = invalidId ? null : await getCertificate(id, certId);
   const valid = !!cert?.valid;
 
+  const certificateUrl =
+    typeof window === 'undefined'
+      ? `https://nitrostack.ai/university/${id}/certificate/${certId}`
+      : `${window.location.origin}/university/${id}/certificate/${certId}`;
+
+  // Build static URL for SSR (window not available server-side)
+  const publicUrl = `${
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://nitrostack.ai'
+  }/university/${id}/certificate/${certId}`;
+
   const submittedAt = cert?.project?.submittedAt
     ? new Date(cert.project.submittedAt).toLocaleDateString(undefined, {
         year: 'numeric',
@@ -123,42 +134,24 @@ export default async function CertificateValidationPage({ params }: Props) {
             </Link>
           </div>
         ) : (
-          <div className="w-full">
+          <div className="w-full space-y-6">
             {/* Verified banner */}
-            <div className="mx-auto mb-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-400">
+            <div className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-400">
               <BadgeCheck className="h-4 w-4" />
               Verified participation certificate
             </div>
 
-            <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/40 backdrop-blur">
-              {/* Header */}
-              <div className="border-b border-border/60 bg-gradient-to-b from-signal-blue/10 to-transparent px-6 py-10 text-center sm:px-10">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-signal-blue">
-                  NitroStack
-                </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  MCP to the Moon Hackathon
-                </p>
-                <p className="mt-8 text-sm text-muted-foreground">
-                  This certifies that
-                </p>
-                <h1 className="mt-2 text-3xl font-extrabold text-foreground sm:text-4xl">
-                  {cert!.memberName}
-                </h1>
-                <p className="mx-auto mt-4 max-w-lg text-sm text-muted-foreground sm:text-base">
-                  participated as a member of team{' '}
-                  <span className="font-semibold text-foreground">
-                    &ldquo;{cert!.teamName}&rdquo;
-                  </span>{' '}
-                  in the{' '}
-                  <span className="font-semibold text-foreground">
-                    {cert!.universityName} Hackathon
-                  </span>
-                  .
-                </p>
-              </div>
+            {/* ── Inline visual certificate + PDF download + LinkedIn share ── */}
+            <CertificateCard
+              memberName={cert!.memberName!}
+              teamName={cert!.teamName!}
+              universityName={cert!.universityName!}
+              hackathonDates={cert!.hackathonDates}
+              certificateUrl={publicUrl}
+            />
 
-              {/* Details */}
+            {/* Details grid */}
+            <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/40 backdrop-blur">
               <div className="grid gap-px bg-border/60 sm:grid-cols-2">
                 <DetailCell
                   icon={<Users className="h-4 w-4" />}
