@@ -37,6 +37,7 @@ export interface SubmissionListItem {
   redditUrl: string | null;
   otherLinks: SubmissionOtherLink[];
   submittedAt: string | null;
+  videoUrl?: string | null;
 }
 
 export interface SubmissionMember {
