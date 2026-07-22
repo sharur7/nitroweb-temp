@@ -18,8 +18,10 @@ import {
   User,
   GraduationCap,
   ShieldCheck,
+  Download,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import jsPDF from 'jspdf';
 import {
   Dialog,
   DialogContent,
@@ -194,6 +196,124 @@ function Portal({
     }
   };
 
+  const downloadTeamsPdf = () => {
+    try {
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+      const W = doc.internal.pageSize.getWidth();
+      const H = doc.internal.pageSize.getHeight();
+      let y = 60;
+
+      const checkPage = (heightNeeded: number) => {
+        if (y + heightNeeded > H - 60) {
+          doc.addPage();
+          y = 60;
+        }
+      };
+
+      // Header Banner
+      doc.setFillColor(24, 124, 244);
+      doc.rect(40, y, W - 80, 4, 'F');
+      y += 24;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.setTextColor(17, 24, 39);
+      doc.text('Hackathon Team Roster', 40, y);
+      y += 18;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(100, 110, 125);
+      doc.text(`${admin.university?.name || 'University Hackathon'}`, 40, y);
+      y += 30;
+
+      // Stats
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(17, 24, 39);
+      doc.text(`Total Teams: ${teams.length}  |  Total Registered Students: ${totalParticipants}`, 40, y);
+      y += 25;
+
+      // Divider line
+      doc.setDrawColor(220, 225, 230);
+      doc.setLineWidth(1);
+      doc.line(40, y, W - 40, y);
+      y += 30;
+
+      // Roster Listing
+      teams.forEach((team) => {
+        // Calculate approx height needed for this team's block:
+        // Header (20pt) + each member row (16pt * count) + gap (20pt)
+        const memberCount = team.members?.length || 0;
+        const heightNeeded = 25 + (memberCount * 16) + 20;
+        checkPage(heightNeeded);
+
+        // Team Name Header
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(24, 124, 244);
+        doc.text(team.teamName, 40, y);
+
+        // Onboarding Status tag
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        if (team.fullyOnboarded) {
+          doc.setTextColor(16, 124, 65); // Green
+          doc.text('Fully Onboarded', W - 130, y);
+        } else {
+          doc.setTextColor(180, 120, 10); // Amber
+          doc.text('Pending Onboarding', W - 130, y);
+        }
+        y += 20;
+
+        // Roster
+        if (team.members && team.members.length > 0) {
+          team.members.forEach((m) => {
+            doc.setFont('helvetica', m.isLeader ? 'bold' : 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(50, 60, 75);
+            
+            const leaderTag = m.isLeader ? ' (Leader)' : '';
+            doc.text(`- ${m.fullName || 'Anonymous'}${leaderTag}`, 60, y);
+            
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(100, 110, 125);
+            doc.text(m.email, 240, y);
+            y += 16;
+          });
+        } else {
+          // Fallback if members roster is empty (e.g. only team leader registered initially)
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(50, 60, 75);
+          doc.text(`- ${team.teamLeaderName} (Leader)`, 60, y);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(100, 110, 125);
+          doc.text(team.teamLeaderEmail, 240, y);
+          y += 16;
+        }
+
+        y += 12; // Gap between teams
+      });
+
+      // Footer with page counts
+      const pageCount = (doc.internal as any).getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(150, 160, 175);
+        doc.text(`Page ${i} of ${pageCount}`, W / 2, H - 30, { align: 'center' });
+        doc.text('Generated via NitroStack University Admin Portal', 40, H - 30);
+      }
+
+      const safe = (s: string) => s.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+      doc.save(`teams-roster-${safe(admin.university?.name || 'hackathon')}.pdf`);
+    } catch (err) {
+      console.error('Failed to generate PDF:', err);
+    }
+  };
+
   useEffect(() => {
     loadTeams();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -247,6 +367,15 @@ function Portal({
               className={`${FIELD_CLASS} pl-9`}
             />
           </div>
+          <button
+            onClick={downloadTeamsPdf}
+            className="inline-flex flex-shrink-0 items-center gap-2 rounded-xl border border-[#187CF4]/30 bg-[#187CF4]/10 px-4 py-2 text-sm font-medium text-[#9BD0FF] transition-colors hover:bg-[#187CF4]/20"
+            title="Download PDF Roster"
+            disabled={teams.length === 0}
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Export PDF</span>
+          </button>
           <button
             onClick={onSignOut}
             className="inline-flex flex-shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/60 transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300"
