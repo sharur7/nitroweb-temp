@@ -292,6 +292,7 @@ export interface UniversityAdminTeam {
   fullyOnboarded: boolean;
   reviewStatus: 'pending' | 'passed' | 'rejected' | 'resubmit';
   createdAt: string;
+  members?: { fullName: string; email: string; isLeader: boolean }[];
 }
 
 export interface UniversityAdminTeamMember {
