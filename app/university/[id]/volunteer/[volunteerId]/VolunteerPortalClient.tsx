@@ -1924,7 +1924,7 @@ function MemberCard({
       <div className="mt-4 flex flex-wrap gap-2 text-xs">
         <Pill ok={member.emailVerified} label="Email" />
         <Pill ok={member.discordJoined} label="Discord" icon={<MessageSquare className="h-3 w-3" />} />
-        <Pill ok={member.starred} label="Star" icon={<Star className="h-3 w-3" />} />
+        <Pill ok={member.starred && (member.forked ?? true)} label="Star & Fork" icon={<Star className="h-3 w-3" />} />
         <Pill ok={!!member.studentIdUrl} label="Student ID" icon={<IdCard className="h-3 w-3" />} />
       </div>
 

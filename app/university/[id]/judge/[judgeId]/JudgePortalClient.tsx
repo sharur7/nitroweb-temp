@@ -517,6 +517,21 @@ function ProjectDetail({
   const [comment, setComment] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [aiSummary, setAiSummary] = useState<string | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+
+  const runAiAnalysis = async () => {
+    if (analyzing) return;
+    setAnalyzing(true);
+    try {
+      const res = await judgeApi.analyze(token, submissionId);
+      setAiSummary(res.summary);
+    } catch (err) {
+      console.error('AI Analysis failed:', err);
+    } finally {
+      setAnalyzing(false);
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -675,6 +690,53 @@ function ProjectDetail({
                   </p>
                 </div>
               )}
+
+              {/* AI Analysis */}
+              <div className="rounded-2xl border border-[#187CF4]/20 bg-[#187CF4]/[0.02] p-5 relative overflow-hidden">
+                <div className="flex items-center justify-between mb-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#9BD0FF] flex items-center gap-1.5">
+                    <Sparkles className="h-4 w-4 text-[#187CF4]" /> AI Code Analysis
+                  </p>
+                  {p.githubUrl ? (
+                    <button
+                      onClick={runAiAnalysis}
+                      disabled={analyzing}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9BD0FF] border border-[#187CF4]/30 hover:border-[#187CF4]/60 bg-[#187CF4]/10 hover:bg-[#187CF4]/20 px-2.5 py-1 rounded-lg transition-colors disabled:opacity-50"
+                    >
+                      {analyzing ? (
+                        <>
+                          <Loader2 className="h-3 w-3 animate-spin" /> Analyzing...
+                        </>
+                      ) : aiSummary ? (
+                        'Re-analyze Repository'
+                      ) : (
+                        'Run AI Review'
+                      )}
+                    </button>
+                  ) : null}
+                </div>
+
+                {!p.githubUrl ? (
+                  <p className="text-xs text-white/40 italic">
+                    No GitHub repository submitted for this project.
+                  </p>
+                ) : analyzing ? (
+                  <div className="flex flex-col items-center justify-center py-6 gap-2">
+                    <Loader2 className="h-6 w-6 animate-spin text-[#187CF4]" />
+                    <p className="text-xs text-white/50 animate-pulse">
+                      Parsing repository README, package.json and running AI analysis...
+                    </p>
+                  </div>
+                ) : aiSummary ? (
+                  <div className="prose prose-invert max-w-none text-sm text-white/85 leading-relaxed space-y-2">
+                    <div className="whitespace-pre-wrap font-sans">{aiSummary}</div>
+                  </div>
+                ) : (
+                  <div className="text-xs text-white/50 leading-relaxed">
+                    Click the button above to analyze the repository files (README, dependencies, and structure) to summarize the innovation angle, data sources, integrations, and whether NitroStack was used.
+                  </div>
+                )}
+              </div>
 
               {/* Links / social posts */}
               {links.length > 0 && (
