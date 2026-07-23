@@ -192,6 +192,7 @@ export interface MemberState {
   discordJoined: boolean;
   githubUsername?: string | null;
   starred: boolean;
+  forked?: boolean;
   starVerificationFailures?: number;
   starSkipped?: boolean;
   canSkipStar?: boolean;
@@ -359,6 +360,7 @@ export interface VolunteerTeamMember {
   discordJoined: boolean;
   githubUsername?: string | null;
   starred: boolean;
+  forked?: boolean;
   starSkipped?: boolean;
   studentIdUrl?: string | null;
   status: string;
@@ -537,6 +539,8 @@ export const judgeApi = {
       weightedTotal: number;
       scores: JudgeRatingScores;
     }>(`/judge/project/${submissionId}/rate`, 'POST', input, token),
+  analyze: (token: string, submissionId: string) =>
+    jsonRequest<{ summary: string }>(`/judge/project/${submissionId}/analyze`, 'POST', {}, token),
 };
 
 // ─── Volunteer ───

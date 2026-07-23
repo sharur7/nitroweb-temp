@@ -9,6 +9,7 @@ import {
   User,
   MessageSquare,
   Star,
+  GitFork,
   IdCard,
   Github,
   Upload,
@@ -76,7 +77,7 @@ function isSectionComplete(id: Section, member: MemberState): boolean {
     case 'discord':
       return member.discordJoined;
     case 'star':
-      return member.starred || !!member.starSkipped;
+      return (member.starred && (member.forked ?? true)) || !!member.starSkipped;
     case 'studentId':
       return !!member.studentIdUrl;
   }
@@ -842,9 +843,10 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
   const [loading, setLoading] = useState(false);
   const [skipping, setSkipping] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [starClicked, setStarClicked] = useState(false);
+  const [githubClicked, setGithubClicked] = useState(false);
   const repo = member.university?.starRepo || STAR_REPO_DEFAULT;
   const repoUrl = `https://github.com/${repo}`;
+  const forkUrl = `https://github.com/${repo}/fork`;
   const canSkip = member.canSkipStar ?? (member.starVerificationFailures ?? 0) >= 7;
 
   const verify = async (e: React.FormEvent) => {
@@ -860,7 +862,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
       const message =
         err instanceof HackathonApiError
           ? err.message
-          : 'Verification failed. Please star the repository and try again.';
+          : 'Verification failed. Please star and fork the repository and try again.';
       setError(message);
       onError(message);
       try {
@@ -886,7 +888,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
       const message =
         err instanceof HackathonApiError
           ? err.message
-          : 'Could not skip star verification right now.';
+          : 'Could not skip star & fork verification right now.';
       setError(message);
       onError(message);
     } finally {
@@ -894,11 +896,13 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
     }
   };
 
-  if (member.starred) {
+  const isCompleted = member.starred && (member.forked ?? true);
+
+  if (isCompleted) {
     return (
       <div className="space-y-5">
         <StepHeader
-          title="Star the NitroStack repo"
+          title="Star & Fork the NitroStack repo"
           desc="A tiny click that means a lot to us."
         />
         <motion.div
@@ -906,8 +910,11 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
           animate={{ opacity: 1, scale: 1 }}
           className="flex items-center gap-3 rounded-2xl border border-yellow-400/30 bg-yellow-400/10 p-4 text-sm text-yellow-300"
         >
-          <Star className="h-5 w-5 shrink-0 fill-yellow-300" /> Star verified from @
-          {member.githubUsername}. You&apos;re a real one. ⭐
+          <div className="flex items-center gap-1 shrink-0">
+            <Star className="h-5 w-5 fill-yellow-300 text-yellow-300" />
+            <GitFork className="h-5 w-5 text-yellow-300" />
+          </div>
+          Star &amp; Fork verified from @{member.githubUsername}. You&apos;re a real one. ⭐🍴
         </motion.div>
       </div>
     );
@@ -917,8 +924,8 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
     return (
       <div className="space-y-5">
         <StepHeader
-          title="Star the NitroStack repo"
-          desc="You skipped star verification after multiple attempts."
+          title="Star & Fork the NitroStack repo"
+          desc="You skipped star & fork verification after multiple attempts."
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -926,7 +933,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
           className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] p-4 text-sm text-white/75"
         >
           <Star className="h-5 w-5 shrink-0 text-white/50" />
-          Star step skipped. You can continue with the rest of onboarding.
+          Star &amp; Fork step skipped. You can continue with the rest of onboarding.
         </motion.div>
       </div>
     );
@@ -935,11 +942,11 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
   return (
     <div className="space-y-6">
       <StepHeader
-        title="Star the NitroStack repo"
-        desc="Open source runs on stars. Drop one on our repo, then verify with your GitHub username."
+        title="Star & Fork the NitroStack repo"
+        desc="Open source runs on stars & forks. Drop a star and fork our repo on GitHub, then verify with your GitHub username."
       />
 
-      {/* Playful star hero */}
+      {/* Playful star & fork hero */}
       <div className="relative overflow-hidden rounded-3xl border border-yellow-400/30 bg-gradient-to-br from-yellow-400/20 via-amber-500/10 to-transparent p-8 text-center">
         {[
           { top: '18%', left: '12%', delay: 0, size: 'h-3 w-3' },
@@ -963,34 +970,54 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
           animate={{ rotate: [-6, 6, -6], y: [0, -6, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <Star className="h-10 w-10 fill-black text-black" />
+          <div className="flex items-center gap-1">
+            <Star className="h-8 w-8 fill-black text-black" />
+            <GitFork className="h-7 w-7 text-black stroke-[2.5]" />
+          </div>
         </motion.div>
 
         <p className="mt-5 font-poppins text-lg font-bold text-white">
-          Give us a star, it takes 2 seconds ⭐
+          Star &amp; Fork our repo ⭐🍴
         </p>
         <p className="mt-2 text-sm text-white/60">
-          It helps other builders find NitroStack — and it&apos;s required to move on.
+          It helps other builders find NitroStack and gives you your own copy to start building — required to move on.
         </p>
 
-        <a
-          href={repoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 block"
-          onClick={() => setStarClicked(true)}
-        >
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-            <Button
-              type="button"
-              className="group h-14 w-full rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 text-base font-bold text-black shadow-[0_0_30px_rgba(250,204,21,0.45)] hover:from-yellow-300 hover:to-amber-400"
-            >
-              <Github className="mr-2 h-5 w-5" />
-              Star {repo}
-              <Star className="ml-2 h-5 w-5 fill-black transition-transform group-hover:rotate-[72deg]" />
-            </Button>
-          </motion.div>
-        </a>
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <a
+            href={repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setGithubClicked(true)}
+          >
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                type="button"
+                className="group h-12 w-full rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 text-sm font-bold text-black shadow-[0_0_20px_rgba(250,204,21,0.35)] hover:from-yellow-300 hover:to-amber-400"
+              >
+                <Github className="mr-2 h-4 w-4" />
+                1. Star {repo}
+                <Star className="ml-1.5 h-4 w-4 fill-black transition-transform group-hover:rotate-[72deg]" />
+              </Button>
+            </motion.div>
+          </a>
+          <a
+            href={forkUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setGithubClicked(true)}
+          >
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                type="button"
+                className="group h-12 w-full rounded-2xl border border-yellow-400/40 bg-black/40 text-sm font-bold text-yellow-300 shadow-md backdrop-blur-md hover:bg-yellow-400/10"
+              >
+                <GitFork className="mr-2 h-4 w-4" />
+                2. Fork {repo}
+              </Button>
+            </motion.div>
+          </a>
+        </div>
       </div>
 
       {/* Verify form */}
@@ -1016,7 +1043,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
           required
         />
         <motion.div
-          animate={starClicked ? { scale: [1, 1.02, 1] } : {}}
+          animate={githubClicked ? { scale: [1, 1.02, 1] } : {}}
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
         >
           <Button type="submit" disabled={loading || skipping} className={PRIMARY_BTN}>
@@ -1024,7 +1051,8 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <Star className="mr-2 h-4 w-4" /> Verify my star
+                <GitFork className="mr-1.5 h-4 w-4" />
+                <Star className="mr-2 h-4 w-4 fill-current" /> Verify my Star &amp; Fork
               </>
             )}
           </Button>
@@ -1044,7 +1072,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
               {skipping ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                'Skip star verification'
+                'Skip star & fork verification'
               )}
             </Button>
           </div>
