@@ -33,7 +33,10 @@ import {
   type JudgeProjectSummary,
   type JudgeProjectDetail,
   type JudgeRatingScores,
+  type JudgeClaimInfo,
 } from '@/lib/hackathon-onboarding-api';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 const ACCENT = '#187CF4';
 
@@ -99,6 +102,7 @@ export default function JudgePortalClient({
   const [criteria, setCriteria] = useState<JudgeCriterion[]>([]);
   const [projects, setProjects] = useState<JudgeProjectSummary[]>([]);
   const [hackathonClosed, setHackathonClosed] = useState(false);
+  const [pairedJudge, setPairedJudge] = useState<{ id: string; name?: string | null; email: string } | null>(judge.pairedJudge || null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -111,6 +115,9 @@ export default function JudgePortalClient({
       setCriteria(bundle.criteria);
       setProjects(bundle.projects);
       setHackathonClosed(!!bundle.hackathonClosed);
+      if (bundle.pairedJudge) {
+        setPairedJudge(bundle.pairedJudge);
+      }
       setError(null);
     } catch (err) {
       setError(
@@ -162,7 +169,7 @@ export default function JudgePortalClient({
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
         {/* Header */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
@@ -179,19 +186,37 @@ export default function JudgePortalClient({
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {pairedJudge && (
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300">
+                👥 Paired with {pairedJudge.name || pairedJudge.email}
+              </span>
+            )}
             {judge.track?.name && (
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#187CF4]/30 bg-[#187CF4]/10 px-4 py-2 text-sm font-medium text-[#9BD0FF]">
                 <Trophy className="h-4 w-4" /> {judge.track.name}
               </span>
             )}
-            <Link
-              href={`/university/${judge.university?.id}/certificate/judge/${judge.id}`}
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/20"
-            >
-              <Award className="h-4 w-4" /> My Certificate
-            </Link>
+            {(hackathonClosed || judge.university?.hackathonClosed) && (
+              <>
+                <Link
+                  href={`/university/${judge.university?.id}/certificate/judge/${judge.id}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/20"
+                >
+                  <Award className="h-4 w-4" /> My Certificate
+                </Link>
+                {pairedJudge && (
+                  <Link
+                    href={`/university/${judge.university?.id}/certificate/judge/${pairedJudge.id}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-2 text-sm font-medium text-purple-300 transition-colors hover:bg-purple-500/20"
+                  >
+                    <Award className="h-4 w-4" /> {pairedJudge.name || 'Partner'}&apos;s Certificate
+                  </Link>
+                )}
+              </>
+            )}
             {onSignOut && (
               <button
                 onClick={onSignOut}
@@ -462,6 +487,13 @@ function ProjectCard({
         <h3 className="line-clamp-2 font-poppins text-lg font-semibold text-white">
           {project.ideaTitle || 'Untitled project'}
         </h3>
+        {project.claimedBy && (
+          <div className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/15 px-2.5 py-1 text-xs font-medium text-purple-300">
+            {project.claimedBy.isMe
+              ? '📌 Judging in Progress (You)'
+              : `👥 In Progress by ${project.claimedBy.judgeName}`}
+          </div>
+        )}
         {project.ideaDescription && (
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/55">
             {project.ideaDescription}
@@ -519,6 +551,8 @@ function ProjectDetail({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [claiming, setClaiming] = useState(false);
+  const [claimedBy, setClaimedBy] = useState<JudgeClaimInfo | null>(null);
 
   const runAiAnalysis = async () => {
     if (analyzing) return;
@@ -533,12 +567,36 @@ function ProjectDetail({
     }
   };
 
+  const handleToggleClaim = async () => {
+    if (claiming) return;
+    setClaiming(true);
+    try {
+      if (claimedBy?.isMe) {
+        await judgeApi.unclaim(token, submissionId);
+        setClaimedBy(null);
+      } else {
+        const res = await judgeApi.claim(token, submissionId);
+        setClaimedBy(res.claimedBy);
+      }
+    } catch (err: any) {
+      console.error('Failed to update claim:', err);
+    } finally {
+      setClaiming(false);
+    }
+  };
+
   useEffect(() => {
     (async () => {
       try {
         setLoading(true);
         const d = await judgeApi.project(token, submissionId);
         setDetail(d);
+        if (d.project?.aiSummary) {
+          setAiSummary(d.project.aiSummary);
+        }
+        if (d.project?.claimedBy) {
+          setClaimedBy(d.project.claimedBy);
+        }
         if (d.myRating) {
           setScores(d.myRating.scores);
           setComment(d.myRating.comment || '');
@@ -609,13 +667,39 @@ function ProjectDetail({
 
   return (
     <main className="relative min-h-screen bg-background text-foreground">
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-7 sm:px-8 sm:py-10">
-        <button
-          onClick={onBack}
-          className="mb-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to projects
-        </button>
+      <div className="mx-auto w-full max-w-[1400px] px-5 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to projects
+          </button>
+
+          {p && (
+            <div>
+              {claimedBy?.isMe ? (
+                <button
+                  onClick={handleToggleClaim}
+                  disabled={claiming}
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25"
+                >
+                  {claiming ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
+                  ✓ Marked as Judging (Release claim)
+                </button>
+              ) : (
+                <button
+                  onClick={handleToggleClaim}
+                  disabled={claiming || locked}
+                  className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/15 px-4 py-2 text-xs font-semibold text-purple-300 transition-colors hover:bg-purple-500/25 disabled:opacity-50"
+                >
+                  {claiming ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Gavel className="h-3.5 w-3.5 text-purple-400" />}
+                  {claimedBy ? `In Progress by ${claimedBy.judgeName}` : 'Mark as Judging'}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
 
         {loading ? (
           <div className="flex items-center justify-center py-28">
@@ -728,8 +812,31 @@ function ProjectDetail({
                     </p>
                   </div>
                 ) : aiSummary ? (
-                  <div className="prose prose-invert max-w-none text-sm text-white/85 leading-relaxed space-y-2">
-                    <div className="whitespace-pre-wrap font-sans">{aiSummary}</div>
+                  <div className="prose prose-invert max-w-none text-sm text-white/85 leading-relaxed">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({ children }) => <h1 className="text-lg font-bold text-white mt-5 mb-2 border-b border-white/10 pb-1">{children}</h1>,
+                        h2: ({ children }) => <h2 className="text-base font-bold text-white mt-5 mb-2 border-b border-white/10 pb-1">{children}</h2>,
+                        h3: ({ children }) => <h3 className="text-sm font-bold text-[#9BD0FF] mt-4 mb-1.5">{children}</h3>,
+                        p: ({ children }) => <p className="text-sm text-white/80 leading-relaxed mb-3">{children}</p>,
+                        ul: ({ children }) => <ul className="list-disc list-inside space-y-1 mb-3 text-sm text-white/80 pl-1">{children}</ul>,
+                        ol: ({ children }) => <ol className="list-decimal list-inside space-y-1 mb-3 text-sm text-white/80 pl-1">{children}</ol>,
+                        li: ({ children }) => <li className="text-sm text-white/80 leading-relaxed mb-0.5">{children}</li>,
+                        code: ({ children, className }) => {
+                          const isInline = !className;
+                          return isInline ? (
+                            <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#9BD0FF] font-mono">{children}</code>
+                          ) : (
+                            <code className="block rounded-lg bg-black/50 p-3 text-xs text-white/90 font-mono overflow-x-auto my-2 border border-white/10">{children}</code>
+                          );
+                        },
+                        strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+                        blockquote: ({ children }) => <blockquote className="border-l-2 border-[#187CF4] pl-3 italic text-white/70 my-2">{children}</blockquote>,
+                      }}
+                    >
+                      {aiSummary}
+                    </ReactMarkdown>
                   </div>
                 ) : (
                   <div className="text-xs text-white/50 leading-relaxed">
