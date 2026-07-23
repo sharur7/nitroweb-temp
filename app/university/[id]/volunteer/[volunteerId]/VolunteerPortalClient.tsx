@@ -618,13 +618,15 @@ function Portal({
               label="Assigned Teams"
               hint="Teams assigned to you"
             />
-            <SideNavItem
-              active={section === 'certificate'}
-              onClick={() => selectTab('certificate')}
-              icon={<Award className="h-5 w-5" />}
-              label="Certificate"
-              hint="Your volunteer certificate"
-            />
+            {hackathonClosed && (
+              <SideNavItem
+                active={section === 'certificate'}
+                onClick={() => selectTab('certificate')}
+                icon={<Award className="h-5 w-5" />}
+                label="Certificate"
+                hint="Your volunteer certificate"
+              />
+            )}
           </nav>
         </aside>
 

@@ -218,7 +218,8 @@ export interface JudgeInfo {
   name?: string | null;
   verified: boolean;
   track?: { id?: string; name?: string | null; description?: string | null } | null;
-  university?: { id: string; name: string } | null;
+  university?: { id: string; name: string; hackathonClosed?: boolean } | null;
+  pairedJudge?: { id: string; name?: string | null; email: string } | null;
 }
 
 export interface VolunteerInfo {
@@ -470,6 +471,13 @@ export interface JudgeRatingScores {
   communityVisibility: number;
 }
 
+export interface JudgeClaimInfo {
+  judgeId: string;
+  judgeName: string;
+  isMe: boolean;
+  isPartner: boolean;
+}
+
 export interface JudgeProjectSummary {
   id: string;
   teamName: string;
@@ -482,17 +490,20 @@ export interface JudgeProjectSummary {
   myWeightedTotal?: number | null;
   myComment?: string | null;
   ratedAt?: string | null;
+  claimedBy?: JudgeClaimInfo | null;
 }
 
 export interface JudgeProjectsBundle {
   criteria: JudgeCriterion[];
   projects: JudgeProjectSummary[];
   hackathonClosed?: boolean;
+  pairedJudge?: { id: string; name?: string | null; email: string } | null;
 }
 
 export interface JudgeProjectDetail {
   criteria: JudgeCriterion[];
   hackathonClosed?: boolean;
+  pairedJudge?: { id: string; name?: string | null; email: string } | null;
   project: {
     id: string;
     teamName: string;
@@ -508,6 +519,8 @@ export interface JudgeProjectDetail {
     hasVideo: boolean;
     otherLinks: { label?: string | null; url: string }[];
     submittedAt?: string | null;
+    aiSummary?: string | null;
+    claimedBy?: JudgeClaimInfo | null;
   };
   myRating: {
     scores: JudgeRatingScores;
@@ -539,8 +552,25 @@ export const judgeApi = {
       weightedTotal: number;
       scores: JudgeRatingScores;
     }>(`/judge/project/${submissionId}/rate`, 'POST', input, token),
+  claim: (token: string, submissionId: string) =>
+    jsonRequest<{ success: boolean; claimedBy: JudgeClaimInfo }>(
+      `/judge/project/${submissionId}/claim`,
+      'POST',
+      {},
+      token,
+    ),
+  unclaim: (token: string, submissionId: string) =>
+    request<{ success: boolean }>(`/judge/project/${submissionId}/claim`, {
+      token,
+      method: 'DELETE',
+    }),
   analyze: (token: string, submissionId: string) =>
-    jsonRequest<{ summary: string }>(`/judge/project/${submissionId}/analyze`, 'POST', {}, token),
+    jsonRequest<{ summary: string }>(
+      `/judge/project/${submissionId}/analyze`,
+      'POST',
+      {},
+      token,
+    ),
 };
 
 // ─── Volunteer ───
