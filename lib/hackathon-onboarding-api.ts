@@ -267,12 +267,16 @@ export interface SocialProject {
   teamName: string;
   ideaTitle: string;
   ideaDescription: string;
+  trackId?: string | null;
   trackName?: string | null;
   githubUrl?: string | null;
   mcpUrl?: string | null;
   videoUrl?: string | null;
   members: SocialProjectMember[];
   submittedAt: string;
+  averageScore?: number;
+  judgeCount?: number;
+  trackRank?: number | null;
 }
 
 export interface UniversityAdminInfo {
