@@ -499,6 +499,19 @@ function ProjectCard({
             {project.ideaDescription}
           </p>
         )}
+        {project.ratedByMe && (
+          <div className="mt-3 flex items-center justify-between rounded-xl border border-[#187CF4]/30 bg-[#187CF4]/[0.08] px-3.5 py-2.5">
+            <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9BD0FF]">
+              <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> Score
+            </span>
+            <span
+              className="text-base font-extrabold"
+              style={{ color: totalTone(score) }}
+            >
+              {score} / 100
+            </span>
+          </div>
+        )}
         <div className="mt-auto flex items-center justify-between pt-5">
           {submitted ? (
             <span className="inline-flex items-center gap-1.5 text-xs text-white/40">
