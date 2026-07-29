@@ -197,6 +197,15 @@ export default function JudgePortalClient({
                 <Trophy className="h-4 w-4" /> {judge.track.name}
               </span>
             )}
+            {judge.judgeType && (
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-300">
+                {judge.judgeType === 'technical'
+                  ? '🛠️ Technical Judge'
+                  : judge.judgeType === 'industry'
+                  ? '💼 Industry Judge'
+                  : '🌐 General Judge'}
+              </span>
+            )}
             {(hackathonClosed || judge.university?.hackathonClosed) && (
               <>
                 <Link

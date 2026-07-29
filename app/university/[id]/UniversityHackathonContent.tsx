@@ -22,6 +22,8 @@ import {
   Zap,
   Clock,
   AlertTriangle,
+  Mail,
+  Phone,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,6 +34,13 @@ import { track } from '@/lib/posthog';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+interface UniversityContactPerson {
+  name?: string;
+  email?: string;
+  phone?: string;
+  designation?: string;
+}
+
 interface University {
   id: string;
   name: string;
@@ -39,6 +48,7 @@ interface University {
   date: string;
   registrationClosed?: boolean;
   discordInviteUrl?: string;
+  contactPerson?: UniversityContactPerson | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -705,6 +715,56 @@ export default function UniversityHackathonContent({
               </motion.form>
             )}
           </AnimatePresence>
+
+          {/* University Contact Person Box */}
+          {university.contactPerson &&
+            (university.contactPerson.name ||
+              university.contactPerson.email ||
+              university.contactPerson.phone) && (
+              <div className="mt-8 rounded-2xl border border-white/10 bg-foreground/[0.02] p-5 sm:p-6 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.02]">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#187CF4] dark:text-[#9BD0FF]">
+                  <Users className="h-4 w-4" />
+                  <span>University Contact &amp; Support</span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    {university.contactPerson.name && (
+                      <p className="font-poppins text-base font-bold text-foreground">
+                        {university.contactPerson.name}
+                        {university.contactPerson.designation && (
+                          <span className="ml-2 font-normal text-xs text-foreground/60 dark:text-white/60">
+                            ({university.contactPerson.designation})
+                          </span>
+                        )}
+                      </p>
+                    )}
+                    <p className="mt-0.5 text-xs text-foreground/60 dark:text-white/60">
+                      Have questions about team registration or university logistics? Reach out to the coordinator.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {university.contactPerson.email && (
+                      <a
+                        href={`mailto:${university.contactPerson.email}`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-foreground/10 bg-foreground/[0.04] px-3.5 py-2 text-xs font-medium text-foreground hover:border-[#187CF4]/40 hover:text-[#187CF4] transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-[#9BD0FF]/40 dark:hover:text-[#9BD0FF]"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-[#187CF4] dark:text-[#9BD0FF]" />
+                        <span>{university.contactPerson.email}</span>
+                      </a>
+                    )}
+                    {university.contactPerson.phone && (
+                      <a
+                        href={`tel:${university.contactPerson.phone}`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-foreground/10 bg-foreground/[0.04] px-3.5 py-2 text-xs font-medium text-foreground hover:border-[#187CF4]/40 hover:text-[#187CF4] transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-[#9BD0FF]/40 dark:hover:text-[#9BD0FF]"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#187CF4] dark:text-[#9BD0FF]" />
+                        <span>{university.contactPerson.phone}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
         </div>
       </section>
     </main>
