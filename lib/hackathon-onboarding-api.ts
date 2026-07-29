@@ -217,6 +217,7 @@ export interface JudgeInfo {
   email: string;
   name?: string | null;
   verified: boolean;
+  judgeType?: 'all' | 'industry' | 'technical';
   track?: { id?: string; name?: string | null; description?: string | null } | null;
   university?: { id: string; name: string; hackathonClosed?: boolean } | null;
   pairedJudge?: { id: string; name?: string | null; email: string } | null;
@@ -467,12 +468,13 @@ export interface JudgeCriterion {
 }
 
 export interface JudgeRatingScores {
-  technicalQuality: number;
-  innovationCreativity: number;
-  realWorldImpact: number;
-  demoPresentation: number;
-  completeness: number;
-  communityVisibility: number;
+  technicalQuality?: number;
+  innovationCreativity?: number;
+  realWorldImpact?: number;
+  demoPresentation?: number;
+  completeness?: number;
+  communityVisibility?: number;
+  mcpBestPractices?: number;
 }
 
 export interface JudgeClaimInfo {
