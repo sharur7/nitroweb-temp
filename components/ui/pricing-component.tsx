@@ -424,8 +424,6 @@ const Pricing = () => {
       note: 'Applies to Pro plans when usage-based billing is enabled.',
       tiers: [
         { range: '0-10M extra', value: '$5 / 1M' },
-        { range: '10-50M extra', value: '$4 / 1M' },
-        { range: '50M+ extra', value: '$3 / 1M' },
       ],
     },
     {
