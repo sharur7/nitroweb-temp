@@ -10,10 +10,12 @@ import Testimonials from '@/components/Testimonials';
 import Community from '@/components/Community';
 import MoonshotPartnership from '@/components/MoonshotPartnership';
 import StartupPartners from '@/components/StartupPartners';
+import NpmDownloadsShowcase from '@/components/NpmDownloadsShowcase';
 import FinalCTA from '@/components/FinalCTA';
 import { client } from '@/sanity/lib/client';
 import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
+import { fetchNitrostackNpmDownloads } from '@/lib/npm-downloads';
 
 export const revalidate = 60;
 
@@ -52,9 +54,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [sanityTestimonials, sanityLogos] = await Promise.all([
+  const [sanityTestimonials, sanityLogos, npmDownloads] = await Promise.all([
     client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
     client.fetch(clientLogosQuery).catch(() => []),
+    fetchNitrostackNpmDownloads().catch(() => null),
   ]);
 
   const testimonials = transformTestimonials(sanityTestimonials);
@@ -66,6 +69,7 @@ export default async function Home() {
         <Hero />
         <LogoChain logos={logos} />
         <Products />
+        <NpmDownloadsShowcase initial={npmDownloads} />
         <StartupPartners />
         <Features />
         <UseCases />

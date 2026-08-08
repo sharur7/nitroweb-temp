@@ -8,8 +8,7 @@ import { ArrowUpRight, GraduationCap, Rocket, Sparkles } from 'lucide-react';
 import { DiscordIcon } from '@/components/ui/icons';
 import { track } from '@/lib/posthog';
 
-const PARTNER_LOGO =
-  'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png';
+const PARTNER_LOGO = '/assets/mcp-to-the-moon_d8y1uj.png';
 const PARTNER_DISCORD_URL = 'https://discord.gg/C25DjtV2R';
 
 interface MoonshotPartnershipProps {

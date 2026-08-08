@@ -27,7 +27,7 @@ export const ContainerScroll = ({
     }, []);
 
     const scaleDimensions = () => {
-        return isMobile ? [0.7, 0.9] : [1.05, 1];
+        return isMobile ? [0.9, 1] : [1.05, 1];
     };
 
     const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
@@ -36,11 +36,11 @@ export const ContainerScroll = ({
 
     return (
         <div
-            className="relative flex h-[44rem] items-start justify-center p-2 pt-4 sm:h-[52rem] md:h-[80rem] md:items-center md:p-20"
+            className="relative flex h-[56rem] items-start justify-center p-2 pt-4 sm:h-[52rem] md:h-[80rem] md:items-center md:p-20"
             ref={containerRef}
         >
             <div
-                className="py-20 md:py-40 w-full relative"
+                className="py-6 sm:py-20 md:py-40 w-full relative"
                 style={{
                     perspective: "1000px",
                 }}
