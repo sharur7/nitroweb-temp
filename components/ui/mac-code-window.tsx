@@ -12,7 +12,7 @@ const MacCodeWindow = ({
     code: providedCode,
     filename = 'calculator.tools.ts'
 }: MacCodeWindowProps) => {
-    const defaultCode = `import { Tool, z, ExecutionContext } from 'nitrostack';
+    const defaultCode = `import { Tool, z, ExecutionContext } from '@nitrostack/core';
 
 export class CalculatorTools {
   @Tool({

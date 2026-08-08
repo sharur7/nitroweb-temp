@@ -46,6 +46,8 @@ interface University {
   name: string;
   logo?: string;
   date: string;
+  venue?: string;
+  eventTime?: string;
   registrationClosed?: boolean;
   discordInviteUrl?: string;
   contactPerson?: UniversityContactPerson | null;

@@ -40,6 +40,18 @@ const PARTNERS: Partner[] = [
     blurb: 'Infrastructure as Code platform enabling cloud automation.',
     href: 'https://www.pulumi.com',
   },
+  {
+    name: 'Cloudflare',
+    logo: '/assets/startup-partners/cloudflare-ar21.svg',
+    blurb: 'Global edge network powering performance, security, and delivery.',
+    href: 'https://www.cloudflare.com',
+  },
+  {
+    name: 'Google Cloud',
+    logo: '/assets/startup-partners/gcp-svgrepo-com.svg',
+    blurb: 'Cloud infrastructure and AI services fueling scalable workloads.',
+    href: 'https://cloud.google.com',
+  },
 ];
 
 /**
@@ -80,8 +92,9 @@ export default function StartupPartners() {
           </p>
         </div>
 
-        {/* Partners Grid */}
-        <div className="mx-auto mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {/* Partners Grid — flex-wrap + justify-center so any incomplete row
+             (e.g. 5-column layout with 7 partners) stays centered. */}
+        <div className="mx-auto mt-12 flex flex-wrap justify-center gap-5">
           {PARTNERS.map((partner) => (
             <a
               key={partner.name}
@@ -89,7 +102,7 @@ export default function StartupPartners() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={partner.name}
-              className="group relative flex flex-col justify-between rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#187CF4]/40 hover:bg-foreground/[0.04] hover:shadow-xl hover:shadow-[#187CF4]/5 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-[#05A3FD]/40 dark:hover:bg-white/[0.05]"
+              className="group relative flex w-full flex-col justify-between rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#187CF4]/40 hover:bg-foreground/[0.04] hover:shadow-xl hover:shadow-[#187CF4]/5 sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)] xl:basis-[calc((100%-5rem)/5)] dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-[#05A3FD]/40 dark:hover:bg-white/[0.05]"
             >
               <div>
                 {/* Logo Box */}
