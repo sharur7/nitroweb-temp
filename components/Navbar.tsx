@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Box, ChevronDown, Cloud, MessageSquare, Wrench } from 'lucide-react';
 import { GitHubStarLink } from '@/components/GitHubStarLink';
+import GetDemoModal from '@/components/GetDemoModal';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
@@ -23,6 +24,17 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
     const [productOpen, setProductOpen] = React.useState(false);
     const [mobileProductOpen, setMobileProductOpen] = React.useState(false);
     const [currentHash, setCurrentHash] = React.useState('');
+    const [demoModalOpen, setDemoModalOpen] = React.useState(false);
+
+    const openDemoModal = React.useCallback(() => {
+        if (typeof window !== 'undefined') {
+            track('get_demo_clicked', {
+                source_page: window.location.pathname,
+                source_section: 'navbar',
+            });
+        }
+        setDemoModalOpen(true);
+    }, []);
     const pathname = usePathname();
     const productMenuRef = React.useRef<HTMLDivElement>(null);
     const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -173,15 +185,14 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                 </div>
 
                 <div className="hidden shrink-0 md:flex md:items-center md:justify-end md:gap-2">
-                    <Link
-                        href="https://wekan.nitrostack.ai/?contact_us=true"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <button
+                        type="button"
+                        onClick={openDemoModal}
                         aria-label="Book a call"
-                        className="flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#187CF4] bg-[#187CF4] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:opacity-90"
+                        className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#187CF4] bg-[#187CF4] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:opacity-90"
                     >
                         Book a call
-                    </Link>
+                    </button>
                     <GitHubStarLink
                         className="group flex shrink-0 items-center space-x-2 whitespace-nowrap rounded-full border border-border bg-muted/70 px-4 py-2 transition-all hover:bg-muted/90"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
@@ -278,19 +289,16 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                     </div>
                     <div className="flex flex-col gap-3">
                         <Button
-                            asChild
+                            type="button"
                             variant="outline"
+                            aria-label="Book a call"
+                            onClick={() => {
+                                setOpen(false);
+                                openDemoModal();
+                            }}
                             className="w-full rounded-full border-[#187CF4] bg-[#187CF4] py-6 text-lg font-bold text-primary-foreground hover:bg-[#187CF4] hover:opacity-90"
                         >
-                            <Link
-                                href="https://wekan.nitrostack.ai/?contact_us=true"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Book a call"
-                                onClick={() => setOpen(false)}
-                            >
-                                Book a call
-                            </Link>
+                            Book a call
                         </Button>
                         <GitHubStarLink
                             className="group flex w-full items-center justify-center space-x-2 rounded-full bg-primary px-4 py-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90"
@@ -306,6 +314,13 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                     </div>
                 </div>
             </div>
+
+            <GetDemoModal
+                open={demoModalOpen}
+                onOpenChange={setDemoModalOpen}
+                sourcePage={pathname}
+                sourceSection="navbar"
+            />
         </header>
     );
 }
