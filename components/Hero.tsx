@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ContainerScroll } from './ui/container-scroll-animation';
+import GetDemoModal from './GetDemoModal';
 import { track } from '@/lib/posthog';
 
 /* Concentrated laser beams */
@@ -17,6 +18,8 @@ const BEAMS = [
 ];
 
 const Hero = () => {
+    const [demoModalOpen, setDemoModalOpen] = useState(false);
+
     return (
         <section className="relative min-h-[85vh] bg-background overflow-hidden flex flex-col items-center">
             {/* LASER BEAMS */}
@@ -99,15 +102,16 @@ const Hero = () => {
                                 >
                                     Get started
                                 </Link>
-                                <a
-                                    href="https://www.youtube.com/@nitrostack"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => track('activation_demo_clicked', { source_page: '/', source_section: 'hero' })}
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        track('get_demo_clicked', { source_page: '/', source_section: 'hero' });
+                                        setDemoModalOpen(true);
+                                    }}
                                     className="h-12 px-8 text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
-                                    Watch Demo
-                                </a>
+                                    Get Demo
+                                </button>
                             </motion.div>
 
                             {/* Glow at dashboard top edge , moves with scroll for the parallax effect */}
@@ -147,6 +151,13 @@ const Hero = () => {
                     </div>
                 </ContainerScroll>
             </div>
+
+            <GetDemoModal
+                open={demoModalOpen}
+                onOpenChange={setDemoModalOpen}
+                sourcePage="/"
+                sourceSection="hero"
+            />
         </section>
     );
 };
