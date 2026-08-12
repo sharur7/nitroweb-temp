@@ -9,6 +9,7 @@ import { format } from 'date-fns';
 import { PortableText } from '@portabletext/react';
 import { Tag, Clock, ArrowRight, ArrowLeft, ChevronRight } from 'lucide-react';
 import BlogPageShell from '../components/BlogPageShell';
+import { CodeBlock } from '@/components/CodeBlock';
 
 export const revalidate = 60;
 
@@ -111,9 +112,11 @@ const portableTextComponents = {
       );
     },
     code: ({ value }: any) => (
-      <pre className="my-6 max-w-full min-w-0 overflow-x-auto whitespace-pre rounded-xl border border-border bg-muted/70 p-5">
-        <code className="font-mono text-sm text-foreground/80">{value.code}</code>
-      </pre>
+      <CodeBlock
+        code={value?.code || ''}
+        language={value?.language}
+        filename={value?.filename}
+      />
     ),
   },
   block: {
