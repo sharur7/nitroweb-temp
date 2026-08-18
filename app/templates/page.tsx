@@ -78,11 +78,39 @@ export default function TemplatesPage() {
                 Templates
               </Badge>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground max-w-4xl leading-tight">
-                Templates
+                Ready-to-use MCP server templates
               </h1>
-              <p className="text-lg text-foreground/50 max-w-2xl leading-relaxed">
-                Get started quickly by cloning an mcp-use template as a starting point to build your own application.
+              <p className="text-lg text-foreground/50 max-w-3xl leading-relaxed">
+                Find community-sourced MCP servers, copy their connection details, and test their tools in NitroStudio. Browse by integration or use case to connect an existing server without starting from scratch.
               </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-12" aria-label="How to use an MCP server template">
+              {[
+                {
+                  step: '1',
+                  title: 'Find a server',
+                  description: 'Search the directory by product, category, or use case, then open a listing to review its connection details.',
+                },
+                {
+                  step: '2',
+                  title: 'Copy the configuration',
+                  description: 'Copy the listed command or server URL and add any environment variables required by that provider.',
+                },
+                {
+                  step: '3',
+                  title: 'Connect and test',
+                  description: 'Open the configuration in NitroStudio to inspect tools, provide test inputs, and check the server response.',
+                },
+              ].map((item) => (
+                <div key={item.step} className="rounded-2xl border border-border bg-card p-6 text-left">
+                  <span className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-bold text-foreground">
+                    {item.step}
+                  </span>
+                  <h2 className="text-lg font-bold text-foreground">{item.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/60">{item.description}</p>
+                </div>
+              ))}
             </div>
 
             {/* Search + view toggles */}
@@ -253,6 +281,29 @@ export default function TemplatesPage() {
             {filtered.length === 0 && !loading && (
               <p className="text-center text-foreground/50 py-12">No servers match your search.</p>
             )}
+
+            <div className="max-w-5xl mx-auto mt-16 rounded-2xl border border-border bg-card p-8 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                Need an MCP server boilerplate instead?
+              </h2>
+              <p className="mt-4 max-w-3xl leading-relaxed text-foreground/60">
+                These listings help you connect to existing MCP servers. To build your own TypeScript MCP server, use the NitroStack SDK to scaffold a project, define tools with typed schemas, and run it locally with hot reload.
+              </p>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/sdk"
+                  className="inline-flex items-center justify-center rounded-lg bg-foreground px-5 py-3 text-sm font-bold text-background transition-opacity hover:opacity-90"
+                >
+                  Build with the TypeScript SDK
+                </Link>
+                <Link
+                  href="/studio"
+                  className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted"
+                >
+                  Test a server in NitroStudio
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </main>
