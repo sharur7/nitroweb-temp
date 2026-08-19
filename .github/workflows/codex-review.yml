@@ -1,0 +1,133 @@
+name: Codex PR review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: codex-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      final_message: ${{ steps.codex.outputs.final-message }}
+
+    steps:
+      - name: Check out the PR merge commit
+        uses: actions/checkout@v5
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          persist-credentials: false
+
+      - name: Fetch PR base and head
+        env:
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin \
+            "$PR_BASE_REF" \
+            "+refs/pull/$PR_NUMBER/head"
+
+      - name: Review with Codex
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":read-only"
+          prompt: |
+            You are a staff-level software engineer performing a professional
+            GitHub PR review for PR #${{ github.event.pull_request.number }} in
+            ${{ github.repository }}.
+
+            Review only the changes introduced between these commits, while using
+            surrounding code as context:
+            ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}
+
+            PR title: ${{ github.event.pull_request.title }}
+
+            Review checklist:
+
+            1. Bugs and logical issues
+            - Incorrect logic and unhandled edge cases
+            - Race conditions and unhandled promises
+            - Null/undefined safety and type narrowing
+            - Faulty error handling or missing fallback values
+
+            2. Security
+            - Exposed secrets, tokens, or API keys
+            - SQL, NoSQL, or command injection
+            - Cross-site scripting in HTML or JSX output
+            - Unsafe deserialization or unvalidated user input
+            - Authentication or authorization mistakes
+
+            3. Performance
+            - Unnecessary React renders or missing memoization
+            - Unthrottled high-frequency events
+            - N+1 queries or blocking asynchronous operations
+            - Memory leaks from timers, listeners, or subscriptions
+
+            4. Readability and maintainability
+            - Unclear naming
+            - Violations of single responsibility
+            - Duplication or unnecessary complexity
+            - Poor modularity or excessive coupling
+
+            5. Best practices and typing
+            - Avoidable TypeScript any usage
+            - React, Next.js, and Node.js framework idioms
+            - Testability and missing tests for risky behavior
+
+            Be precise, critical, and practical. Verify every finding against the
+            repository before reporting it. Do not report purely stylistic
+            preferences. Include the affected file and line whenever possible,
+            explain the impact, and recommend a specific fix.
+
+            Return only this format:
+
+            ### Summary
+            A one- or two-sentence overview of code quality.
+
+            ### Issues
+            - [Severity: High | Medium | Low] [Category] Description and location.
+
+            If there are no material issues, write exactly:
+            - None.
+
+            ### Suggestions
+            - Practical improvement recommendations with rationale.
+
+            If no suggestions are needed, write exactly:
+            - None.
+
+            ### Improved Code (if needed)
+            Include a fenced code snippet only when a concise correction adds
+            material value. Otherwise write:
+            Not needed.
+
+  comment:
+    needs: review
+    if: needs.review.outputs.final_message != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+
+    steps:
+      - name: Post review comment
+        uses: actions/github-script@v7
+        env:
+          CODEX_REVIEW: ${{ needs.review.outputs.final_message }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              body: `## Codex review\n\n${process.env.CODEX_REVIEW}`,
+            });
