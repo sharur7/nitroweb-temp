@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { MarketingApiError, submitDemoRequest } from '@/lib/marketing-api';
 import { track } from '@/lib/posthog';
 
 interface GetDemoModalProps {
@@ -32,33 +33,51 @@ export default function GetDemoModal({
 }: GetDemoModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError(null);
     setSubmitting(true);
-
     const formData = new FormData(e.currentTarget);
     const name = (formData.get('name') as string | null)?.trim() ?? '';
     const email = (formData.get('email') as string | null)?.trim() ?? '';
     const company = (formData.get('company') as string | null)?.trim() ?? '';
-
-    track('get_demo_requested', {
-      source_page: sourcePage,
-      source_section: sourceSection,
-      submitted_at: new Date().toISOString(),
-      name,
-      email,
-      company,
-    });
-
-    setSubmitting(false);
-    setSubmitted(true);
+    try {
+      await submitDemoRequest({
+        name,
+        email,
+        company,
+        sourcePage,
+        sourceSection,
+      });
+      track('get_demo_requested', {
+        source_page: sourcePage,
+        source_section: sourceSection,
+        submitted_at: new Date().toISOString(),
+        name,
+        email,
+        company,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      const message =
+        err instanceof MarketingApiError
+          ? err.message
+          : 'Something went wrong. Please try again.';
+      setError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {
       // Reset the form state a short beat after close so the transition doesn't flash the empty state
-      setTimeout(() => setSubmitted(false), 200);
+      setTimeout(() => {
+        setSubmitted(false);
+        setError(null);
+      }, 200);
     }
     onOpenChange(next);
   };
@@ -147,6 +166,12 @@ export default function GetDemoModal({
                     className={FIELD_CLASS}
                   />
                 </Field>
+
+                {error ? (
+                  <p className="font-poppins text-sm text-red-400" role="alert">
+                    {error}
+                  </p>
+                ) : null}
 
                 <Button
                   type="submit"
