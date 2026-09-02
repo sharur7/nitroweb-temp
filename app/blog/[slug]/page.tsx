@@ -13,6 +13,7 @@ import { CodeBlock } from '@/components/CodeBlock';
 import { TableBlock } from '@/components/TableBlock';
 import { Callout } from '@/components/Callout';
 import { YouTubeEmbed } from '@/components/YouTubeEmbed';
+import { MarkdownBlock } from '@/components/MarkdownBlock';
 
 export const revalidate = 60;
 
@@ -94,6 +95,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function extractPlainText(children: any): string {
+  if (typeof children === 'string') return children;
+  if (typeof children === 'number') return String(children);
+  if (Array.isArray(children)) {
+    return children.map(extractPlainText).join('');
+  }
+  if (children?.props?.children) {
+    return extractPlainText(children.props.children);
+  }
+  return '';
+}
+
+function hasMarkdownSyntax(text: string): boolean {
+  if (!text || text.length < 5) return false;
+  return (
+    text.startsWith('---') ||
+    /(?:^|\n)#{1,6}\s+/.test(text) ||
+    /(?:^|\n)\|.+\|/.test(text) ||
+    /(?:^|\n)[-*+]\s+/.test(text) ||
+    text.includes('```') ||
+    /\[.+\]\(https?:\/\/.+\)/.test(text)
+  );
+}
+
 const portableTextComponents = {
   types: {
     image: ({ value }: any) => {
@@ -124,6 +149,8 @@ const portableTextComponents = {
       />
     ),
     table: ({ value }: any) => <TableBlock value={value} />,
+    markdown: ({ value }: any) => <MarkdownBlock value={value} />,
+    markdownBlock: ({ value }: any) => <MarkdownBlock value={value} />,
     callout: ({ value }: any) => (
       <Callout
         type={value?.type}
@@ -151,9 +178,15 @@ const portableTextComponents = {
     h4: ({ children }: any) => (
       <h4 className="text-lg font-medium mt-6 mb-2 text-foreground/80">{children}</h4>
     ),
-    normal: ({ children }: any) => (
-      <p className="mb-5 break-words text-foreground/60 leading-relaxed">{children}</p>
-    ),
+    normal: ({ children }: any) => {
+      const plainText = extractPlainText(children);
+      if (hasMarkdownSyntax(plainText)) {
+        return <MarkdownBlock content={plainText} />;
+      }
+      return (
+        <p className="mb-5 break-words text-foreground/60 leading-relaxed">{children}</p>
+      );
+    },
     blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-signal-blue pl-5 my-6 italic text-foreground/50">
         {children}
