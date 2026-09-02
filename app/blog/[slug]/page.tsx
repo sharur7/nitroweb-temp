@@ -10,6 +10,9 @@ import { PortableText } from '@portabletext/react';
 import { Tag, Clock, ArrowRight, ArrowLeft, ChevronRight } from 'lucide-react';
 import BlogPageShell from '../components/BlogPageShell';
 import { CodeBlock } from '@/components/CodeBlock';
+import { TableBlock } from '@/components/TableBlock';
+import { Callout } from '@/components/Callout';
+import { YouTubeEmbed } from '@/components/YouTubeEmbed';
 
 export const revalidate = 60;
 
@@ -120,6 +123,20 @@ const portableTextComponents = {
         filename={value?.filename}
       />
     ),
+    table: ({ value }: any) => <TableBlock value={value} />,
+    callout: ({ value }: any) => (
+      <Callout
+        type={value?.type}
+        title={value?.title}
+        content={value?.content}
+      />
+    ),
+    youtube: ({ value }: any) => (
+      <YouTubeEmbed
+        url={value?.url}
+        caption={value?.caption}
+      />
+    ),
   },
   block: {
     h1: ({ children }: any) => (
@@ -158,6 +175,15 @@ const portableTextComponents = {
       <code className="break-all rounded bg-muted/90 px-1.5 py-0.5 font-mono text-sm text-foreground/80 sm:break-normal">
         {children}
       </code>
+    ),
+    underline: ({ children }: any) => (
+      <u className="underline underline-offset-2">{children}</u>
+    ),
+    'strike-through': ({ children }: any) => (
+      <s className="text-foreground/40 line-through">{children}</s>
+    ),
+    strikeThrough: ({ children }: any) => (
+      <s className="text-foreground/40 line-through">{children}</s>
     ),
   },
   list: {
