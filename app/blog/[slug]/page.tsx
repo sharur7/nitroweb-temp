@@ -31,7 +31,7 @@ async function getRelatedPosts(post: any) {
   }
 
   return await client.fetch(relatedPostsQuery, {
-    slug: post.slug.current,
+    slug: post.slug?.current || '',
     tagIds,
     categoryIds,
   });
@@ -39,9 +39,11 @@ async function getRelatedPosts(post: any) {
 
 export async function generateStaticParams() {
   const slugs = await client.fetch(postSlugsQuery);
-  return slugs.map((post: any) => ({
-    slug: post.slug.current,
-  }));
+  return (slugs ?? [])
+    .filter((post: any) => post?.slug?.current)
+    .map((post: any) => ({
+      slug: post.slug.current,
+    }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -171,7 +173,7 @@ const portableTextComponents = {
 function RelatedPostCard({ post }: { post: any }) {
   return (
     <Link
-      href={`/blog/${post.slug.current}`}
+      href={post.slug?.current ? `/blog/${post.slug.current}` : '#'}
       className="group flex gap-3 p-3 rounded-xl hover:bg-muted/70 transition-colors"
     >
       {post.mainImage && (
