@@ -10,6 +10,10 @@ import { PortableText } from '@portabletext/react';
 import { Tag, Clock, ArrowRight, ArrowLeft, ChevronRight } from 'lucide-react';
 import BlogPageShell from '../components/BlogPageShell';
 import { CodeBlock } from '@/components/CodeBlock';
+import { TableBlock } from '@/components/TableBlock';
+import { Callout } from '@/components/Callout';
+import { YouTubeEmbed } from '@/components/YouTubeEmbed';
+import { MarkdownBlock } from '@/components/MarkdownBlock';
 
 export const revalidate = 60;
 
@@ -31,7 +35,7 @@ async function getRelatedPosts(post: any) {
   }
 
   return await client.fetch(relatedPostsQuery, {
-    slug: post.slug.current,
+    slug: post.slug?.current || '',
     tagIds,
     categoryIds,
   });
@@ -39,9 +43,11 @@ async function getRelatedPosts(post: any) {
 
 export async function generateStaticParams() {
   const slugs = await client.fetch(postSlugsQuery);
-  return slugs.map((post: any) => ({
-    slug: post.slug.current,
-  }));
+  return (slugs ?? [])
+    .filter((post: any) => post?.slug?.current)
+    .map((post: any) => ({
+      slug: post.slug.current,
+    }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -89,6 +95,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function extractPlainText(children: any): string {
+  if (typeof children === 'string') return children;
+  if (typeof children === 'number') return String(children);
+  if (Array.isArray(children)) {
+    return children.map(extractPlainText).join('');
+  }
+  if (children?.props?.children) {
+    return extractPlainText(children.props.children);
+  }
+  return '';
+}
+
+function hasMarkdownSyntax(text: string): boolean {
+  if (!text || text.length < 5) return false;
+  return (
+    text.startsWith('---') ||
+    /(?:^|\n)#{1,6}\s+/.test(text) ||
+    /(?:^|\n)\|.+\|/.test(text) ||
+    /(?:^|\n)[-*+]\s+/.test(text) ||
+    text.includes('```') ||
+    /\[.+\]\(https?:\/\/.+\)/.test(text)
+  );
+}
+
 const portableTextComponents = {
   types: {
     image: ({ value }: any) => {
@@ -118,6 +148,22 @@ const portableTextComponents = {
         filename={value?.filename}
       />
     ),
+    table: ({ value }: any) => <TableBlock value={value} />,
+    markdown: ({ value }: any) => <MarkdownBlock value={value} />,
+    markdownBlock: ({ value }: any) => <MarkdownBlock value={value} />,
+    callout: ({ value }: any) => (
+      <Callout
+        type={value?.type}
+        title={value?.title}
+        content={value?.content}
+      />
+    ),
+    youtube: ({ value }: any) => (
+      <YouTubeEmbed
+        url={value?.url}
+        caption={value?.caption}
+      />
+    ),
   },
   block: {
     h1: ({ children }: any) => (
@@ -132,9 +178,15 @@ const portableTextComponents = {
     h4: ({ children }: any) => (
       <h4 className="text-lg font-medium mt-6 mb-2 text-foreground/80">{children}</h4>
     ),
-    normal: ({ children }: any) => (
-      <p className="mb-5 break-words text-foreground/60 leading-relaxed">{children}</p>
-    ),
+    normal: ({ children }: any) => {
+      const plainText = extractPlainText(children);
+      if (hasMarkdownSyntax(plainText)) {
+        return <MarkdownBlock content={plainText} />;
+      }
+      return (
+        <p className="mb-5 break-words text-foreground/60 leading-relaxed">{children}</p>
+      );
+    },
     blockquote: ({ children }: any) => (
       <blockquote className="border-l-4 border-signal-blue pl-5 my-6 italic text-foreground/50">
         {children}
@@ -157,6 +209,15 @@ const portableTextComponents = {
         {children}
       </code>
     ),
+    underline: ({ children }: any) => (
+      <u className="underline underline-offset-2">{children}</u>
+    ),
+    'strike-through': ({ children }: any) => (
+      <s className="text-foreground/40 line-through">{children}</s>
+    ),
+    strikeThrough: ({ children }: any) => (
+      <s className="text-foreground/40 line-through">{children}</s>
+    ),
   },
   list: {
     bullet: ({ children }: any) => (
@@ -171,7 +232,7 @@ const portableTextComponents = {
 function RelatedPostCard({ post }: { post: any }) {
   return (
     <Link
-      href={`/blog/${post.slug.current}`}
+      href={post.slug?.current ? `/blog/${post.slug.current}` : '#'}
       className="group flex gap-3 p-3 rounded-xl hover:bg-muted/70 transition-colors"
     >
       {post.mainImage && (
