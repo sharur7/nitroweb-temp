@@ -1,0 +1,82 @@
+export type EventKind = 'online' | 'offline';
+
+export interface SanityEvent {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  excerpt?: string;
+  mainImage?: {
+    asset?: unknown;
+    alt?: string;
+  };
+  eventType: EventKind;
+  venue: string;
+  venueUrl?: string;
+  startDate: string;
+  endDate?: string;
+  publishedAt?: string;
+  body?: unknown;
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    keywords?: string[];
+    ogImage?: unknown;
+  };
+  _updatedAt?: string;
+  author?: {
+    name: string;
+    image?: unknown;
+    slug?: { current: string };
+    bio?: unknown;
+  };
+  categories?: Array<{ _id?: string; title: string; slug: { current: string } }>;
+  tags?: Array<{ _id?: string; title: string; slug?: { current: string } }>;
+}
+
+export function isUpcomingEvent(event: SanityEvent, now: Date = new Date()): boolean {
+  const end = event.endDate ?? event.startDate;
+  return new Date(end).getTime() >= now.getTime();
+}
+
+export function splitEventsByDate(events: SanityEvent[], now: Date = new Date()): {
+  upcoming: SanityEvent[];
+  past: SanityEvent[];
+} {
+  const upcoming: SanityEvent[] = [];
+  const past: SanityEvent[] = [];
+  for (const event of events) {
+    if (isUpcomingEvent(event, now)) {
+      upcoming.push(event);
+    } else {
+      past.push(event);
+    }
+  }
+  upcoming.sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+  past.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+  return { upcoming, past };
+}
+
+export function eventDateKey(iso: string): string {
+  const d = new Date(iso);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function groupEventsByDay(events: SanityEvent[]): Array<{ dateKey: string; events: SanityEvent[] }> {
+  const groups = new Map<string, SanityEvent[]>();
+  for (const event of events) {
+    const key = eventDateKey(event.startDate);
+    const existing = groups.get(key);
+    if (existing) {
+      existing.push(event);
+    } else {
+      groups.set(key, [event]);
+    }
+  }
+  return Array.from(groups.entries()).map(([dateKey, grouped]) => ({
+    dateKey,
+    events: grouped,
+  }));
+}

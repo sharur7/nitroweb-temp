@@ -4,17 +4,25 @@ import { getYouTubeEmbedUrl } from '@/lib/youtube';
 interface YouTubeEmbedProps {
   url?: string;
   caption?: string;
+  /** YouTube Shorts / vertical video. Uses a 9:16 frame instead of 16:9. */
+  portrait?: boolean;
 }
 
-export function YouTubeEmbed({ url, caption }: YouTubeEmbedProps) {
+export function YouTubeEmbed({ url, caption, portrait = false }: YouTubeEmbedProps) {
   if (!url) return null;
 
   const embedUrl = getYouTubeEmbedUrl(url);
   if (!embedUrl) return null;
 
   return (
-    <figure className="my-8">
-      <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-border bg-black shadow-md">
+    <figure className={portrait ? 'my-0' : 'my-8'}>
+      <div
+        className={
+          portrait
+            ? 'relative mx-auto aspect-[9/16] w-full overflow-hidden rounded-2xl border border-border bg-black shadow-md'
+            : 'relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-black shadow-md'
+        }
+      >
         <iframe
           src={embedUrl}
           title={caption || 'YouTube Video'}

@@ -66,8 +66,8 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                         </>
                     }
                     description="git push and your MCP server is live. Automatic scaling, custom domains, HTTPS—you write the logic, NitroCloud runs it. Zero DevOps."
-                    ctaPrimary={{ text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access" }}
-                    ctaSecondary={{ text: "Sign up", href: "https://cloud.nitrostack.ai/auth/login" }}
+                    ctaPrimary={{ text: "Get started", href: "https://cloud.nitrostack.ai/auth/login" }}
+                    ctaSecondary={{ text: "Read docs", href: "https://docs.nitrostack.ai" }}
                 />
 
                 <LogoChain logos={logos} />
@@ -95,7 +95,7 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                         description="Scale-to-zero, auto SSL, custom domains. Zero DevOps."
                         buttons={[
                             { text: "Read Documents", href: "https://docs.nitrostack.ai", variant: "outline", target: "_blank", rel: "noopener noreferrer" },
-                            { text: "Apply for Early Access", href: "https://cloud.nitrostack.ai/early-access", variant: "default", target: "_blank", rel: "noopener noreferrer" },
+                            { text: "Get started", href: "https://cloud.nitrostack.ai/auth/login", variant: "default", target: "_blank", rel: "noopener noreferrer" },
                         ]}
                     />
                 </section>

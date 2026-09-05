@@ -39,6 +39,9 @@ const productLinks = [
 const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
+    { text: 'Use Cases', href: '/use-cases' },
+    { text: 'Case Studies', href: '/case-studies' },
+    { text: 'Events', href: '/events' },
     { text: 'Creators', href: '/creators' },
     { text: 'Creator Builds', href: '/creator-builds' },
     { text: 'API Reference', href: '#' },

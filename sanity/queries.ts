@@ -115,3 +115,156 @@ export const clientLogosQuery = groq`*[_type == "clientLogo"] | order(order asc)
   logoUrl,
   order
 }`;
+
+const storyPreviewFields = `
+  _id,
+  title,
+  slug,
+  publishedAt,
+  excerpt,
+  mainImage,
+  mainVideoLink,
+  tags[]->{
+    _id,
+    title,
+    slug
+  },
+  rating,
+  author->{
+    name,
+    image,
+    slug
+  },
+  categories[]->{
+    title,
+    slug
+  }
+`;
+
+const storyArticleFields = `
+  _id,
+  title,
+  slug,
+  publishedAt,
+  excerpt,
+  mainImage,
+  mainVideoLink,
+  body,
+  seo,
+  _updatedAt,
+  tags[]->{
+    _id,
+    title,
+    slug
+  },
+  rating,
+  author->{
+    name,
+    image,
+    slug,
+    bio
+  },
+  categories[]->{
+    _id,
+    title,
+    slug
+  }
+`;
+
+export const useCasesPreviewQuery = groq`*[_type == "useCase" && defined(slug.current)] | order(publishedAt desc) [0...3] {
+  ${storyPreviewFields}
+}`;
+
+export const useCasesQuery = groq`*[_type == "useCase" && defined(slug.current)] | order(publishedAt desc) {
+  ${storyPreviewFields}
+}`;
+
+export const useCaseQuery = groq`*[_type == "useCase" && slug.current == $slug][0] {
+  ${storyArticleFields}
+}`;
+
+export const useCaseSlugsQuery = groq`*[_type == "useCase" && defined(slug.current)] {
+  slug
+}`;
+
+export const relatedUseCasesQuery = groq`*[_type == "useCase" && slug.current != $slug && (count(tags[@._ref in $tagIds]) > 0 || count(categories[@._ref in $categoryIds]) > 0)] | order(publishedAt desc) [0...5] {
+  ${storyPreviewFields}
+}`;
+
+export const caseStudiesPreviewQuery = groq`*[_type == "clientCaseStudy" && defined(slug.current)] | order(publishedAt desc) [0...3] {
+  ${storyPreviewFields}
+}`;
+
+export const caseStudiesQuery = groq`*[_type == "clientCaseStudy" && defined(slug.current)] | order(publishedAt desc) {
+  ${storyPreviewFields}
+}`;
+
+export const caseStudyQuery = groq`*[_type == "clientCaseStudy" && slug.current == $slug][0] {
+  ${storyArticleFields}
+}`;
+
+export const caseStudySlugsQuery = groq`*[_type == "clientCaseStudy" && defined(slug.current)] {
+  slug
+}`;
+
+export const relatedCaseStudiesQuery = groq`*[_type == "clientCaseStudy" && slug.current != $slug && (count(tags[@._ref in $tagIds]) > 0 || count(categories[@._ref in $categoryIds]) > 0)] | order(publishedAt desc) [0...5] {
+  ${storyPreviewFields}
+}`;
+
+const eventPreviewFields = `
+  _id,
+  title,
+  slug,
+  excerpt,
+  mainImage,
+  eventType,
+  venue,
+  venueUrl,
+  startDate,
+  endDate,
+  publishedAt,
+  categories[]->{
+    title,
+    slug
+  },
+  tags[]->{
+    _id,
+    title,
+    slug
+  }
+`;
+
+export const eventsQuery = groq`*[_type == "event" && defined(slug.current)] | order(startDate asc) {
+  ${eventPreviewFields}
+}`;
+
+export const eventQuery = groq`*[_type == "event" && slug.current == $slug][0] {
+  ${eventPreviewFields},
+  body,
+  seo,
+  _updatedAt,
+  author->{
+    name,
+    image,
+    slug,
+    bio
+  },
+  categories[]->{
+    _id,
+    title,
+    slug
+  }
+}`;
+
+export const eventSlugsQuery = groq`*[_type == "event" && defined(slug.current)] {
+  slug
+}`;
+
+export const landingPageHighlightsQuery = groq`*[_type == "landingPageHighlight"] | order(order asc) {
+  _id,
+  title,
+  description,
+  image,
+  link,
+  order
+}`;

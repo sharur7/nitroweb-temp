@@ -165,7 +165,11 @@ export default function CloudHeroSection({
                                 <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-all duration-300" />
                             </Button>
                         </Link>
-                        <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto" onClick={() => trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: 'Sign up' })}>
+                        <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto" onClick={() => {
+                            if (ctaSecondary.href.includes('/auth/')) {
+                                trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: ctaSecondary.text });
+                            }
+                        }}>
                             <Button size="lg" className="w-full rounded-xl border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-primary-foreground cursor-pointer sm:w-auto">
                                 {ctaSecondary.text}
                             </Button>

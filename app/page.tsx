@@ -4,18 +4,27 @@ import PageShell from '@/components/PageShell';
 import Hero from '@/components/Hero';
 import LogoChain from '@/components/LogoChain';
 import Products from '@/components/Products';
-import Features from '@/components/Features';
-import UseCases from '@/components/UseCases';
 import Testimonials from '@/components/Testimonials';
 import Community from '@/components/Community';
 import MoonshotPartnership from '@/components/MoonshotPartnership';
 import StartupPartners from '@/components/StartupPartners';
 import NpmDownloadsShowcase from '@/components/NpmDownloadsShowcase';
+import { FeaturedCaseStudies, FeaturedUseCases } from '@/components/FeaturedStories';
+import { LandingHighlights } from '@/components/LandingHighlights';
+import { LandingFaq } from '@/components/LandingFaq';
 import FinalCTA from '@/components/FinalCTA';
 import { client } from '@/sanity/lib/client';
-import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
+import {
+  testimonialsByPageQuery,
+  clientLogosQuery,
+  useCasesPreviewQuery,
+  caseStudiesPreviewQuery,
+  landingPageHighlightsQuery,
+} from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
 import { fetchNitrostackNpmDownloads } from '@/lib/npm-downloads';
+import type { StoryPreview } from '@/lib/sanity-stories';
+import type { LandingHighlight } from '@/lib/highlights';
 
 export const revalidate = 60;
 
@@ -54,11 +63,15 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [sanityTestimonials, sanityLogos, npmDownloads] = await Promise.all([
-    client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
-    client.fetch(clientLogosQuery).catch(() => []),
-    fetchNitrostackNpmDownloads().catch(() => null),
-  ]);
+  const [sanityTestimonials, sanityLogos, npmDownloads, useCases, caseStudies, highlights] =
+    await Promise.all([
+      client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
+      client.fetch(clientLogosQuery).catch(() => []),
+      fetchNitrostackNpmDownloads().catch(() => null),
+      client.fetch<StoryPreview[]>(useCasesPreviewQuery).catch(() => []),
+      client.fetch<StoryPreview[]>(caseStudiesPreviewQuery).catch(() => []),
+      client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
+    ]);
 
   const testimonials = transformTestimonials(sanityTestimonials);
   const logos = transformLogos(sanityLogos);
@@ -68,14 +81,16 @@ export default async function Home() {
       <main>
         <Hero />
         <LogoChain logos={logos} />
-        <Products />
+        <LandingHighlights items={highlights ?? []} />
         <NpmDownloadsShowcase initial={npmDownloads} />
+        <Products />
+        <FeaturedCaseStudies items={caseStudies ?? []} />
+        <FeaturedUseCases items={useCases ?? []} />
+        <Testimonials testimonials={testimonials} />
         <StartupPartners />
-        <Features />
-        <UseCases />
         <MoonshotPartnership />
         <Community />
-        <Testimonials testimonials={testimonials} />
+        <LandingFaq />
         <FinalCTA />
       </main>
     </PageShell>

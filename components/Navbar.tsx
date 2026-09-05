@@ -51,10 +51,10 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
 
     const links = React.useMemo(
         () => [
-            { name: 'Templates', href: '/templates' },
             { name: 'Pricing', href: '/cloud/pricing' },
             { name: 'Docs', href: 'https://docs.nitrostack.ai' },
             { name: 'Blog', href: '/blog' },
+            { name: 'Events', href: '/events' },
         ],
         []
     );
