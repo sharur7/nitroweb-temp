@@ -679,6 +679,24 @@ function ProjectDetail({
       icon: <Link2 className="h-4 w-4" />,
       label: 'Reddit post',
     });
+  if (p?.xPostUrl)
+    links.push({
+      href: p.xPostUrl,
+      icon: <Link2 className="h-4 w-4" />,
+      label: 'X post',
+    });
+  if (p?.youtubeUrl)
+    links.push({
+      href: p.youtubeUrl,
+      icon: <Link2 className="h-4 w-4" />,
+      label: 'YouTube',
+    });
+  if (p?.linkedinUrl)
+    links.push({
+      href: p.linkedinUrl,
+      icon: <Link2 className="h-4 w-4" />,
+      label: 'LinkedIn',
+    });
   p?.otherLinks?.forEach((l) =>
     links.push({
       href: l.url,

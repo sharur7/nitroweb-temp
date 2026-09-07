@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { Cloud, Download, MessageCircle, Workflow } from 'lucide-react';
 import { type NpmDownloadsSummary } from '@/lib/npm-downloads';
 
 interface NpmDownloadsShowcaseProps {
@@ -11,21 +11,37 @@ interface NpmDownloadsShowcaseProps {
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+const NITROCLOUD_DEPLOYMENTS = 20_000;
+const TOOL_CALLS = 10_000_000;
+const MCP_COMMUNITY_MEMBERS = 2_500;
+const DISCORD_URL = 'https://discord.gg/uVWey6UhuD';
+
 const defaultFormatter = (n: number): string => Math.round(n).toLocaleString();
+
+function formatCompact(n: number, suffix = ''): string {
+  if (n >= 1_000_000) {
+    const millions = n / 1_000_000;
+    const value =
+      millions >= 10 ? String(Math.round(millions)) : millions.toFixed(1).replace(/\.0$/, '');
+    return `${value}M${suffix}`;
+  }
+  if (n >= 1_000) {
+    const thousands = n / 1_000;
+    const value =
+      thousands >= 10 ? String(Math.round(thousands)) : thousands.toFixed(1).replace(/\.0$/, '');
+    return `${value}K${suffix}`;
+  }
+  return `${Math.round(n).toLocaleString()}${suffix}`;
+}
 
 /**
  * Animated integer counter — springs from 0 to `value` when scrolled into view.
- * Kept generic so we can drive both the aggregate hero number and per-package
- * counters from the same primitive.
- *
- * NOTE: `formatter` is kept in a ref so a fresh inline lambda from the parent
- * (very common: `formatter={(n) => …}`) doesn't retrigger the effect and
- * restart the tween from 0 on every re-render (which would flicker the number
- * back to "0").
+ * `formatter` is kept in a ref so an inline lambda from the parent does not
+ * restart the tween on every re-render.
  */
 function AnimatedCounter({
   value,
-  duration = 2.4,
+  duration = 2.2,
   className,
   formatter,
 }: {
@@ -39,9 +55,7 @@ function AnimatedCounter({
   const formatterRef = useRef(formatter ?? defaultFormatter);
   formatterRef.current = formatter ?? defaultFormatter;
 
-  const [display, setDisplay] = useState(() =>
-    (formatter ?? defaultFormatter)(0),
-  );
+  const [display, setDisplay] = useState(() => (formatter ?? defaultFormatter)(0));
 
   useEffect(() => {
     if (!inView) return;
@@ -64,69 +78,69 @@ function AnimatedCounter({
   );
 }
 
-/**
- * Little sparkline of drifting particles anchored to the aggregate number.
- * Uses seeded positions so it's stable across renders.
- */
-function ParticleField() {
-  const particles = useMemo(
-    () =>
-      Array.from({ length: 18 }, (_, i) => {
-        const seed = i / 18;
-        return {
-          id: i,
-          x: -140 + seed * 280 + Math.sin(i * 3.1) * 20,
-          y: 40 + Math.cos(i * 2.3) * 60,
-          delay: (i % 6) * 0.35,
-          size: 2 + (i % 3),
-          duration: 4 + (i % 5) * 0.6,
-        };
-      }),
-    [],
-  );
-
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {particles.map((p) => (
-        <motion.span
-          key={p.id}
-          initial={{ opacity: 0, y: 20, x: p.x }}
-          animate={{
-            opacity: [0, 1, 0],
-            y: [30, -60, -120],
-            x: [p.x, p.x + Math.sin(p.id) * 30, p.x + Math.cos(p.id) * 40],
-          }}
-          transition={{
-            duration: p.duration,
-            delay: p.delay,
-            repeat: Infinity,
-            ease: 'easeOut',
-          }}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#05A3FD] shadow-[0_0_12px_rgba(5,163,253,0.9)]"
-          style={{ width: p.size, height: p.size }}
-        />
-      ))}
-    </div>
-  );
+interface MetricCard {
+  key: string;
+  value: number;
+  label: string;
+  detail: string;
+  icon: React.ReactNode;
+  live?: boolean;
+  href?: string;
+  formatter?: (n: number) => string;
 }
 
 /**
- * Landing-page section — animated aggregate of npm downloads across the
- * NitroStack open-source packages. Initial data is server-rendered (daily
- * cache) so first paint is correct; the counter still animates on view.
+ * Single landing-page section covering NitroStack scale: npm downloads,
+ * NitroCloud deployments, production tool calls, and the MCP community.
  */
 export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcaseProps) {
-  const hasData = initial && initial.total > 0;
-  const total = initial?.total ?? 0;
+  const npmTotal = initial && initial.total > 0 ? initial.total : null;
 
-  if (!hasData) return null;
+  const metrics: MetricCard[] = [
+    ...(npmTotal
+      ? [
+          {
+            key: 'npm',
+            value: npmTotal,
+            label: 'npm downloads',
+            detail: 'All-time installs of the NitroStack MCP SDK — @nitrostack/cli, /core, and /widgets',
+            icon: <Download className="h-4 w-4" aria-hidden />,
+            live: true,
+          } satisfies MetricCard,
+        ]
+      : []),
+    {
+      key: 'deployments',
+      value: NITROCLOUD_DEPLOYMENTS,
+      label: 'NitroCloud deployments',
+      detail: 'MCP servers and MCP apps deployed on NitroCloud',
+      icon: <Cloud className="h-4 w-4" aria-hidden />,
+      formatter: (n) => Math.round(n).toLocaleString(),
+    },
+    {
+      key: 'tool-calls',
+      value: TOOL_CALLS,
+      label: 'NitroStack Cloud tool calls',
+      detail: 'Authenticated tool calls executed through NitroStack Cloud',
+      icon: <Workflow className="h-4 w-4" aria-hidden />,
+      formatter: (n) => formatCompact(n),
+    },
+    {
+      key: 'community',
+      value: MCP_COMMUNITY_MEMBERS,
+      label: 'MCP community members',
+      detail: 'Developers in the NitroStack MCP Discord community',
+      icon: <MessageCircle className="h-4 w-4" aria-hidden />,
+      formatter: (n) => formatCompact(n, '+'),
+      href: DISCORD_URL,
+    },
+  ];
 
   return (
     <section
-      id="npm-downloads"
+      id="metrics"
       className="relative w-full overflow-hidden bg-background py-20 sm:py-28"
     >
-      {/* Ambient orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <motion.div
           className="absolute left-1/2 top-8 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
@@ -140,8 +154,7 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
         <motion.div
           className="absolute -left-24 top-40 h-[300px] w-[300px] rounded-full opacity-40 blur-3xl"
           style={{
-            background:
-              'radial-gradient(circle, rgba(123,97,255,0.5) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(123,97,255,0.5) 0%, transparent 70%)',
           }}
           animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
@@ -149,8 +162,7 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
         <motion.div
           className="absolute -right-24 bottom-10 h-[300px] w-[300px] rounded-full opacity-40 blur-3xl"
           style={{
-            background:
-              'radial-gradient(circle, rgba(5,163,253,0.5) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(5,163,253,0.5) 0%, transparent 70%)',
           }}
           animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
@@ -167,7 +179,6 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
       </div>
 
       <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-        {/* Header badge */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -180,69 +191,89 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#05A3FD]" />
           </span>
           <span className="font-poppins text-[11px] font-semibold uppercase tracking-[0.18em] text-[#187CF4] dark:text-[#9BD0FF]">
-            Live · npm registry
+            NitroStack in production
           </span>
         </motion.div>
 
-        {/* Massive counter */}
-        <div className="relative mx-auto mt-8 flex max-w-3xl flex-col items-center text-center">
-          <ParticleField />
-          <motion.h2
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
-            className="relative font-poppins text-sm font-medium tracking-tight text-foreground/60 sm:text-base"
-          >
-            Developers already shipping with the NitroStack stack.
-          </motion.h2>
+        <motion.h2
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
+          className="mx-auto mt-8 max-w-3xl text-center font-poppins text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-4xl md:text-5xl"
+        >
+          How widely is NitroStack used?
+        </motion.h2>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-            className="relative mt-6"
-          >
-            <AnimatedCounter
-              value={total}
-              duration={2.6}
-              className="relative bg-gradient-to-b from-white via-[#9BD0FF] to-[#187CF4] bg-clip-text font-poppins text-[64px] font-black leading-none tracking-[-0.04em] text-transparent drop-shadow-[0_0_40px_rgba(5,163,253,0.35)] sm:text-[96px] md:text-[128px] dark:from-white dark:via-[#9BD0FF] dark:to-[#05A3FD]"
-            />
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-[#05A3FD]/70 to-transparent"
-            />
-          </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+          className="mx-auto mt-5 max-w-2xl text-center font-poppins text-base leading-relaxed text-foreground/60 dark:text-white/60"
+        >
+          NitroStack is a production Model Context Protocol platform. Teams install the
+          open-source NitroStack SDK from npm, have deployed more than 20,000 MCP servers on
+          NitroCloud, executed 10 million tool calls through NitroStack Cloud, and grown a
+          2,500+ member MCP community.
+        </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.55, delay: 0.25, ease: EASE }}
-            className="mt-5 max-w-xl font-poppins text-base leading-relaxed text-foreground/60 dark:text-white/60"
-          >
-            All-time installs of{' '}
-            <span className="font-mono text-foreground dark:text-white">@nitrostack/cli</span>,{' '}
-            <span className="font-mono text-foreground dark:text-white">/core</span> and{' '}
-            <span className="font-mono text-foreground dark:text-white">/widgets</span> from the
-            public npm registry.
-          </motion.p>
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {metrics.map((metric, index) => {
+            const content = (
+              <>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-foreground/10 bg-foreground/[0.04] text-[#187CF4] dark:border-white/10 dark:bg-white/[0.05] dark:text-[#9BD0FF]">
+                    {metric.icon}
+                  </span>
+                  {metric.live ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#05A3FD]/30 bg-[#05A3FD]/10 px-2 py-0.5 font-poppins text-[10px] font-semibold uppercase tracking-[0.14em] text-[#187CF4] dark:text-[#9BD0FF]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#05A3FD]" />
+                      Live
+                    </span>
+                  ) : null}
+                </div>
+                <AnimatedCounter
+                  value={metric.value}
+                  duration={2.2 + index * 0.15}
+                  formatter={metric.formatter}
+                  className="mt-6 block bg-gradient-to-b from-white via-[#9BD0FF] to-[#187CF4] bg-clip-text font-poppins text-4xl font-black leading-none tracking-[-0.04em] text-transparent sm:text-5xl dark:from-white dark:via-[#9BD0FF] dark:to-[#05A3FD]"
+                />
+                <p className="mt-3 font-poppins text-sm font-semibold text-foreground">
+                  {metric.label}
+                </p>
+                <p className="mt-1.5 font-poppins text-xs leading-relaxed text-foreground/50">
+                  {metric.detail}
+                </p>
+              </>
+            );
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-3 py-1 font-poppins text-[11px] text-foreground/50 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:text-white/50"
-          >
-            <Sparkles className="h-3 w-3 text-[#9BD0FF]" aria-hidden />
-            Refreshed every 24 hours
-          </motion.div>
+            const className =
+              'group relative h-full overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-6 backdrop-blur-md transition-colors hover:border-[#187CF4]/40 dark:border-white/10 dark:bg-white/[0.04]';
+
+            return (
+              <motion.div
+                key={metric.key}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: 0.08 + index * 0.08, ease: EASE }}
+              >
+                {metric.href ? (
+                  <a
+                    href={metric.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${className} block`}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={className}>{content}</div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -3,6 +3,8 @@ import {
   listAllCreatorSitemapEntries,
   listAllBuildSitemapEntries,
 } from '@/sanity/lib/creator-queries';
+import { client } from '@/sanity/lib/client';
+import { caseStudySlugsQuery, eventSlugsQuery, useCaseSlugsQuery } from '@/sanity/queries';
 import {
   listAllUniversities,
   listUniversitySubmissions,
@@ -28,18 +30,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/creator-builds`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${BASE_URL}/cloud/early-access`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/free-pocs`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${BASE_URL}/use-cases`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/case-studies`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/events`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/hackathon`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/cloud/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   // Dynamic routes are best-effort: if a data source is unreachable at build /
   // revalidate time we still emit the static sitemap rather than failing.
-  const [creators, builds, universities] = await Promise.all([
-    listAllCreatorSitemapEntries().catch(() => []),
-    listAllBuildSitemapEntries().catch(() => []),
-    listAllUniversities().catch(() => []),
-  ]);
+  const [creators, builds, universities, useCaseSlugs, caseStudySlugs, eventSlugs] =
+    await Promise.all([
+      listAllCreatorSitemapEntries().catch(() => []),
+      listAllBuildSitemapEntries().catch(() => []),
+      listAllUniversities().catch(() => []),
+      client.fetch(useCaseSlugsQuery).catch(() => []),
+      client.fetch(caseStudySlugsQuery).catch(() => []),
+      client.fetch(eventSlugsQuery).catch(() => []),
+    ]);
+
+  const useCaseRoutes: MetadataRoute.Sitemap = (useCaseSlugs ?? [])
+    .filter((item: { slug?: { current?: string } }) => item?.slug?.current)
+    .map((item: { slug: { current: string } }) => ({
+      url: `${BASE_URL}/use-cases/${item.slug.current}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
+
+  const caseStudyRoutes: MetadataRoute.Sitemap = (caseStudySlugs ?? [])
+    .filter((item: { slug?: { current?: string } }) => item?.slug?.current)
+    .map((item: { slug: { current: string } }) => ({
+      url: `${BASE_URL}/case-studies/${item.slug.current}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
+
+  const eventRoutes: MetadataRoute.Sitemap = (eventSlugs ?? [])
+    .filter((item: { slug?: { current?: string } }) => item?.slug?.current)
+    .map((item: { slug: { current: string } }) => ({
+      url: `${BASE_URL}/events/${item.slug.current}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
 
   const creatorRoutes: MetadataRoute.Sitemap = creators.map((c) => ({
     url: `${BASE_URL}/creator/${c.mongoId}`,
@@ -94,6 +131,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    ...useCaseRoutes,
+    ...caseStudyRoutes,
+    ...eventRoutes,
     ...creatorRoutes,
     ...buildRoutes,
     ...universityRoutes,

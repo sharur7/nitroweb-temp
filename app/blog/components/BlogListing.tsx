@@ -193,7 +193,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                 className="flex w-full min-w-0 max-w-sm flex-[1_1_280px] flex-col overflow-hidden border border-border bg-card/80 shadow-sm transition-shadow hover:shadow-md sm:max-w-[calc(50%-12px)] lg:max-w-[calc(33.333%-17px)] lg:flex-[1_1_300px]"
               >
                 <Link
-                  href={`/blog/${post.slug.current}`}
+                  href={post.slug?.current ? `/blog/${post.slug.current}` : '#'}
                   className="block shrink-0"
                   onClick={() =>
                     track('blog_post_clicked', {
@@ -201,13 +201,13 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                       post_title: post.title,
                       post_tags: post.tags?.map((t) => t.title) || [],
                       post_author: post.author?.name || '',
-                      destination_url: `/blog/${post.slug.current}`,
+                      destination_url: post.slug?.current ? `/blog/${post.slug.current}` : '#',
                       click_target: 'image',
                     })
                   }
                 >
                   <div className="aspect-[16/10] overflow-hidden border-b border-border">
-                    {post.mainImage ? (
+                    {post.mainImage?.asset ? (
                       <Image
                         src={urlFor(post.mainImage).width(640).height(400).url()}
                         alt={post.title}
@@ -233,7 +233,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                   </div>
                   <h3 className="line-clamp-3 text-lg font-bold leading-snug text-foreground font-poppins">
                     <Link
-                      href={`/blog/${post.slug.current}`}
+                      href={post.slug?.current ? `/blog/${post.slug.current}` : '#'}
                       className="hover:text-sky-blue transition-colors"
                       onClick={() =>
                         track('blog_post_clicked', {
@@ -241,7 +241,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                           post_title: post.title,
                           post_tags: post.tags?.map((t) => t.title) || [],
                           post_author: post.author?.name || '',
-                          destination_url: `/blog/${post.slug.current}`,
+                          destination_url: post.slug?.current ? `/blog/${post.slug.current}` : '#',
                           click_target: 'title',
                         })
                       }
@@ -264,7 +264,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                     )}
                   </div>
                   <Link
-                    href={`/blog/${post.slug.current}`}
+                    href={post.slug?.current ? `/blog/${post.slug.current}` : '#'}
                     className="mt-4 inline-flex items-center text-sm font-bold text-foreground hover:text-sky-blue"
                     onClick={() =>
                       track('blog_post_clicked', {
@@ -272,7 +272,7 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                         post_title: post.title,
                         post_tags: post.tags?.map((t) => t.title) || [],
                         post_author: post.author?.name || '',
-                        destination_url: `/blog/${post.slug.current}`,
+                        destination_url: post.slug?.current ? `/blog/${post.slug.current}` : '#',
                         click_target: 'read_more',
                       })
                     }
