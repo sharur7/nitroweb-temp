@@ -1,11 +1,8 @@
 /**
  * Live per-million-token rates for the /cloud/pricing table.
  *
- * Source: public gateway GET /v1/models/openrouter/studio — already filtered
- * by that gateway's OPENROUTER_MODEL_ALLOWLIST (same payload NitroStudio and
- * NitroCloud render). This file does not copy the allowlist; changing it on
- * the running GATEWAY_URL host updates the table on the next ISR refresh.
- * Rows with no non-zero rates are omitted (e.g. the injected Haiku alias).
+ * Source: public gateway GET /v1/marketing/pricing — one row per exact
+ * OPENROUTER_MODEL_ALLOWLIST entry (no -lite / -pro / :batch expansion).
  * Cached 30 min (`revalidate: 1800`); do not shorten.
  */
 
@@ -26,52 +23,43 @@ export type ModelPricingRow = {
   pricing: ModelPricing;
 };
 
-type GatewayStudioModel = {
+type GatewayPricingModel = {
   id?: string;
   name?: string;
   provider?: string;
   pricing?: Partial<ModelPricing> | null;
 };
 
-function hasDisplayPricing(p?: Partial<ModelPricing> | null): p is ModelPricing {
-  if (!p) return false;
-  return (
-    (p.inputPerM ?? 0) > 0 ||
-    (p.outputPerM ?? 0) > 0 ||
-    (p.cacheReadPerM ?? 0) > 0 ||
-    (p.cacheWritePerM ?? 0) > 0
-  );
+function pricingOf(p?: Partial<ModelPricing> | null): ModelPricing {
+  return {
+    inputPerM: p?.inputPerM || 0,
+    outputPerM: p?.outputPerM || 0,
+    cacheReadPerM: p?.cacheReadPerM || 0,
+    cacheWritePerM: p?.cacheWritePerM || 0,
+  };
 }
 
 export async function fetchModelPricing(): Promise<ModelPricingRow[]> {
   const base = (process.env.GATEWAY_URL ?? DEFAULT_GATEWAY_URL).replace(/\/$/, '');
   try {
-    const res = await fetch(`${base}/v1/models/openrouter/studio`, {
+    const res = await fetch(`${base}/v1/marketing/pricing`, {
       headers: { Accept: 'application/json' },
       next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return [];
-    const data = (await res.json()) as { models?: GatewayStudioModel[] };
+    const data = (await res.json()) as { models?: GatewayPricingModel[] };
     if (!Array.isArray(data.models)) return [];
-
-    const seen = new Set<string>();
-    const rows: ModelPricingRow[] = [];
-    for (const m of data.models) {
-      if (!m?.id || seen.has(m.id) || !hasDisplayPricing(m.pricing)) continue;
-      seen.add(m.id);
-      rows.push({
-        id: m.id,
-        name: m.name || m.id,
-        provider: m.provider || '',
-        pricing: {
-          inputPerM: m.pricing.inputPerM || 0,
-          outputPerM: m.pricing.outputPerM || 0,
-          cacheReadPerM: m.pricing.cacheReadPerM || 0,
-          cacheWritePerM: m.pricing.cacheWritePerM || 0,
+    return data.models.flatMap((m) => {
+      if (!m?.id) return [];
+      return [
+        {
+          id: m.id,
+          name: m.name || m.id,
+          provider: m.provider || '',
+          pricing: pricingOf(m.pricing),
         },
-      });
-    }
-    return rows;
+      ];
+    });
   } catch {
     return [];
   }
