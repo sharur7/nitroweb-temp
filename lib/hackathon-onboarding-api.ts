@@ -176,6 +176,8 @@ export interface MemberUniversity {
   name: string;
   discordInviteUrl?: string;
   starRepo?: string;
+  kind?: 'university' | 'community';
+  requireStudentId?: boolean;
 }
 
 export interface MemberState {
@@ -219,7 +221,14 @@ export interface JudgeInfo {
   verified: boolean;
   judgeType?: 'all' | 'industry' | 'technical';
   track?: { id?: string; name?: string | null; description?: string | null } | null;
-  university?: { id: string; name: string; hackathonClosed?: boolean } | null;
+  university?: {
+    id: string;
+    name: string;
+    hackathonClosed?: boolean;
+    kind?: 'university' | 'community';
+    winnerMode?: 'tracks' | 'overall';
+    requirePublicSharing?: boolean;
+  } | null;
   pairedJudge?: { id: string; name?: string | null; email: string } | null;
 }
 
@@ -524,6 +533,9 @@ export interface JudgeProjectDetail {
     videoUrl?: string | null;
     hasVideo: boolean;
     otherLinks: { label?: string | null; url: string }[];
+    xPostUrl?: string | null;
+    youtubeUrl?: string | null;
+    linkedinUrl?: string | null;
     submittedAt?: string | null;
     aiSummary?: string | null;
     claimedBy?: JudgeClaimInfo | null;

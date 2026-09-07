@@ -41,6 +41,13 @@ interface UniversityContactPerson {
   designation?: string;
 }
 
+interface PrizeItem {
+  rank: number;
+  amount: number;
+  label?: string;
+  gift?: string;
+}
+
 interface University {
   id: string;
   name: string;
@@ -51,6 +58,12 @@ interface University {
   registrationClosed?: boolean;
   discordInviteUrl?: string;
   contactPerson?: UniversityContactPerson | null;
+  kind?: 'university' | 'community';
+  participationMode?: 'team' | 'individual';
+  teamSize?: number;
+  winnerMode?: 'tracks' | 'overall';
+  rankPrizes?: PrizeItem[];
+  tracks?: { id: string; name: string; winnersCount?: number; rankPrizes?: PrizeItem[] }[];
   createdAt: string;
   updatedAt: string;
 }
@@ -58,6 +71,7 @@ interface University {
 interface UniversityHackathonContentProps {
   university: University;
   apiBase: string;
+  variant?: 'university' | 'community';
 }
 
 function parseUniversityDates(dateStr: string) {
@@ -84,20 +98,50 @@ const PRIZE_POOL_OVERRIDES: Record<string, { full: string; short: string }> = {
 
 const DEFAULT_PRIZE_POOL = { full: '₹10,00,000', short: '₹10L' } as const;
 
+function formatPrizeAmount(amount: number): string {
+  if (!amount) return '';
+  return `$${amount.toLocaleString('en-US')}`;
+}
+
+function formatPrizeLine(prize: PrizeItem): string {
+  const parts = [
+    prize.label || `${prize.rank}${prize.rank === 1 ? 'st' : prize.rank === 2 ? 'nd' : prize.rank === 3 ? 'rd' : 'th'}`,
+    prize.amount ? formatPrizeAmount(prize.amount) : '',
+    prize.gift || '',
+  ].filter(Boolean);
+  return parts.join(' — ');
+}
+
 export default function UniversityHackathonContent({
   university,
   apiBase,
+  variant = 'university',
 }: UniversityHackathonContentProps) {
+  const isCommunity = variant === 'community' || university.kind === 'community';
+  const isIndividual = isCommunity && university.participationMode === 'individual';
+  const teamSize = isIndividual ? 1 : (isCommunity ? university.teamSize || 4 : 4);
+  const extraMemberCount = Math.max(0, teamSize - 1);
   const [teamName, setTeamName] = useState('');
   const [leaderName, setLeaderName] = useState('');
   const [leaderEmail, setLeaderEmail] = useState('');
-  const [memberEmails, setMemberEmails] = useState<string[]>(['', '', '']);
+  const [memberEmails, setMemberEmails] = useState<string[]>(
+    () => Array.from({ length: extraMemberCount }, () => ''),
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<any | null>(null);
 
   const { day1, day2 } = parseUniversityDates(university.date);
-  const prizePool = PRIZE_POOL_OVERRIDES[university.id] ?? DEFAULT_PRIZE_POOL;
+  const computedPrizeTotal = (university.winnerMode === 'tracks'
+    ? (university.tracks || []).flatMap((t) => t.rankPrizes || [])
+    : university.rankPrizes || []
+  ).reduce((sum, p) => sum + (p.amount || 0), 0);
+  const prizePool = isCommunity
+    ? {
+        full: computedPrizeTotal ? `$${computedPrizeTotal.toLocaleString('en-US')}` : 'Prizes',
+        short: computedPrizeTotal ? `$${computedPrizeTotal.toLocaleString('en-US')}` : 'Prizes',
+      }
+    : (PRIZE_POOL_OVERRIDES[university.id] ?? DEFAULT_PRIZE_POOL);
   const registrationClosed = university.registrationClosed === true;
 
   const timelineData = [
@@ -107,12 +151,17 @@ export default function UniversityHackathonContent({
         <div className="space-y-4">
           <p className="text-foreground text-sm md:text-base font-bold font-poppins">{day1}</p>
           <div className="grid gap-3">
-            {[
-              { title: "Keynote Speech", desc: "Opening remarks by the university leads and NitroStack team." },
-              { title: "MCP Introduction", desc: "A deep dive into Model Context Protocol architecture and why it matters." },
-              { title: "NitroStack Walkthrough", desc: "Zero-to-deploy walkthrough showing you how to scaffold your first MCP server." },
-              { title: "Hackathon Starts", desc: "The clock starts ticking. Form teams, brainstorm, and start coding." }
-            ].map((event, idx) => (
+            {(isCommunity
+              ? [
+                  { title: "Hackathon Starts", desc: "The clock starts ticking. Form teams, brainstorm, and start coding." },
+                ]
+              : [
+                  { title: "Keynote Speech", desc: "Opening remarks by the university leads and NitroStack team." },
+                  { title: "MCP Introduction", desc: "A deep dive into Model Context Protocol architecture and why it matters." },
+                  { title: "NitroStack Walkthrough", desc: "Zero-to-deploy walkthrough showing you how to scaffold your first MCP server." },
+                  { title: "Hackathon Starts", desc: "The clock starts ticking. Form teams, brainstorm, and start coding." },
+                ]
+            ).map((event, idx) => (
               <Card key={idx} className="border-white/10 bg-white/[0.02] shadow-sm">
                 <CardContent className="px-5 py-4">
                   <p className="font-bold text-sm text-white font-poppins">{event.title}</p>
@@ -174,8 +223,12 @@ export default function UniversityHackathonContent({
       }
     });
 
-    if (uniqueParticipants.size !== 4) {
-      setErrorMsg('A team must consist of exactly 4 unique members (including the team leader). Please check for duplicate email addresses.');
+    if (uniqueParticipants.size !== teamSize) {
+      setErrorMsg(
+        teamSize === 1
+          ? 'Individual registration requires exactly one email.'
+          : `A team must consist of exactly ${teamSize} unique members (including the team leader). Please check for duplicate email addresses.`,
+      );
       setIsSubmitting(false);
       return;
     }
@@ -397,16 +450,24 @@ export default function UniversityHackathonContent({
               <div className="shrink-0">
                 <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-yellow-400 mb-2">Prize Pool</p>
                 <p className="font-poppins text-5xl font-black text-white tracking-tight sm:text-6xl">{prizePool.short}</p>
-                <p className="mt-1 font-poppins text-sm text-white/50">in cash, credits & rewards</p>
+                <p className="mt-1 font-poppins text-sm text-white/50">
+                  {isCommunity ? 'in cash and gifts' : 'in cash, credits & rewards'}
+                </p>
               </div>
               <div className="h-px w-full bg-white/10 sm:h-20 sm:w-px" />
               <div className="grid grid-cols-2 gap-4 sm:gap-5 flex-1">
-                {[
-                  { icon: Trophy, label: 'Cash prizes' },
-                  { icon: Cpu, label: 'AI credits' },
-                  { icon: Gift, label: 'Goodies & swag' },
-                  { icon: Briefcase, label: 'Internship opportunities' },
-                ].map(({ icon: Icon, label }) => (
+                {(isCommunity
+                  ? [
+                      { icon: Trophy, label: 'Published prizes' },
+                      { icon: Cpu, label: 'Build on NitroStack' },
+                    ]
+                  : [
+                      { icon: Trophy, label: 'Cash prizes' },
+                      { icon: Cpu, label: 'AI credits' },
+                      { icon: Gift, label: 'Goodies & swag' },
+                      { icon: Briefcase, label: 'Internship opportunities' },
+                    ]
+                ).map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/40">
                       <Icon className="h-4 w-4 text-yellow-400" />
@@ -420,7 +481,36 @@ export default function UniversityHackathonContent({
         </div>
       </section>
 
+      {isCommunity && (university.rankPrizes?.length || university.tracks?.some((t) => t.rankPrizes?.length)) && (
+        <section className="relative px-4 py-6 sm:px-6">
+          <div className="mx-auto w-full max-w-[1200px] space-y-4">
+            {university.winnerMode === 'tracks'
+              ? (university.tracks || []).map((track) => (
+                  <div key={track.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                    <p className="font-poppins text-sm font-bold text-white">{track.name}</p>
+                    <ul className="mt-2 space-y-1 text-sm text-white/70">
+                      {(track.rankPrizes || []).map((prize) => (
+                        <li key={prize.rank}>{formatPrizeLine(prize)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              : (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                    <p className="font-poppins text-sm font-bold text-white">Overall winners</p>
+                    <ul className="mt-2 space-y-1 text-sm text-white/70">
+                      {(university.rankPrizes || []).map((prize) => (
+                        <li key={prize.rank}>{formatPrizeLine(prize)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+          </div>
+        </section>
+      )}
+
       {/* Internship & Career Section */}
+      {!isCommunity && (
       <section className="relative px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto w-full max-w-[1200px]">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 items-center">
@@ -474,6 +564,7 @@ export default function UniversityHackathonContent({
           </div>
         </div>
       </section>
+      )}
 
       {/* What You Get Section */}
       <section className="relative px-4 py-12 sm:px-6 sm:py-16">
@@ -485,7 +576,25 @@ export default function UniversityHackathonContent({
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {[
+            {(isCommunity
+              ? [
+                  {
+                    icon: Code2,
+                    title: 'Ship a real MCP server',
+                    desc: 'A deployable MCP integration that runs on production infrastructure and can go on your portfolio.',
+                  },
+                  {
+                    icon: Trophy,
+                    title: 'Win published prizes',
+                    desc: 'Prizes are listed above — cash, gifts, or both — awarded to the top submissions.',
+                  },
+                  {
+                    icon: Cpu,
+                    title: 'Build on NitroStack',
+                    desc: 'Use NitroStack to scaffold, deploy, and demo your MCP during the hackathon.',
+                  },
+                ]
+              : [
               {
                 icon: Code2,
                 title: 'Ship a real MCP server',
@@ -501,7 +610,8 @@ export default function UniversityHackathonContent({
                 title: 'Exclusive goodies & swag',
                 desc: 'NitroStack merch, stickers, hoodies for top teams, and surprise drops throughout the event.',
               },
-            ].map(({ icon: Icon, title, desc }, i) => (
+            ]
+            ).map(({ icon: Icon, title, desc }, i) => (
               <motion.div
                 key={title}
                 initial={{ opacity: 0, y: 18 }}
@@ -568,7 +678,11 @@ export default function UniversityHackathonContent({
         <div className="mx-auto w-full max-w-[800px]">
           <div className="mb-10 text-center">
             <h2 className="font-poppins text-3xl font-bold leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
-              {registrationClosed ? 'Registration Closed' : 'Register Your Team'}
+              {registrationClosed
+                ? 'Registration Closed'
+                : isIndividual
+                  ? 'Register'
+                  : 'Register Your Team'}
             </h2>
             <p className="mt-3 font-poppins text-sm text-white/65 sm:text-base">
               {registrationClosed
@@ -645,7 +759,9 @@ export default function UniversityHackathonContent({
                 )}
 
                 <div className="space-y-2">
-                  <Label htmlFor="teamName" className="text-sm font-bold text-white/60">Team Name *</Label>
+                  <Label htmlFor="teamName" className="text-sm font-bold text-white/60">
+                    {isIndividual ? 'Display name *' : 'Team Name *'}
+                  </Label>
                   <Input
                     id="teamName"
                     value={teamName}
@@ -658,7 +774,9 @@ export default function UniversityHackathonContent({
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="leaderName" className="text-sm font-bold text-white/60">Team Leader Name *</Label>
+                    <Label htmlFor="leaderName" className="text-sm font-bold text-white/60">
+                      {isIndividual ? 'Your Name *' : 'Team Leader Name *'}
+                    </Label>
                     <Input
                       id="leaderName"
                       value={leaderName}
@@ -669,7 +787,9 @@ export default function UniversityHackathonContent({
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="leaderEmail" className="text-sm font-bold text-white/60">Team Leader Email *</Label>
+                    <Label htmlFor="leaderEmail" className="text-sm font-bold text-white/60">
+                      {isIndividual ? 'Your Email *' : 'Team Leader Email *'}
+                    </Label>
                     <Input
                       id="leaderEmail"
                       type="email"
@@ -682,10 +802,11 @@ export default function UniversityHackathonContent({
                   </div>
                 </div>
 
+                {extraMemberCount > 0 && (
                 <div className="space-y-3">
                   <div>
                     <Label className="text-sm font-bold text-white/60">
-                      Additional Team Member Emails * (Exactly 3 required)
+                      Additional Team Member Emails * (Exactly {extraMemberCount} required)
                     </Label>
                   </div>
 
@@ -702,6 +823,7 @@ export default function UniversityHackathonContent({
                     </div>
                   ))}
                 </div>
+                )}
 
                 <Button
                   type="submit"

@@ -399,12 +399,14 @@ function OnboardingWizard({
 }) {
   const [submitting, setSubmitting] = useState(false);
 
-  const steps: { id: Section; done: boolean }[] = [
-    { id: 'general', done: isSectionComplete('general', member) },
-    { id: 'discord', done: isSectionComplete('discord', member) },
-    { id: 'star', done: isSectionComplete('star', member) },
-    { id: 'studentId', done: isSectionComplete('studentId', member) },
-  ];
+  const requireStudentId = member.university?.requireStudentId !== false;
+  const sectionOrder: Section[] = requireStudentId
+    ? SECTION_ORDER
+    : ['general', 'discord', 'star'];
+  const steps: { id: Section; done: boolean }[] = sectionOrder.map((id) => ({
+    id,
+    done: isSectionComplete(id, member),
+  }));
 
   const allDone = steps.every((s) => s.done);
 
@@ -413,9 +415,9 @@ function OnboardingWizard({
     frontierIndex === -1 ? steps.length - 1 : frontierIndex;
 
   const advanceFrom = (current: Section) => {
-    const idx = SECTION_ORDER.indexOf(current);
-    if (idx >= 0 && idx < SECTION_ORDER.length - 1) {
-      setSection(SECTION_ORDER[idx + 1]);
+    const idx = sectionOrder.indexOf(current);
+    if (idx >= 0 && idx < sectionOrder.length - 1) {
+      setSection(sectionOrder[idx + 1]);
     }
   };
 
@@ -517,7 +519,7 @@ function OnboardingWizard({
             onStepComplete={() => advanceFrom('star')}
           />
         )}
-        {section === 'studentId' && (
+        {section === 'studentId' && requireStudentId && (
           <StudentIdStep
             token={token}
             member={member}
@@ -527,6 +529,24 @@ function OnboardingWizard({
             submitting={submitting}
             allDone={allDone}
           />
+        )}
+        {!requireStudentId && section === 'star' && (
+          <div className="mt-6">
+            <Button
+              type="button"
+              disabled={!allDone || submitting || member.status === 'submitted'}
+              onClick={submit}
+              className={PRIMARY_BTN}
+            >
+              {submitting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : member.status === 'submitted' ? (
+                'Submitted'
+              ) : (
+                'Submit onboarding'
+              )}
+            </Button>
+          </div>
         )}
       </div>
     </div>
