@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/posthog';
+import type { ModelPricingRow } from '@/lib/model-pricing';
 
 type TabKey = 'compute' | 'requests' | 'platform' | 'security';
 
@@ -39,7 +40,11 @@ type ComparisonCategory = {
   rows: ComparisonRow[];
 };
 
-const Pricing = () => {
+function formatPerM(v?: number): string {
+  return v && v > 0 ? `$${v.toFixed(2)}` : '–';
+}
+
+const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
   const [activeTab, setActiveTab] = useState<TabKey>('compute');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -476,6 +481,11 @@ const Pricing = () => {
       answer:
         'Pro includes one NitroApp and one NitroChat, each with separate domain and configuration. If you need more services or custom limits, Enterprise plans are available.',
     },
+    {
+      question: 'How is model usage billed?',
+      answer:
+        'NitroStudio, NitroChat, and NitroCloud deduct credits at the per-million-token rates in the table above. Input is the prompt, Output is the completion, and Cache Write / Cache Read apply when the provider supports prompt caching. Rates follow the live catalog and may change.',
+    },
   ];
 
   const activeCategories = useMemo(() => comparisonData[activeTab], [activeTab]);
@@ -723,6 +733,73 @@ const Pricing = () => {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Model pricing</h2>
+            <p className="text-muted-foreground">
+              Per-million-token USD rates for NitroStudio, NitroChat, and NitroCloud.
+            </p>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-border">
+            <table className="min-w-full border-separate border-spacing-0">
+              <thead>
+                <tr>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
+                    Model
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
+                    Input
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
+                    Cache Write
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border border-r border-border">
+                    Cache Read
+                  </th>
+                  <th className="bg-background/90 px-5 py-4 text-left text-sm font-medium border-b border-border">
+                    Output
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {models.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={5}
+                      className="px-5 py-10 text-center text-sm text-muted-foreground"
+                    >
+                      Model pricing is temporarily unavailable.
+                    </td>
+                  </tr>
+                ) : (
+                  models.map((model) => (
+                    <tr key={model.id}>
+                      <td className="px-5 py-3.5 border-b border-border border-r border-border">
+                        <div className="text-sm text-foreground">{model.name}</div>
+                        {model.provider ? (
+                          <div className="text-xs text-muted-foreground mt-0.5">{model.provider}</div>
+                        ) : null}
+                      </td>
+                      <td className="px-5 py-3.5 text-sm font-mono border-b border-border border-r border-border">
+                        {formatPerM(model.pricing.inputPerM)}
+                      </td>
+                      <td className="px-5 py-3.5 text-sm font-mono border-b border-border border-r border-border">
+                        {formatPerM(model.pricing.cacheWritePerM)}
+                      </td>
+                      <td className="px-5 py-3.5 text-sm font-mono border-b border-border border-r border-border">
+                        {formatPerM(model.pricing.cacheReadPerM)}
+                      </td>
+                      <td className="px-5 py-3.5 text-sm font-mono border-b border-border">
+                        {formatPerM(model.pricing.outputPerM)}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
         </section>
 
