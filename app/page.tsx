@@ -23,6 +23,7 @@ import {
 } from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
 import { fetchNitrostackNpmDownloads } from '@/lib/npm-downloads';
+import { fetchPlatformStats } from '@/lib/platform-stats';
 import type { StoryPreview } from '@/lib/sanity-stories';
 import type { LandingHighlight } from '@/lib/highlights';
 
@@ -63,15 +64,23 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [sanityTestimonials, sanityLogos, npmDownloads, useCases, caseStudies, highlights] =
-    await Promise.all([
-      client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
-      client.fetch(clientLogosQuery).catch(() => []),
-      fetchNitrostackNpmDownloads().catch(() => null),
-      client.fetch<StoryPreview[]>(useCasesPreviewQuery).catch(() => []),
-      client.fetch<StoryPreview[]>(caseStudiesPreviewQuery).catch(() => []),
-      client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
-    ]);
+  const [
+    sanityTestimonials,
+    sanityLogos,
+    npmDownloads,
+    platformStats,
+    useCases,
+    caseStudies,
+    highlights,
+  ] = await Promise.all([
+    client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
+    client.fetch(clientLogosQuery).catch(() => []),
+    fetchNitrostackNpmDownloads().catch(() => null),
+    fetchPlatformStats().catch(() => null),
+    client.fetch<StoryPreview[]>(useCasesPreviewQuery).catch(() => []),
+    client.fetch<StoryPreview[]>(caseStudiesPreviewQuery).catch(() => []),
+    client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
+  ]);
 
   const testimonials = transformTestimonials(sanityTestimonials);
   const logos = transformLogos(sanityLogos);
@@ -82,7 +91,7 @@ export default async function Home() {
         <Hero />
         <LogoChain logos={logos} />
         <LandingHighlights items={highlights ?? []} />
-        <NpmDownloadsShowcase initial={npmDownloads} />
+        <NpmDownloadsShowcase initial={npmDownloads} platformStats={platformStats} />
         <Products />
         <FeaturedCaseStudies items={caseStudies ?? []} />
         <FeaturedUseCases items={useCases ?? []} />
@@ -90,7 +99,7 @@ export default async function Home() {
         <StartupPartners />
         <MoonshotPartnership />
         <Community />
-        <LandingFaq />
+        <LandingFaq platformStats={platformStats} />
         <FinalCTA />
       </main>
     </PageShell>
