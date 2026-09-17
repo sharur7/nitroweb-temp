@@ -222,9 +222,9 @@ export default function HackathonRegisterPage() {
                       </Button>
                       <p className="mt-4 text-xs text-foreground/50">
                         By submitting this form, you agree to our{' '}
-                        <Link href="#" className="text-foreground/70 underline hover:text-foreground">Terms of Service</Link>
+                        <Link href="/terms" className="text-foreground/70 underline hover:text-foreground">Terms of Service</Link>
                         {' '}and{' '}
-                        <Link href="#" className="text-foreground/70 underline hover:text-foreground">Privacy Policy</Link>.
+                        <Link href="/privacy" className="text-foreground/70 underline hover:text-foreground">Privacy Policy</Link>.
                       </p>
                     </div>
                   </form>

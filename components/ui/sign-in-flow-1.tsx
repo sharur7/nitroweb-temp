@@ -625,23 +625,23 @@ export const SignInPage = ({ className }: SignInPageProps) => {
 
                     <p className="text-xs text-foreground/40 pt-10">
                       By signing up, you agree to the{" "}
-                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                      <Link href="/terms" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         MSA
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                      <Link href="/terms" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Product Terms
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                      <Link href="/dpa" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Policies
                       </Link>
                       ,{" "}
-                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                      <Link href="/privacy" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Privacy Notice
                       </Link>
                       , and{" "}
-                      <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                      <Link href="/privacy" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                         Cookie Notice
                       </Link>
                       .
@@ -732,23 +732,23 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     <div className="pt-16">
                       <p className="text-xs text-foreground/40">
                         By signing up, you agree to the{" "}
-                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                        <Link href="/terms" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           MSA
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                        <Link href="/terms" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Product Terms
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                        <Link href="/dpa" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Policies
                         </Link>
                         ,{" "}
-                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                        <Link href="/privacy" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Privacy Notice
                         </Link>
                         , and{" "}
-                        <Link href="#" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
+                        <Link href="/privacy" className="underline text-foreground/40 hover:text-foreground/60 transition-colors">
                           Cookie Notice
                         </Link>
                         .
