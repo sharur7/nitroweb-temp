@@ -2,17 +2,21 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
-import { Cloud, Download, MessageCircle, Workflow } from 'lucide-react';
+import { Activity, Cloud, Download, MessageCircle, Workflow } from 'lucide-react';
 import { type NpmDownloadsSummary } from '@/lib/npm-downloads';
+import {
+  FALLBACK_PLATFORM_STATS,
+  formatStatForCopy,
+  type PlatformStats,
+} from '@/lib/platform-stats';
 
 interface NpmDownloadsShowcaseProps {
   initial: NpmDownloadsSummary | null;
+  platformStats?: PlatformStats | null;
 }
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const NITROCLOUD_DEPLOYMENTS = 20_000;
-const TOOL_CALLS = 10_000_000;
 const MCP_COMMUNITY_MEMBERS = 2_500;
 const DISCORD_URL = 'https://discord.gg/uVWey6UhuD';
 
@@ -91,10 +95,18 @@ interface MetricCard {
 
 /**
  * Single landing-page section covering NitroStack scale: npm downloads,
- * NitroCloud deployments, production tool calls, and the MCP community.
+ * NitroCloud deployments, requests, production tool calls, and the MCP community.
  */
-export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcaseProps) {
+export default function NpmDownloadsShowcase({
+  initial,
+  platformStats,
+}: NpmDownloadsShowcaseProps) {
   const npmTotal = initial && initial.total > 0 ? initial.total : null;
+  const live = Boolean(platformStats);
+  const stats = platformStats ?? FALLBACK_PLATFORM_STATS;
+  const deployments = stats.deployments > 0 ? stats.deployments : FALLBACK_PLATFORM_STATS.deployments;
+  const toolCalls = stats.toolCalls > 0 ? stats.toolCalls : FALLBACK_PLATFORM_STATS.toolCalls;
+  const requests = stats.requests > 0 ? stats.requests : null;
 
   const metrics: MetricCard[] = [
     ...(npmTotal
@@ -111,18 +123,33 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
       : []),
     {
       key: 'deployments',
-      value: NITROCLOUD_DEPLOYMENTS,
+      value: deployments,
       label: 'NitroCloud deployments',
       detail: 'MCP servers and MCP apps deployed on NitroCloud',
       icon: <Cloud className="h-4 w-4" aria-hidden />,
+      live,
       formatter: (n) => Math.round(n).toLocaleString(),
     },
+    ...(requests
+      ? [
+          {
+            key: 'requests',
+            value: requests,
+            label: 'NitroCloud requests',
+            detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
+            icon: <Activity className="h-4 w-4" aria-hidden />,
+            live,
+            formatter: (n) => formatCompact(n),
+          } satisfies MetricCard,
+        ]
+      : []),
     {
       key: 'tool-calls',
-      value: TOOL_CALLS,
+      value: toolCalls,
       label: 'NitroStack Cloud tool calls',
       detail: 'Authenticated tool calls executed through NitroStack Cloud',
       icon: <Workflow className="h-4 w-4" aria-hidden />,
+      live,
       formatter: (n) => formatCompact(n),
     },
     {
@@ -135,6 +162,10 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
       href: DISCORD_URL,
     },
   ];
+
+  const intro = requests
+    ? `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`
+    : `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed more than ${formatStatForCopy(deployments)} MCP servers on NitroCloud, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`;
 
   return (
     <section
@@ -212,13 +243,14 @@ export default function NpmDownloadsShowcase({ initial }: NpmDownloadsShowcasePr
           transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
           className="mx-auto mt-5 max-w-2xl text-center font-poppins text-base leading-relaxed text-foreground/60 dark:text-white/60"
         >
-          NitroStack is a production Model Context Protocol platform. Teams install the
-          open-source NitroStack SDK from npm, have deployed more than 20,000 MCP servers on
-          NitroCloud, executed 10 million tool calls through NitroStack Cloud, and grown a
-          2,500+ member MCP community.
+          {intro}
         </motion.p>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          className={`mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+            metrics.length >= 5 ? 'xl:grid-cols-5' : 'xl:grid-cols-4'
+          }`}
+        >
           {metrics.map((metric, index) => {
             const content = (
               <>
