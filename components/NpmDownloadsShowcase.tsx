@@ -118,6 +118,7 @@ export default function NpmDownloadsShowcase({
             detail: 'All-time installs of the NitroStack MCP SDK — @nitrostack/cli, /core, and /widgets',
             icon: <Download className="h-4 w-4" aria-hidden />,
             live: true,
+            formatter: formatCompact,
           } satisfies MetricCard,
         ]
       : []),
@@ -128,7 +129,7 @@ export default function NpmDownloadsShowcase({
       detail: 'MCP servers and MCP apps deployed on NitroCloud',
       icon: <Cloud className="h-4 w-4" aria-hidden />,
       live,
-      formatter: (n) => Math.round(n).toLocaleString(),
+      formatter: formatCompact,
     },
     ...(requests
       ? [
@@ -139,7 +140,7 @@ export default function NpmDownloadsShowcase({
             detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
             icon: <Activity className="h-4 w-4" aria-hidden />,
             live,
-            formatter: (n) => formatCompact(n),
+            formatter: formatCompact,
           } satisfies MetricCard,
         ]
       : []),
@@ -150,7 +151,7 @@ export default function NpmDownloadsShowcase({
       detail: 'Authenticated tool calls executed through NitroStack Cloud',
       icon: <Workflow className="h-4 w-4" aria-hidden />,
       live,
-      formatter: (n) => formatCompact(n),
+      formatter: formatCompact,
     },
     {
       key: 'community',
