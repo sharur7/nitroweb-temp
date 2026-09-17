@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   },
   // Enable standalone output for Docker
   output: 'standalone',
+  outputFileTracingIncludes: {
+    '/privacy': ['./content/legal/**/*'],
+    '/terms': ['./content/legal/**/*'],
+    '/dpa': ['./content/legal/**/*'],
+  },
   images: {
     remotePatterns: [
       {

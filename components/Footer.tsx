@@ -211,9 +211,29 @@ export default function Footer() {
                                 &copy; 2026 {data.brand.name}
                             </p>
                         </div>
-                        <p className="text-center text-sm text-secondary-foreground/70 sm:text-right">
-                            All rights reserved.
-                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end">
+                            <Link
+                                href="/terms"
+                                className="text-sm text-secondary-foreground/70 transition hover:text-foreground"
+                            >
+                                Terms
+                            </Link>
+                            <Link
+                                href="/privacy"
+                                className="text-sm text-secondary-foreground/70 transition hover:text-foreground"
+                            >
+                                Privacy
+                            </Link>
+                            <Link
+                                href="/dpa"
+                                className="text-sm text-secondary-foreground/70 transition hover:text-foreground"
+                            >
+                                DPA
+                            </Link>
+                            <p className="text-sm text-secondary-foreground/70">
+                                All rights reserved.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

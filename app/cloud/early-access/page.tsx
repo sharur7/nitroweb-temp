@@ -226,9 +226,9 @@ export default function EarlyAccessPage() {
                       </Button>
                       <p className="text-xs text-foreground/50 mt-4">
                         By submitting this form, you agree to our{' '}
-                        <Link href="#" className="underline text-foreground/70 hover:text-foreground">Terms of Service</Link>
+                        <Link href="/terms" className="underline text-foreground/70 hover:text-foreground">Terms of Service</Link>
                         {' '}and{' '}
-                        <Link href="#" className="underline text-foreground/70 hover:text-foreground">Privacy Policy</Link>.
+                        <Link href="/privacy" className="underline text-foreground/70 hover:text-foreground">Privacy Policy</Link>.
                       </p>
                     </div>
                   </form>
