@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
-import { Activity, Cloud, Download, MessageCircle, Workflow } from 'lucide-react';
+import { Activity, Cloud, Download, MessageCircle } from 'lucide-react';
 import { type NpmDownloadsSummary } from '@/lib/npm-downloads';
 import {
   FALLBACK_PLATFORM_STATS,
@@ -144,15 +144,16 @@ export default function NpmDownloadsShowcase({
           } satisfies MetricCard,
         ]
       : []),
-    {
-      key: 'tool-calls',
-      value: toolCalls,
-      label: 'NitroStack Cloud tool calls',
-      detail: 'Authenticated tool calls executed through NitroStack Cloud',
-      icon: <Workflow className="h-4 w-4" aria-hidden />,
-      live,
-      formatter: formatCompact,
-    },
+    // Commented out for now — re-enable when tool-call analytics are ready.
+    // {
+    //   key: 'tool-calls',
+    //   value: toolCalls,
+    //   label: 'NitroStack Cloud tool calls',
+    //   detail: 'Authenticated tool calls executed through NitroStack Cloud',
+    //   icon: <Workflow className="h-4 w-4" aria-hidden />,
+    //   live,
+    //   formatter: formatCompact,
+    // },
     {
       key: 'community',
       value: MCP_COMMUNITY_MEMBERS,
