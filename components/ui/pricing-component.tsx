@@ -40,6 +40,25 @@ type ComparisonCategory = {
   rows: ComparisonRow[];
 };
 
+const PRICING = {
+  plans: {
+    hobby: {
+      monthlyPrice: 0,
+      requestsPerMonth: '30k',
+      requestsPerDay: '~1,000',
+    },
+    pro: {
+      monthlyPrice: 30,
+      requestsPerMonth: '300k',
+      requestsPerDay: '~10,000',
+    },
+    enterprise: {}, // no set price — purely request-based
+  },
+  overagePerThousand: 0.1,
+} as const;
+
+const usd = (v: number) => `$${v.toFixed(2)}`;
+
 function formatPerM(v?: number): string {
   return v && v > 0 ? `$${v.toFixed(2)}` : '–';
 }
@@ -52,7 +71,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
     {
       name: 'Hobby',
       description: 'For developers evaluating and building personal projects.',
-      price: '$0',
+      price: `$${PRICING.plans.hobby.monthlyPrice}`,
       period: '/mo',
       priceNote: 'Free, forever',
       cta: 'Get Started Free',
@@ -68,7 +87,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
         {
           title: 'Requests',
           features: [
-            { text: '500K requests/mo', emphasize: true },
+            { text: `${PRICING.plans.hobby.requestsPerMonth} requests/mo`, emphasize: true },
             { text: '30 req/min rate limit' },
             { text: 'Burst: 10 req/s for 30s' },
             { text: 'Overage (hard cut at limit)', included: false },
@@ -88,9 +107,9 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
     {
       name: 'Pro',
       description: 'For production teams running real MCP workloads.',
-      price: '$29',
+      price: `$${PRICING.plans.pro.monthlyPrice}`,
       period: '/org/mo',
-      priceNote: 'Billed monthly · $5 per 1M extra requests',
+      priceNote: `Billed monthly · ${usd(PRICING.overagePerThousand)} per 1k extra requests · beyond 10M, talk to us`,
       cta: 'Upgrade to Pro',
       ctaHref: 'https://cloud.nitrostack.ai/auth/login',
       highlighted: true,
@@ -106,10 +125,10 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
         {
           title: 'Requests',
           features: [
-            { text: '5M requests/mo included', emphasize: true },
+            { text: `${PRICING.plans.pro.requestsPerMonth} requests/mo included`, emphasize: true },
             { text: '300 req/min rate limit' },
             { text: 'Burst: 50 req/s for 60s' },
-            { text: 'Overage requests (10M extra)*' },
+            { text: `Overage requests (up to 10M extra, ${usd(PRICING.overagePerThousand)} / 1k; beyond that, talk to us)*` },
           ],
         },
         {
@@ -128,7 +147,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
       name: 'Enterprise',
       description: 'Dedicated infrastructure, custom SLAs, and advanced controls.',
       price: 'Custom',
-      priceNote: 'Starts at $199/mo · volume discounts',
+      priceNote: 'Starts at $250/mo · volume discounts',
       cta: 'Talk to Sales',
       ctaHref: 'https://cloud.nitrostack.ai/contact',
       sections: [
@@ -206,15 +225,15 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
         rows: [
           {
             label: 'Requests / month',
-            hobby: { text: '500K', kind: 'accent' },
-            pro: { text: '5M', kind: 'accent' },
+            hobby: { text: `${PRICING.plans.hobby.requestsPerMonth}`, kind: 'accent' },
+            pro: { text: `${PRICING.plans.pro.requestsPerMonth}`, kind: 'accent' },
             enterprise: { text: 'Custom' },
           },
           {
             label: 'Requests / day (avg)',
-            hobby: { text: '~16,600' },
-            pro: { text: '~166,000' },
-            enterprise: { text: 'Unlimited' },
+            hobby: { text: PRICING.plans.hobby.requestsPerDay },
+            pro: { text: PRICING.plans.pro.requestsPerDay },
+            enterprise: { text: 'Custom' },
           },
           {
             label: 'At limit behavior',
@@ -247,7 +266,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
           {
             label: 'Overage rate',
             hobby: { text: '—', kind: 'dash' },
-            pro: { text: '$5 / 1M', kind: 'accent' },
+            pro: { text: `${usd(PRICING.overagePerThousand)} / 1k`, kind: 'accent' },
             enterprise: { text: 'Custom' },
           },
           {
@@ -424,11 +443,14 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
   const overageCards = [
     {
       label: 'Requests',
-      price: '$5',
-      unit: 'per 1M requests',
+      price: usd(PRICING.overagePerThousand),
+      unit: 'per 1,000 requests',
       note: 'Applies to Pro plans when usage-based billing is enabled.',
       tiers: [
-        { range: '0-10M extra', value: '$5 / 1M' },
+        { range: 'Pro (beyond 300k/mo, up to 10M extra)', value: `${usd(PRICING.overagePerThousand)} / 1k` },
+        { range: 'Beyond 10M extra', value: 'Custom — talk to us' },
+        { range: 'Hobby', value: 'Hard cap — no overage' },
+        { range: 'Enterprise', value: 'Custom' },
       ],
     },
     {
@@ -464,7 +486,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
     {
       question: 'What happens when I hit my request limit?',
       answer:
-        "Hobby plans are hard-blocked after 500K requests until the next cycle. Pro plans continue serving traffic and bill overage beyond 5M requests. You'll receive usage alerts at key thresholds so there are no surprises.",
+        `Hobby plans are hard-blocked after ${PRICING.plans.hobby.requestsPerMonth} requests until the next cycle. Pro plans continue serving traffic and bill overage at ${usd(PRICING.overagePerThousand)} per 1,000 requests beyond ${PRICING.plans.pro.requestsPerMonth}. You'll receive usage alerts at key thresholds so there are no surprises.`,
     },
     {
       question: 'What happens when my traffic spikes?',
