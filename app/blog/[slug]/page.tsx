@@ -385,9 +385,9 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-12 sm:px-6">
         {post.mainImage && (
-          <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-xl border border-border">
+          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-border">
             <Image
-              src={urlFor(post.mainImage).width(1200).height(675).url()}
+              src={urlFor(post.mainImage).width(1200).auto('format').url()}
               alt={post.mainImage.alt || post.title}
               fill
               className="object-cover"
