@@ -14,7 +14,7 @@ function coverUrl(item: StoryPreview, square: boolean): string | null {
   if (item.mainImage?.asset) {
     return square
       ? urlFor(item.mainImage).width(800).height(800).url()
-      : urlFor(item.mainImage).width(640).height(400).url();
+      : urlFor(item.mainImage).width(800).auto('format').url();
   }
   const videoId = item.mainVideoLink ? getYouTubeVideoId(item.mainVideoLink) : null;
   return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
@@ -136,15 +136,15 @@ export function StoryListing({
                   <Link href={href} className="block shrink-0">
                     <div
                       className={`overflow-hidden border-b border-border ${
-                        isSquare ? 'aspect-square' : 'aspect-[16/10]'
+                        isSquare ? 'aspect-square' : 'aspect-[1200/630]'
                       }`}
                     >
                       {image ? (
                         <Image
                           src={image}
                           alt={item.mainImage?.alt || item.title}
-                          width={isSquare ? 800 : 640}
-                          height={isSquare ? 800 : 400}
+                          width={isSquare ? 800 : 800}
+                          height={isSquare ? 800 : 420}
                           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       ) : (
