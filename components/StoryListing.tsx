@@ -143,7 +143,7 @@ export function StoryListing({
                         <Image
                           src={image}
                           alt={item.mainImage?.alt || item.title}
-                          width={800}
+                          width={isSquare ? 800 : 800}
                           height={isSquare ? 800 : 420}
                           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
