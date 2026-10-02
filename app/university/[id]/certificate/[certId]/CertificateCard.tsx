@@ -15,9 +15,6 @@ interface CertificateCardProps {
   role?: 'Participant' | 'Volunteer' | 'Judge';
 }
 
-const LINKEDIN_TAGS = '@NitroStack @mcptothemoon @Wekan';
-const HASHTAGS = '#MCPToTheMoon #NitroStack #Hackathon #BuildInPublic #MCP #AIAgents';
-
 export function CertificateCard({
   memberName,
   teamName,
@@ -30,12 +27,15 @@ export function CertificateCard({
   const [copied, setCopied] = useState(false);
 
   // Build the suggested LinkedIn post
-  const linkedInText =
+  const roleLine =
     role === 'Judge'
-      ? `🚀 Proud to have served as a judge at the ${universityName} NitroStack MCP to the Moon Hackathon!\n\nAmazing experience reviewing agentic AI builds on the Model Context Protocol.\n\nGrateful to ${LINKEDIN_TAGS} for hosting this incredible builder community. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`
+      ? `I judged the ${universityName} NitroStack Hackathon.`
       : role === 'Volunteer'
-        ? `🚀 Proud to have volunteered at the ${universityName} NitroStack MCP to the Moon Hackathon!\n\nGrateful to ${LINKEDIN_TAGS} for an incredible community experience. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`
-        : `🚀 Proud to have participated in the NitroStack MCP to the Moon Hackathon!\n\nBuilt with MCP, Wekan & NitroStack cloud infrastructure as part of team "${teamName}".\n\nGrateful to ${LINKEDIN_TAGS} for an incredible hackathon experience — amazing mentors, real infra, and a great community. 🙌\n\n🏅 My verified certificate: ${certificateUrl}\n\n${HASHTAGS}`;
+        ? `I volunteered at the ${universityName} NitroStack Hackathon.`
+        : teamName
+          ? `I participated in the ${universityName} NitroStack Hackathon with ${teamName}.`
+          : `I participated in the ${universityName} NitroStack Hackathon.`;
+  const linkedInText = `${roleLine}\n\nCertificate: ${certificateUrl}`;
 
   const openLinkedIn = () => {
     const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(certificateUrl)}&summary=${encodeURIComponent(linkedInText)}`;

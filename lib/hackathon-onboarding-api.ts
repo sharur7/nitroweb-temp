@@ -177,6 +177,7 @@ export interface MemberUniversity {
   discordInviteUrl?: string;
   starRepo?: string;
   kind?: 'university' | 'community';
+  participationMode?: 'team' | 'individual';
   requireStudentId?: boolean;
 }
 
@@ -192,6 +193,7 @@ export interface MemberState {
   linkedinUrl?: string | null;
   instagramUrl?: string | null;
   discordJoined: boolean;
+  xFollowed: boolean;
   githubUsername?: string | null;
   starred: boolean;
   forked?: boolean;
@@ -373,6 +375,7 @@ export interface VolunteerTeamMember {
   linkedinUrl?: string | null;
   instagramUrl?: string | null;
   discordJoined: boolean;
+  xFollowed: boolean;
   githubUsername?: string | null;
   starred: boolean;
   forked?: boolean;
@@ -454,6 +457,8 @@ export const memberApi = {
     uploadMemberAsset('studentId', file, token, options),
   markDiscordJoined: (token: string) =>
     jsonRequest<MemberState>('/member/discord-joined', 'POST', undefined, token),
+  markXFollowed: (token: string, profile: string) =>
+    jsonRequest<MemberState>('/member/x-followed', 'POST', { profile }, token),
   verifyStar: (token: string, githubUsername: string) =>
     jsonRequest<MemberState>(
       '/member/verify-star',

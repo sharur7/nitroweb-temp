@@ -22,7 +22,13 @@ async function getEventDetails(id: string) {
     if (!res.ok) return null;
     const body = await res.json();
     if (body?.success && body.data) {
-      return body.data as { id: string; name: string; logo?: string; date: string };
+      return body.data as {
+        id: string;
+        name: string;
+        logo?: string;
+        date: string;
+        participationMode?: 'team' | 'individual';
+      };
     }
   } catch (error) {
     console.error('Error fetching community hackathon details:', error);
@@ -35,12 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = await getEventDetails(id);
   if (!event) {
     return {
-      title: 'Team Onboarding | NitroStack Community Hackathon',
+      title: 'Onboarding | NitroStack Community Hackathon',
       description: 'Complete your NitroStack community hackathon onboarding.',
     };
   }
   return {
-    title: `Team Onboarding | ${event.name} Community Hackathon`,
+    title: `Onboarding | ${event.name}`,
     description: `Complete your onboarding for ${event.name}.`,
   };
 }
@@ -62,6 +68,7 @@ export default async function CommunityTeamOnboardingPage({ params }: Props) {
         universityName={event.name}
         universityDate={event.date}
         universityLogo={event.logo}
+        individual={event.participationMode === 'individual'}
       />
     </PageShell>
   );

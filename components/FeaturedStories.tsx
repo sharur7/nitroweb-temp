@@ -17,9 +17,11 @@ import {
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-function storyImageUrl(item: StoryPreview, width: number, height: number): string | null {
+function storyImageUrl(item: StoryPreview, width: number, height?: number): string | null {
   if (item.mainImage?.asset) {
-    return urlFor(item.mainImage).width(width).height(height).url();
+    return height
+      ? urlFor(item.mainImage).width(width).height(height).url()
+      : urlFor(item.mainImage).width(width).auto('format').url();
   }
   const videoId = item.mainVideoLink ? getYouTubeVideoId(item.mainVideoLink) : null;
   if (videoId) {
@@ -34,11 +36,11 @@ function StoryMedia({
   height,
   className,
   priority = false,
-  overlay = true,
+  overlay = false,
 }: {
   item: StoryPreview;
   width: number;
-  height: number;
+  height?: number;
   className?: string;
   priority?: boolean;
   overlay?: boolean;
@@ -172,8 +174,7 @@ function FeaturedStories({
                   <StoryMedia
                     item={item}
                     width={800}
-                    height={500}
-                    className="aspect-[16/10]"
+                    className="aspect-[1200/630]"
                     overlay={false}
                     priority={index === 0}
                   />
@@ -216,8 +217,8 @@ function FeaturedStories({
                 <StoryMedia
                   item={first}
                   width={1200}
-                  height={800}
                   className="absolute inset-0"
+                  overlay
                   priority
                 />
                 <div className="relative mt-auto p-6 sm:p-8">
@@ -257,8 +258,7 @@ function FeaturedStories({
                   >
                     <StoryMedia
                       item={item}
-                      width={480}
-                      height={360}
+                      width={640}
                       className="relative w-[42%] min-h-[140px] min-w-[128px] self-stretch"
                     />
                     <div className="flex flex-1 flex-col justify-center p-5">
@@ -295,27 +295,30 @@ function FeaturedStories({
                   href={storyHref(collection, item.slug.current)}
                   className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <StoryMedia item={item} width={800} height={500} className="aspect-[16/10]" />
-                  <div className="relative -mt-10 flex flex-1 flex-col p-5 pt-0">
-                    <div className="rounded-2xl border border-border bg-card/95 p-5 shadow-sm backdrop-blur-md">
-                      {item.categories?.[0] ? (
-                        <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#187CF4]">
-                          {item.categories[0].title}
-                        </span>
-                      ) : null}
-                      <h3 className="font-poppins text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#187CF4]">
-                        {item.title}
-                      </h3>
-                      {item.excerpt ? (
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground/55">
-                          {item.excerpt}
-                        </p>
-                      ) : null}
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                        Read the project
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <StoryMedia
+                    item={item}
+                    width={800}
+                    className="aspect-[1200/630]"
+                    overlay={false}
+                  />
+                  <div className="flex flex-1 flex-col p-5">
+                    {item.categories?.[0] ? (
+                      <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#187CF4]">
+                        {item.categories[0].title}
                       </span>
-                    </div>
+                    ) : null}
+                    <h3 className="font-poppins text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#187CF4]">
+                      {item.title}
+                    </h3>
+                    {item.excerpt ? (
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground/55">
+                        {item.excerpt}
+                      </p>
+                    ) : null}
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                      Read the project
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
                   </div>
                 </Link>
               </motion.div>

@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           // Token-gated hackathon flows: thin/private, keep out of the index.
           // Public showcase pages (/university/*/submissions and
           // /university/*/certificate) remain crawlable.
+          '/referral/',
           '/university/*/team/',
           '/university/*/judge/',
           '/university/*/volunteer/',

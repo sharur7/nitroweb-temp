@@ -15,13 +15,10 @@ import {
   Users,
   AlertCircle,
   Trophy,
-  Flame,
   Gift,
   Briefcase,
   Star,
   Zap,
-  Clock,
-  AlertTriangle,
   Mail,
   Phone,
 } from 'lucide-react';
@@ -153,13 +150,13 @@ export default function UniversityHackathonContent({
           <div className="grid gap-3">
             {(isCommunity
               ? [
-                  { title: "Hackathon Starts", desc: "The clock starts ticking. Form teams, brainstorm, and start coding." },
+                  { title: "Hackathon Starts", desc: isIndividual ? "Build starts." : "Teams start building." },
                 ]
               : [
                   { title: "Keynote Speech", desc: "Opening remarks by the university leads and NitroStack team." },
-                  { title: "MCP Introduction", desc: "A deep dive into Model Context Protocol architecture and why it matters." },
-                  { title: "NitroStack Walkthrough", desc: "Zero-to-deploy walkthrough showing you how to scaffold your first MCP server." },
-                  { title: "Hackathon Starts", desc: "The clock starts ticking. Form teams, brainstorm, and start coding." },
+                  { title: "MCP Introduction", desc: "An introduction to Model Context Protocol." },
+                  { title: "NitroStack Walkthrough", desc: "A walkthrough of scaffolding an MCP server with NitroStack." },
+                  { title: "Hackathon Starts", desc: "Build starts." },
                 ]
             ).map((event, idx) => (
               <Card key={idx} className="border-white/10 bg-white/[0.02] shadow-sm">
@@ -183,7 +180,7 @@ export default function UniversityHackathonContent({
           <div className="grid gap-3">
             {[
               { title: "Hackathon Ends", desc: "Submissions close. Code must be pushed to GitHub with a live deployment." },
-              { title: "Judging Starts", desc: "NitroStack engineers and faculty review live deployments and repository architecture." },
+              { title: "Judging Starts", desc: "Judges review live deployments and repository architecture." },
               { title: "Closing Ceremony", desc: "Winners announced, prizes distributed, and closing remarks." }
             ].map((event, idx) => (
               <Card key={idx} className="border-white/10 bg-white/[0.02] shadow-sm">
@@ -235,7 +232,7 @@ export default function UniversityHackathonContent({
 
     const payload = {
       universityId: university.id,
-      teamName: teamName.trim(),
+      teamName: isIndividual ? leaderName.trim() : teamName.trim(),
       teamLeaderEmail: leaderEmail.trim(),
       teamLeaderName: leaderName.trim(),
       participants: Array.from(uniqueParticipants),
@@ -286,18 +283,6 @@ export default function UniversityHackathonContent({
     <main className="relative overflow-hidden bg-background text-foreground min-h-screen">
       <Background />
 
-      {/* Urgency Banner */}
-      {!registrationClosed && (
-        <div className="relative z-10 border-b border-[#FF4444]/30 bg-[#FF4444]/[0.08] py-3 px-4 text-center backdrop-blur-md">
-          <p className="font-poppins text-xs font-bold uppercase tracking-[0.18em] text-[#FF9999] sm:text-sm">
-            <AlertTriangle className="inline h-3.5 w-3.5 mr-1.5 mb-0.5" />
-            Registrations closing soon — only a limited number of teams will be accepted.{' '}
-            <button onClick={scrollToRegister} className="underline text-white hover:text-[#FF9999] transition-colors">
-              Secure your spot now →
-            </button>
-          </p>
-        </div>
-      )}
       {registrationClosed && (
         <div className="relative z-10 border-b border-white/10 bg-white/[0.04] py-3 px-4 text-center backdrop-blur-md">
           <p className="font-poppins text-xs font-bold uppercase tracking-[0.18em] text-white/70 sm:text-sm">
@@ -360,7 +345,7 @@ export default function UniversityHackathonContent({
             transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
             className="mt-6 max-w-2xl font-poppins text-base text-white/65 sm:text-lg"
           >
-            A 48-hour build sprint to ship real MCP applications. The AI economy is being built right now — by people who start today. Will you be one of them?
+            {`A build sprint on ${university.date}. Register below.`}
           </motion.p>
 
           {/* Prize highlight pill */}
@@ -389,50 +374,13 @@ export default function UniversityHackathonContent({
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-poppins text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-[#187CF4] hover:text-white h-auto"
                 >
                   <Users className="h-4 w-4" />
-                  Register Your Team
+                  {isIndividual ? 'Register' : 'Register Your Team'}
                   <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 </Button>
               </motion.div>
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.55, ease: EASE }}
-                className="mt-5 font-poppins text-xs text-white/40"
-              >
-                <Clock className="inline h-3 w-3 mr-1 mb-0.5" />
-                Teams that don&apos;t register in time will lose their slot to a waitlisted team.
-              </motion.p>
             </>
           )}
-        </div>
-      </section>
-
-      {/* Fear / Urgency Section */}
-      <section className="relative px-4 py-10 sm:px-6">
-        <div className="mx-auto w-full max-w-[1200px]">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="relative overflow-hidden rounded-2xl border border-[#FF4444]/20 bg-gradient-to-br from-[#FF4444]/[0.06] to-transparent p-6 sm:p-8 backdrop-blur-md"
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF4444]/10 border border-[#FF4444]/20">
-                <Flame className="h-6 w-6 text-[#FF6666]" />
-              </div>
-              <div>
-                <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF8888] mb-1">
-                  The AI gold rush is happening right now
-                </p>
-                <p className="font-poppins text-sm text-white/75 leading-relaxed sm:text-base">
-                  Every month you wait, 10,000 more engineers are learning to build agentic AI. The gap between those who act today and those who don't is widening faster than any previous tech shift. MCP is how AI agents talk to the world — and right now, barely anyone at your campus knows how to build it.{' '}
-                  <span className="font-bold text-white">That changes at this hackathon.</span>
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -519,14 +467,14 @@ export default function UniversityHackathonContent({
                 Career Opportunities
               </p>
               <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl leading-[1.1]">
-                Your best interview is a project you already shipped.
+                Internship interviews and referrals
               </h2>
               <p className="mt-4 font-poppins text-sm text-white/65 sm:text-base leading-relaxed">
-                The NitroStack engineering team will be judging live. Top performers don't just win cash — they skip the resume pile entirely and go straight to a technical conversation with the team.
+                NitroStack engineers judge the hackathon. Top teams can get an internship interview or a referral letter.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  { title: 'Direct internship interviews', desc: 'Top teams get a direct conversation with NitroStack engineers — no resume screening.' },
+                  { title: 'Internship interviews', desc: 'Top teams can interview with NitroStack engineers.' },
                   { title: 'Referral letters', desc: 'Finalists receive a formal referral from NitroStack to support their internship and job applications.' },
                 ].map((item) => (
                   <li key={item.title} className="flex items-start gap-3">
@@ -572,7 +520,7 @@ export default function UniversityHackathonContent({
           <div className="mb-10 text-center">
             <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BD0FF] mb-2">Why participate</p>
             <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
-              What every participant walks away with
+              What you get
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -598,17 +546,17 @@ export default function UniversityHackathonContent({
               {
                 icon: Code2,
                 title: 'Ship a real MCP server',
-                desc: 'Not a toy project. A deployable MCP integration that runs on production infrastructure and can go on your portfolio.',
+                desc: 'A deployable MCP integration that runs on production infrastructure and can go on your portfolio.',
               },
               {
                 icon: Cpu,
-                title: 'Frontier AI credits',
-                desc: 'Free access to state-of-the-art language models. Worth ₹50,000+ — yours to keep and use after the event.',
+                title: 'AI credits',
+                desc: 'Participants get language-model credits for the event, and can keep using them afterward.',
               },
               {
                 icon: Gift,
-                title: 'Exclusive goodies & swag',
-                desc: 'NitroStack merch, stickers, hoodies for top teams, and surprise drops throughout the event.',
+                title: 'Merch',
+                desc: 'Stickers and other NitroStack merch. Top teams may receive hoodies.',
               },
             ]
             ).map(({ icon: Icon, title, desc }, i) => (
@@ -652,27 +600,6 @@ export default function UniversityHackathonContent({
         </div>
       </section>
 
-      {!registrationClosed && (
-        <section className="relative px-4 py-8 sm:px-6">
-          <div className="mx-auto w-full max-w-[1200px]">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="rounded-2xl border border-[#FF4444]/20 bg-gradient-to-r from-[#FF4444]/[0.05] to-transparent p-6 sm:p-7 backdrop-blur-md"
-            >
-              <p className="font-poppins text-sm font-bold text-white sm:text-base">
-                ⚠️ Still deciding? Here&apos;s the reality:
-              </p>
-              <p className="mt-2 font-poppins text-sm text-white/65 leading-relaxed">
-                The engineers who land jobs at top AI companies in 2026 won&apos;t be the ones who took the most courses. They&apos;ll be the ones who built things in high-pressure environments, shipped real products, and have stories to tell in interviews. This hackathon is that story. Every team that doesn&apos;t register today gives that spot to someone who will.
-              </p>
-            </motion.div>
-          </div>
-        </section>
-      )}
-
       {/* Registration Section */}
       <section id="register-form-section" className="relative px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto w-full max-w-[800px]">
@@ -686,8 +613,12 @@ export default function UniversityHackathonContent({
             </h2>
             <p className="mt-3 font-poppins text-sm text-white/65 sm:text-base">
               {registrationClosed
-                ? 'Team registration for this hackathon is no longer open.'
-                : 'Fill in your team details below. Confirmation emails will be sent to all participants instantly upon registration.'}
+                ? isIndividual
+                  ? 'Registration for this hackathon is closed.'
+                  : 'Team registration for this hackathon is no longer open.'
+                : isIndividual
+                  ? 'Enter your name and email. A confirmation will be sent to you.'
+                  : 'Fill in your team details below. Confirmation emails will be sent to all participants instantly upon registration.'}
             </p>
           </div>
 
@@ -706,9 +637,9 @@ export default function UniversityHackathonContent({
                   Registrations are closed
                 </h3>
                 <p className="mt-3 font-poppins text-sm text-white/65 max-w-md mx-auto">
-                  Team registration for the {university.name} hackathon has closed.
-                  If your team already registered, check your inbox for onboarding
-                  instructions.
+                  {isIndividual
+                    ? `Registration for the ${university.name} hackathon has closed. If you already registered, check your inbox for onboarding instructions.`
+                    : `Team registration for the ${university.name} hackathon has closed. If your team already registered, check your inbox for onboarding instructions.`}
                 </p>
               </motion.div>
             ) : successData ? (
@@ -722,11 +653,14 @@ export default function UniversityHackathonContent({
               >
                 <CheckCircle2 className="mx-auto h-12 w-12 text-green-400" aria-hidden />
                 <h3 className="mt-5 font-poppins text-2xl font-bold tracking-tight text-foreground">
-                  You're in. Don't waste it.
+                  You are registered
                 </h3>
                 <p className="mt-3 font-poppins text-sm text-white/65 max-w-md mx-auto">
-                  Team <strong className="text-white">{successData.teamName}</strong> is registered. Check your inbox — confirmation emails have been sent to all participants. Show up ready to build.
+                  {isIndividual
+                    ? <>{successData.teamLeaderName} is registered. A confirmation was sent to {successData.teamLeaderEmail}.</>
+                    : <>Team <strong className="text-white">{successData.teamName}</strong> is registered. Confirmation emails were sent to everyone on the team.</>}
                 </p>
+                {!isIndividual && (
                 <div className="mt-6 border-t border-white/10 pt-6 text-left max-w-md mx-auto space-y-2">
                   <p className="text-xs text-white/50 uppercase tracking-wider font-bold">Registration Details</p>
                   <p className="text-sm"><span className="text-white/60">Leader:</span> {successData.teamLeaderName} ({successData.teamLeaderEmail})</p>
@@ -737,6 +671,7 @@ export default function UniversityHackathonContent({
                     ))}
                   </ul>
                 </div>
+                )}
               </motion.div>
             ) : (
               <motion.form
@@ -758,9 +693,10 @@ export default function UniversityHackathonContent({
                   </div>
                 )}
 
+                {!isIndividual && (
                 <div className="space-y-2">
                   <Label htmlFor="teamName" className="text-sm font-bold text-white/60">
-                    {isIndividual ? 'Display name *' : 'Team Name *'}
+                    Team Name *
                   </Label>
                   <Input
                     id="teamName"
@@ -771,6 +707,7 @@ export default function UniversityHackathonContent({
                     className={FIELD_CLASS}
                   />
                 </div>
+                )}
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
@@ -830,12 +767,12 @@ export default function UniversityHackathonContent({
                   disabled={isSubmitting}
                   className="mt-2 h-14 w-full rounded-xl bg-white text-base font-black uppercase tracking-widest text-black transition-all hover:bg-[#187CF4] hover:text-white disabled:opacity-60"
                 >
-                  {isSubmitting ? 'Registering Team...' : '🚀 Register My Team'}
+                  {isSubmitting
+                    ? 'Registering...'
+                    : isIndividual
+                      ? 'Register'
+                      : 'Register your team'}
                 </Button>
-
-                <p className="text-center font-poppins text-xs text-white/35">
-                  Spots are extremely limited. Once full, registrations close permanently — no exceptions.
-                </p>
               </motion.form>
             )}
           </AnimatePresence>

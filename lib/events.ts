@@ -64,6 +64,13 @@ export function eventDateKey(iso: string): string {
   return `${year}-${month}-${day}`;
 }
 
+export function eventMonthKey(iso: string): string {
+  const d = new Date(iso);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  return `${year}-${month}`;
+}
+
 export function groupEventsByDay(events: SanityEvent[]): Array<{ dateKey: string; events: SanityEvent[] }> {
   const groups = new Map<string, SanityEvent[]>();
   for (const event of events) {
@@ -77,6 +84,23 @@ export function groupEventsByDay(events: SanityEvent[]): Array<{ dateKey: string
   }
   return Array.from(groups.entries()).map(([dateKey, grouped]) => ({
     dateKey,
+    events: grouped,
+  }));
+}
+
+export function groupEventsByMonth(events: SanityEvent[]): Array<{ monthKey: string; events: SanityEvent[] }> {
+  const groups = new Map<string, SanityEvent[]>();
+  for (const event of events) {
+    const key = eventMonthKey(event.startDate);
+    const existing = groups.get(key);
+    if (existing) {
+      existing.push(event);
+    } else {
+      groups.set(key, [event]);
+    }
+  }
+  return Array.from(groups.entries()).map(([monthKey, grouped]) => ({
+    monthKey,
     events: grouped,
   }));
 }

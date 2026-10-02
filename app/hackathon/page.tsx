@@ -39,7 +39,7 @@ const REGISTER_URL = 'https://cloud.nitrostack.ai/hackathon';
 const EARLY_ACCESS_URL = 'https://cloud.nitrostack.ai/early-access';
 const DOCS_URL = 'https://docs.nitrostack.ai';
 const GITHUB_URL = 'https://github.com/nitrocloudofficial/nitrostack';
-const DISCORD_URL = 'https://discord.gg/uVWey6UhuD';
+const DISCORD_URL = 'https://discord.gg/QkYesRzU4r';
 const X_URL = 'https://x.com/nitrostackai';
 const YOUTUBE_URL = 'https://www.youtube.com/@nitrostack';
 const LINKEDIN_URL = 'https://linkedin.com/company/nitrostack-ai/';
@@ -87,47 +87,47 @@ const projectExamples = [
     {
         logo: '/assets/Columbus1.png',
         title: 'Columbus',
-        description: 'Replace manual market research with an autonomous intelligence layer. 43 executive-grade tools that turn raw competitor data into executable strategy at high velocity.',
+        description: 'Market research tools that turn competitor data into a written strategy.',
     },
     {
         logo: '/assets/hackmython.png',
         title: 'Hack My Thon',
-        description: 'The world\'s first self-evolving MCP server. It doesn\'t just report data, it writes its own capabilities at runtime to bridge reporting gaps as they happen.',
+        description: 'An MCP server that can add new capabilities while it is running.',
     },
     {
         logo: '/assets/Insuremate.png',
         title: 'InsureMate',
-        description: 'Forget policy hunting. InsureMate orchestrates the entire insurance lifecycle, from risk scoring to final booking, in a single high-stakes AI conversation.',
+        description: 'Insurance workflow from risk scoring through booking.',
     },
     {
         logo: '/assets/Commitguard.png',
         title: 'CommitGuard',
-        description: 'Stop supply chain breaches before they happen. Predict risk across 4 critical systems and run \'what-if\' simulations using a single production-ready tool call.',
+        description: 'Supply-chain risk checks across several systems, including what-if simulations.',
     },
     {
         logo: '/assets/Finmate.png',
         title: 'FinMate',
-        description: 'Total financial control, unified. A context-aware AI engine that merges credit analysis, loan optimization, and investment planning into one seamless, high-speed workflow.',
+        description: 'Credit analysis, loan options, and investment planning in one workflow.',
     },
     {
         logo: '/assets/R&L Co.png',
         title: 'R&L Co.',
-        description: 'Cold outbound, fully automated. From lead sourcing to campaign launch, collapse hours of outbound ops into 13 AI tools that ship personalized messages at scale.',
+        description: 'Lead sourcing and outbound campaign messages.',
     },
     {
         logo: '/assets/R 360.png',
         title: 'R 360',
-        description: 'Workforce intelligence, orchestrated. One staffing request triggers skill matching, availability scoring, and guarded allocation across 9 MongoDB collections, no manual handoffs.',
+        description: 'Staffing requests matched to skills and availability.',
     },
     {
         logo: '/assets/Vulnera.png',
         title: 'Vulnera',
-        description: 'Ship or don\'t ship, decided by policy, not gut. Converts vulnerability scan noise into a binary ship verdict, exact fix commands, and a stakeholder-ready PDF in one flow.',
+        description: 'Turns a vulnerability scan into a ship or don\'t-ship decision, fix commands, and a PDF.',
     },
     {
         logo: '/assets/TWM Finance.png',
         title: 'TWM Finance',
-        description: '46 tools covering the full loan lifecycle. From customer onboarding to EMI collections and pre-closure, with 6 business rule gates enforced at every critical step.',
+        description: 'Loan tools from customer onboarding through EMI collections and pre-closure.',
     },
 ];
 
@@ -136,7 +136,7 @@ const howItWorksSteps = [
     {
         icon: <Rocket className="h-4 w-4 text-foreground" />,
         title: 'Register',
-        description: 'Complete the registration form and lock your participation in the 48-hour build sprint. Get SDK access and hackathon resources.',
+        description: 'Complete the registration form for the 48-hour build. You get SDK access and the hackathon resources.',
         area: 'md:[grid-area:1/1/2/7]',
     },
     {
@@ -169,7 +169,7 @@ const timelineData = [
                 <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
                         <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
-                            Sign up and lock your spot. Receive your builder kit with SDK access, docs, and Discord invite.
+                            Sign up. You receive SDK access, the docs, and a Discord invite.
                         </p>
                     </CardContent>
                 </Card>
@@ -184,7 +184,7 @@ const timelineData = [
                 <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
                         <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
-                            The clock starts. Scaffold your MCP server, connect integrations, and deploy. Build fast, ship real.
+                            Scaffold your MCP server, connect integrations, and deploy it.
                         </p>
                     </CardContent>
                 </Card>
@@ -214,7 +214,7 @@ const timelineData = [
                 <Card className="border-border bg-white/[0.02] shadow-sm">
                     <CardContent className="px-5 py-4">
                         <p className="leading-relaxed text-foreground/60 font-poppins text-sm">
-                            Results are in. Grand prize, category prizes, and builder recognition announced across all channels.
+                            Grand prize, category prizes, and gallery features are announced.
                         </p>
                     </CardContent>
                 </Card>
@@ -412,13 +412,13 @@ export default function HackathonPage() {
                             className="flex flex-col items-center text-center gap-4 mb-10"
                         >
                             <Badge variant="outline" className="bg-muted/70 text-foreground border-border px-4 py-1 rounded-full text-sm font-bold font-poppins">
-                                Not Your Typical Hackathon
+                                Requirements
                             </Badge>
                             <h2 className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl font-poppins text-foreground">
-                                What Makes This Different
+                                Requirements
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
-                                This hackathon filters for builders who ship working systems, not slide decks.
+                                Submissions have to be deployed and running.
                             </p>
                         </motion.div>
                         <FeaturesSectionWithBentoGrid
@@ -445,7 +445,7 @@ export default function HackathonPage() {
                                 How It Works
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
-                                Four steps from registration to submission. Clarity over decoration.
+                                Register, build, deploy, and submit.
                             </p>
                         </motion.div>
 
@@ -481,7 +481,7 @@ export default function HackathonPage() {
                                 What Others Have Built
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-muted-foreground font-poppins">
-                                Real projects from our internal hackathon. Each one deployed, validated, and running in production.
+                                Projects from an internal hackathon. Each one was deployed.
                             </p>
                         </motion.div>
 
@@ -538,8 +538,7 @@ export default function HackathonPage() {
                                         Connect and validate in minutes
                                     </h2>
                                     <p className="max-w-xl text-sm text-muted-foreground font-poppins">
-                                        NitroStack gets you from zero to a deployed MCP server faster than any other stack.
-                                        Scaffold with the SDK, test in Studio, deploy to Cloud. Your first deploy can happen before lunch.
+                                        Scaffold with the SDK, test in Studio, and deploy to Cloud.
                                     </p>
 
                                     <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -599,7 +598,7 @@ export default function HackathonPage() {
                     <div className="container mx-auto -mt-6 px-4">
                         <FaqsSection
                             title="Frequently Asked Questions"
-                            description="Only the essentials developers ask before they register and ship."
+                            description="Questions about judging, teams, and deployment."
                             questions={faqQuestions}
                             supportHref="https://cloud.nitrostack.ai/contact"
                             supportLabel="team"
@@ -610,8 +609,8 @@ export default function HackathonPage() {
                 {/* SECTION 10 , FINAL CTA (with id for #register) */}
                 <div id="register" className="w-full flex min-h-[40vh] items-center justify-center p-4 scroll-mt-24">
                     <CallToAction
-                        title="Build. Deploy. Ship."
-                        description="48 hours. Real integrations. Production-ready MCP. Register now and start building."
+                        title="Register"
+                        description="The build runs for 48 hours. Submissions need a public repo and a live deployment."
                         buttons={[
                             { text: 'Apply for Register', href: REGISTER_URL, variant: 'default', target: '_blank', rel: 'noopener noreferrer' },
                             { text: 'Early Access', href: EARLY_ACCESS_URL, variant: 'outline', target: '_blank', rel: 'noopener noreferrer' },

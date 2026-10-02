@@ -4,30 +4,30 @@ import { format } from 'date-fns';
 import { ArrowRight, Calendar, MapPin, Monitor } from 'lucide-react';
 import { urlFor } from '@/sanity/lib/client';
 import {
-  groupEventsByDay,
+  groupEventsByMonth,
   type SanityEvent,
 } from '@/lib/events';
 
-function formatDayHeading(dateKey: string): string {
-  return format(new Date(`${dateKey}T12:00:00`), 'EEEE, d MMMM yyyy');
+function formatMonthHeading(monthKey: string): string {
+  return format(new Date(`${monthKey}-01T12:00:00`), 'MMMM yyyy');
 }
 
 function EventCard({ event }: { event: SanityEvent }) {
   const href = `/events/${event.slug.current}`;
   const image = event.mainImage?.asset
-    ? urlFor(event.mainImage).width(800).height(500).url()
+    ? urlFor(event.mainImage).width(800).auto('format').url()
     : null;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
       <Link href={href} className="block shrink-0">
-        <div className="aspect-[16/10] overflow-hidden border-b border-border bg-muted/70">
+        <div className="aspect-[1200/630] overflow-hidden border-b border-border bg-muted/70">
           {image ? (
             <Image
               src={image}
               alt={event.mainImage?.alt || event.title}
               width={800}
-              height={500}
+              height={420}
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
             />
           ) : (
@@ -77,18 +77,24 @@ function EventCard({ event }: { event: SanityEvent }) {
   );
 }
 
-function EventDateGroup({
-  dateKey,
+function EventMonthGroup({
+  monthKey,
   events,
 }: {
-  dateKey: string;
+  monthKey: string;
   events: SanityEvent[];
 }) {
   return (
     <div>
-      <h3 className="mb-5 font-poppins text-sm font-semibold uppercase tracking-[0.16em] text-foreground/40">
-        {formatDayHeading(dateKey)}
-      </h3>
+      <div className="mb-6 flex items-center gap-3">
+        <h3 className="font-poppins text-lg font-bold tracking-tight text-foreground sm:text-xl">
+          {formatMonthHeading(monthKey)}
+        </h3>
+        <span className="rounded-full border border-border bg-muted/70 px-2.5 py-0.5 text-xs font-semibold text-foreground/50">
+          {events.length} {events.length === 1 ? 'event' : 'events'}
+        </span>
+        <div className="h-px flex-1 bg-border/60" />
+      </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {events.map((event) => (
           <EventCard key={event._id} event={event} />
@@ -120,9 +126,9 @@ export function EventsListing({
           Upcoming events
         </h2>
         {upcoming.length > 0 ? (
-          <div className="space-y-10">
-            {groupEventsByDay(upcoming).map((group) => (
-              <EventDateGroup key={group.dateKey} dateKey={group.dateKey} events={group.events} />
+          <div className="space-y-12">
+            {groupEventsByMonth(upcoming).map((group) => (
+              <EventMonthGroup key={group.monthKey} monthKey={group.monthKey} events={group.events} />
             ))}
           </div>
         ) : (
@@ -135,9 +141,9 @@ export function EventsListing({
           <h2 className="mb-8 font-poppins text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Past events
           </h2>
-          <div className="space-y-10">
-            {groupEventsByDay(past).map((group) => (
-              <EventDateGroup key={group.dateKey} dateKey={group.dateKey} events={group.events} />
+          <div className="space-y-12">
+            {groupEventsByMonth(past).map((group) => (
+              <EventMonthGroup key={group.monthKey} monthKey={group.monthKey} events={group.events} />
             ))}
           </div>
         </section>

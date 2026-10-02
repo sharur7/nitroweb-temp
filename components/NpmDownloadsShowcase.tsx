@@ -18,7 +18,7 @@ interface NpmDownloadsShowcaseProps {
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const MCP_COMMUNITY_MEMBERS = 2_500;
-const DISCORD_URL = 'https://discord.gg/uVWey6UhuD';
+const DISCORD_URL = 'https://discord.gg/QkYesRzU4r';
 
 const defaultFormatter = (n: number): string => Math.round(n).toLocaleString();
 

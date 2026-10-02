@@ -185,9 +185,9 @@ export function StoryArticle({
 
       <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-12 sm:px-6">
         {story.mainImage?.asset ? (
-          <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-xl border border-border">
+          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-border">
             <Image
-              src={urlFor(story.mainImage).width(1200).height(675).url()}
+              src={urlFor(story.mainImage).width(1200).auto('format').url()}
               alt={story.mainImage.alt || story.title}
               fill
               className="object-cover"

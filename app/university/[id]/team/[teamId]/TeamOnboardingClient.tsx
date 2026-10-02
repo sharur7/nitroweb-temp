@@ -50,6 +50,15 @@ import {
 
 const STAR_REPO_DEFAULT = 'nitrocloudofficial/nitrostack';
 const DISCORD_DEFAULT = 'https://discord.gg/vb5n9rjtBR';
+const X_PROFILE_URL = 'https://x.com/nitrostackai';
+
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+    </svg>
+  );
+}
 
 function parseUniversityDates(dateStr: string) {
   const rangeMatch = dateStr.match(/^([A-Za-z]+)\s+(\d+)-(\d+),\s+(\d{4})$/);
@@ -66,9 +75,9 @@ function parseUniversityDates(dateStr: string) {
   };
 }
 
-type Section = 'general' | 'discord' | 'star' | 'studentId';
+type Section = 'general' | 'discord' | 'x' | 'star' | 'studentId';
 
-const SECTION_ORDER: Section[] = ['general', 'discord', 'star', 'studentId'];
+const SECTION_ORDER: Section[] = ['general', 'discord', 'x', 'star', 'studentId'];
 
 function isSectionComplete(id: Section, member: MemberState): boolean {
   switch (id) {
@@ -76,6 +85,8 @@ function isSectionComplete(id: Section, member: MemberState): boolean {
       return !!member.fullName?.trim();
     case 'discord':
       return member.discordJoined;
+    case 'x':
+      return !!member.xFollowed && !!member.xUrl;
     case 'star':
       return (member.starred && (member.forked ?? true)) || !!member.starSkipped;
     case 'studentId':
@@ -89,12 +100,14 @@ export default function TeamOnboardingClient({
   universityName,
   universityDate,
   universityLogo,
+  individual = false,
 }: {
   universityId: string;
   teamId: string;
   universityName: string;
   universityDate: string;
   universityLogo?: string;
+  individual?: boolean;
 }) {
   const tokenKey = `member:${teamId}`;
   const [booting, setBooting] = useState(true);
@@ -162,7 +175,11 @@ export default function TeamOnboardingClient({
             onVerified={onVerified}
           />
         ) : member.status === 'submitted' ? (
-          <SubmittedView member={member} onLogout={onLogout} />
+          <SubmittedView
+            member={member}
+            onLogout={onLogout}
+            individual={individual || member.university?.participationMode === 'individual'}
+          />
         ) : (
           <OnboardingWizard
             token={token}
@@ -171,6 +188,7 @@ export default function TeamOnboardingClient({
             section={section}
             setSection={setSection}
             onError={setGlobalError}
+            individual={individual || member.university?.participationMode === 'individual'}
           />
         )}
       </div>
@@ -389,6 +407,7 @@ function OnboardingWizard({
   section,
   setSection,
   onError,
+  individual = false,
 }: {
   token: string;
   member: MemberState;
@@ -396,13 +415,14 @@ function OnboardingWizard({
   section: Section;
   setSection: (s: Section) => void;
   onError: (msg: string | null) => void;
+  individual?: boolean;
 }) {
   const [submitting, setSubmitting] = useState(false);
 
   const requireStudentId = member.university?.requireStudentId !== false;
   const sectionOrder: Section[] = requireStudentId
     ? SECTION_ORDER
-    : ['general', 'discord', 'star'];
+    : ['general', 'discord', 'x', 'star'];
   const steps: { id: Section; done: boolean }[] = sectionOrder.map((id) => ({
     id,
     done: isSectionComplete(id, member),
@@ -442,11 +462,17 @@ function OnboardingWizard({
     <div>
       <div className="mb-8 text-center">
         <h1 className="font-poppins text-2xl font-bold tracking-tight sm:text-3xl">
-          Welcome{member.fullName ? `, ${member.fullName.split(' ')[0]}` : ''} 👋
+          Welcome{member.fullName ? `, ${member.fullName.split(' ')[0]}` : ''}
         </h1>
         <p className="mt-2 font-poppins text-sm text-white/60">
-          Complete each step below to finish onboarding for{' '}
-          <span className="text-white">{member.team?.teamName}</span>.
+          {individual ? (
+            'Complete each step to finish onboarding.'
+          ) : (
+            <>
+              Complete each step to finish onboarding for{' '}
+              <span className="text-white">{member.team?.teamName}</span>.
+            </>
+          )}
         </p>
         {member.reviewStatus === 'resubmit' && member.reviewReason && (
           <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300 text-left">
@@ -508,6 +534,16 @@ function OnboardingWizard({
             setMember={setMember}
             onError={onError}
             onStepComplete={() => advanceFrom('discord')}
+            individual={individual}
+          />
+        )}
+        {section === 'x' && (
+          <XFollowStep
+            token={token}
+            member={member}
+            setMember={setMember}
+            onError={onError}
+            onStepComplete={() => advanceFrom('x')}
           />
         )}
         {section === 'star' && (
@@ -559,6 +595,7 @@ interface StepProps {
   setMember: (m: MemberState) => void;
   onError: (msg: string | null) => void;
   onStepComplete?: () => void;
+  individual?: boolean;
 }
 
 function GeneralStep({ token, member, setMember, onError, onStepComplete }: StepProps) {
@@ -670,15 +707,10 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
         </div>
       </div>
 
-      <Field label="Full name *" value={fullName} onChange={setFullName} required />
+      <Field label="Full name" value={fullName} onChange={setFullName} required />
       <div className="flex items-start gap-3 rounded-xl border border-[#187CF4]/50 bg-[#0d1929] px-4 py-3.5 text-sm leading-relaxed text-[#c8e6ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-        <span className="shrink-0 text-base leading-none pt-0.5" aria-hidden>
-          💡
-        </span>
         <p>
-          We&apos;d love to <span className="font-semibold text-white">tag you</span>{' '}
-          when we share your work — drop your socials below so we can shout you out in
-          our posts and highlights.
+          Social links are optional. Add them if you want to be tagged when projects are shared.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -688,7 +720,7 @@ function GeneralStep({ token, member, setMember, onError, onStepComplete }: Step
       </div>
 
       <Button type="submit" disabled={saving} className={PRIMARY_BTN}>
-        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? 'Saved ✓' : 'Save profile'}
+        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? 'Saved' : 'Save profile'}
       </Button>
     </form>
   );
@@ -725,8 +757,7 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
           animate={{ opacity: 1, scale: 1 }}
           className="flex items-center gap-3 rounded-2xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-400"
         >
-          <PartyPopper className="h-5 w-5 shrink-0" /> You&apos;re in! See you in the
-          server — the good stuff drops there first.
+          <PartyPopper className="h-5 w-5 shrink-0" /> You have joined the Discord server.
         </motion.div>
       </div>
     );
@@ -736,7 +767,7 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
     <div className="space-y-6">
       <StepHeader
         title="Join the Discord community"
-        desc="This is the heartbeat of the hackathon — mentors, teammates, live announcements, and surprise drops all live here."
+        desc="Announcements, mentors, and updates are posted in this server."
       />
 
       {/* Playful hero card */}
@@ -775,7 +806,7 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
         </motion.div>
 
         <p className="mt-5 font-poppins text-lg font-bold text-white">
-          Your team is already inside 👀
+          Open Discord, then confirm you joined
         </p>
         <div className="mt-3 flex items-center justify-center gap-2 text-sm text-white/70">
           <span className="flex items-center gap-1.5">
@@ -805,7 +836,7 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
               className="group h-14 w-full rounded-2xl bg-[#5865F2] text-base font-bold text-white shadow-[0_0_30px_rgba(88,101,242,0.5)] hover:bg-[#4752c4]"
             >
               <DiscordIcon className="mr-2 h-5 w-5" />
-              Take me to Discord
+              Open Discord
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Button>
           </motion.div>
@@ -821,7 +852,7 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
             className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center"
           >
             <p className="text-sm text-white/70">
-              Joined the server? Lock it in to unlock the next step.
+              Joined the server? Confirm to continue.
             </p>
             <motion.div
               animate={{ scale: [1, 1.02, 1] }}
@@ -852,6 +883,129 @@ function DiscordStep({ token, member, setMember, onError, onStepComplete }: Step
           >
             {loading ? 'Saving…' : "I'm already in the server"}
           </button>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function XFollowStep({ token, member, setMember, onError, onStepComplete }: StepProps) {
+  const [profile, setProfile] = useState(member.xUrl ?? '');
+  const [loading, setLoading] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
+  const awaitingReturn = useRef(false);
+  const leftPage = useRef(false);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (!awaitingReturn.current) return;
+      if (document.visibilityState === 'hidden') leftPage.current = true;
+      if (leftPage.current && document.visibilityState === 'visible') setShowProfile(true);
+    };
+    const onBlur = () => {
+      if (awaitingReturn.current) leftPage.current = true;
+    };
+    const onFocus = () => {
+      if (awaitingReturn.current && leftPage.current) setShowProfile(true);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', onBlur);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, []);
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    onError(null);
+    setLoading(true);
+    try {
+      const updated = await memberApi.markXFollowed(token, profile.trim());
+      setMember(updated);
+      onStepComplete?.();
+    } catch (err) {
+      onError(err instanceof HackathonApiError ? err.message : 'Failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (member.xFollowed && member.xUrl) {
+    return (
+      <div className="space-y-5">
+        <StepHeader
+          title="Follow NitroStack on X"
+          desc="Updates, prizes, and later challenges are posted on this account."
+        />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex items-center gap-3 rounded-2xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-400"
+        >
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <a href={member.xUrl} target="_blank" rel="noreferrer" className="underline">
+            {member.xUrl.replace(/^https?:\/\/(www\.)?/, '')}
+          </a>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <StepHeader
+        title="Follow NitroStack on X"
+        desc="Updates, prizes, and later challenges are posted on this account."
+      />
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-white/10 via-white/[0.04] to-transparent p-8 text-center">
+        <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-black ring-1 ring-white/20">
+          <XIcon className="h-9 w-9 text-white" />
+        </div>
+        <p className="mt-5 font-poppins text-lg font-bold text-white">Follow @nitrostackai</p>
+        <a
+          href={X_PROFILE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6 block"
+          onClick={() => {
+            awaitingReturn.current = true;
+          }}
+        >
+          <Button
+            type="button"
+            className="group h-14 w-full rounded-2xl bg-white text-base font-bold text-black hover:bg-white/90"
+          >
+            <XIcon className="mr-2 h-4 w-4" />
+            Follow on X
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Button>
+        </a>
+      </div>
+      <AnimatePresence>
+        {showProfile && (
+          <motion.form
+            onSubmit={save}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-4"
+          >
+            <Field
+              label="Your X username or profile URL"
+              value={profile}
+              onChange={setProfile}
+              placeholder="@you or https://x.com/you"
+              required
+            />
+            <p className="text-xs text-white/50">
+              We will verify this username or profile link.
+            </p>
+            <Button type="submit" disabled={loading || !profile.trim()} className={PRIMARY_BTN}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save'}
+            </Button>
+          </motion.form>
         )}
       </AnimatePresence>
     </div>
@@ -923,7 +1077,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
       <div className="space-y-5">
         <StepHeader
           title="Star & Fork the NitroStack repo"
-          desc="A tiny click that means a lot to us."
+          desc="Star and fork are verified."
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -934,7 +1088,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
             <Star className="h-5 w-5 fill-yellow-300 text-yellow-300" />
             <GitFork className="h-5 w-5 text-yellow-300" />
           </div>
-          Star &amp; Fork verified from @{member.githubUsername}. You&apos;re a real one. ⭐🍴
+          Star and fork verified for @{member.githubUsername}.
         </motion.div>
       </div>
     );
@@ -963,7 +1117,7 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
     <div className="space-y-6">
       <StepHeader
         title="Star & Fork the NitroStack repo"
-        desc="Open source runs on stars & forks. Drop a star and fork our repo on GitHub, then verify with your GitHub username."
+        desc="Star and fork the NitroStack repository on GitHub, then enter your username so we can verify it."
       />
 
       {/* Playful star & fork hero */}
@@ -997,10 +1151,10 @@ function StarStep({ token, member, setMember, onError, onStepComplete }: StepPro
         </motion.div>
 
         <p className="mt-5 font-poppins text-lg font-bold text-white">
-          Star &amp; Fork our repo ⭐🍴
+          Star and fork the repository
         </p>
         <p className="mt-2 text-sm text-white/60">
-          It helps other builders find NitroStack and gives you your own copy to start building — required to move on.
+          This step is required before you can continue.
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1197,9 +1351,11 @@ function StudentIdStep({
 function SubmittedView({
   member,
   onLogout,
+  individual = false,
 }: {
   member: MemberState;
   onLogout: () => void;
+  individual?: boolean;
 }) {
   return (
     <div className="rounded-[2rem] border border-green-500/30 bg-green-500/[0.03] p-8 sm:p-12 text-center backdrop-blur-md">
@@ -1208,9 +1364,9 @@ function SubmittedView({
         Onboarding submitted!
       </h1>
       <p className="mt-3 max-w-md mx-auto font-poppins text-sm text-white/65">
-        Nice work, {member.fullName || 'hacker'}. Your onboarding for{' '}
-        <span className="text-white">{member.team?.teamName}</span> is complete and
-        under review. Keep an eye on your inbox and the Discord community.
+        {individual
+          ? `${member.fullName || 'Your'} onboarding is submitted. Check your email for updates.`
+          : <>Onboarding for <span className="text-white">{member.team?.teamName}</span> is submitted. Check your email for updates.</>}
       </p>
       {member.reviewStatus === 'passed' && (
         <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-4 py-2 text-sm text-green-400">

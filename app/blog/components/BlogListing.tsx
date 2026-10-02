@@ -206,13 +206,13 @@ export function BlogListing({ posts, allTags }: BlogListingProps) {
                     })
                   }
                 >
-                  <div className="aspect-[16/10] overflow-hidden border-b border-border">
+                  <div className="aspect-[1200/630] overflow-hidden border-b border-border">
                     {post.mainImage?.asset ? (
                       <Image
-                        src={urlFor(post.mainImage).width(640).height(400).url()}
+                        src={urlFor(post.mainImage).width(800).auto('format').url()}
                         alt={post.title}
-                        width={640}
-                        height={400}
+                        width={800}
+                        height={420}
                         className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                       />
                     ) : (

@@ -16,6 +16,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (pathname && pathname !== lastPathRef.current) {
       lastPathRef.current = pathname;
+      if (pathname.startsWith('/referral')) return;
       const { referrer, is_external_referrer } = getReferrerInfo();
       track('activation_page_viewed', {
         path: pathname,

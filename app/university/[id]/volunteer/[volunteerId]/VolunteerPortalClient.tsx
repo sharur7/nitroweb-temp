@@ -1926,6 +1926,7 @@ function MemberCard({
       <div className="mt-4 flex flex-wrap gap-2 text-xs">
         <Pill ok={member.emailVerified} label="Email" />
         <Pill ok={member.discordJoined} label="Discord" icon={<MessageSquare className="h-3 w-3" />} />
+        <Pill ok={!!member.xFollowed} label="X" />
         <Pill ok={member.starred && (member.forked ?? true)} label="Star & Fork" icon={<Star className="h-3 w-3" />} />
         <Pill ok={!!member.studentIdUrl} label="Student ID" icon={<IdCard className="h-3 w-3" />} />
       </div>
@@ -1934,6 +1935,11 @@ function MemberCard({
         {member.githubUrl && (
           <a href={member.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#9BD0FF]">
             <Github className="h-3 w-3" /> GitHub
+          </a>
+        )}
+        {member.xUrl && (
+          <a href={member.xUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#9BD0FF]">
+            X profile
           </a>
         )}
         {member.studentIdUrl && (

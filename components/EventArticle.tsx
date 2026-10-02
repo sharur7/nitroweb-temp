@@ -102,9 +102,9 @@ export function EventArticle({ event }: { event: SanityEvent }) {
 
       <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-12 sm:px-6">
         {event.mainImage?.asset ? (
-          <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-xl border border-border">
+          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-border">
             <Image
-              src={urlFor(event.mainImage).width(1200).height(675).url()}
+              src={urlFor(event.mainImage).width(1200).auto('format').url()}
               alt={event.mainImage.alt || event.title}
               fill
               className="object-cover"

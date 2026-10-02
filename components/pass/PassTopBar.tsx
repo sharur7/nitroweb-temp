@@ -29,7 +29,7 @@ const MENU_SECTIONS: { title: string; items: MenuItem[] }[] = [
       { label: 'X', href: 'https://x.com/nitrostackai', external: true, icon: <XIcon className="h-[18px] w-[18px]" /> },
       {
         label: 'Discord',
-        href: 'https://discord.gg/uVWey6UhuD',
+        href: 'https://discord.gg/QkYesRzU4r',
         external: true,
         icon: <DiscordIcon className="h-[18px] w-[18px]" />,
       },

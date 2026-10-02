@@ -27,7 +27,7 @@ export default function CreatorBuildCard({
       href={`/creator/${creatorId}/builds/${build.mongoId}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-muted/20 transition-all hover:border-signal-blue/40 hover:bg-muted/40"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted/40">
+      <div className="relative aspect-[1200/630] overflow-hidden bg-muted/40">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

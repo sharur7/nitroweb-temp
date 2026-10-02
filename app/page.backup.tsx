@@ -960,7 +960,7 @@ function Footer() {
                 <Icons.XTwitter />
               </a>
               <a
-                href="https://discord.gg/uVWey6UhuD"
+                href="https://discord.gg/QkYesRzU4r"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#B4B4CC] hover:text-white hover:scale-110 transition-all duration-300"

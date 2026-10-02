@@ -39,7 +39,7 @@ export default function HackathonRegisterPage() {
               Register for NitroStack Hackathon
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-foreground/70 sm:text-xl">
-              For developers building deployable MCP integrations. Share your profile and project direction so we can fast-track serious builders.
+              For developers building deployable MCP integrations. Share your profile and project direction.
             </p>
           </div>
 
@@ -53,8 +53,8 @@ export default function HackathonRegisterPage() {
                   <div className="flex gap-3">
                     <Rocket className="mt-0.5 h-5 w-5 shrink-0 text-foreground/80" />
                     <div>
-                      <p className="font-medium text-foreground">Build Fast, Ship Real</p>
-                      <p className="text-sm text-foreground/60">48-hour sprint with production deployment focus</p>
+                      <p className="font-medium text-foreground">48-hour build</p>
+                      <p className="text-sm text-foreground/60">Submissions must be deployed.</p>
                     </div>
                   </div>
                   <div className="flex gap-3">
@@ -67,8 +67,8 @@ export default function HackathonRegisterPage() {
                   <div className="flex gap-3">
                     <Users className="mt-0.5 h-5 w-5 shrink-0 text-foreground/80" />
                     <div>
-                      <p className="font-medium text-foreground">Get Visibility</p>
-                      <p className="text-sm text-foreground/60">Top projects get featured and amplified</p>
+                      <p className="font-medium text-foreground">Featured projects</p>
+                      <p className="text-sm text-foreground/60">Selected projects are listed in the gallery.</p>
                     </div>
                   </div>
                 </CardContent>

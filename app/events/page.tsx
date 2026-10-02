@@ -64,7 +64,7 @@ export default async function EventsPage() {
             NitroStack events
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-foreground/50">
-            Workshops, talks, and meetups on Model Context Protocol — listed by date, with upcoming
+            Workshops, talks, and meetups on Model Context Protocol — grouped by month, with upcoming
             events first.
           </p>
         </div>

@@ -303,27 +303,26 @@ export default function HorizonHeroSection({
           </div>
 
           <h1 className="mb-6 max-w-4xl font-poppins text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-foreground md:text-6xl lg:text-7xl">
-            Build Real MCP Integrations.
+            NitroStack MCP Hackathon
             <br />
-            <span className="text-[#05A3FD]">Ship Them in 48 Hours.</span>
+            <span className="text-[#05A3FD]">48-hour build</span>
           </h1>
 
           <p className="mb-8 max-w-2xl font-poppins text-sm text-[#9ca3af] md:text-base">
-            Build, test, and deploy production-ready MCP services using NitroStack.
-            This is for developers who want to ship working systems, not demos.
+            Build, test, and deploy an MCP server with NitroStack. Submissions must be deployed.
           </p>
 
           <div className="mb-10 flex flex-col gap-3 text-xs text-foreground/70 font-poppins sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <span className="flex items-center gap-1.5">
-              <Rocket className="size-3.5 text-[#187CF4]" /> Deploy in minutes
+              <Rocket className="size-3.5 text-[#187CF4]" /> Deployed submission required
             </span>
             <span className="hidden h-3 w-px bg-white/25 sm:block" />
             <span className="flex items-center gap-1.5">
-              <Shield className="size-3.5 text-[#187CF4]" /> Production-ready judging
+              <Shield className="size-3.5 text-[#187CF4]" /> Judged on the live deployment
             </span>
             <span className="hidden h-3 w-px bg-white/25 sm:block" />
             <span className="flex items-center gap-1.5">
-              <Globe className="size-3.5 text-[#187CF4]" /> Real-world integrations
+              <Globe className="size-3.5 text-[#187CF4]" /> Live API integrations
             </span>
           </div>
 
@@ -367,7 +366,7 @@ export default function HorizonHeroSection({
                 </div>
                 <div>
                   <h3 className="mt-2 font-poppins text-2xl font-semibold text-foreground">
-                    Rewarding execution
+                    Prizes
                   </h3>
                 </div>
               </div>

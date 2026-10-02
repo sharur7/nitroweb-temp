@@ -24,7 +24,7 @@ const data = {
 const socialLinks = [
     { icon: XIcon, label: 'X', href: 'https://x.com/nitrostackai' },
     { icon: Github, label: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
-    { icon: DiscordIcon, label: 'Discord', href: 'https://discord.gg/uVWey6UhuD' },
+    { icon: DiscordIcon, label: 'Discord', href: 'https://discord.gg/QkYesRzU4r' },
     { icon: YoutubeIcon, label: 'YouTube', href: 'https://www.youtube.com/@nitrostack' },
     { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
 ];
