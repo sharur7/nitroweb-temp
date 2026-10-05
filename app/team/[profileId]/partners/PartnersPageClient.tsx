@@ -1,19 +1,15 @@
 'use client';
 
-import { Handshake, Network, Share2, Layers, Mail, MessageSquare, Rocket, Sparkles } from 'lucide-react';
+import { Handshake, Network, Calendar, Layers, Mail, Rocket, Sparkles } from 'lucide-react';
 import type { TeamProfile } from '@/lib/team-profiles-api';
 import { PersonaPage } from '../PersonaPage';
+import { TEAM_MEETING_URL, teamMailto } from '../team-contact';
 
 interface Props {
   profile: TeamProfile;
 }
 
 export function PartnersPageClient({ profile }: Props) {
-  const firstName = profile.name.split(' ')[0] || 'Us';
-  const partnerHref = profile.email
-    ? `mailto:${profile.email}?subject=${encodeURIComponent('Partnership Inquiry — NitroStack Ecosystem')}&body=${encodeURIComponent(`Hi ${firstName},\n\nI would love to explore a partnership between our company and NitroStack.\n\nBest,\n`)}`
-    : 'https://nitrostack.ai';
-
   return (
     <PersonaPage
       profile={profile}
@@ -61,15 +57,15 @@ export function PartnersPageClient({ profile }: Props) {
       ]}
       ctas={[
         {
-          label: `Explore Partnership with ${firstName}`,
-          href: partnerHref,
+          label: 'Book a 30 minute partnership call',
+          href: TEAM_MEETING_URL,
           primary: true,
-          icon: <Handshake className="w-4 h-4" />,
+          icon: <Calendar className="w-4 h-4" />,
         },
         {
-          label: 'Explore MoonPack Program',
-          href: 'https://nitrostack.ai/mcptothemoon',
-          icon: <Rocket className="w-4 h-4" />,
+          label: 'Email about a partnership',
+          href: teamMailto(profile, 'NitroStack partnership'),
+          icon: <Mail className="w-4 h-4" />,
         },
       ]}
     />

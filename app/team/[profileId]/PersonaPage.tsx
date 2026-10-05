@@ -231,8 +231,9 @@ export function PersonaPage({
                 <a
                   key={i}
                   href={cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(cta.href.startsWith('mailto:')
+                    ? {}
+                    : { target: '_blank', rel: 'noopener noreferrer' })}
                   className={
                     cta.primary
                       ? 'flex items-center justify-center gap-2 w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-white text-zinc-950 text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-all duration-200 shadow-[0_4px_24px_rgba(255,255,255,0.12)] text-center'

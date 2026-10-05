@@ -1,25 +1,15 @@
 'use client';
 
-import { Calendar, FileText, Globe, Sparkles, TrendingUp, ShieldCheck, Layers, Users } from 'lucide-react';
+import { Calendar, Mail, Globe, Sparkles, TrendingUp, Layers } from 'lucide-react';
 import type { TeamProfile } from '@/lib/team-profiles-api';
 import { PersonaPage } from '../PersonaPage';
+import { TEAM_MEETING_URL, teamMailto } from '../team-contact';
 
 interface Props {
   profile: TeamProfile;
 }
 
 export function InvestorsPageClient({ profile }: Props) {
-  const firstName = profile.name.split(' ')[0] || 'Us';
-  const meetingHref = profile.website?.startsWith('http')
-    ? profile.website
-    : profile.email
-    ? `mailto:${profile.email}?subject=${encodeURIComponent('NitroStack Investor Discussion')}&body=${encodeURIComponent(`Hi ${firstName},\n\nWould love to set up 15 minutes to discuss NitroStack's vision, traction, and the agentic infrastructure layer.\n\nBest,\n`)}`
-    : 'https://nitrostack.ai';
-
-  const deckHref = profile.email
-    ? `mailto:${profile.email}?subject=${encodeURIComponent('NitroStack Deck & Metrics Request')}&body=${encodeURIComponent(`Hi ${firstName},\n\nCould you please share the NitroStack pitch deck and recent metrics? Looking forward to reviewing.\n\nBest,\n`)}`
-    : 'https://nitrostack.ai';
-
   return (
     <PersonaPage
       profile={profile}
@@ -63,15 +53,15 @@ export function InvestorsPageClient({ profile }: Props) {
       ]}
       ctas={[
         {
-          label: `Book 15 min with ${firstName}`,
-          href: meetingHref,
+          label: 'Book a 30 minute meeting',
+          href: TEAM_MEETING_URL,
           primary: true,
           icon: <Calendar className="w-4 h-4" />,
         },
         {
-          label: 'Request Pitch Deck',
-          href: deckHref,
-          icon: <FileText className="w-4 h-4" />,
+          label: 'Email for the deck',
+          href: teamMailto(profile, 'NitroStack deck request'),
+          icon: <Mail className="w-4 h-4" />,
         },
       ]}
     />

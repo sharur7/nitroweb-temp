@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
+  Calendar,
   Phone,
   Globe,
   ExternalLink,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { TeamProfile } from '@/lib/team-profiles-api';
 import { PositionHat, getRoleCategory } from './PositionHat';
+import { TEAM_MEETING_URL, teamMailto } from './team-contact';
 
 /* ------------------------------------------------------------------ */
 /*  Social icon SVGs (inline for zero-dependency, crisp rendering)    */
@@ -373,6 +375,30 @@ export function TeamProfileCard({ profile }: { profile: TeamProfile }) {
                 </div>
               </motion.div>
             )}
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.4 }}
+              className="mt-7 space-y-2.5"
+            >
+              <a
+                href={TEAM_MEETING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white text-zinc-950 text-sm font-semibold hover:bg-zinc-200 transition-all duration-200 shadow-[0_4px_24px_rgba(255,255,255,0.14)]"
+              >
+                <Calendar className="w-4 h-4" />
+                Book a 30 minute meeting
+              </a>
+              <a
+                href={teamMailto(profile, 'NitroStack')}
+                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-zinc-300 text-sm font-medium hover:bg-white/[0.08] hover:text-white transition-all duration-200"
+              >
+                <Mail className="w-4 h-4" />
+                Email
+              </a>
+            </motion.div>
 
             {/* Main Call to Action: Save Contact & Share */}
             <motion.div

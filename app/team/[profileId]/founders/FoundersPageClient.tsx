@@ -1,19 +1,15 @@
 'use client';
 
-import { Rocket, Zap, Shield, Laptop, MessageSquare, Cloud, Sparkles } from 'lucide-react';
+import { Calendar, Mail, Zap, Shield, Laptop, Cloud, Sparkles } from 'lucide-react';
 import type { TeamProfile } from '@/lib/team-profiles-api';
 import { PersonaPage } from '../PersonaPage';
+import { TEAM_MEETING_URL, teamMailto } from '../team-contact';
 
 interface Props {
   profile: TeamProfile;
 }
 
 export function FoundersPageClient({ profile }: Props) {
-  const firstName = profile.name.split(' ')[0] || 'Us';
-  const chatHref = profile.email
-    ? `mailto:${profile.email}?subject=${encodeURIComponent('Founder Architecture Chat — NitroStack')}&body=${encodeURIComponent(`Hi ${firstName},\n\nI'm building an AI startup and would love to discuss our agent tooling architecture and how NitroCloud can power our MCP backend.\n\nBest,\n`)}`
-    : 'https://nitrostack.ai';
-
   return (
     <PersonaPage
       profile={profile}
@@ -61,15 +57,15 @@ export function FoundersPageClient({ profile }: Props) {
       ]}
       ctas={[
         {
-          label: 'Start Free on NitroCloud',
-          href: 'https://cloud.nitrostack.ai/auth/login',
+          label: 'Book a 30 minute meeting',
+          href: TEAM_MEETING_URL,
           primary: true,
-          icon: <Rocket className="w-4 h-4" />,
+          icon: <Calendar className="w-4 h-4" />,
         },
         {
-          label: `Chat Architecture with ${firstName}`,
-          href: chatHref,
-          icon: <MessageSquare className="w-4 h-4" />,
+          label: 'Email about architecture',
+          href: teamMailto(profile, 'NitroStack architecture'),
+          icon: <Mail className="w-4 h-4" />,
         },
       ]}
     />

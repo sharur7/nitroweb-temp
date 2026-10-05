@@ -1,20 +1,15 @@
 'use client';
 
-import { Terminal, Code, Cpu, BookOpen, Github, Monitor, Wrench } from 'lucide-react';
+import { Terminal, Code, Cpu, Calendar, Mail, Monitor, Wrench } from 'lucide-react';
 import type { TeamProfile } from '@/lib/team-profiles-api';
 import { PersonaPage } from '../PersonaPage';
+import { TEAM_MEETING_URL, teamMailto } from '../team-contact';
 
 interface Props {
   profile: TeamProfile;
 }
 
 export function DevelopersPageClient({ profile }: Props) {
-  const firstName = profile.name.split(' ')[0] || 'Us';
-  const githubUrl = profile.socials?.github || 'https://github.com/nitrostackai';
-  const devChatHref = profile.email
-    ? `mailto:${profile.email}?subject=${encodeURIComponent('NitroStack SDK Technical Inquiry')}&body=${encodeURIComponent(`Hey ${firstName},\n\nI was looking into the NitroStack SDK and NitroStudio. Had a quick question regarding our MCP implementation:\n\n`)}`
-    : 'https://docs.nitrostack.ai';
-
   return (
     <PersonaPage
       profile={profile}
@@ -62,20 +57,15 @@ export function DevelopersPageClient({ profile }: Props) {
       ]}
       ctas={[
         {
-          label: 'Explore Docs & Quickstart',
-          href: 'https://docs.nitrostack.ai',
+          label: 'Book a 30 minute technical call',
+          href: TEAM_MEETING_URL,
           primary: true,
-          icon: <BookOpen className="w-4 h-4" />,
+          icon: <Calendar className="w-4 h-4" />,
         },
         {
-          label: 'Download NitroStudio (macOS)',
-          href: 'https://nitrostack.ai/studio',
-          icon: <Monitor className="w-4 h-4" />,
-        },
-        {
-          label: 'GitHub & Open Source',
-          href: githubUrl,
-          icon: <Github className="w-4 h-4" />,
+          label: 'Email about the SDK',
+          href: teamMailto(profile, 'NitroStack SDK question'),
+          icon: <Mail className="w-4 h-4" />,
         },
       ]}
     />
