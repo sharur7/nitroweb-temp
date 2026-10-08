@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     canonical: 'https://nitrostack.ai/mcptothemoon',
   },
   openGraph: {
-    title: 'NitroStack × MCP To The Moon — Exclusive Partnership',
+    title: 'NitroStack × MCP To The Moon: Exclusive Partnership',
     description:
       'The MCP To The Moon community partnered with NitroStack. MoonPack is here. Push MCP to the moon.',
     url: 'https://nitrostack.ai/mcptothemoon',
     images: [
       {
-        url: 'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png',
+        url: 'https://nitrostack.ai/assets/mcp-to-the-moon_d8y1uj.png',
         width: 1024,
         height: 1024,
         alt: 'NitroStack × MCP To The Moon',

@@ -43,7 +43,7 @@ const features = [
     },
     {
         title: "Interactive Widget System",
-        description: "React SDK for rich tool UIs inside AI conversations. Charts, forms, and dashboards,MCP tools that deliver visual, actionable responses.",
+        description: "React SDK for rich tool UIs inside AI conversations. Charts, forms, and dashboards: MCP tools that deliver visual, actionable responses.",
         visual: <WidgetsVisual />,
         tag: "Widgets",
     }

@@ -106,7 +106,9 @@ export function InfiniteSlider({
                 {...hoverProps}
             >
                 {children}
-                {children}
+                <div aria-hidden="true" className="contents">
+                    {children}
+                </div>
             </motion.div>
         </div>
     );

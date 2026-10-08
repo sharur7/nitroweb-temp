@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'MCP Server Templates and Ready-to-Use Connections | NitroStack',
+  title: 'MCP Server Templates and Ready-to-Use Connections',
   description:
     'Browse community-sourced MCP server templates, copy connection details, and test tools in NitroStudio. Build a custom TypeScript MCP server with the NitroStack SDK.',
   keywords: [

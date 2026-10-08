@@ -15,8 +15,7 @@ import {
   Award,
 } from 'lucide-react';
 
-export const PARTNER_LOGO =
-  'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png';
+export const PARTNER_LOGO = '/assets/mcp-to-the-moon_d8y1uj.png';
 
 export const NITROSTACK_WORDMARK =
   'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/NitroStack-Logo_mcimcn.svg';

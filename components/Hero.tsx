@@ -135,6 +135,7 @@ const Hero = () => {
                         />
                         <video
                             src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
+                            poster="/assets/nitrostack-banner.png"
                             autoPlay
                             loop
                             muted
@@ -144,6 +145,10 @@ const Hero = () => {
                         >
                             <source
                                 src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
+                                type="video/mp4"
+                            />
+                            <source
+                                src="/assets/main_page.mp4"
                                 type="video/mp4"
                             />
                             Your browser does not support the video tag.

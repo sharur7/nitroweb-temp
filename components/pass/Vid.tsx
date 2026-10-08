@@ -28,6 +28,7 @@ export default function Vid() {
           <div className="relative aspect-video w-full">
             <video
               src={LANDING_PAGE_VIDEO_SRC}
+              poster="/assets/nitrostack-banner.png"
               autoPlay
               loop
               muted
@@ -37,6 +38,7 @@ export default function Vid() {
               aria-label="NitroStack product demo"
             >
               <source src={LANDING_PAGE_VIDEO_SRC} type="video/mp4" />
+              <source src="/assets/main_page.mp4" type="video/mp4" />
             </video>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </div>

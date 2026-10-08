@@ -137,10 +137,16 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                         >
                             <button
                                 type="button"
+                                aria-expanded={productOpen}
                                 onClick={() => setProductOpen((prev) => !prev)}
                                 className={buttonVariants({
                                     variant: 'ghost',
-                                    className: cn('text-sm font-bold px-4 text-foreground/90 hover:text-foreground'),
+                                    className: cn(
+                                        'text-sm font-bold px-4',
+                                        ['/sdk', '/studio', '/cloud', '/nitrochat'].some((p) => pathname.startsWith(p))
+                                            ? 'text-[#187CF4] bg-[#187CF4]/10'
+                                            : 'text-foreground/90 hover:text-foreground'
+                                    ),
                                 })}
                             >
                                 <span className="inline-flex items-center gap-1">
@@ -188,10 +194,10 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                     <button
                         type="button"
                         onClick={openDemoModal}
-                        aria-label="Book a call"
-                        className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#187CF4] bg-[#187CF4] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:opacity-90"
+                        aria-label="Request a demo"
+                        className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8]"
                     >
-                        Book a call
+                        Request demo
                     </button>
                     <GitHubStarLink
                         className="group flex shrink-0 items-center space-x-2 whitespace-nowrap rounded-full border border-border bg-muted/70 px-4 py-2 transition-all hover:bg-muted/90"
@@ -200,16 +206,22 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                 </div>
 
                 <div className="flex items-center gap-2 md:hidden">
-                    <Button size="icon" variant="outline" onClick={() => setOpen(!open)} className="size-10 rounded-full">
-                    <MenuToggleIcon open={open} className="size-6" duration={300} />
-                </Button>
+                    <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => setOpen(!open)}
+                        className="size-10 rounded-full"
+                        aria-label="Toggle navigation menu"
+                    >
+                        <MenuToggleIcon open={open} className="size-6" duration={300} />
+                    </Button>
                 </div>
             </nav>
 
             {/* Mobile Menu */}
             <div
                 className={cn(
-                    'bg-background/95 fixed left-0 right-0 z-50 flex-col overflow-y-auto border-y md:hidden',
+                    'bg-background fixed left-0 right-0 z-50 flex-col overflow-y-auto border-y md:hidden',
                     withTopTicker
                         ? 'top-[calc(2.25rem+4rem)] h-[calc(100dvh-2.25rem-4rem)] md:top-[calc(2.25rem+3.5rem)] md:h-[calc(100dvh-2.25rem-3.5rem)]'
                         : 'top-16 h-[calc(100dvh-4rem)]',
@@ -291,14 +303,14 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                         <Button
                             type="button"
                             variant="outline"
-                            aria-label="Book a call"
+                            aria-label="Request a demo"
                             onClick={() => {
                                 setOpen(false);
                                 openDemoModal();
                             }}
-                            className="w-full rounded-full border-[#187CF4] bg-[#187CF4] py-6 text-lg font-bold text-primary-foreground hover:bg-[#187CF4] hover:opacity-90"
+                            className="w-full rounded-full border-[#1565D8] bg-[#1565D8] py-6 text-lg font-bold text-primary-foreground hover:bg-[#1255B8]"
                         >
-                            Book a call
+                            Request demo
                         </Button>
                         <GitHubStarLink
                             className="group flex w-full items-center justify-center space-x-2 rounded-full bg-primary px-4 py-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90"

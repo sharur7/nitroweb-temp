@@ -32,16 +32,16 @@ export const metadata: Metadata = {
     url: 'https://nitrostack.ai/moonpack',
     images: [
       {
-        url: 'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png',
+        url: 'https://nitrostack.ai/assets/mcp-to-the-moon_d8y1uj.png',
         width: 1024,
         height: 1024,
-        alt: 'MoonPack — MCP To The Moon × NitroStack',
+        alt: 'MoonPack: MCP To The Moon × NitroStack',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MoonPack — Push MCP To The Moon × NitroStack',
+    title: 'MoonPack: Push MCP To The Moon × NitroStack',
     description:
       'The MCP To The Moon community creator pack, powered by NitroStack.',
     site: '@nitrostack',

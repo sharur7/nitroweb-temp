@@ -59,17 +59,15 @@ const NITROSTACK_BRAND: PassBrand = {
   partner: {
     name: 'MCP To The Moon',
     url: '/mcptothemoon',
-    logoUrl:
-      'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png',
-    tagline: 'Exclusive partner — community moonpack now live',
+    logoUrl: '/assets/mcp-to-the-moon_d8y1uj.png',
+    tagline: 'Exclusive partner: community moonpack now live',
   },
 };
 
 const MOONPACK_BRAND: PassBrand = {
   key: 'moonpack',
   name: 'MoonPack',
-  logoUrl:
-    'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png',
+  logoUrl: '/assets/mcp-to-the-moon_d8y1uj.png',
   cardSubtitle: 'MoonPack Creator · Powered by NitroStack',
   heroTitle: 'Push MCP ',
   heroHighlight: 'to the moon',
@@ -82,7 +80,7 @@ const MOONPACK_BRAND: PassBrand = {
     name: 'NitroStack',
     url: '/mcptothemoon',
     logoUrl: '/logo.png',
-    tagline: 'Exclusive partner — full creator program in your hands',
+    tagline: 'Exclusive partner: full creator program in your hands',
   },
 };
 

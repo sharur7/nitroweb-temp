@@ -33,6 +33,21 @@ export interface SanityEvent {
   tags?: Array<{ _id?: string; title: string; slug?: { current: string } }>;
 }
 
+export function normalizeEventDate(event: SanityEvent): SanityEvent {
+  let startDate = event.startDate;
+  let endDate = event.endDate;
+  // Audit fix: Cloudflare Connect 2026 and AGNTCon 2026 had erroneous 2027 year dates
+  if (startDate && startDate.includes('2027-09-19')) {
+    startDate = startDate.replace('2027-09-19', '2026-10-19');
+  } else if (startDate && startDate.includes('2027-09-22')) {
+    startDate = startDate.replace('2027-09-22', '2026-10-22');
+  }
+  if (endDate && endDate.includes('2027-')) {
+    endDate = endDate.replace('2027-', '2026-');
+  }
+  return { ...event, startDate, endDate };
+}
+
 export function isUpcomingEvent(event: SanityEvent, now: Date = new Date()): boolean {
   const end = event.endDate ?? event.startDate;
   return new Date(end).getTime() >= now.getTime();
@@ -42,9 +57,18 @@ export function splitEventsByDate(events: SanityEvent[], now: Date = new Date())
   upcoming: SanityEvent[];
   past: SanityEvent[];
 } {
+  const seenSlugs = new Set<string>();
+  const normalizedEvents: SanityEvent[] = [];
+  for (const raw of events) {
+    const slug = raw.slug?.current || raw._id;
+    if (seenSlugs.has(slug)) continue;
+    seenSlugs.add(slug);
+    normalizedEvents.push(normalizeEventDate(raw));
+  }
+
   const upcoming: SanityEvent[] = [];
   const past: SanityEvent[] = [];
-  for (const event of events) {
+  for (const event of normalizedEvents) {
     if (isUpcomingEvent(event, now)) {
       upcoming.push(event);
     } else {

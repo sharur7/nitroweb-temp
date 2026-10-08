@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     canonical: 'https://nitrostack.ai/university',
   },
   openGraph: {
-    title: 'NitroStack University Program — Workshop & Buildathon on Your Campus',
+    title: 'NitroStack University Program: Workshop & Buildathon on Your Campus',
     description:
       'Bring NitroStack + MCP To The Moon to your campus. Workshop + Buildathon, free frontier model access, internship fast-track.',
     url: 'https://nitrostack.ai/university',
     images: [
       {
-        url: 'https://res.cloudinary.com/dbtfmldin/image/upload/v1781850552/mcp-to-the-moon_d8y1uj.png',
+        url: 'https://nitrostack.ai/assets/mcp-to-the-moon_d8y1uj.png',
         width: 1024,
         height: 1024,
         alt: 'NitroStack University Program',
