@@ -1,6 +1,6 @@
 # NitroStack Official Website
 
-The official website for NitroStack framework.
+The official website for NitroStack framework..
 
 ## 🎨 Design
 

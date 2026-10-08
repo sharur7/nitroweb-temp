@@ -68,7 +68,8 @@ export function BoltStyleChat({
   const tabs = [
     {
       name: 'Vibe code MCP apps',
-      video: '/assets/main_page.mp4',
+      video:
+        'https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4',
     },
     { name: 'App', video: '/assets/studio_canvas.mp4' },
     { name: 'Tools', video: '/assets/studio_tools.mp4' },
