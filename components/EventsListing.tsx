@@ -45,7 +45,7 @@ function EventCard({ event }: { event: SanityEvent }) {
             ) : (
               <MapPin className="h-3 w-3" aria-hidden />
             )}
-            {event.eventType === 'online' ? 'Online' : 'Offline'}
+            {event.eventType === 'online' ? 'Online' : 'In person'}
           </span>
           <span aria-hidden>•</span>
           <span>{event.venue}</span>
@@ -57,8 +57,16 @@ function EventCard({ event }: { event: SanityEvent }) {
         </h3>
         <p className="mt-2 font-poppins text-xs text-foreground/40">
           <Calendar className="mr-1.5 inline h-3.5 w-3.5" aria-hidden />
-          {format(new Date(event.startDate), 'd MMM yyyy · h:mm a')}
-          {event.endDate ? ` – ${format(new Date(event.endDate), 'd MMM yyyy · h:mm a')}` : ''}
+          {(() => {
+            const d = new Date(event.startDate);
+            const minutes = d.getMinutes();
+            const showTime = minutes === 0 || minutes === 30;
+            const startFormatted = showTime ? format(d, 'd MMM yyyy · h:mm a') : format(d, 'd MMM yyyy');
+            if (!event.endDate) return startFormatted;
+            const endD = new Date(event.endDate);
+            const endFormatted = showTime ? format(endD, 'd MMM yyyy · h:mm a') : format(endD, 'd MMM yyyy');
+            return `${startFormatted} to ${endFormatted}`;
+          })()}
         </p>
         {event.excerpt ? (
           <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-foreground/55">

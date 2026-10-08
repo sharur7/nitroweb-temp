@@ -13,19 +13,19 @@ const Products = () => {
             <FeatureShowcase
                 eyebrow="Framework"
                 title="NitroStack SDK"
-                description="TypeScript framework for production MCP servers. Declarative decorators, Zod validation, and enterprise auth modules,from first tool to production in minutes."
+                description="TypeScript framework for production MCP servers. Declarative decorators, Zod validation, and enterprise auth modules: from first tool to production in minutes."
                 stats={["TypeScript-First", "100% Type-Safe", "Open Source"]}
                 reverse={false}
                 steps={[
                     {
                         id: "sdk-1",
                         title: "Declarative API",
-                        text: "@Tool, @Resource, @Prompt decorators with Zod schemas. Full TypeScript inference and automatic JSON schema generation,zero boilerplate, complete type safety."
+                        text: "@Tool, @Resource, @Prompt decorators with Zod schemas. Full TypeScript inference and automatic JSON schema generation: zero boilerplate, complete type safety."
                     },
                     {
                         id: "sdk-2",
                         title: "Enterprise Auth Built In",
-                        text: "JWT, OAuth 2.1 with PKCE, and API Key modules. Guards, pipes, and exception filters,production-grade security without custom auth code."
+                        text: "JWT, OAuth 2.1 with PKCE, and API Key modules. Guards, pipes, and exception filters: production-grade security without custom auth code."
                     },
                     {
                         id: "sdk-3",
@@ -77,14 +77,14 @@ const Products = () => {
             <FeatureShowcase
                 eyebrow="Developer Tools"
                 title="NitroStudio"
-                description="Professional desktop IDE for MCP development. Visual inspector, AI chat, Ops Canvas, and voice mode,complete visibility into your MCP stack."
+                description="Professional desktop IDE for MCP development. Visual inspector, AI chat, Ops Canvas, and voice mode: complete visibility into your MCP stack."
                 stats={["Visual Testing", "Ops Canvas", "Voice Mode"]}
                 reverse={true}
                 steps={[
                     {
                         id: "studio-1",
                         title: "Visual Tool Testing",
-                        text: "Browse tools, resources, and prompts with schema visualization. Form-based execution and widget preview,test your entire MCP stack without writing test code."
+                        text: "Browse tools, resources, and prompts with schema visualization. Form-based execution and widget preview: test your entire MCP stack without writing test code."
                     },
                     {
                         id: "studio-2",
@@ -115,14 +115,14 @@ const Products = () => {
             <FeatureShowcase
                 eyebrow="Infrastructure"
                 title="NitroCloud"
-                description="Serverless MCP hosting with automatic scaling, custom domains, and enterprise security. Deploy from GitHub in seconds,zero DevOps overhead."
+                description="Serverless MCP hosting with automatic scaling, custom domains, and enterprise security. Deploy from GitHub in seconds with zero DevOps overhead."
                 stats={["< 2s Boot", "Scale-to-Zero", "Auto SSL"]}
                 reverse={false}
                 steps={[
                     {
                         id: "cloud-1",
                         title: "One-Click Deployment",
-                        text: "Connect GitHub, select a branch, push. Automatic containerization, Knative rollout, and instant rollback,no Dockerfiles or YAML required."
+                        text: "Connect GitHub, select a branch, push. Automatic containerization, Knative rollout, and instant rollback: no Dockerfiles or YAML required."
                     },
                     {
                         id: "cloud-2",

@@ -110,7 +110,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
       price: `$${PRICING.plans.pro.monthlyPrice}`,
       period: '/org/mo',
       priceNote: `Billed monthly · ${usd(PRICING.overagePerThousand)} per 1k extra requests · beyond 10M, talk to us`,
-      cta: 'Upgrade to Pro',
+      cta: 'Start with Pro',
       ctaHref: 'https://cloud.nitrostack.ai/auth/login',
       highlighted: true,
       sections: [
@@ -156,7 +156,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
           features: [
             { text: 'Dedicated node(s)', emphasize: true },
             { text: 'Always-on, custom min instances' },
-            { text: 'Max instances 10+ instances' },
+            { text: '10+ max instances' },
           ],
         },
         {

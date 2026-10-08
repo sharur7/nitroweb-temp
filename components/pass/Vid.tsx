@@ -28,6 +28,7 @@ export default function Vid() {
           <div className="relative aspect-video w-full">
             <video
               src={LANDING_PAGE_VIDEO_SRC}
+              poster="/assets/nitrostack-banner.png"
               autoPlay
               loop
               muted

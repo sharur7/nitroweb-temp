@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'MCP Server Template — Connect & Deploy | NitroStack',
+  title: 'MCP Server Template: Connect & Deploy',
   description:
     'Explore and connect to this production-ready MCP server template from the NitroStack template gallery. Copy the connection URL, open in NitroStudio, or deploy to NitroCloud instantly.',
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: 'https://nitrostack.ai/templates',
   },
   openGraph: {
-    title: 'MCP Server Template | NitroStack',
+    title: 'MCP Server Template',
     description:
       'Connect to this production-ready MCP server template. Open in NitroStudio or deploy on NitroCloud in seconds.',
     url: 'https://nitrostack.ai/templates',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MCP Server Template | NitroStack',
+    title: 'MCP Server Template',
     description: 'Connect to this production-ready MCP server. Open in NitroStudio or deploy to NitroCloud.',
     site: '@nitrostack',
   },

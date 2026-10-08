@@ -22,7 +22,7 @@ type Props = {
 };
 
 export const metadata: Metadata = {
-  title: 'Creators | NitroStack',
+  title: 'Creators',
   description:
     'Meet the NitroStack creators building MCP apps and servers. Browse the Creator Program community shipping agentic AI on the Model Context Protocol.',
   keywords: [...CORE_KEYWORDS, 'MCP creators', 'MCP developers', 'Creator Program'],

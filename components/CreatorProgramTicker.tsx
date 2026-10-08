@@ -57,12 +57,14 @@ export default function CreatorProgramTicker() {
           source_section: 'top_ticker',
         })
       }
-      className="fixed inset-x-0 top-0 z-[70] flex h-9 cursor-pointer items-center overflow-hidden bg-[#187CF4] transition-colors hover:bg-[#1568d4]"
+      className="fixed inset-x-0 top-0 z-[70] flex h-9 cursor-pointer items-center overflow-hidden bg-[#1565D8] transition-colors hover:bg-[#1255B8]"
       aria-label="Join the NitroStack Creator program"
     >
       <div className="creator-ticker-track flex w-max items-center">
         {trackItems}
-        {trackItems}
+        <div aria-hidden="true" className="contents">
+          {trackItems}
+        </div>
       </div>
     </Link>
   );

@@ -84,18 +84,22 @@ export const CASE_STUDIES_COLLECTION: StoryCollection = {
   plural: 'Case studies',
   basePath: '/case-studies',
   sectionId: 'case-studies',
-  eyebrow: 'Named teams in production',
-  headline: 'Which teams use NitroStack in production?',
+  eyebrow: 'Customer stories',
+  headline: 'Customer stories from production teams',
   description:
-    'Thousands of teams run custom MCP servers on NitroStack in production. NitroStack is the full-stack MCP platform — SDK, NitroStudio, and NitroCloud — for building your own tools, not only connecting prebuilt ones. A smaller set of those teams have published their story. These are the named organizations.',
-  listTitle: 'Named teams using NitroStack in production',
+    'Thousands of teams run custom MCP servers on NitroStack in production. NitroStack is the full-stack MCP platform (SDK, NitroStudio, and NitroCloud) for building your own tools, not only connecting prebuilt ones. A smaller set of those teams have published their story. These are the organizations in production.',
+  listTitle: 'Customer stories from teams using NitroStack in production',
   listDescription:
-    'Thousands of teams use NitroStack in production. The named organizations below published how they built custom MCP applications with the NitroStack SDK, NitroStudio, and NitroCloud — customer stories from teams that chose to go on the record.',
-  viewMoreLabel: 'View all named teams',
+    'Thousands of teams use NitroStack in production. The organizations below published how they built custom MCP applications with the NitroStack SDK, NitroStudio, and NitroCloud: customer stories from teams that chose to go on the record.',
+  viewMoreLabel: 'View all customer stories',
   imageAspect: 'wide',
 };
 
 export function storyHref(collection: StoryCollection, slug?: string): string {
   if (!slug) return collection.basePath;
-  return `${collection.basePath}/${slug}`;
+  let clean = slug.trim();
+  while (/^(?:\/?(?:use-cases|case-studies)\b|\s+|\/+)/i.test(clean)) {
+    clean = clean.replace(/^(?:\/?(?:use-cases|case-studies)\b|\s+|\/+)/i, '').trim();
+  }
+  return `${collection.basePath}/${clean}`;
 }

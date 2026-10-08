@@ -55,7 +55,7 @@ const UseCases = () => {
                         Powering AI Applications Across Industries
                     </h2>
                     <p className="mt-5 max-w-xl text-sm text-muted-foreground font-poppins">
-                        From autonomous agents to customer-facing AI,production MCP applications running at enterprise scale.
+                        From autonomous agents to customer-facing AI: production MCP applications running at enterprise scale.
                     </p>
                 </div>
 

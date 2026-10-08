@@ -22,7 +22,7 @@ type Props = {
 };
 
 export const metadata: Metadata = {
-  title: 'Creator Builds — MCP Apps & Servers | NitroStack',
+  title: 'Creator Builds: MCP Apps & Servers',
   description:
     'Browse a gallery of MCP apps and servers shipped by NitroStack creators. Discover real agentic AI projects on the Model Context Protocol from the Creator Program.',
   keywords: [...CORE_KEYWORDS, 'MCP app gallery', 'MCP server examples', 'MCP projects'],
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    title: 'Creator Builds — MCP Apps & Servers | NitroStack',
+    title: 'Creator Builds: MCP Apps & Servers',
     description: 'Browse MCP apps and servers shipped by NitroStack creators.',
     url: 'https://nitrostack.ai/creator-builds',
     siteName: SITE_NAME,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Creator Builds — MCP Apps & Servers | NitroStack',
+    title: 'Creator Builds: MCP Apps & Servers',
     description: 'Browse MCP apps and servers shipped by NitroStack creators.',
     site: TWITTER_HANDLE,
   },
