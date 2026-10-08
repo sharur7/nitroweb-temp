@@ -134,7 +134,7 @@ const Hero = () => {
                             }}
                         />
                         <video
-                            src="/assets/main_page.mp4"
+                            src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
                             poster="/assets/nitrostack-banner.png"
                             autoPlay
                             loop
@@ -143,6 +143,10 @@ const Hero = () => {
                             preload="auto"
                             className="relative z-[1] h-full w-full object-cover"
                         >
+                            <source
+                                src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
+                                type="video/mp4"
+                            />
                             <source
                                 src="/assets/main_page.mp4"
                                 type="video/mp4"
