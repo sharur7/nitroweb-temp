@@ -1,6 +1,6 @@
 import {
-  FALLBACK_PLATFORM_STATS,
   formatStatForCopy,
+  resolvePlatformStats,
   type PlatformStats,
 } from '@/lib/platform-stats';
 
@@ -49,16 +49,8 @@ interface LandingFaqProps {
 }
 
 export function LandingFaq({ platformStats }: LandingFaqProps) {
-  const includeRequests = Boolean(platformStats && platformStats.requests > 0);
-  const stats = platformStats ?? FALLBACK_PLATFORM_STATS;
-  const faqs = buildFaqs(
-    {
-      deployments: stats.deployments > 0 ? stats.deployments : FALLBACK_PLATFORM_STATS.deployments,
-      requests: stats.requests,
-      toolCalls: stats.toolCalls > 0 ? stats.toolCalls : FALLBACK_PLATFORM_STATS.toolCalls,
-    },
-    includeRequests,
-  );
+  const stats = resolvePlatformStats(platformStats);
+  const faqs = buildFaqs(stats, stats.requests > 0);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

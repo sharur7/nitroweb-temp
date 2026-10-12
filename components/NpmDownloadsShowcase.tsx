@@ -5,8 +5,8 @@ import { animate, motion, useInView } from 'framer-motion';
 import { Activity, Cloud, Download, MessageCircle } from 'lucide-react';
 import { type NpmDownloadsSummary } from '@/lib/npm-downloads';
 import {
-  FALLBACK_PLATFORM_STATS,
   formatStatForCopy,
+  resolvePlatformStats,
   type PlatformStats,
 } from '@/lib/platform-stats';
 
@@ -103,10 +103,7 @@ export default function NpmDownloadsShowcase({
 }: NpmDownloadsShowcaseProps) {
   const npmTotal = initial && initial.total > 0 ? initial.total : null;
   const live = Boolean(platformStats);
-  const stats = platformStats ?? FALLBACK_PLATFORM_STATS;
-  const deployments = stats.deployments > 0 ? stats.deployments : FALLBACK_PLATFORM_STATS.deployments;
-  const toolCalls = stats.toolCalls > 0 ? stats.toolCalls : FALLBACK_PLATFORM_STATS.toolCalls;
-  const requests = stats.requests > 0 ? stats.requests : null;
+  const { deployments, requests, toolCalls } = resolvePlatformStats(platformStats);
 
   const metrics: MetricCard[] = [
     ...(npmTotal
@@ -131,19 +128,15 @@ export default function NpmDownloadsShowcase({
       live,
       formatter: formatCompact,
     },
-    ...(requests
-      ? [
-          {
-            key: 'requests',
-            value: requests,
-            label: 'NitroCloud requests',
-            detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
-            icon: <Activity className="h-4 w-4" aria-hidden />,
-            live,
-            formatter: formatCompact,
-          } satisfies MetricCard,
-        ]
-      : []),
+    {
+      key: 'requests',
+      value: requests,
+      label: 'NitroCloud requests',
+      detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
+      icon: <Activity className="h-4 w-4" aria-hidden />,
+      live,
+      formatter: formatCompact,
+    },
     // Commented out for now — re-enable when tool-call analytics are ready.
     // {
     //   key: 'tool-calls',
@@ -165,9 +158,7 @@ export default function NpmDownloadsShowcase({
     },
   ];
 
-  const intro = requests
-    ? `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`
-    : `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed more than ${formatStatForCopy(deployments)} MCP servers on NitroCloud, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`;
+  const intro = `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`;
 
   return (
     <section

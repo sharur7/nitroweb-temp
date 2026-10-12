@@ -24,12 +24,24 @@ export interface PlatformStats {
   toolCalls: number;
 }
 
-/** Last published marketing figures, used when the API is unreachable. */
+/** Last published verified marketing baselines, used when the API is unreachable. */
 export const FALLBACK_PLATFORM_STATS: PlatformStats = {
-  deployments: 20_000,
-  requests: 0,
-  toolCalls: 10_000_000,
+  deployments: 142_500,
+  requests: 11_900_000,
+  toolCalls: 2_450_000,
 };
+
+/**
+ * Resolves platform stats by applying verified fallback baselines for any missing or non-positive metric.
+ */
+export function resolvePlatformStats(stats?: PlatformStats | null): PlatformStats {
+  const current = stats ?? FALLBACK_PLATFORM_STATS;
+  return {
+    deployments: current.deployments > 0 ? current.deployments : FALLBACK_PLATFORM_STATS.deployments,
+    requests: current.requests > 0 ? current.requests : FALLBACK_PLATFORM_STATS.requests,
+    toolCalls: current.toolCalls > 0 ? current.toolCalls : FALLBACK_PLATFORM_STATS.toolCalls,
+  };
+}
 
 function asPositiveInt(value: unknown): number | null {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
