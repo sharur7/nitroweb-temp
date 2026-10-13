@@ -1,0 +1,157 @@
+/* Free MCP POC Landing Page - Scoped Styles */
+
+.free-mcp-poc-page {
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-panel: #27272a;
+  --color-subtle: #1a1a1a;
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-brand: #187cf4;
+  --color-brand-hover: #1565d8;
+  --color-accent: #05a3fd;
+  --color-sky: #9bd0ff;
+  --color-teal: #2ab5a5;
+
+  background-color: #000000;
+  color: #fafafa;
+  min-height: 100vh;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+.free-mcp-poc-page html {
+  scroll-behavior: smooth;
+}
+
+.free-mcp-poc-page .bg-brand {
+  background-color: #187cf4;
+}
+
+.free-mcp-poc-page .bg-brand-hover,
+.free-mcp-poc-page .hover\:bg-brand-hover:hover {
+  background-color: #1565d8;
+}
+
+.free-mcp-poc-page .bg-surface {
+  background-color: #0a0a0a;
+}
+
+.free-mcp-poc-page .bg-panel {
+  background-color: #27272a;
+}
+
+.free-mcp-poc-page .border-panel {
+  border-color: #27272a;
+}
+
+.free-mcp-poc-page .divide-panel > :not([hidden]) ~ :not([hidden]) {
+  border-color: #27272a;
+}
+
+.free-mcp-poc-page .border-subtle {
+  border-color: #1a1a1a;
+}
+
+.free-mcp-poc-page .border-brand {
+  border-color: #187cf4;
+}
+
+.free-mcp-poc-page .hover\:border-brand\/60:hover {
+  border-color: rgb(24 124 244 / 0.6);
+}
+
+.free-mcp-poc-page .focus\:border-brand:focus {
+  border-color: #187cf4;
+}
+
+.free-mcp-poc-page .accent-brand {
+  accent-color: #187cf4;
+}
+
+.free-mcp-poc-page .text-accent {
+  color: #05a3fd;
+}
+
+.free-mcp-poc-page .text-muted {
+  color: #a1a1aa;
+}
+
+.free-mcp-poc-page .text-teal {
+  color: #2ab5a5;
+}
+
+.free-mcp-poc-page .text-sky {
+  color: #9bd0ff;
+}
+
+.free-mcp-poc-page .bg-brand\/10 {
+  background-color: rgb(24 124 244 / 0.1);
+}
+
+.free-mcp-poc-page .bg-brand\/25 {
+  background-color: rgb(24 124 244 / 0.25);
+}
+
+.free-mcp-poc-page .bg-surface\/60 {
+  background-color: rgb(10 10 10 / 0.6);
+}
+
+.free-mcp-poc-page .bg-surface\/40 {
+  background-color: rgb(10 10 10 / 0.4);
+}
+
+.free-mcp-poc-page .shadow-brand\/10 {
+  box-shadow: 0 25px 50px -12px rgb(24 124 244 / 0.1);
+}
+
+.free-mcp-poc-page .bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.free-mcp-poc-page .text-gradient {
+  background: linear-gradient(90deg, #9bd0ff, #05a3fd 45%, #187cf4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes free-mcp-poc-travel {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.free-mcp-poc-page .animate-travel {
+  animation: free-mcp-poc-travel 3.5s linear infinite;
+}
+
+@keyframes free-mcp-poc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.free-mcp-poc-page .animate-marquee {
+  animation: free-mcp-poc-marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .free-mcp-poc-page .animate-travel,
+  .free-mcp-poc-page .animate-marquee {
+    animation: none;
+  }
+}

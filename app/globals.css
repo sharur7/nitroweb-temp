@@ -248,6 +248,13 @@
   --color-slate-ink: var(--slate-ink);
   --color-signal-blue: var(--signal-blue);
   --color-sky-blue: var(--sky-blue);
+  --color-brand: #187cf4;
+  --color-brand-hover: #1565d8;
+  --color-surface: #0a0a0a;
+  --color-panel: #27272a;
+  --color-subtle: #1a1a1a;
+  --color-teal: #2ab5a5;
+  --color-sky: #9bd0ff;
 
   /* Status */
   --color-success: var(--status-success);
