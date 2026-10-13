@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: title,
   },
   description,
-  icons: { icon: "/nitrostack-logo-white.png" },
+  icons: { icon: "/logo.png" },
   alternates: {
     canonical: "https://nitrostack.ai/free-mcp-poc",
   },

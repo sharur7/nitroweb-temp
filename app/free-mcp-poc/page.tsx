@@ -74,7 +74,7 @@ function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href={links.nitrostack} className="flex items-center gap-2.5 font-semibold">
           <Image
-            src="/nitrostack-logo-white.png"
+            src="/logo.png"
             alt="NitroStack"
             width={28}
             height={28}
@@ -336,7 +336,7 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-2.5">
           <Image
-            src="/nitrostack-logo-white.png"
+            src="/logo.png"
             alt="NitroStack"
             width={22}
             height={22}
