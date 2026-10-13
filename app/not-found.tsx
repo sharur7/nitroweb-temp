@@ -52,10 +52,10 @@ export default function NotFound() {
         />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-1.5 font-poppins text-xs font-semibold uppercase tracking-wider text-signal-blue">
-            <span>404 Error</span>
-            <span aria-hidden className="text-foreground/20">•</span>
-            <span className="text-foreground/60">Page Not Found</span>
+          <div className="mb-8 inline-flex items-center gap-3.5 rounded-full border border-border/80 bg-muted/80 px-7 py-3 font-poppins text-base font-bold uppercase tracking-wider text-signal-blue shadow-sm backdrop-blur sm:px-8 sm:py-3.5 sm:text-lg">
+            <span className="text-signal-blue">404 Error</span>
+            <span aria-hidden className="text-foreground/30">•</span>
+            <span className="text-foreground/80 font-semibold">Page Not Found</span>
           </div>
 
           <h1 className="font-poppins text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl">
