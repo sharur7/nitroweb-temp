@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { siteConfig } from "./site";
+import { trackGoogleAdsConversion } from "@/lib/gtag";
 
 type Situation = "no-mcp" | "has-mcp" | "not-sure";
 
@@ -78,16 +79,10 @@ export function DemoForm() {
         if (!res.ok) throw new Error(`Lead endpoint returned ${res.status}`);
       }
 
-      if (
-        typeof window !== "undefined" &&
-        window.gtag &&
-        siteConfig.googleAds.id &&
-        siteConfig.googleAds.conversionLabel
-      ) {
-        window.gtag("event", "conversion", {
-          send_to: `${siteConfig.googleAds.id}/${siteConfig.googleAds.conversionLabel}`,
-        });
-      }
+      trackGoogleAdsConversion({
+        value: 1.0,
+        currency: "INR",
+      });
 
       setStatus("done");
       if (siteConfig.bookingUrl && typeof window !== "undefined") {
