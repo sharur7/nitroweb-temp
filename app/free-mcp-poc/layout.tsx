@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { siteConfig } from "./site";
 import "./free-mcp-poc.css";
 
@@ -45,21 +44,5 @@ export default function FreeMcpPocLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const adsId = siteConfig.googleAds.id;
-  return (
-    <div className="free-mcp-poc-page">
-      {children}
-      {adsId ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${adsId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="gtag-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${adsId}');`}
-          </Script>
-        </>
-      ) : null}
-    </div>
-  );
+  return <div className="free-mcp-poc-page">{children}</div>;
 }
