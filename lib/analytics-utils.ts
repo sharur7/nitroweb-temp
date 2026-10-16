@@ -92,6 +92,15 @@ export function getPersistedAttribution(): PersistedAttribution {
     merged.referrer = initialReferrer;
   }
 
+  // Normalize ref to utm_source if not explicitly set (e.g. ?ref=producthunt)
+  if (merged.ref && !merged.utm_source) {
+    merged.utm_source = merged.ref;
+  }
+  if (merged.ref?.toLowerCase() === 'producthunt' || merged.utm_source?.toLowerCase() === 'producthunt') {
+    if (!merged.utm_medium) merged.utm_medium = 'community';
+    if (!merged.utm_campaign) merged.utm_campaign = 'launch';
+  }
+
   // 6. Persist if we have attribution data
   if (Object.keys(merged).length > 0) {
     try {

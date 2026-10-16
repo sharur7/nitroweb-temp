@@ -36,7 +36,7 @@ export const ContainerScroll = ({
 
     return (
         <div
-            className="relative flex h-[56rem] items-start justify-center p-2 pt-4 sm:h-[52rem] md:h-[80rem] md:items-center md:p-20"
+            className="relative flex h-[48rem] sm:h-[52rem] md:h-[80rem] items-start justify-center p-2 pt-2 sm:pt-4 md:items-center md:p-20"
             ref={containerRef}
         >
             <div
@@ -94,7 +94,7 @@ export const Card = ({
                 boxShadow:
                     "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
             }}
-            className="mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[30px] border-[10px] border-border bg-muted dark:border-[#232323] dark:bg-[#111111] p-1 md:h-[40rem] md:p-2 shadow-2xl"
+            className="mx-auto -mt-6 sm:-mt-12 h-[22rem] sm:h-[28rem] md:h-[40rem] w-full max-w-5xl rounded-[20px] sm:rounded-[30px] border-4 sm:border-8 md:border-[10px] border-border bg-muted dark:border-[#232323] dark:bg-[#111111] p-1 md:p-2 shadow-2xl"
         >
             <div className="h-full w-full overflow-hidden rounded-2xl bg-card md:rounded-2xl md:p-2">
                 {children}

@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { ContainerScroll } from './ui/container-scroll-animation';
 import GetDemoModal from './GetDemoModal';
 import { track } from '@/lib/posthog';
@@ -57,7 +56,7 @@ const Hero = () => {
             <div className="relative z-10 w-full">
                 <ContainerScroll
                     titleComponent={
-                        <div className="flex flex-col items-center justify-center text-center px-4 pt-28 md:pt-14">
+                        <div className="flex flex-col items-center justify-center text-center px-4 pt-12 sm:pt-16 md:pt-14">
                             {/* Poppins font injected via style for this section as requested */}
                             <style>{`
                                 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
@@ -69,7 +68,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 }}
-                                className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-6 leading-[1.1] mb-6 font-poppins tracking-[-0.04em]"
+                                className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-semibold text-center max-w-4xl px-2 sm:px-6 leading-[1.15] sm:leading-[1.1] mb-3 sm:mb-6 font-poppins tracking-[-0.03em] sm:tracking-[-0.04em]"
                             >
                                 <span className="text-hero-gradient">
                                     The Development Platform
@@ -83,7 +82,7 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="text-sm md:text-base text-center max-w-2xl px-6 mb-5 text-muted-foreground font-poppins"
+                                className="text-xs sm:text-sm md:text-base text-center max-w-2xl px-3 sm:px-6 mb-4 sm:mb-5 text-muted-foreground font-poppins leading-relaxed"
                             >
                                 Build MCP servers with enterprise security and deploy to production in seconds.
                             </motion.p>
@@ -93,26 +92,35 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="relative z-50 mb-12 flex flex-col items-center gap-4 sm:mb-16 sm:flex-row"
+                                className="relative z-50 mb-3 sm:mb-4 flex flex-col items-center gap-3 sm:gap-4 sm:flex-row w-full sm:w-auto px-4 sm:px-0"
                             >
-                                <Link
-                                    href="/studio"
-                                    onClick={() => track('activation_studio_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
-                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
+                                <a
+                                    href="https://cloud.nitrostack.ai/auth/signup"
+                                    onClick={() => track('core_product_cta_clicked', { source_page: '/', source_section: 'hero', cta_label: 'Start Building Free', destination: 'signup' })}
+                                    className="h-11 sm:h-12 w-full sm:w-auto px-7 sm:px-8 text-sm sm:text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
-                                    Get started
-                                </Link>
+                                    Start Building Free
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => {
                                         track('get_demo_clicked', { source_page: '/', source_section: 'hero' });
                                         setDemoModalOpen(true);
                                     }}
-                                    className="h-12 px-8 text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
+                                    className="h-11 sm:h-12 w-full sm:w-auto px-7 sm:px-8 text-sm sm:text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get Demo
                                 </button>
                             </motion.div>
+
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.4 }}
+                                className="text-[11px] sm:text-xs text-muted-foreground/80 font-poppins text-center mb-8 sm:mb-12"
+                            >
+                                No credit card required &bull; Deploy in seconds
+                            </motion.p>
 
                             {/* Glow at dashboard top edge , moves with scroll for the parallax effect */}
                             <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[130%] h-[220px] pointer-events-none z-0">
