@@ -12,7 +12,7 @@ export function initPostHog() {
     capture_pageview: false,
     autocapture: false,
     disable_session_recording: false,
-    persistence: 'cookie_and_local_storage',
+    persistence: 'localStorage+cookie',
     cross_subdomain_cookie: true,
     mask_all_element_attributes: false,
     mask_all_text: false,
