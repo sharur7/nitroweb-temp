@@ -31,6 +31,15 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
     const productMenuRef = React.useRef<HTMLDivElement>(null);
     const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    const trackHeaderSignup = React.useCallback(() => {
+        track('core_product_cta_clicked', {
+            source_page: typeof window !== 'undefined' ? window.location.pathname : '/',
+            source_section: 'navbar',
+            cta_label: HEADER_SIGNUP_LABEL,
+            destination: 'signup',
+        });
+    }, []);
+
     const productItems = React.useMemo(
         () => [
             { name: 'SDK', href: '/sdk', description: 'Build and ship MCP servers quickly.', icon: Wrench, eyebrow: 'Framework' },
@@ -185,6 +194,7 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                 <div className="hidden shrink-0 lg:flex lg:items-center lg:justify-end lg:gap-2">
                     <a
                         href={HEADER_SIGNUP_URL}
+                        onClick={trackHeaderSignup}
                         className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8]"
                     >
                         {HEADER_SIGNUP_LABEL}
@@ -198,6 +208,7 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                 <div className="flex items-center gap-2 lg:hidden">
                     <a
                         href={HEADER_SIGNUP_URL}
+                        onClick={trackHeaderSignup}
                         className="hidden min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8] sm:flex"
                     >
                         {HEADER_SIGNUP_LABEL}
@@ -298,7 +309,10 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                     <div className="flex flex-col gap-3">
                         <a
                             href={HEADER_SIGNUP_URL}
-                            onClick={() => setOpen(false)}
+                            onClick={() => {
+                                trackHeaderSignup();
+                                setOpen(false);
+                            }}
                             className="flex w-full items-center justify-center rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-6 text-center text-lg font-bold text-primary-foreground transition-colors hover:bg-[#1255B8]"
                         >
                             {HEADER_SIGNUP_LABEL}
