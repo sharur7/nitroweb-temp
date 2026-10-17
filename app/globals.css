@@ -408,7 +408,8 @@ code {
 h1,
 .h1 {
   font-family: var(--font-heading);
-  font-size: 48px;
+  /* 48px from ~860px up (unchanged desktop); scales down on small screens */
+  font-size: clamp(32px, 20px + 3.3vw, 48px);
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -417,7 +418,8 @@ h1,
 h2,
 .h2 {
   font-family: var(--font-heading);
-  font-size: 36px;
+  /* 36px from ~770px up (unchanged desktop); scales down on small screens */
+  font-size: clamp(27px, 18px + 2.35vw, 36px);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -426,7 +428,8 @@ h2,
 h3,
 .h3 {
   font-family: var(--font-heading);
-  font-size: 28px;
+  /* 28px from ~770px up (unchanged desktop); scales down on small screens */
+  font-size: clamp(22px, 16px + 1.56vw, 28px);
   line-height: 1.35;
   font-weight: 500;
 }
@@ -957,11 +960,6 @@ canvas {
   display: block;
 }
 
-/* Prevent horizontal overflow on mobile without breaking sticky */
-html,
-body {
-  overflow-x: clip;
-}
 
 /* Fix touch scrolling issues */
 @supports (-webkit-touch-callout: none) {

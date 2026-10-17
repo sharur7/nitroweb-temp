@@ -218,8 +218,8 @@ export function BoltStyleChat({
 
           <div className="relative mx-auto w-full max-w-5xl">
             <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.03] backdrop-blur-sm px-4 py-2.5">
-              <div className="flex items-center gap-4">
-                <span className="font-heading text-sm font-bold text-foreground">Studio</span>
+              <div className="flex min-w-0 items-center gap-4">
+                <span className="shrink-0 font-heading text-sm font-bold text-foreground">Studio</span>
                 <div className="hidden items-center gap-4 font-body text-sm sm:flex">
                   {tabs.map((tab) => (
                     <button
@@ -235,7 +235,7 @@ export function BoltStyleChat({
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-2 overflow-x-auto font-body text-xs sm:hidden">
+                <div className="flex min-w-0 items-center gap-2 overflow-x-auto font-body text-xs sm:hidden">
                   {tabs.map((tab) => (
                     <button
                       key={tab.name}
