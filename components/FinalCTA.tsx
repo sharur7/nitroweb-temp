@@ -19,9 +19,9 @@ const FinalCTA = () => {
                     },
                     {
                         text: "Get Started",
-                        href: "https://docs.nitrostack.ai",
+                        href: "https://cloud.nitrostack.ai/auth/signup",
                         variant: "default",
-                        onClick: () => track('activation_docs_link_clicked', { source_page: window.location.pathname, source_section: 'final_cta', link_text: 'Get Started' }),
+                        onClick: () => track('core_product_cta_clicked', { source_page: window.location.pathname, source_section: 'final_cta', cta_label: 'Get Started', destination: 'signup' }),
                     },
                 ]}
             />
