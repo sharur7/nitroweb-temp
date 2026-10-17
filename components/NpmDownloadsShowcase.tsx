@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView } from 'framer-motion';
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
 import { Activity, Cloud, Download, MessageCircle } from 'lucide-react';
 import { type NpmDownloadsSummary } from '@/lib/npm-downloads';
 import {
@@ -42,12 +42,11 @@ function formatCompact(n: number, suffix = ''): string {
 
 /**
  * Animated integer counter — springs from 0 to `value` when scrolled into view.
- * `formatter` is kept in a ref so an inline lambda from the parent does not
- * restart the tween on every re-render.
+ * Uses 0px horizontal margins in useInView to avoid mobile viewport clipping.
  */
 function AnimatedCounter({
   value,
-  duration = 2.2,
+  duration = 2.0,
   className,
   formatter,
 }: {
@@ -56,14 +55,19 @@ function AnimatedCounter({
   className?: string;
   formatter?: (n: number) => string;
 }) {
+  const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '0px 0px -20px 0px', amount: 0.1 });
   const formatterRef = useRef(formatter ?? defaultFormatter);
   formatterRef.current = formatter ?? defaultFormatter;
 
-  const [display, setDisplay] = useState(() => (formatter ?? defaultFormatter)(0));
+  const [display, setDisplay] = useState(() => (formatter ?? defaultFormatter)(reduce ? value : 0));
 
   useEffect(() => {
+    if (reduce) {
+      setDisplay(formatterRef.current(value));
+      return;
+    }
     if (!inView) return;
     if (value <= 0) {
       setDisplay(formatterRef.current(0));
@@ -73,9 +77,10 @@ function AnimatedCounter({
       duration,
       ease: EASE,
       onUpdate: (latest) => setDisplay(formatterRef.current(latest)),
+      onComplete: () => setDisplay(formatterRef.current(value)),
     });
     return () => controls.stop();
-  }, [inView, value, duration]);
+  }, [inView, value, duration, reduce]);
 
   return (
     <span ref={ref} className={className}>
@@ -187,7 +192,7 @@ export default function NpmDownloadsShowcase({
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: '0px 0px -40px 0px', amount: 0.1 }}
           transition={{ duration: 0.5, ease: EASE }}
           className="mx-auto max-w-2xl text-center"
         >
@@ -254,7 +259,7 @@ export default function NpmDownloadsShowcase({
                 key={metric.key}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, margin: '0px 0px -30px 0px', amount: 0.1 }}
                 transition={{ duration: 0.5, delay: 0.08 + index * 0.08, ease: EASE }}
                 className={isOddLast ? 'sm:col-span-2 lg:col-span-1' : undefined}
               >

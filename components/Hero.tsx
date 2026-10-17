@@ -64,6 +64,36 @@ const Hero = () => {
                                 .font-poppins { font-family: 'Poppins', sans-serif; }
                             `}</style>
 
+                            {/* Product Hunt Badge */}
+                            <motion.div
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.05 }}
+                                className="mb-6 flex items-center justify-center"
+                            >
+                                <a
+                                    href="https://www.producthunt.com/products/nitrostack?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-nitrostack"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() =>
+                                        track('product_hunt_badge_clicked', {
+                                            source_page: '/',
+                                            source_section: 'hero',
+                                        })
+                                    }
+                                    className="inline-block transition-transform duration-200 hover:scale-105 active:scale-95"
+                                >
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        alt="NitroStack - Build, test, and deploy MCP servers in one place | Product Hunt"
+                                        width={250}
+                                        height={54}
+                                        src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1273961&theme=light&t=1792247335400"
+                                        className="h-[46px] sm:h-[54px] w-auto"
+                                    />
+                                </a>
+                            </motion.div>
+
                             {/* Headline with SaaS template gradient */}
                             <motion.h1
                                 initial={{ opacity: 0, y: 10 }}
