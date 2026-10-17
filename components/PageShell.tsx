@@ -16,7 +16,7 @@ export default function PageShell({
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
+    <div className="min-h-screen bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
       {topTicker ? <CreatorProgramTicker /> : null}
       <Navbar
         onContactClick={() => setIsContactOpen(true)}

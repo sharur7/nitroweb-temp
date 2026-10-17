@@ -389,7 +389,7 @@ const WidgetBlocksVisual = () => (
                     </motion.div>
                 ))}
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
                 {["iframe", "fullscreen", "preview"].map((item, i) => (
                     <motion.div key={item} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.4)} viewport={{ once: true }}>
                         <Tag>{item}</Tag>
@@ -449,7 +449,7 @@ const SkillsFlowVisual = () => (
                     ))}
                 </svg>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
                 {["markdown", "multi-step", "enforced"].map((item, i) => (
                     <motion.div key={item} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.4)} viewport={{ once: true }}>
                         <Tag>{item}</Tag>
@@ -510,7 +510,7 @@ const MultiTabVisual = () => (
                     ))}
                 </div>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
                 {["tabs", "switcher", "aggregate"].map((item, i) => (
                     <motion.div key={item} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={stagger(i, 0.4)} viewport={{ once: true }}>
                         <Tag>{item}</Tag>

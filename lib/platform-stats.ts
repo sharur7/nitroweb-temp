@@ -86,5 +86,6 @@ export function formatStatForCopy(count: number): string {
       millions >= 10 ? String(Math.round(millions)) : millions.toFixed(1).replace(/\.0$/, '');
     return `${value} million`;
   }
-  return Math.round(count).toLocaleString();
+  // Explicit locale so server (SSR) and browser render identical text (no hydration mismatch).
+  return Math.round(count).toLocaleString('en-US');
 }

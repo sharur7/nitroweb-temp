@@ -9,6 +9,8 @@ interface CTAButton {
     onClick?: () => void;
     target?: string;
     rel?: string;
+    /** Optional extra classes for this button (e.g. allow a long label to wrap on mobile). */
+    className?: string;
 }
 
 interface CallToActionProps {
@@ -76,7 +78,8 @@ export function CallToAction({
                             "w-full sm:w-auto font-poppins px-8 py-6 rounded-full transition-all duration-300 cursor-pointer",
                             (btn.variant === "default" || (!btn.variant && idx === displayButtons.length - 1))
                                 ? "bg-white text-black hover:bg-[#187CF4] hover:text-foreground font-bold shadow-brand-medium"
-                                : "border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-foreground font-semibold"
+                                : "border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-foreground font-semibold",
+                            btn.className
                         )}
                     >
                         <a href={btn.href} onClick={btn.onClick} target={btn.target} rel={btn.rel}>

@@ -27,7 +27,7 @@ export default function CloudPin() {
                     perspective: "1000px",
                     transform: "rotateX(70deg) translateZ(0deg)",
                 }}
-                className="absolute left-1/2 top-1/2 ml-[0.09375rem] mt-4 -translate-x-1/2 -translate-y-1/2"
+                className="absolute left-1/2 top-1/2 ml-[0.09375rem] mt-4 -translate-x-1/2 -translate-y-1/2 scale-[0.4] min-[380px]:scale-[0.48] sm:scale-[0.85] md:scale-[0.7] lg:scale-[0.95] xl:scale-100"
             >
                 <div
                     style={{ transform }}

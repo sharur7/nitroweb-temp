@@ -7,9 +7,10 @@ const sdkAppSchema = {
   name: 'NitroStack SDK',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Windows, macOS, Linux',
+  programmingLanguage: ['TypeScript', 'Python', 'JavaScript'],
   url: 'https://nitrostack.ai/sdk',
   description:
-    'The TypeScript MCP SDK and CLI for building production-ready MCP servers and MCP apps. Decorator-based framework with JWT auth, Zod schemas, hot reload, and full agentic AI support.',
+    'The polyglot Model Context Protocol (MCP) framework and CLI for TypeScript and Python. Featuring Code Mode QuickJS WebAssembly sandboxing, MCP 2026-07-28 stateless architecture, background tasks, and zero-session edge scalability.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -18,7 +19,7 @@ const sdkAppSchema = {
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',
-    ratingCount: '128',
+    ratingCount: '142',
   },
   author: {
     '@type': 'Organization',
@@ -28,39 +29,42 @@ const sdkAppSchema = {
 };
 
 export const metadata: Metadata = {
-  title: 'NitroStack SDK — TypeScript MCP Framework, SDK & CLI for Building MCP Servers & Apps',
+  title: 'NitroStack SDK: Polyglot TypeScript & Python Framework for Stateless MCP & Code Mode',
   description:
-    'Build production-ready MCP servers and MCP apps faster with the NitroStack SDK. A TypeScript MCP framework with decorator-based architecture, MCP CLI scaffolding, Zod schemas, JWT/OAuth 2.1 auth, and hot reload. The open-source MCP framework developers choose.',
+    'Build production-ready MCP servers in TypeScript or Python. Features Code Mode sandboxed QuickJS execution (up to 98% token savings), MCP 2026-07-28 stateless architecture, SEP-2663 background tasks, edge caching, and enterprise OAuth 2.1 auth.',
   keywords: [
     'MCP SDK',
-    'MCP CLI',
-    'MCP framework',
-    'MCP app',
-    'MCP server',
+    'Python MCP SDK',
     'TypeScript MCP framework',
-    'build MCP server',
-    'Model Context Protocol SDK',
-    'MCP TypeScript',
+    'Code Mode MCP',
+    'Stateless MCP',
+    'MCP 2026-07-28',
+    'QuickJS WASM sandbox',
+    'Model Context Protocol Python',
+    'Model Context Protocol TypeScript',
+    'MCP CLI',
+    'MCP tasks',
+    'SEP-2663',
+    'nitrostack',
+    'nitrostack-py',
     'agentic AI framework',
-    'NitroStack SDK',
-    'MCP tools',
-    'MCP decorator framework',
     'open source MCP',
   ],
   alternates: {
     canonical: 'https://nitrostack.ai/sdk',
   },
   openGraph: {
-    title: 'NitroStack SDK — TypeScript MCP Framework & CLI | Build MCP Servers & Apps',
+    title: 'NitroStack SDK: Polyglot TypeScript & Python Framework for Stateless MCP & Code Mode',
     description:
-      'The open-source TypeScript MCP framework for building production-ready MCP servers and MCP apps. SDK, CLI, auth modules, and decorator patterns that make MCP development feel like building a web app.',
+      'The open-source polyglot MCP framework for TypeScript and Python. Featuring Code Mode QuickJS WASM sandboxing (up to 98% token reduction), Stateless MCP architecture, and enterprise security.',
     url: 'https://nitrostack.ai/sdk',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NitroStack SDK — MCP Framework & CLI' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NitroStack SDK - Polyglot MCP Framework & CLI' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NitroStack SDK — TypeScript MCP Framework & CLI',
-    description: 'Build MCP servers and MCP apps with the open-source TypeScript MCP framework. SDK, CLI, auth, and hot reload included.',
+    title: 'NitroStack SDK: Polyglot TypeScript & Python Framework for Stateless MCP & Code Mode',
+    description:
+      'Build production MCP servers with TypeScript or Python. Featuring Code Mode QuickJS WASM execution, Stateless MCP 2026-07-28, and background tasks.',
   },
 };
 

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Box, ChevronDown, Cloud, MessageSquare, Wrench } from 'lucide-react';
 import { GitHubStarLink } from '@/components/GitHubStarLink';
+import { HEADER_SIGNUP_LABEL, HEADER_SIGNUP_URL } from '@/lib/signup-cta';
 import GetDemoModal from '@/components/GetDemoModal';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -26,15 +27,6 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
     const [currentHash, setCurrentHash] = React.useState('');
     const [demoModalOpen, setDemoModalOpen] = React.useState(false);
 
-    const openDemoModal = React.useCallback(() => {
-        if (typeof window !== 'undefined') {
-            track('get_demo_clicked', {
-                source_page: window.location.pathname,
-                source_section: 'navbar',
-            });
-        }
-        setDemoModalOpen(true);
-    }, []);
     const pathname = usePathname();
     const productMenuRef = React.useRef<HTMLDivElement>(null);
     const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -123,7 +115,7 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                 </div>
 
                 {/* Desktop Nav + CTA (center aligned) */}
-                <div className="hidden md:flex flex-1 items-center justify-center">
+                <div className="hidden lg:flex flex-1 items-center justify-center">
                     <div className="flex items-center gap-2" ref={productMenuRef}>
                         <div
                             className="relative"
@@ -190,22 +182,26 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                     </div>
                 </div>
 
-                <div className="hidden shrink-0 md:flex md:items-center md:justify-end md:gap-2">
-                    <button
-                        type="button"
-                        onClick={openDemoModal}
-                        aria-label="Request a demo"
+                <div className="hidden shrink-0 lg:flex lg:items-center lg:justify-end lg:gap-2">
+                    <a
+                        href={HEADER_SIGNUP_URL}
                         className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-2 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8]"
                     >
-                        Request demo
-                    </button>
+                        {HEADER_SIGNUP_LABEL}
+                    </a>
                     <GitHubStarLink
                         className="group flex shrink-0 items-center space-x-2 whitespace-nowrap rounded-full border border-border bg-muted/70 px-4 py-2 transition-all hover:bg-muted/90"
                         onClick={() => track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' })}
                     />
                 </div>
 
-                <div className="flex items-center gap-2 md:hidden">
+                <div className="flex items-center gap-2 lg:hidden">
+                    <a
+                        href={HEADER_SIGNUP_URL}
+                        className="hidden min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8] sm:flex"
+                    >
+                        {HEADER_SIGNUP_LABEL}
+                    </a>
                     <Button
                         size="icon"
                         variant="outline"
@@ -221,10 +217,10 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
             {/* Mobile Menu */}
             <div
                 className={cn(
-                    'bg-background fixed left-0 right-0 z-50 flex-col overflow-y-auto border-y md:hidden',
+                    'bg-background fixed left-0 right-0 z-50 flex-col overflow-y-auto border-y lg:hidden',
                     withTopTicker
                         ? 'top-[calc(2.25rem+4rem)] h-[calc(100dvh-2.25rem-4rem)] md:top-[calc(2.25rem+3.5rem)] md:h-[calc(100dvh-2.25rem-3.5rem)]'
-                        : 'top-16 h-[calc(100dvh-4rem)]',
+                        : 'top-16 h-[calc(100dvh-4rem)] md:top-14 md:h-[calc(100dvh-3.5rem)]',
                     open ? 'flex' : 'hidden',
                 )}
             >
@@ -300,18 +296,13 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
                         ))}
                     </div>
                     <div className="flex flex-col gap-3">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            aria-label="Request a demo"
-                            onClick={() => {
-                                setOpen(false);
-                                openDemoModal();
-                            }}
-                            className="w-full rounded-full border-[#1565D8] bg-[#1565D8] py-6 text-lg font-bold text-primary-foreground hover:bg-[#1255B8]"
+                        <a
+                            href={HEADER_SIGNUP_URL}
+                            onClick={() => setOpen(false)}
+                            className="flex w-full items-center justify-center rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-6 text-center text-lg font-bold text-primary-foreground transition-colors hover:bg-[#1255B8]"
                         >
-                            Request demo
-                        </Button>
+                            {HEADER_SIGNUP_LABEL}
+                        </a>
                         <GitHubStarLink
                             className="group flex w-full items-center justify-center space-x-2 rounded-full bg-primary px-4 py-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90"
                             iconSize={20}
