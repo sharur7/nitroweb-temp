@@ -72,7 +72,7 @@ const Hero = () => {
                                 className="mb-6 flex items-center justify-center"
                             >
                                 <a
-                                    href="https://www.producthunt.com/products/nitrostack?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-nitrostack"
+                                    href="https://www.producthunt.com/products/nitrostack?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-nitrostack"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() =>
@@ -88,7 +88,7 @@ const Hero = () => {
                                         alt="NitroStack - Build, test, and deploy MCP servers in one place | Product Hunt"
                                         width={250}
                                         height={54}
-                                        src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1273961&theme=light&t=1792247335400"
+                                        src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1273961&theme=neutral&period=daily&t=1792301273013"
                                         className="h-[46px] sm:h-[54px] w-auto"
                                     />
                                 </a>
