@@ -13,6 +13,7 @@ import { FeaturedCaseStudies, FeaturedUseCases } from '@/components/FeaturedStor
 import { LandingHighlights } from '@/components/LandingHighlights';
 import { LandingFaq } from '@/components/LandingFaq';
 import FinalCTA from '@/components/FinalCTA';
+import { SIGNUP_CTA_LABEL, SIGNUP_CTA_URL } from '@/lib/signup-cta';
 import { client } from '@/sanity/lib/client';
 import {
   testimonialsByPageQuery,
@@ -86,7 +87,7 @@ export default async function Home() {
   const logos = transformLogos(sanityLogos);
 
   return (
-    <PageShell topTicker>
+    <PageShell>
       <main>
         <Hero />
         <LogoChain logos={logos} />
@@ -100,7 +101,13 @@ export default async function Home() {
         <MoonshotPartnership />
         <Community />
         <LandingFaq platformStats={platformStats} />
-        <FinalCTA />
+        <FinalCTA
+          primary={{
+            text: SIGNUP_CTA_LABEL,
+            href: SIGNUP_CTA_URL,
+            className: 'h-auto min-h-[50px] py-3 whitespace-normal text-center leading-snug bg-foreground text-background hover:text-white dark:bg-white dark:text-black dark:hover:text-white',
+          }}
+        />
       </main>
     </PageShell>
   );

@@ -78,7 +78,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
             <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
                 {data.map((item, index) => (
                     <TimelineItem
-                        key={index}
+                        key={`${item.title}-${index}`}
                         item={item}
                         scrollProgress={scrollYProgress}
                         totalHeight={height}

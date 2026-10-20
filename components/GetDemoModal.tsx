@@ -84,7 +84,7 @@ export default function GetDemoModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-md overflow-hidden border-white/10 bg-[#0A0A0A] p-0 sm:max-w-lg">
+      <DialogContent className="max-w-md max-h-[calc(100dvh-1rem)] overflow-y-auto overflow-x-hidden border-white/10 bg-[#0A0A0A] p-0 sm:max-w-lg">
         {/* Ambient glow */}
         <div
           aria-hidden

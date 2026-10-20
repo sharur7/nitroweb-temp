@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { ContainerScroll } from './ui/container-scroll-animation';
 import GetDemoModal from './GetDemoModal';
 import { track } from '@/lib/posthog';
+import { SIGNUP_CTA_LABEL, SIGNUP_CTA_URL } from '@/lib/signup-cta';
 
 /* Concentrated laser beams */
 const BEAMS = [
@@ -64,6 +64,36 @@ const Hero = () => {
                                 .font-poppins { font-family: 'Poppins', sans-serif; }
                             `}</style>
 
+                            {/* Product Hunt Badge */}
+                            <motion.div
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.05 }}
+                                className="mb-6 flex items-center justify-center"
+                            >
+                                <a
+                                    href="https://www.producthunt.com/products/nitrostack?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-nitrostack"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() =>
+                                        track('product_hunt_badge_clicked', {
+                                            source_page: '/',
+                                            source_section: 'hero',
+                                        })
+                                    }
+                                    className="inline-block transition-transform duration-200 hover:scale-105 active:scale-95"
+                                >
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        alt="NitroStack - Build, test, and deploy MCP servers in one place | Product Hunt"
+                                        width={250}
+                                        height={54}
+                                        src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1273961&theme=neutral&period=daily&t=1792301273013"
+                                        className="h-[46px] sm:h-[54px] w-auto"
+                                    />
+                                </a>
+                            </motion.div>
+
                             {/* Headline with SaaS template gradient */}
                             <motion.h1
                                 initial={{ opacity: 0, y: 10 }}
@@ -93,22 +123,22 @@ const Hero = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="relative z-50 mb-12 flex flex-col items-center gap-4 sm:mb-16 sm:flex-row"
+                                className="relative z-50 mb-12 flex w-full flex-col items-center gap-3 sm:mb-16 sm:w-auto sm:flex-row sm:gap-4"
                             >
-                                <Link
-                                    href="/studio"
-                                    onClick={() => track('activation_studio_link_clicked', { source_page: '/', source_section: 'hero', link_text: 'Get started' })}
-                                    className="h-12 px-8 text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
+                                <a
+                                    href={SIGNUP_CTA_URL}
+                                    onClick={() => track('core_product_cta_clicked', { source_page: '/', source_section: 'hero', cta_label: SIGNUP_CTA_LABEL, destination: 'signup' })}
+                                    className="min-h-12 w-full max-w-[22rem] px-6 py-3 text-center text-sm leading-snug sm:w-auto sm:max-w-none sm:px-8 sm:text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
-                                    Get started
-                                </Link>
+                                    {SIGNUP_CTA_LABEL}
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => {
                                         track('get_demo_clicked', { source_page: '/', source_section: 'hero' });
                                         setDemoModalOpen(true);
                                     }}
-                                    className="h-12 px-8 text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
+                                    className="h-12 w-full max-w-[22rem] sm:w-auto sm:max-w-none px-8 text-base font-medium rounded-lg border border-border text-foreground hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-all font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     Get Demo
                                 </button>

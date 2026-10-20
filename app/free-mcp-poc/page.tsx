@@ -107,6 +107,20 @@ function Hero() {
             Turn your product into an AI experience your customers can use directly
             inside ChatGPT and Claude.
           </p>
+          <a
+            href="https://www.producthunt.com/products/nitrostack?embed=true&amp;utm_source=badge-top-post-badge&amp;utm_medium=badge&amp;utm_campaign=badge-nitrostack"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1273961&amp;theme=light&amp;period=daily&amp;t=1792402065804"
+              alt="NitroStack - Build, test, and deploy MCP servers in one place | Product Hunt"
+              width="250"
+              height="54"
+            />
+          </a>
         </div>
         <div id="book" className="scroll-mt-24">
           <DemoForm />

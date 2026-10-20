@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { FREE_POC_SUBMITTED_KEY } from '@/lib/marketing-api';
 import { track } from '@/lib/posthog';
+import { trackGoogleAdsConversion } from '@/lib/gtag';
 
 export default function FreePocThanksContent() {
   useEffect(() => {
@@ -14,6 +15,10 @@ export default function FreePocThanksContent() {
     track('free_poc_conversion', {
       source_page: '/free-pocs/thanks',
       converted_at: new Date().toISOString(),
+    });
+    trackGoogleAdsConversion({
+      value: 1.0,
+      currency: 'INR',
     });
   }, []);
 

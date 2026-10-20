@@ -11,8 +11,8 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_LEAD_ENDPOINT ??
     "https://formspree.io/f/xaeqdpgb",
   googleAds: {
-    id: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "",
-    conversionLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL ?? "",
+    id: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-18510212786",
+    conversionLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL ?? "hbK5CIvkjpsDELLdrfpE",
   },
 };
 

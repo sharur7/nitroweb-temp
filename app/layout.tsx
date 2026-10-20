@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Poppins } from "next/font/google";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { ThemeProvider } from "@/components/theme-provider";
+import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -158,6 +159,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased font-body" suppressHydrationWarning>
+        <GoogleAdsTag />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

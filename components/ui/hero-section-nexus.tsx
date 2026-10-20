@@ -14,6 +14,7 @@ import React, {
 } from 'react';
 import { Snippet } from './snippet-1';
 import MacCodeWindow from './mac-code-window';
+import { EyebrowPill } from '@/components/ui/eyebrow-pill';
 import {
     motion,
     AnimatePresence,
@@ -247,23 +248,6 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
 RotatingText.displayName = "RotatingText";
 
 /* ─────────────────────────────────────────
-   ShinyText
-   ───────────────────────────────────────── */
-const ShinyText: React.FC<{ text: string; className?: string }> = ({ text, className = "" }) => (
-    <span className={cn("relative overflow-hidden inline-block", className)}>
-        {text}
-        <span style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)',
-            animation: 'shine 2s infinite linear',
-            opacity: 0.5,
-            pointerEvents: 'none'
-        }}></span>
-    </span>
-);
-
-/* ─────────────────────────────────────────
    Interactive Dot Canvas
    ───────────────────────────────────────── */
 interface Dot {
@@ -290,6 +274,8 @@ interface NitroSDKHeroProps {
     installSnippet?: string;
     preview?: 'dashboard' | 'code';
     previewImage?: string;
+    customPreview?: React.ReactNode;
+    customSnippet?: React.ReactNode;
 }
 
 const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
@@ -301,7 +287,9 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     ctaSecondary = { text: "View on GitHub", href: "https://github.com/nitrocloudofficial/nitrostack" },
     installSnippet = "npx @nitrostack/cli init my-server",
     preview = 'dashboard',
-    previewImage
+    previewImage,
+    customPreview,
+    customSnippet
 }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const animationFrameId = useRef<number | null>(null);
@@ -519,7 +507,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
     return (
         <div className="relative bg-background text-muted-foreground min-h-screen flex flex-col overflow-x-hidden">
             {/* Interactive dot canvas */}
-            <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-45 dark:opacity-60" />
+            <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-30 dark:opacity-40" />
             {/* Masking gradient overlay — theme-aware vignette */}
             <div
                 className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-transparent via-background/70 to-background dark:via-transparent dark:to-transparent"
@@ -531,7 +519,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
             />
 
             {/* Content */}
-            <main className="flex-grow flex flex-col items-center justify-center text-center px-4 pt-32 pb-16 relative z-10">
+            <main className="flex-grow flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-28 sm:pt-32 pb-16 relative z-10">
 
                 {/* Badge */}
                 <motion.div
@@ -540,10 +528,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     animate="visible"
                     className="mb-6"
                 >
-                    <ShinyText
-                        text={badgeText}
-                        className="bg-muted/70 border border-border text-foreground/70 px-4 py-1 rounded-full text-xs sm:text-sm font-medium cursor-pointer hover:border-border transition-colors font-poppins"
-                    />
+                    <EyebrowPill className="text-center">{badgeText}</EyebrowPill>
                 </motion.div>
 
                 {/* Headline */}
@@ -551,13 +536,18 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={headlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="text-balance text-3xl font-bold leading-[0.95] sm:text-4xl md:text-5xl lg:text-[64px] font-poppins text-foreground max-w-4xl mb-4 tracking-tight"
+                    className="text-balance text-3xl font-bold !leading-[1.12] max-[479px]:!text-[28px] sm:text-4xl md:text-5xl lg:text-[64px] font-poppins text-foreground max-w-4xl mb-4 tracking-tight"
                 >
-                    {titlePrefix}<br />{' '}
-                    <span className="inline-block h-[1.2em] sm:h-[1.2em] lg:h-[1.2em] overflow-hidden align-bottom">
+                    {titlePrefix.split(' ').map((word, i) => (
+                        <React.Fragment key={i}>
+                            {i > 0 ? ' ' : null}
+                            <span className="whitespace-nowrap">{word}</span>
+                        </React.Fragment>
+                    ))}
+                    <span className="flex w-full h-[2.3em] min-[380px]:h-[1.2em] items-start justify-center overflow-hidden text-[#187CF4] dark:text-sky-blue">
                         <RotatingText
                             texts={rotatingTexts}
-                            mainClassName="text-foreground mx-1"
+                            mainClassName="mx-1 flex-wrap justify-center"
                             staggerFrom={"last"}
                             initial={{ y: "-100%", opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
@@ -577,7 +567,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={subHeadlineVariants}
                     initial="hidden"
                     animate="visible"
-                    className="mt-5 max-w-xl mx-auto mb-8 text-sm text-muted-foreground font-poppins"
+                    className="mt-4 max-w-xl mx-auto mb-8 text-sm sm:text-base leading-relaxed text-muted-foreground font-poppins"
                 >
                     {description}
                 </motion.p>
@@ -587,11 +577,11 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={formVariants}
                     initial="hidden"
                     animate="visible"
-                    className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto mb-3"
+                    className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-2xl mx-auto mb-6"
                 >
                     <motion.a
                         href={ctaPrimary.href}
-                        className="w-full sm:w-auto bg-foreground text-background px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:text-primary-foreground transition-colors duration-200 whitespace-nowrap shadow-lg shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins cursor-pointer"
+                        className="inline-flex min-h-12 w-full max-w-[22rem] items-center justify-center text-center leading-snug sm:w-auto sm:max-w-none bg-foreground text-background px-6 sm:px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:text-primary-foreground transition-colors duration-200 shadow-lg shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -600,7 +590,7 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     </motion.a>
                     <motion.a
                         href={ctaSecondary.href}
-                        className="w-full sm:w-auto border border-border text-foreground px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-colors duration-200 whitespace-nowrap font-poppins cursor-pointer"
+                        className="inline-flex min-h-12 w-full max-w-[22rem] items-center justify-center sm:w-auto sm:max-w-none border border-border text-foreground px-8 py-3 rounded-lg text-sm font-bold hover:bg-[#187CF4] hover:border-[#187CF4] hover:text-primary-foreground transition-colors duration-200 whitespace-nowrap font-poppins cursor-pointer"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 15 }}
@@ -614,9 +604,13 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={trialTextVariants}
                     initial="hidden"
                     animate="visible"
-                    className="mb-12 w-full max-w-sm mx-auto"
+                    className="mb-12 w-full max-w-md mx-auto min-w-0"
                 >
-                    <Snippet text={installSnippet} transparent />
+                    {customSnippet ? (
+                        customSnippet
+                    ) : (
+                        <Snippet text={installSnippet} transparent />
+                    )}
                 </motion.div>
 
                 {/* Dashboard screenshot */}
@@ -624,13 +618,13 @@ const NitroSDKHero: React.FC<NitroSDKHeroProps> = ({
                     variants={imageVariants}
                     initial="hidden"
                     animate="visible"
-                    className="w-full max-w-5xl mx-auto px-4 sm:px-0"
+                    className="w-full max-w-5xl mx-auto min-w-0"
                 >
-                    <div className="relative rounded-xl lg:rounded-2xl border border-border p-1.5 backdrop-blur-lg overflow-hidden">
-                        {/* Subtle glow behind image */}
-                        <div className="absolute top-1/4 left-1/2 -z-10 w-3/4 h-1/4 -translate-x-1/2 -translate-y-1/2 bg-muted/70 blur-[8rem] rounded-full" />
+                    <div className="relative">
                         {previewImage ? (
                             <img src={previewImage} alt="Feature preview" className="w-full h-auto rounded-lg object-cover" />
+                        ) : customPreview ? (
+                            customPreview
                         ) : preview === 'dashboard' ? (
                             <DashboardPreview />
                         ) : (

@@ -186,11 +186,11 @@ export default function Footer() {
                                         >
                                             <Icon className="text-foreground size-4 shrink-0" />
                                             {isAddress ? (
-                                                <address className="text-secondary-foreground/70 -mt-0.5 flex-1 not-italic transition">
+                                                <address className="text-secondary-foreground/70 -mt-0.5 min-w-0 flex-1 not-italic transition">
                                                     {text}
                                                 </address>
                                             ) : (
-                                                <span className="text-secondary-foreground/70 flex-1 transition">
+                                                <span className="text-secondary-foreground/70 min-w-0 flex-1 transition [overflow-wrap:anywhere]">
                                                     {text}
                                                 </span>
                                             )}
