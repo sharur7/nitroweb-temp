@@ -95,7 +95,7 @@ interface MetricCard {
 
 /**
  * Single landing-page section covering NitroStack scale: npm downloads,
- * NitroCloud deployments, requests, production tool calls, and the MCP community.
+ * NitroCloud deployments, requests, and the MCP community.
  */
 export default function NpmDownloadsShowcase({
   initial,
@@ -103,7 +103,7 @@ export default function NpmDownloadsShowcase({
 }: NpmDownloadsShowcaseProps) {
   const npmTotal = initial && initial.total > 0 ? initial.total : null;
   const live = Boolean(platformStats);
-  const { deployments, requests, toolCalls } = resolvePlatformStats(platformStats);
+  const { deployments, requests } = resolvePlatformStats(platformStats);
 
   const metrics: MetricCard[] = [
     ...(npmTotal
@@ -137,16 +137,6 @@ export default function NpmDownloadsShowcase({
       live,
       formatter: formatCompact,
     },
-    // Commented out for now — re-enable when tool-call analytics are ready.
-    // {
-    //   key: 'tool-calls',
-    //   value: toolCalls,
-    //   label: 'NitroStack Cloud tool calls',
-    //   detail: 'Authenticated tool calls executed through NitroStack Cloud',
-    //   icon: <Workflow className="h-4 w-4" aria-hidden />,
-    //   live,
-    //   formatter: formatCompact,
-    // },
     {
       key: 'community',
       value: MCP_COMMUNITY_MEMBERS,
@@ -158,7 +148,7 @@ export default function NpmDownloadsShowcase({
     },
   ];
 
-  const intro = `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`;
+  const intro = `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, and grown a 2,500+ member MCP community.`;
 
   return (
     <section
