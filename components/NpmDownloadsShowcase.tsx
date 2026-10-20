@@ -102,7 +102,7 @@ interface MetricCard {
 
 /**
  * Single landing-page section covering NitroStack scale: npm downloads,
- * NitroCloud deployments, requests, production tool calls, and the MCP community.
+ * NitroCloud deployments, requests, and the MCP community.
  */
 export default function NpmDownloadsShowcase({
   initial,
@@ -110,7 +110,7 @@ export default function NpmDownloadsShowcase({
 }: NpmDownloadsShowcaseProps) {
   const npmTotal = initial && initial.total > 0 ? initial.total : null;
   const live = Boolean(platformStats);
-  const { deployments, requests, toolCalls } = resolvePlatformStats(platformStats);
+  const { deployments, requests } = resolvePlatformStats(platformStats);
 
   const metrics: MetricCard[] = [
     ...(npmTotal

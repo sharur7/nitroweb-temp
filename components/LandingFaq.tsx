@@ -6,10 +6,9 @@ import {
 
 function buildFaqs(stats: PlatformStats, includeRequests: boolean) {
   const deployments = formatStatForCopy(stats.deployments);
-  const toolCalls = formatStatForCopy(stats.toolCalls);
   const whoUses = includeRequests
-    ? `Teams building custom MCP servers use NitroStack in production. Public figures include ${deployments} NitroCloud deployments, ${formatStatForCopy(stats.requests)} requests, ${toolCalls} authenticated tool calls, live npm installs of the SDK, and a 2,500-member Discord. Named customer stories and published use cases live on this site for teams that chose to go on the record.`
-    : `Teams building custom MCP servers use NitroStack in production. Public figures include more than ${deployments} NitroCloud deployments, ${toolCalls} authenticated tool calls, live npm installs of the SDK, and a 2,500-member Discord. Named customer stories and published use cases live on this site for teams that chose to go on the record.`;
+    ? `Teams building custom MCP servers use NitroStack in production. Public figures include ${deployments} NitroCloud deployments, ${formatStatForCopy(stats.requests)} requests, live npm installs of the SDK, and a 2,500-member Discord. Named customer stories and published use cases live on this site for teams that chose to go on the record.`
+    : `Teams building custom MCP servers use NitroStack in production. Public figures include more than ${deployments} NitroCloud deployments, live npm installs of the SDK, and a 2,500-member Discord. Named customer stories and published use cases live on this site for teams that chose to go on the record.`;
 
   return [
     {
