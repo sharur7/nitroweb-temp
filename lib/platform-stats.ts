@@ -1,7 +1,7 @@
 /**
  * Public platform-scale counters from the NitroStack API.
  *
- * GET /platform/stats returns deployments, requests, and tool calls in one
+ * GET /platform/stats returns deployments and requests in one
  * envelope. The per-metric routes exist too, but the aggregate is enough
  * for the marketing site.
  */
@@ -21,14 +21,15 @@ interface ApiEnvelope<T> {
 export interface PlatformStats {
   deployments: number;
   requests: number;
-  toolCalls: number;
 }
+
+/** Marketing display value until live deployment totals are recalibrated. */
+export const HARDCODED_DEPLOYMENTS_COUNT = 80_000;
 
 /** Last published verified marketing baselines, used when the API is unreachable. */
 export const FALLBACK_PLATFORM_STATS: PlatformStats = {
-  deployments: 142_500,
+  deployments: HARDCODED_DEPLOYMENTS_COUNT,
   requests: 11_900_000,
-  toolCalls: 2_450_000,
 };
 
 /**
@@ -37,9 +38,8 @@ export const FALLBACK_PLATFORM_STATS: PlatformStats = {
 export function resolvePlatformStats(stats?: PlatformStats | null): PlatformStats {
   const current = stats ?? FALLBACK_PLATFORM_STATS;
   return {
-    deployments: current.deployments > 0 ? current.deployments : FALLBACK_PLATFORM_STATS.deployments,
+    deployments: HARDCODED_DEPLOYMENTS_COUNT,
     requests: current.requests > 0 ? current.requests : FALLBACK_PLATFORM_STATS.requests,
-    toolCalls: current.toolCalls > 0 ? current.toolCalls : FALLBACK_PLATFORM_STATS.toolCalls,
   };
 }
 
@@ -53,9 +53,8 @@ function parsePlatformStats(raw: unknown): PlatformStats | null {
   const data = raw as Record<string, unknown>;
   const deployments = asPositiveInt(data.deployments);
   const requests = asPositiveInt(data.requests);
-  const toolCalls = asPositiveInt(data.toolCalls);
-  if (deployments == null || requests == null || toolCalls == null) return null;
-  return { deployments, requests, toolCalls };
+  if (deployments == null || requests == null) return null;
+  return { deployments, requests };
 }
 
 export async function fetchPlatformStats(): Promise<PlatformStats | null> {
