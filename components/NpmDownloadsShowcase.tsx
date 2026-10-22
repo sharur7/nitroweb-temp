@@ -135,29 +135,15 @@ export default function NpmDownloadsShowcase({
       live,
       formatter: formatCompact,
     },
-    ...(requests
-      ? [
-          {
-            key: 'requests',
-            value: requests,
-            label: 'NitroCloud requests',
-            detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
-            icon: <Activity className="h-4 w-4" aria-hidden />,
-            live,
-            formatter: formatCompact,
-          } satisfies MetricCard,
-        ]
-      : []),
-    // Commented out for now — re-enable when tool-call analytics are ready.
-    // {
-    //   key: 'tool-calls',
-    //   value: toolCalls,
-    //   label: 'NitroStack Cloud tool calls',
-    //   detail: 'Authenticated tool calls executed through NitroStack Cloud',
-    //   icon: <Workflow className="h-4 w-4" aria-hidden />,
-    //   live,
-    //   formatter: formatCompact,
-    // },
+    {
+      key: 'requests',
+      value: requests,
+      label: 'NitroCloud requests',
+      detail: 'HTTP requests served by MCP servers hosted on NitroCloud',
+      icon: <Activity className="h-4 w-4" aria-hidden />,
+      live,
+      formatter: formatCompact,
+    },
     {
       key: 'community',
       value: MCP_COMMUNITY_MEMBERS,
@@ -169,9 +155,7 @@ export default function NpmDownloadsShowcase({
     },
   ];
 
-  const intro = requests
-    ? `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`
-    : `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed more than ${formatStatForCopy(deployments)} MCP servers on NitroCloud, executed ${formatStatForCopy(toolCalls)} tool calls through NitroStack Cloud, and grown a 2,500+ member MCP community.`;
+  const intro = `NitroStack is a production Model Context Protocol platform. Teams install the open-source NitroStack SDK from npm, have deployed ${formatStatForCopy(deployments)} MCP servers on NitroCloud, handled ${formatStatForCopy(requests)} requests, and grown a 2,500+ member MCP community.`;
 
   // Column count follows the number of metrics so the row always fills the container.
   const gridCols =
