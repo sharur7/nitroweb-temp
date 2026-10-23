@@ -1,5 +1,5 @@
 export const GOOGLE_ADS_ID =
-  process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18510212786";
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18528825248";
 
 export const GOOGLE_ADS_CONVERSION_LABEL =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "hbK5CIvkjpsDELLdrfpE";
@@ -20,7 +20,7 @@ export interface GoogleAdsConversionParams {
 /**
  * Triggers a Google Ads conversion event.
  * Uses default conversion parameters matching the Google Ads conversion snippet:
- * send_to: 'AW-18510212786/hbK5CIvkjpsDELLdrfpE', value: 1.0, currency: 'INR'
+ * send_to: 'AW-18528825248/hbK5CIvkjpsDELLdrfpE', value: 1.0, currency: 'INR'
  */
 export function trackGoogleAdsConversion(params?: GoogleAdsConversionParams) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") {
