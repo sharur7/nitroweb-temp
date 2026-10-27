@@ -17,6 +17,9 @@ import {
   Trophy,
   Gift,
   Briefcase,
+  Coins,
+  Rocket,
+  Megaphone,
   Star,
   Zap,
   Mail,
@@ -960,6 +963,61 @@ export default function UniversityHackathonContent({
           </div>
         </div>
       </section>
+
+      {isCommunity && (
+        <section className="relative px-4 pb-4 sm:px-6">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <div className="mb-8 text-center">
+              <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BD0FF] mb-2">
+                For every participant
+              </p>
+              <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
+                Benefits
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  icon: Coins,
+                  title: 'Free 1.5M tokens',
+                  desc: 'Each participant gets 1.5 million tokens to build with during the hackathon.',
+                },
+                {
+                  icon: Briefcase,
+                  title: 'Internship opportunity',
+                  desc: 'Strong submissions can be considered for an internship at NitroStack.',
+                },
+                {
+                  icon: Rocket,
+                  title: 'Incubation program',
+                  desc: 'Selected projects can continue in the NitroStack incubation program.',
+                },
+                {
+                  icon: Megaphone,
+                  title: 'Shoutout from the biggest MCP community',
+                  desc: 'Standout work is shared with the MCP community.',
+                },
+                {
+                  icon: Gift,
+                  title: '1 month free NitroStack subscription',
+                  desc: 'Participants receive one month of NitroStack at no charge.',
+                },
+              ].map(({ icon: Icon, title, desc }) => (
+                <article
+                  key={title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-black/40">
+                    <Icon className="h-4 w-4 text-[#9BD0FF]" />
+                  </div>
+                  <h3 className="font-poppins text-base font-bold text-foreground">{title}</h3>
+                  <p className="mt-2 font-poppins text-sm leading-relaxed text-white/60">{desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {isCommunity && (
         <section className="relative px-4 py-12 sm:px-6 sm:py-16">
