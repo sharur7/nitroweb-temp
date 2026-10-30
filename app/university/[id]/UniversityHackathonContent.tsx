@@ -17,10 +17,15 @@ import {
   Trophy,
   Gift,
   Briefcase,
+  Coins,
+  Rocket,
+  Megaphone,
   Star,
   Zap,
   Mail,
   Phone,
+  Gavel,
+  ScrollText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -45,6 +50,18 @@ interface PrizeItem {
   gift?: string;
 }
 
+interface HackathonContentItem {
+  title: string;
+  description: string;
+}
+
+interface HackathonTimeline {
+  startAt?: string;
+  submissionDeadlineAt?: string;
+  judgingAt?: string;
+  winnerAnnouncementAt?: string;
+}
+
 interface University {
   id: string;
   name: string;
@@ -59,6 +76,14 @@ interface University {
   participationMode?: 'team' | 'individual';
   teamSize?: number;
   winnerMode?: 'tracks' | 'overall';
+  prizesConfigured?: boolean;
+  prizeDisplayMode?: 'amount' | 'cash-prizes' | 'hidden';
+  prizePoolAmount?: string | null;
+  registrationRules?: HackathonContentItem[];
+  registrationTimeline?: HackathonTimeline;
+  judgingCriteria?: HackathonContentItem[];
+  judgesDescription?: string;
+  organizerBrand?: 'nitrostack' | 'mcp-to-the-moon';
   rankPrizes?: PrizeItem[];
   tracks?: { id: string; name: string; winnersCount?: number; rankPrizes?: PrizeItem[] }[];
   createdAt: string;
@@ -71,13 +96,69 @@ interface UniversityHackathonContentProps {
   variant?: 'university' | 'community';
 }
 
+const TIMELINE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function dateFromParts(month: string, day: string, year: string): Date | null {
+  const monthIndex = TIMELINE_MONTHS.findIndex(
+    (name) => name.toLowerCase() === month.slice(0, 3).toLowerCase(),
+  );
+  const dayNum = Number(day);
+  const yearNum = Number(year);
+  if (monthIndex < 0 || !dayNum || !yearNum) return null;
+  return new Date(yearNum, monthIndex, dayNum);
+}
+
+function parseHackathonRange(dateStr: string): { start: Date; end: Date } | null {
+  const sameMonth = dateStr.match(/^([A-Za-z]+)\s+(\d+)-(\d+),\s+(\d{4})$/);
+  if (sameMonth) {
+    const [, month, startDay, endDay, year] = sameMonth;
+    const start = dateFromParts(month, startDay, year);
+    const end = dateFromParts(month, endDay, year);
+    return start && end ? { start, end } : null;
+  }
+  const sameYear = dateStr.match(/^([A-Za-z]+)\s+(\d+)\s+-\s+([A-Za-z]+)\s+(\d+),\s+(\d{4})$/);
+  if (sameYear) {
+    const [, startMonth, startDay, endMonth, endDay, year] = sameYear;
+    const start = dateFromParts(startMonth, startDay, year);
+    const end = dateFromParts(endMonth, endDay, year);
+    return start && end ? { start, end } : null;
+  }
+  const full = dateStr.match(/^([A-Za-z]+)\s+(\d+),\s+(\d{4})\s+-\s+([A-Za-z]+)\s+(\d+),\s+(\d{4})$/);
+  if (full) {
+    const [, startMonth, startDay, startYear, endMonth, endDay, endYear] = full;
+    const start = dateFromParts(startMonth, startDay, startYear);
+    const end = dateFromParts(endMonth, endDay, endYear);
+    return start && end ? { start, end } : null;
+  }
+  return null;
+}
+
+function enumerateHackathonDays(start: Date, end: Date): Date[] {
+  const days: Date[] = [];
+  const cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const last = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+  const finalDay = last < cursor ? cursor : last;
+  while (cursor <= finalDay && days.length < 31) {
+    days.push(new Date(cursor));
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return days;
+}
+
+function formatTimelineDay(date: Date): string {
+  return date.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 function parseUniversityDates(dateStr: string) {
-  const rangeMatch = dateStr.match(/^([A-Za-z]+)\s+(\d+)-(\d+),\s+(\d{4})$/);
-  if (rangeMatch) {
-    const [_, month, day1, day2, year] = rangeMatch;
+  const range = parseHackathonRange(dateStr);
+  if (range) {
     return {
-      day1: `${month} ${day1}, ${year}`,
-      day2: `${month} ${day2}, ${year}`,
+      day1: formatTimelineDay(range.start),
+      day2: formatTimelineDay(range.end),
     };
   }
   return {
@@ -95,18 +176,201 @@ const PRIZE_POOL_OVERRIDES: Record<string, { full: string; short: string }> = {
 
 const DEFAULT_PRIZE_POOL = { full: '₹10,00,000', short: '₹10L' } as const;
 
+const DEFAULT_REGISTRATION_RULES: HackathonContentItem[] = [
+  {
+    title: 'Eligibility',
+    description:
+      'Students, professionals, and participants of any age, nationality, or professional background can participate.',
+  },
+  {
+    title: 'Technology requirements',
+    description:
+      'Participants must use NitroStack technology to build their MCP servers and related applications as required by the hackathon.',
+  },
+  {
+    title: 'Submission deadline',
+    description:
+      'Projects must be completed and submitted within the specified hackathon timeframe.',
+  },
+  {
+    title: 'Mandatory participation requirements',
+    description:
+      'Participants must complete all specified requirements, including joining Discord, starring the GitHub repository, posting on social media, recording a project video, and following the event instructions.',
+  },
+];
+
+const DEFAULT_JUDGING_CRITERIA: HackathonContentItem[] = [
+  {
+    title: 'Problem-Solution Fit and Impact',
+    description:
+      'The significance of the problem, the effectiveness of the solution, and why MCP is the right technology for the use case.',
+  },
+  {
+    title: 'Presentation and User Experience',
+    description:
+      'The quality of the presentation, UI/UX, software usability, interface design, and project demonstration video.',
+  },
+  {
+    title: 'Depth of MCP Integration',
+    description:
+      'How extensively the project uses MCP, including its server, MCP Apps, widgets, and other relevant capabilities.',
+  },
+];
+
+function formatTimelineDate(value: string | undefined): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+}
+
+function timelineCards(events: { title: string; desc?: string }[]) {
+  return (
+    <div className="grid gap-3">
+      {events.map((event) => (
+        <Card key={event.title} className="border-white/10 bg-white/[0.02] shadow-sm">
+          <CardContent className="px-5 py-4">
+            <p className="font-bold text-sm text-white font-poppins">{event.title}</p>
+            {event.desc && (
+              <p className="leading-relaxed text-white/55 font-poppins text-xs mt-1">
+                {event.desc}
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function timelineEntry(
+  title: string,
+  dateLabel: string,
+  events: { title: string; desc?: string }[],
+) {
+  return {
+    title,
+    content: (
+      <div className="space-y-4">
+        <p className="text-foreground text-sm md:text-base font-bold font-poppins">
+          {dateLabel}
+        </p>
+        {timelineCards(events)}
+      </div>
+    ),
+  };
+}
+
+function formatDaySpan(start: Date, end: Date): string {
+  if (start.getTime() === end.getTime()) return formatTimelineDay(start);
+  if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+    const month = start.toLocaleDateString(undefined, { month: 'short' });
+    return `${month} ${start.getDate()}–${end.getDate()}, ${start.getFullYear()}`;
+  }
+  if (start.getFullYear() === end.getFullYear()) {
+    const left = start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const right = end.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return `${left} – ${right}, ${start.getFullYear()}`;
+  }
+  return `${formatTimelineDay(start)} – ${formatTimelineDay(end)}`;
+}
+
+function communityDayTimeline(
+  range: { start: Date; end: Date },
+  eventTime: string,
+  extras: { title: string; date: string; description: string }[],
+) {
+  const days = enumerateHackathonDays(range.start, range.end);
+  const first = days[0];
+  const last = days[days.length - 1];
+  const middle = days.slice(1, -1);
+  const dayEntries = days.length === 1
+    ? [
+        timelineEntry('Day 1', formatTimelineDay(first), [
+          { title: 'Hackathon starts', desc: eventTime || 'Building begins.' },
+          { title: 'Hackathon closes', desc: 'Submissions close.' },
+        ]),
+      ]
+    : [
+        timelineEntry('Day 1 — Start', formatTimelineDay(first), [
+          { title: 'Hackathon starts', desc: eventTime || 'Building begins.' },
+        ]),
+        ...(middle.length
+          ? [
+              timelineEntry(
+                middle.length === 1 ? 'Day 2' : `Day 2–${middle.length + 1}`,
+                formatDaySpan(middle[0], middle[middle.length - 1]),
+                [{ title: 'Hackathon continues', desc: eventTime || undefined }],
+              ),
+            ]
+          : []),
+        timelineEntry(`Day ${days.length} — Close`, formatTimelineDay(last), [
+          { title: 'Hackathon closes', desc: eventTime || 'Submissions close.' },
+        ]),
+      ];
+  const extraEntries = extras.map((item) => ({
+    title: item.title,
+    content: (
+      <div className="space-y-3">
+        <p className="text-foreground text-sm md:text-base font-bold font-poppins">
+          {item.date}
+        </p>
+        <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+          <CardContent className="px-5 py-4">
+            <p className="leading-relaxed text-white/55 font-poppins text-xs">
+              {item.description}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    ),
+  }));
+  return [...dayEntries, ...extraEntries];
+}
+
 function formatPrizeAmount(amount: number): string {
   if (!amount) return '';
   return `$${amount.toLocaleString('en-US')}`;
 }
 
-function formatPrizeLine(prize: PrizeItem): string {
-  const parts = [
-    prize.label || `${prize.rank}${prize.rank === 1 ? 'st' : prize.rank === 2 ? 'nd' : prize.rank === 3 ? 'rd' : 'th'}`,
-    prize.amount ? formatPrizeAmount(prize.amount) : '',
-    prize.gift || '',
-  ].filter(Boolean);
-  return parts.join(' — ');
+function isLegacyDefaultPrizeSet(prizes: PrizeItem[]): boolean {
+  const defaults = [24000, 16000, 8000];
+  return (
+    prizes.length === defaults.length &&
+    prizes.every((prize, index) => prize.rank === index + 1 && prize.amount === defaults[index] && !prize.gift)
+  );
+}
+
+function visiblePrizeItems(prizes: PrizeItem[] | undefined, configured?: boolean): PrizeItem[] {
+  const meaningful = (prizes || []).filter((prize) => (prize.amount || 0) > 0 || !!prize.gift);
+  if (configured) return meaningful;
+  return isLegacyDefaultPrizeSet(meaningful) ? [] : meaningful;
+}
+
+function PrizeCard({ prize }: { prize: PrizeItem }) {
+  const rankStyles = [
+    'border-yellow-300/40 bg-yellow-300/[0.08]',
+    'border-zinc-300/30 bg-zinc-200/[0.06]',
+    'border-orange-400/30 bg-orange-400/[0.07]',
+  ];
+  const rankLabel = prize.label || `${prize.rank}${prize.rank === 1 ? 'st' : prize.rank === 2 ? 'nd' : prize.rank === 3 ? 'rd' : 'th'}`;
+  return (
+    <article className={`rounded-2xl border p-6 ${rankStyles[prize.rank - 1] || 'border-white/10 bg-white/[0.03]'}`}>
+      <div className="flex items-center justify-between">
+        <span className="font-poppins text-xs font-bold uppercase tracking-[0.16em] text-yellow-300">{rankLabel}</span>
+        <Trophy className="h-4 w-4 text-yellow-300" />
+      </div>
+      {prize.amount > 0 && (
+        <p className="mt-5 font-poppins text-4xl font-black tracking-tight text-white">{formatPrizeAmount(prize.amount)}</p>
+      )}
+      {prize.gift && (
+        <p className="mt-3 font-poppins text-sm leading-relaxed text-white/70">{prize.gift}</p>
+      )}
+    </article>
+  );
 }
 
 export default function UniversityHackathonContent({
@@ -129,19 +393,118 @@ export default function UniversityHackathonContent({
   const [successData, setSuccessData] = useState<any | null>(null);
 
   const { day1, day2 } = parseUniversityDates(university.date);
+  const visibleOverallPrizes = visiblePrizeItems(
+    university.rankPrizes,
+    university.prizesConfigured,
+  );
+  const visibleTrackPrizes = (university.tracks || []).map((track) => ({
+    ...track,
+    rankPrizes: visiblePrizeItems(track.rankPrizes, university.prizesConfigured || track.rankPrizes?.some((prize) => (prize.amount || 0) > 0 || !!prize.gift)),
+  }));
   const computedPrizeTotal = (university.winnerMode === 'tracks'
-    ? (university.tracks || []).flatMap((t) => t.rankPrizes || [])
-    : university.rankPrizes || []
-  ).reduce((sum, p) => sum + (p.amount || 0), 0);
-  const prizePool = isCommunity
+    ? visibleTrackPrizes.flatMap((track) => track.rankPrizes || [])
+    : visibleOverallPrizes
+  ).reduce((sum, prize) => sum + (prize.amount || 0), 0);
+  const computedPrizePool = isCommunity
     ? {
         full: computedPrizeTotal ? `$${computedPrizeTotal.toLocaleString('en-US')}` : 'Prizes',
         short: computedPrizeTotal ? `$${computedPrizeTotal.toLocaleString('en-US')}` : 'Prizes',
       }
     : (PRIZE_POOL_OVERRIDES[university.id] ?? DEFAULT_PRIZE_POOL);
+  const configuredPrizeAmount = university.prizePoolAmount?.trim();
+  const prizePool = configuredPrizeAmount
+    ? { full: configuredPrizeAmount, short: configuredPrizeAmount }
+    : computedPrizePool;
+  const prizeDisplayMode = university.prizeDisplayMode || 'amount';
+  const hasVisiblePrizes = computedPrizeTotal > 0 || !!configuredPrizeAmount;
+  const showNumericPrizes =
+    isCommunity && prizeDisplayMode === 'amount' && hasVisiblePrizes;
+  const showHighLevelPrizes =
+    isCommunity && !showNumericPrizes && prizeDisplayMode !== 'hidden';
+  const showPrizeSection = isCommunity
+    ? showNumericPrizes || showHighLevelPrizes
+    : prizeDisplayMode !== 'hidden';
+  const prizeHeadline = showHighLevelPrizes
+    ? 'Prizes will be awarded'
+    : `${prizePool.full} in cash, credits & goodies`;
+  const registrationRules = university.registrationRules?.length
+    ? university.registrationRules
+    : DEFAULT_REGISTRATION_RULES;
+  const judgingCriteria = university.judgingCriteria?.length
+    ? university.judgingCriteria
+    : DEFAULT_JUDGING_CRITERIA;
+  const organizerBrand = university.organizerBrand || 'nitrostack';
+  const organizerName =
+    organizerBrand === 'mcp-to-the-moon' ? 'MCP to the Moon' : 'NitroStack';
+  const organizerLogo =
+    organizerBrand === 'mcp-to-the-moon'
+      ? '/assets/mcptothemoon.png'
+      : '/logo.png';
   const registrationClosed = university.registrationClosed === true;
 
-  const timelineData = [
+  const configuredTimeline = university.registrationTimeline || {};
+  const configuredTimelineData = [
+    configuredTimeline.startAt
+      ? {
+          title: 'Hackathon starts',
+          date: formatTimelineDate(configuredTimeline.startAt),
+          description: isIndividual ? 'Building begins.' : 'Teams begin building.',
+        }
+      : null,
+    configuredTimeline.submissionDeadlineAt
+      ? {
+          title: 'Hackathon ends & submissions close',
+          date: formatTimelineDate(configuredTimeline.submissionDeadlineAt),
+          description: 'Projects must be completed and submitted by this deadline.',
+        }
+      : null,
+    configuredTimeline.judgingAt
+      ? {
+          title: 'Judging',
+          date: formatTimelineDate(configuredTimeline.judgingAt),
+          description: 'Judges evaluate the submitted projects.',
+        }
+      : null,
+    configuredTimeline.winnerAnnouncementAt
+      ? {
+          title: 'Winner announcement',
+          date: formatTimelineDate(configuredTimeline.winnerAnnouncementAt),
+          description: 'Hackathon results and winners are announced.',
+        }
+      : null,
+  ].filter(
+    (
+      item,
+    ): item is { title: string; date: string; description: string } => !!item,
+  );
+  const hackathonRange = isCommunity ? parseHackathonRange(university.date || '') : null;
+  const timelineData = hackathonRange
+    ? communityDayTimeline(
+        hackathonRange,
+        university.eventTime?.trim() || '',
+        configuredTimelineData.filter(
+          (item) => item.title === 'Judging' || item.title === 'Winner announcement',
+        ),
+      )
+    : configuredTimelineData.length
+    ? configuredTimelineData.map((item) => ({
+        title: item.title,
+        content: (
+          <div className="space-y-3">
+            <p className="text-foreground text-sm md:text-base font-bold font-poppins">
+              {item.date}
+            </p>
+            <Card className="border-white/10 bg-white/[0.02] shadow-sm">
+              <CardContent className="px-5 py-4">
+                <p className="leading-relaxed text-white/55 font-poppins text-xs">
+                  {item.description}
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        ),
+      }))
+    : [
     {
       title: "Day 1 — Kickoff & Build",
       content: (
@@ -196,7 +559,7 @@ export default function UniversityHackathonContent({
         </div>
       )
     }
-  ];
+    ];
 
   const handleMemberChange = (index: number, val: string) => {
     const updated = [...memberEmails];
@@ -314,7 +677,7 @@ export default function UniversityHackathonContent({
             className="mt-8 flex items-center gap-5 sm:gap-7"
           >
             <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-black ring-1 ring-white/15 sm:h-20 sm:w-20">
-              <Image src="/logo.png" alt="NitroStack" fill sizes="80px" className="object-contain p-3" />
+              <Image src={organizerLogo} alt={organizerName} fill sizes="80px" className="object-contain p-3" />
             </div>
             <span aria-hidden className="font-poppins text-3xl font-black text-white/40 sm:text-4xl">×</span>
             <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-black ring-1 ring-white/15 sm:h-20 sm:w-20 flex items-center justify-center">
@@ -333,7 +696,7 @@ export default function UniversityHackathonContent({
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
             className="mt-10 max-w-4xl font-poppins text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl"
           >
-            Announcing NitroStack Hackathon at{' '}
+            Announcing {organizerName} Hackathon at{' '}
             <span className="bg-gradient-to-r from-[#187CF4] via-[#05A3FD] to-white bg-clip-text text-transparent">
               {university.name}
             </span>
@@ -349,6 +712,7 @@ export default function UniversityHackathonContent({
           </motion.p>
 
           {/* Prize highlight pill */}
+          {showPrizeSection && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -357,9 +721,10 @@ export default function UniversityHackathonContent({
           >
             <Trophy className="h-4 w-4 text-yellow-400" />
             <span className="font-poppins text-sm font-bold text-yellow-300">
-              {prizePool.full} in cash, credits & goodies
+              {prizeHeadline}
             </span>
           </motion.div>
+          )}
 
           {!registrationClosed && (
             <>
@@ -385,6 +750,7 @@ export default function UniversityHackathonContent({
       </section>
 
       {/* Prize Pool Section */}
+      {showPrizeSection && (
       <section className="relative px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto w-full max-w-[1200px]">
           <motion.div
@@ -397,18 +763,29 @@ export default function UniversityHackathonContent({
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
               <div className="shrink-0">
                 <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-yellow-400 mb-2">Prize Pool</p>
-                <p className="font-poppins text-5xl font-black text-white tracking-tight sm:text-6xl">{prizePool.short}</p>
+                <p className="font-poppins text-4xl font-black text-white tracking-tight sm:text-5xl">
+                  {showHighLevelPrizes ? 'Prizes' : prizePool.short}
+                </p>
                 <p className="mt-1 font-poppins text-sm text-white/50">
-                  {isCommunity ? 'in cash and gifts' : 'in cash, credits & rewards'}
+                  {showHighLevelPrizes
+                    ? 'awarded to winning submissions'
+                    : isCommunity
+                      ? 'in cash and gifts'
+                      : 'in cash, credits & rewards'}
                 </p>
               </div>
               <div className="h-px w-full bg-white/10 sm:h-20 sm:w-px" />
               <div className="grid grid-cols-2 gap-4 sm:gap-5 flex-1">
                 {(isCommunity
-                  ? [
-                      { icon: Trophy, label: 'Published prizes' },
-                      { icon: Cpu, label: 'Build on NitroStack' },
-                    ]
+                  ? showHighLevelPrizes
+                    ? [
+                        { icon: Trophy, label: 'For winning submissions' },
+                        { icon: Gift, label: 'Cash and gifts' },
+                      ]
+                    : [
+                        { icon: Trophy, label: 'Published prizes' },
+                        { icon: Cpu, label: 'Build on NitroStack' },
+                      ]
                   : [
                       { icon: Trophy, label: 'Cash prizes' },
                       { icon: Cpu, label: 'AI credits' },
@@ -428,29 +805,33 @@ export default function UniversityHackathonContent({
           </motion.div>
         </div>
       </section>
+      )}
 
-      {isCommunity && (university.rankPrizes?.length || university.tracks?.some((t) => t.rankPrizes?.length)) && (
-        <section className="relative px-4 py-6 sm:px-6">
-          <div className="mx-auto w-full max-w-[1200px] space-y-4">
+      {showNumericPrizes && (visibleOverallPrizes.length > 0 || visibleTrackPrizes.some((track) => track.rankPrizes.length > 0)) && (
+        <section className="relative px-4 py-8 sm:px-6">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <div className="mb-6 text-center">
+              <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-yellow-400">Awards</p>
+              <h2 className="mt-2 font-poppins text-3xl font-bold text-white">
+                {university.winnerMode === 'tracks' ? 'Track prizes' : 'Overall winners'}
+              </h2>
+            </div>
             {university.winnerMode === 'tracks'
-              ? (university.tracks || []).map((track) => (
-                  <div key={track.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <p className="font-poppins text-sm font-bold text-white">{track.name}</p>
-                    <ul className="mt-2 space-y-1 text-sm text-white/70">
-                      {(track.rankPrizes || []).map((prize) => (
-                        <li key={prize.rank}>{formatPrizeLine(prize)}</li>
+              ? visibleTrackPrizes.filter((track) => track.rankPrizes.length > 0).map((track) => (
+                  <div key={track.id} className="mb-8">
+                    <p className="mb-3 font-poppins text-sm font-bold uppercase tracking-wider text-white/50">{track.name}</p>
+                    <div className="grid gap-4 md:grid-cols-3">
+                      {track.rankPrizes.map((prize) => (
+                        <PrizeCard key={prize.rank} prize={prize} />
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 ))
               : (
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <p className="font-poppins text-sm font-bold text-white">Overall winners</p>
-                    <ul className="mt-2 space-y-1 text-sm text-white/70">
-                      {(university.rankPrizes || []).map((prize) => (
-                        <li key={prize.rank}>{formatPrizeLine(prize)}</li>
-                      ))}
-                    </ul>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    {visibleOverallPrizes.map((prize) => (
+                      <PrizeCard key={prize.rank} prize={prize} />
+                    ))}
                   </div>
                 )}
           </div>
@@ -531,11 +912,15 @@ export default function UniversityHackathonContent({
                     title: 'Ship a real MCP server',
                     desc: 'A deployable MCP integration that runs on production infrastructure and can go on your portfolio.',
                   },
-                  {
-                    icon: Trophy,
-                    title: 'Win published prizes',
-                    desc: 'Prizes are listed above — cash, gifts, or both — awarded to the top submissions.',
-                  },
+                  ...(showPrizeSection
+                    ? [{
+                        icon: Trophy,
+                        title: 'Compete for prizes',
+                        desc: showHighLevelPrizes
+                          ? 'Winning submissions receive prizes.'
+                          : 'The prize pool and winner breakdown are listed above.',
+                      }]
+                    : []),
                   {
                     icon: Cpu,
                     title: 'Build on NitroStack',
@@ -578,6 +963,141 @@ export default function UniversityHackathonContent({
           </div>
         </div>
       </section>
+
+      {isCommunity && (
+        <section className="relative px-4 pb-4 sm:px-6">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <div className="mb-8 text-center">
+              <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BD0FF] mb-2">
+                For every participant
+              </p>
+              <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
+                Benefits
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  icon: Coins,
+                  title: 'Free 1.5M tokens',
+                  desc: 'Each participant gets 1.5 million tokens to build with during the hackathon.',
+                },
+                {
+                  icon: Briefcase,
+                  title: 'Internship opportunity',
+                  desc: 'Strong submissions can be considered for an internship at NitroStack.',
+                },
+                {
+                  icon: Rocket,
+                  title: 'Incubation program',
+                  desc: 'Selected projects can continue in the NitroStack incubation program.',
+                },
+                {
+                  icon: Megaphone,
+                  title: 'Shoutout from the biggest MCP community',
+                  desc: 'Standout work is shared with the MCP community.',
+                },
+                {
+                  icon: Gift,
+                  title: '1 month free NitroStack subscription',
+                  desc: 'Participants receive one month of NitroStack at no charge.',
+                },
+              ].map(({ icon: Icon, title, desc }) => (
+                <article
+                  key={title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-black/40">
+                    <Icon className="h-4 w-4 text-[#9BD0FF]" />
+                  </div>
+                  <h3 className="font-poppins text-base font-bold text-foreground">{title}</h3>
+                  <p className="mt-2 font-poppins text-sm leading-relaxed text-white/60">{desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {isCommunity && (
+        <section className="relative px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <div className="mb-8 text-center">
+              <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BD0FF] mb-2">
+                Participation
+              </p>
+              <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
+                Rules
+              </h2>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {registrationRules.map((rule) => (
+                <article
+                  key={rule.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-black/40">
+                    <ScrollText className="h-4 w-4 text-[#9BD0FF]" />
+                  </div>
+                  <h3 className="font-poppins text-base font-bold text-foreground">
+                    {rule.title}
+                  </h3>
+                  <p className="mt-2 font-poppins text-sm leading-relaxed text-white/60">
+                    {rule.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {isCommunity && (
+        <section className="relative px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mx-auto w-full max-w-[1200px]">
+            <div className="mb-8 text-center">
+              <p className="font-poppins text-[11px] font-bold uppercase tracking-[0.18em] text-[#9BD0FF] mb-2">
+                Evaluation
+              </p>
+              <h2 className="font-poppins text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
+                Judging criteria
+              </h2>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {judgingCriteria.map((criterion, index) => (
+                <article
+                  key={criterion.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-black/40">
+                      <Gavel className="h-4 w-4 text-[#9BD0FF]" />
+                    </div>
+                    <span className="font-poppins text-xs font-bold text-white/30">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="font-poppins text-base font-bold text-foreground">
+                    {criterion.title}
+                  </h3>
+                  <p className="mt-2 font-poppins text-sm leading-relaxed text-white/60">
+                    {criterion.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <p className="font-poppins text-sm font-bold text-white">
+                Judges
+              </p>
+              <p className="mt-2 font-poppins text-sm leading-relaxed text-white/60">
+                {university.judgesDescription ||
+                  'The hackathon will primarily be judged by members of the NitroStack team.'}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Timeline Section */}
       <section className="w-full py-10 lg:py-12 bg-background" id="timeline">
