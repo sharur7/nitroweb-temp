@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Github } from "lucide-react";
 import { links, siteConfig } from "@/app/free-mcp-poc/site";
+import { StarRepoButton } from "@/components/StarRepoButton";
 import { SIGNUP_CTA_URL } from "@/lib/signup-cta";
 
 const chapters = [
@@ -216,10 +216,7 @@ export default function McpHostingPage() {
                 <a href={SIGNUP_CTA_URL} className="cm-btn-line">
                   Sign up for NitroStack
                 </a>
-                <a href={links.github} className="cm-btn-line gap-2">
-                  <Github size={18} aria-hidden="true" />
-                  Star our GitHub repo
-                </a>
+                <StarRepoButton />
               </div>
             </section>
           </article>
@@ -287,10 +284,7 @@ function Hero() {
         <a href="/mcp-servers" className="cm-btn-line">
           See how you build
         </a>
-        <a href={links.github} className="cm-btn-line gap-2">
-          <Github size={18} aria-hidden="true" />
-          Star our GitHub repo
-        </a>
+        <StarRepoButton />
       </div>
     </section>
   );
