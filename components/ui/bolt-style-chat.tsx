@@ -69,7 +69,7 @@ export function BoltStyleChat({
     {
       name: 'Vibe code MCP apps',
       video:
-        'https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4',
+        'https://res.cloudinary.com/gzjafmbg/video/upload/v1793689850/NitrostackPromo_1080p.mp4',
     },
     { name: 'App', video: '/assets/studio_canvas.mp4' },
     { name: 'Tools', video: '/assets/studio_tools.mp4' },

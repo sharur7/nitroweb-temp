@@ -10,7 +10,7 @@ import MoonshotPartnership from '@/components/MoonshotPartnership';
 import StartupPartners from '@/components/StartupPartners';
 import NpmDownloadsShowcase from '@/components/NpmDownloadsShowcase';
 import { FeaturedCaseStudies, FeaturedUseCases } from '@/components/FeaturedStories';
-import { LandingHighlights } from '@/components/LandingHighlights';
+// import { LandingHighlights } from '@/components/LandingHighlights';
 import { LandingFaq } from '@/components/LandingFaq';
 import FinalCTA from '@/components/FinalCTA';
 import { SIGNUP_CTA_LABEL, SIGNUP_CTA_URL } from '@/lib/signup-cta';
@@ -20,13 +20,13 @@ import {
   clientLogosQuery,
   useCasesPreviewQuery,
   caseStudiesPreviewQuery,
-  landingPageHighlightsQuery,
+  // landingPageHighlightsQuery,
 } from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
 import { fetchNitrostackNpmDownloads } from '@/lib/npm-downloads';
 import { fetchPlatformStats } from '@/lib/platform-stats';
 import type { StoryPreview } from '@/lib/sanity-stories';
-import type { LandingHighlight } from '@/lib/highlights';
+// import type { LandingHighlight } from '@/lib/highlights';
 
 export const revalidate = 60;
 
@@ -72,7 +72,7 @@ export default async function Home() {
     platformStats,
     useCases,
     caseStudies,
-    highlights,
+    // highlights,
   ] = await Promise.all([
     client.fetch(testimonialsByPageQuery, { page: 'home' }).catch(() => []),
     client.fetch(clientLogosQuery).catch(() => []),
@@ -80,7 +80,7 @@ export default async function Home() {
     fetchPlatformStats().catch(() => null),
     client.fetch<StoryPreview[]>(useCasesPreviewQuery).catch(() => []),
     client.fetch<StoryPreview[]>(caseStudiesPreviewQuery).catch(() => []),
-    client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
+    // client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
   ]);
 
   const testimonials = transformTestimonials(sanityTestimonials);
@@ -91,7 +91,9 @@ export default async function Home() {
       <main>
         <Hero />
         <LogoChain logos={logos} />
+        {/* Highlights — keep for later
         <LandingHighlights items={highlights ?? []} />
+        */}
         <NpmDownloadsShowcase initial={npmDownloads} platformStats={platformStats} />
         <Products />
         <FeaturedCaseStudies items={caseStudies ?? []} />
