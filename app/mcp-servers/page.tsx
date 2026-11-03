@@ -1,32 +1,33 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Github } from "lucide-react";
 import { links, siteConfig } from "@/app/free-mcp-poc/site";
+import { StarRepoButton } from "@/components/StarRepoButton";
 import { SIGNUP_CTA_URL } from "@/lib/signup-cta";
 
 const chapters = [
-  { href: "#what-you-get", label: "What you get" },
-  { href: "#how-you-build", label: "How you build" },
-  { href: "#code-mode", label: "Code Mode" },
+  { href: "#the-product", label: "The product" },
+  { href: "#for-developers", label: "For developers" },
+  { href: "#the-path", label: "The path" },
+  { href: "#why-it-matters", label: "Why it matters" },
   { href: "#competitors", label: "How it compares" },
 ];
 
-const benefits: { title: string; body: string }[] = [
+const outcomes: { title: string; body: string }[] = [
   {
-    title: "TypeScript or Python",
-    body: "The same product covers both. Your team writes the tools in the language it already ships in, instead of splitting the server across two stacks.",
+    title: "Write tools in the language you already ship",
+    body: "TypeScript or Python. The same product covers both, so the server is not a second stack sitting next to the product.",
   },
   {
-    title: "Open source to start",
-    body: "The SDK, the CLI, and the widgets are open source on GitHub. You can read the code, run a server locally, and star the repo. NitroStudio and NitroCloud are the products around that core.",
+    title: "See a call succeed before anyone else does",
+    body: "NitroStudio is where you run a tool and read the result. That happens before the server has a public URL.",
   },
   {
-    title: "Try a tool before customers see it",
-    body: "NitroStudio is where you run a call and read the result. You do that before the server has a public URL.",
+    title: "Ship a URL instead of a process",
+    body: "NitroCloud deploys the server. Push-to-deploy, scale-to-zero, custom domains, and TLS are part of that path.",
   },
   {
-    title: "Hosting is included",
-    body: "NitroCloud deploys the server. That includes push-to-deploy, scale-to-zero, custom domains, and TLS.",
+    title: "Start from code you can read",
+    body: "The SDK, CLI, and widgets are open source. Studio and Cloud sit on top when you want to test a call and host it.",
   },
 ];
 
@@ -91,15 +92,48 @@ export default function McpServersPage() {
         <div className="mx-auto grid min-w-0 max-w-6xl grid-cols-1 gap-12 px-5 pb-24 lg:grid-cols-[13rem_minmax(0,1fr)] lg:px-8">
           <Contents />
           <article>
-            <Chapter id="what-you-get" index="01" title="What you get">
+            <Chapter id="the-product" index="01" title="From a tool in code to a server you can host">
               <p>
-                NitroStack is how a team goes from a tool written in code to an
-                MCP server it can host. You can build that server in TypeScript
-                or Python. The SDK, CLI, and widgets are open source. Studio
-                and Cloud sit on top when you want to test a call and ship it.
+                NitroStack turns the work your product already knows how to do
+                into an MCP server. You write a tool, test the call, and put a
+                URL in front of it. TypeScript or Python. Open-source SDK, CLI,
+                and widgets. NitroStudio to try a call. NitroCloud to host the
+                result.
+              </p>
+              <p>
+                A small server is the same work you already ship: look up an
+                order, create a ticket, send the update. The CLI scaffolds it.
+              </p>
+              <CodeBlock
+                label="terminal"
+                code={"npx @nitrostack/cli@1.1.0 init my-server --preset code-mode"}
+              />
+            </Chapter>
+
+            <Chapter id="for-developers" index="02" title="Built for the people writing the tools">
+              <p>
+                This page is for developers who will own the server. Not a
+                buyer who needs a slide. Not a team waiting on a custom pilot.
+                If you can write a function, you can evaluate NitroStack
+                without a meeting.
+              </p>
+              <p>
+                The same person who writes the tool can run it in Studio, read
+                the failure, and deploy it. That is the loop. Customers reach
+                one server when that loop is done.{" "}
+                <a href="/mcp-hosting">The hosting page</a> is that last step
+                on its own.
+              </p>
+            </Chapter>
+
+            <Chapter id="the-path" index="03" title="One path instead of a pile of parts">
+              <p>
+                The official SDK gives you the protocol. You still manufacture
+                transport, auth, a place to try a call, and a host. NitroStack
+                is the path those pieces become when they sit together.
               </p>
               <ul className="cm-benefits">
-                {benefits.map((item) => (
+                {outcomes.map((item) => (
                   <li key={item.title}>
                     <strong>{item.title}</strong>
                     <span>{item.body}</span>
@@ -108,26 +142,7 @@ export default function McpServersPage() {
               </ul>
             </Chapter>
 
-            <Chapter id="how-you-build" index="02" title="How you build">
-              <p>
-                Pick the language your team already uses. The CLI scaffolds the
-                server. A small server is just the tools your product already
-                knows how to do: look up an order, create a ticket, send the
-                update.
-              </p>
-              <CodeBlock
-                label="terminal"
-                code={"npx @nitrostack/cli@1.1.0 init my-server --preset code-mode"}
-              />
-              <p>
-                You try those tools in NitroStudio, then deploy on NitroCloud.
-                Customers reach one server.{" "}
-                <a href="/mcp-hosting">The hosting page</a> is that step on its
-                own.
-              </p>
-            </Chapter>
-
-            <Chapter id="code-mode" index="03" title="What Code Mode changes">
+            <Chapter id="why-it-matters" index="04" title="The list itself becomes the bill">
               <p>
                 Every tool you add is another item the agent has to read before
                 it does any work. A long list makes each conversation more
@@ -141,13 +156,16 @@ export default function McpServersPage() {
                 not need this. Turn it on when the list itself is the bill.
               </p>
               <p>
+                That is why the path matters. A server you can try and host is
+                useful on day one. A server that stays cheap as the tool list
+                grows is useful later.{" "}
                 <a href="/code-mode">The Code Mode page</a> shows the same idea
                 in more detail, including the walkthrough.
               </p>
             </Chapter>
 
             <section id="competitors" className="scroll-mt-24 border-t border-[var(--cm-line)] py-14">
-              <p className="cm-kicker">04</p>
+              <p className="cm-kicker">05</p>
               <h2>How it compares</h2>
               <div className="cm-prose mt-5 max-w-2xl">
                 <p>
@@ -206,10 +224,7 @@ export default function McpServersPage() {
                 <a href={SIGNUP_CTA_URL} className="cm-btn-line">
                   Sign up for NitroStack
                 </a>
-                <a href={links.github} className="cm-btn-line gap-2">
-                  <Github size={18} aria-hidden="true" />
-                  Star our GitHub repo
-                </a>
+                <StarRepoButton />
               </div>
             </section>
           </article>
@@ -252,10 +267,11 @@ function Hero() {
     <section className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-5 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:px-8 lg:py-20">
       <div>
         <p className="cm-kicker">NitroStack · MCP servers</p>
-        <h1 className="mt-4">Build the server. Then host it.</h1>
+        <h1 className="mt-4">Turn your tools into an MCP server.</h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--cm-muted)]">
-          Build the server in TypeScript or Python. The SDK is open source.
-          Test the calls in NitroStudio, then deploy on NitroCloud.
+          Developers write the tools. NitroStack is the path from that code to
+          a server they can test and host, without assembling the protocol,
+          the client, and the box themselves.
         </p>
         <a
           href="https://www.producthunt.com/products/nitrostack?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-nitrostack"
@@ -279,10 +295,7 @@ function Hero() {
         <a href="/code-mode" className="cm-btn-line">
           See Code Mode
         </a>
-        <a href={links.github} className="cm-btn-line gap-2">
-          <Github size={18} aria-hidden="true" />
-          Star our GitHub repo
-        </a>
+        <StarRepoButton />
       </div>
     </section>
   );

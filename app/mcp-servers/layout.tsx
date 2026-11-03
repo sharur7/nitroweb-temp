@@ -3,7 +3,7 @@ import "../code-mode/code-mode.css";
 
 const title = "Build MCP servers — NitroStack";
 const description =
-  "Build an MCP server in TypeScript or Python with the open-source NitroStack SDK. Test it in NitroStudio, deploy on NitroCloud, and use Code Mode when the tool list gets expensive.";
+  "NitroStack turns the tools developers already write into an MCP server they can test and host. TypeScript or Python. Open-source SDK. NitroStudio and NitroCloud on the same path.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
