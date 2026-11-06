@@ -95,7 +95,15 @@ export default function CloudPageContent({ testimonials, logos }: CloudPageConte
                         description="Scale-to-zero, auto SSL, custom domains. Zero DevOps."
                         buttons={[
                             { text: "Read Documents", href: "https://docs.nitrostack.ai", variant: "outline", target: "_blank", rel: "noopener noreferrer" },
-                            { text: "Get started", href: "https://cloud.nitrostack.ai/auth/login", variant: "default", target: "_blank", rel: "noopener noreferrer" },
+                            {
+                                text: "Get started",
+                                href: "https://cloud.nitrostack.ai/auth/login",
+                                variant: "default",
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                web_cta_id: 'cloud_page_early_access_get_started',
+                                web_cta_source_section: 'early_access',
+                            },
                         ]}
                     />
                 </section>
