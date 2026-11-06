@@ -32,7 +32,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Timeline } from '@/components/ui/timeline';
-import { track } from '@/lib/posthog';
+import { track, identifyWithUserEmail } from '@/lib/posthog';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -602,10 +602,15 @@ export default function UniversityHackathonContent({
     };
 
     try {
+      const leaderEmailNormAttempt = leaderEmail.trim().toLowerCase();
       track('university_hackathon_registration_attempt', {
+        university_id: university.id,
+        university_name: university.name,
+        team_name: payload.teamName,
         universityId: university.id,
         universityName: university.name,
         teamName: payload.teamName,
+        user_email: leaderEmailNormAttempt,
       });
 
       const res = await fetch(`${apiBase}/hackathon/university/register-team`, {
@@ -621,17 +626,47 @@ export default function UniversityHackathonContent({
       }
 
       setSuccessData(data.data);
+      const leaderEmailNorm = leaderEmail.trim().toLowerCase();
+      const teamLeaderUserId =
+        typeof data.data?.teamLeaderUserId === 'string' && data.data.teamLeaderUserId.trim()
+          ? data.data.teamLeaderUserId.trim()
+          : typeof data.data?.teamLeaderId === 'string' && data.data.teamLeaderId.trim()
+            ? data.data.teamLeaderId.trim()
+            : data.data.id;
+      if (teamLeaderUserId && leaderEmailNorm) {
+        identifyWithUserEmail(teamLeaderUserId, leaderEmailNorm, {
+          first_name: leaderName.trim().split(/\s+/)[0],
+          last_name: leaderName.trim().split(/\s+/).slice(1).join(' ') || undefined,
+          name: leaderName.trim() || undefined,
+        });
+      }
+      const successBase = {
+        university_id: university.id,
+        university_name: university.name,
+        team_id: data.data.id,
+        team_name: payload.teamName,
+        team_size: teamSize,
+        is_individual: isIndividual,
+        user_email: leaderEmailNorm,
+      };
       track('university_hackathon_registration_success', {
         universityId: university.id,
         universityName: university.name,
         teamId: data.data.id,
+        ...successBase,
       });
+      track('university_hackathon_registration_submitted', { ...successBase });
+      track('hackathon_registration_submitted', { ...successBase });
     } catch (err: any) {
       setErrorMsg(err.message || 'An unexpected error occurred. Please try again.');
       track('university_hackathon_registration_failed', {
+        university_id: university.id,
+        university_name: university.name,
+        error_code: 'registration_failed',
         universityId: university.id,
         universityName: university.name,
         error: err.message,
+        user_email: leaderEmail.trim().toLowerCase(),
       });
     } finally {
       setIsSubmitting(false);

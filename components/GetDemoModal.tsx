@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { MarketingApiError, submitDemoRequest } from '@/lib/marketing-api';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 interface GetDemoModalProps {
   open: boolean;
@@ -51,13 +51,17 @@ export default function GetDemoModal({
         sourcePage,
         sourceSection,
       });
+      const emailNorm = email.trim().toLowerCase();
+      if (emailNorm) {
+        identifyWebLead(emailNorm, { name: name || undefined });
+      }
       track('get_demo_requested', {
         source_page: sourcePage,
         source_section: sourceSection,
         submitted_at: new Date().toISOString(),
-        name,
-        email,
-        company,
+        user_email: emailNorm,
+        has_name: Boolean(name),
+        has_company: Boolean(company.trim()),
       });
       setSubmitted(true);
     } catch (err) {
