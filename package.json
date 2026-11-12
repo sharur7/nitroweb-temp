@@ -10,6 +10,7 @@
     "seed:creator-ideas": "node scripts/seed-creator-ideas.mjs"
   },
   "dependencies": {
+    "@cloudflare/containers": "^0.3.7",
     "@portabletext/react": "^4.0.3",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-avatar": "^1.1.11",
@@ -40,7 +41,7 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^0.545.0",
     "motion": "^12.34.3",
-    "next": "15.5.5",
+    "next": "^15.5.29",
     "next-sanity": "^9.12.3",
     "next-themes": "^0.4.6",
     "posthog-js": "^1.359.1",
@@ -66,8 +67,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.5",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.160.1"
   }
 }

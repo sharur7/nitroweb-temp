@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nitroweb",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2025-11-01",
+  "observability": { "enabled": true },
+
+  // `wrangler deploy` builds ./Dockerfile and pushes the image; no separate build step.
+  "containers": [
+    {
+      "class_name": "NitrowebContainer",
+      "image": "./Dockerfile",
+      "instance_type": "basic",
+      "max_instances": 3
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [{ "name": "NITROWEB", "class_name": "NitrowebContainer" }]
+  },
+
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NitrowebContainer"] }]
+}
