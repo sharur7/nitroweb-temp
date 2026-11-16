@@ -268,3 +268,11 @@ export const landingPageHighlightsQuery = groq`*[_type == "landingPageHighlight"
   link,
   order
 }`;
+
+// Published blog posts for /sitemap.xml (drafts excluded), with real
+// modification dates so crawlers re-fetch edited posts.
+export const postSitemapQuery = groq`*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+  "slug": slug.current,
+  _updatedAt,
+  publishedAt
+}`;
