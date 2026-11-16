@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { client } from '@/sanity/lib/client';
 import { eventsQuery } from '@/sanity/queries';
 import PageShell from '@/components/PageShell';
@@ -69,6 +71,17 @@ export default async function EventsPage() {
           </p>
         </div>
         <div className="container mx-auto max-w-7xl px-4">
+          <Link
+            href="/hackathon/quad"
+            className="group mb-12 flex flex-col gap-5 rounded border border-signal-blue/30 bg-signal-blue/5 p-6 transition-colors hover:border-signal-blue sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          >
+            <div>
+              <span className="font-mono text-xs tracking-widest text-signal-blue">FEATURED BUILDATHON · 24–26 NOVEMBER 2026</span>
+              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight">Quad × NitroStack</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">Reimagine a familiar product with MCP. Three days, solo builders, and one working project to show the world.</p>
+            </div>
+            <span className="flex shrink-0 items-center gap-3 text-sm font-medium">Explore the buildathon <ArrowUpRight className="size-5 text-signal-blue transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+          </Link>
           <EventsListing upcoming={upcoming} past={past} />
         </div>
       </main>
