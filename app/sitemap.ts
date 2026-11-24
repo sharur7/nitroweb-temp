@@ -5,6 +5,7 @@ import {
 } from '@/sanity/lib/creator-queries';
 import { client } from '@/sanity/lib/client';
 import {
+  allAuthorsQuery,
   caseStudySlugsQuery,
   eventSlugsQuery,
   postSitemapQuery,
@@ -15,6 +16,7 @@ import {
   listUniversitySubmissions,
 } from '@/lib/hackathon-submissions-api';
 import { competitors } from '@/app/compare/competitors';
+import { authorSlug } from '@/lib/authors';
 
 const BASE_URL = 'https://nitrostack.ai';
 
@@ -62,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Dynamic routes are best-effort: if a data source is unreachable at build /
   // revalidate time we still emit the static sitemap rather than failing.
-  const [creators, builds, universities, useCaseSlugs, caseStudySlugs, eventSlugs, posts] =
+  const [creators, builds, universities, useCaseSlugs, caseStudySlugs, eventSlugs, posts, authors] =
     await Promise.all([
       listAllCreatorSitemapEntries().catch(() => []),
       listAllBuildSitemapEntries().catch(() => []),
@@ -73,6 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       client
         .fetch<{ slug: string; _updatedAt?: string; publishedAt?: string }[]>(postSitemapQuery)
         .catch(() => []),
+      client
+        .fetch<{ name?: string; slug?: { current?: string } }[]>(allAuthorsQuery)
+        .catch(() => []),
     ]);
 
   const blogPostRoutes: MetadataRoute.Sitemap = (posts ?? [])
@@ -82,6 +87,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post._updatedAt ?? post.publishedAt ?? now,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
+    }));
+
+  const authorRoutes: MetadataRoute.Sitemap = (authors ?? [])
+    .map((author) => authorSlug(author))
+    .filter(Boolean)
+    .map((slug) => ({
+      url: `${BASE_URL}/blog/author/${encodeURIComponent(slug)}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
     }));
 
   const useCaseRoutes: MetadataRoute.Sitemap = (useCaseSlugs ?? [])
@@ -165,6 +180,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...blogPostRoutes,
+    ...authorRoutes,
     ...useCaseRoutes,
     ...caseStudyRoutes,
     ...eventRoutes,

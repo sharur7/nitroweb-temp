@@ -1,0 +1,628 @@
+/* Reading typography for the blog post page only.
+   Targets both Portable Text output and Markdown blocks. */
+
+.body {
+  --article-text: #c9c9d1;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--article-text);
+}
+
+.body > p,
+.body :global(.markdown-content) > p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  color: var(--article-text);
+}
+
+.body > ul,
+.body > ol,
+.body :global(.markdown-content) > ul,
+.body :global(.markdown-content) > ol {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  color: var(--article-text);
+}
+
+.body li + li {
+  margin-top: 0.6rem;
+}
+
+.body li::marker {
+  color: var(--foreground-muted);
+}
+
+/* Step-by-step answers: numbered lists get blue step numbers */
+.body ol,
+.body :global(.markdown-content) ol {
+  list-style: decimal;
+  padding-left: 1.6rem;
+}
+.body ol > li,
+.body :global(.markdown-content) ol > li {
+  padding-left: 0.35rem;
+}
+.body ol > li::marker,
+.body :global(.markdown-content) ol > li::marker {
+  color: var(--signal-blue);
+  font-weight: 600;
+}
+
+.body h2 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 8rem;
+}
+
+.body h3 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 8rem;
+}
+
+.body h4 {
+  color: var(--foreground);
+  margin-top: 2rem;
+  scroll-margin-top: 8rem;
+}
+
+.body > h2:first-child,
+.body > h3:first-child,
+.body > :global(.markdown-content):first-child > h2:first-child {
+  margin-top: 0;
+}
+
+.body strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.body blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--signal-blue);
+  background: transparent;
+  font-style: normal;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--foreground);
+  border-radius: 0;
+}
+
+.body figure,
+.body pre {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.body img {
+  border-radius: 14px;
+}
+
+.body hr {
+  margin: 3rem 0;
+  border-color: var(--border);
+}
+
+@media (max-width: 640px) {
+  .body,
+  .body > p,
+  .body :global(.markdown-content) > p,
+  .body > ul,
+  .body > ol {
+    font-size: 16px;
+  }
+  .body h2 {
+    font-size: 23px;
+    margin-top: 3rem;
+  }
+  .body h3 {
+    font-size: 19px;
+  }
+}
+
+/* The root layout puts overflow-x:hidden on <main>, which turns it into a
+   scroll container and breaks position:sticky for the sidebar. On the blog
+   post page only, swap it for overflow-x:clip (same visual result, but
+   sticky keeps working). */
+:global(body):has(.page),
+:global(main):has(.page) {
+  overflow-x: clip;
+}
+
+.page {
+  /* Poppins everywhere on this page, like nitrostack.ai */
+  --font-space-grotesk: var(--font-poppins);
+  --font-ibm-plex: var(--font-poppins);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+
+  --blog-muted: #a1a1aa;
+  /* nitroweb has no global --foreground-muted; scope one to the blog pages */
+  --foreground-muted: #a1a1aa;
+  --card-border: rgba(255, 255, 255, 0.09);
+  --pill-bg: rgba(255, 255, 255, 0.04);
+  --pill-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-strong: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --mono: var(--font-poppins), system-ui, sans-serif;
+  --code-mono: var(--font-blog-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-soft: #d4d4d8;
+  --text-strong: #e4e4e7;
+  --toc-text: #8b8b95;
+  --media-bg: #0e0f14;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.1);
+  --line-hover: rgba(255, 255, 255, 0.12);
+  position: relative;
+  isolation: isolate;
+}
+
+/* subtle single-colour top fade — no hue wash */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 320px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.025), transparent);
+}
+
+/* Card — same surface as the cards on nitrostack.ai/blog, frosted */
+.glass {
+  background: linear-gradient(180deg, rgba(25, 26, 34, 0.86) 0%, rgba(18, 19, 25, 0.86) 100%);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Hero image card — same treatment as the featured card on nitrostack.ai/blog */
+.heroCard {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s cubic-bezier(0, 0, 0.2, 1);
+}
+.heroCard:hover {
+  border-color: color-mix(in srgb, var(--signal-blue) 55%, transparent);
+}
+.heroGlow {
+  position: absolute;
+  right: -96px;
+  top: -96px;
+  width: 256px;
+  height: 256px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--signal-blue) 7%, transparent);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 1;
+  transition: background-color 0.7s ease-out;
+}
+.heroCard:hover .heroGlow {
+  background: color-mix(in srgb, var(--signal-blue) 25%, transparent);
+}
+.heroLine {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--sky-blue), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.heroCard:hover .heroLine {
+  opacity: 1;
+}
+.heroImg {
+  transition: transform 0.7s cubic-bezier(0, 0, 0.2, 1);
+}
+.heroCard:hover .heroImg {
+  transform: scale(1.035);
+}
+
+/* Small caps-style label text */
+.mono {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Section label: rounded pill (Authors / Published / Newsletter / FAQ …) */
+.label {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--foreground);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+.label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sky-blue);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* Table of contents heading — same pill, slightly stronger */
+.labelInverse {
+  composes: label;
+  color: var(--foreground);
+}
+
+/* Kept for the newsletter — every label is a rounded rectangle now */
+.labelRect {
+  composes: label;
+}
+
+/* Larger label for the "About the author" section */
+.labelLg {
+  composes: label;
+  /* same size as every other label pill */
+}
+
+/* Category / tag pill */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--signal-blue) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--signal-blue) 50%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover {
+  background: color-mix(in srgb, var(--signal-blue) 20%, transparent);
+}
+
+/* Neutral pill (tags) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--blog-muted);
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.pill:hover {
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--signal-blue) 50%, transparent);
+}
+
+/* TL;DR pill */
+.tab {
+  composes: label;
+  color: var(--foreground);
+}
+
+.input {
+  font-size: 13.5px;
+  color: var(--foreground);
+  background: var(--pill-bg);
+  border: 1px solid color-mix(in srgb, var(--signal-blue) 25%, transparent);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--blog-muted) 75%, transparent);
+}
+.input:focus {
+  border-color: color-mix(in srgb, var(--signal-blue) 70%, transparent);
+}
+
+.button {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 10px;
+  background: var(--signal-blue);
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+}
+.button:hover {
+  opacity: 0.9;
+}
+
+
+/* ───────── Light mode (nitroweb: <html> without .dark) ───────── */
+:global(html:not(.dark)) .page {
+  --blog-muted: #5f6170;
+  --foreground-muted: #5f6170;
+  --text-soft: #2e303a;
+  --text-strong: #1c1d24;
+  --toc-text: #6a6c7a;
+  --media-bg: #e9ebf2;
+  --line: rgba(14, 15, 20, 0.08);
+  --line-strong: rgba(14, 15, 20, 0.12);
+  --line-hover: rgba(14, 15, 20, 0.18);
+  --card-border: rgba(14, 15, 20, 0.1);
+  --pill-bg: rgba(14, 15, 20, 0.03);
+  --pill-border: rgba(14, 15, 20, 0.1);
+  --glass-bg: rgba(14, 15, 20, 0.03);
+  --glass-bg-strong: rgba(14, 15, 20, 0.05);
+  --glass-border: rgba(14, 15, 20, 0.08);
+  --glass-highlight: transparent;
+}
+:global(html:not(.dark)) .body {
+  --article-text: #3a3c47;
+}
+:global(html:not(.dark)) .page::before {
+  display: none;
+}
+:global(html:not(.dark)) .glass {
+  background: rgba(255, 255, 255, 0.92);
+}
+:global(html:not(.dark)) .label,
+:global(html:not(.dark)) .pill,
+:global(html:not(.dark)) .input {
+}
+:global(html:not(.dark)) .label {
+  background: #ffffff;
+}
+:global(html:not(.dark)) .input {
+  background: #ffffff;
+}
+:global(html:not(.dark)) .chip {
+  color: #0f5fc4;
+  background: color-mix(in srgb, var(--signal-blue) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--signal-blue) 35%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:global(html:not(.dark)) .chip:hover {
+  background: color-mix(in srgb, var(--signal-blue) 14%, #ffffff);
+}
+
+:global(html:not(.dark)) .heroCard:hover {
+}
+:global(html:not(.dark)) .heroGlow {
+  background: transparent;
+}
+:global(html:not(.dark)) .heroCard:hover .heroGlow {
+  background: color-mix(in srgb, var(--signal-blue) 20%, transparent);
+}
+
+/* ───────── Code blocks (shared CodeBlock component, restyled on this page only) ───────── */
+.body :global(.bg-\[\#1e1e2e\]) {
+  background: linear-gradient(180deg, #15161d 0%, #0f1015 100%);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+}
+.body :global(.bg-\[\#181825\]) {
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--line);
+}
+.body :global(.bg-\[\#181825\]) span,
+.body :global(.bg-\[\#181825\]) button {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+.body :global(.bg-\[\#181825\]) button {
+  border-radius: 8px;
+}
+.body pre,
+.body pre code,
+.body pre:global([class*="language-"]),
+.body pre :global(code[class*="language-"]) {
+  font-family: var(--code-mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+:global(html:not(.dark)) .body :global(.bg-\[\#1e1e2e\]) {
+  background: #ffffff;
+}
+:global(html:not(.dark)) .body :global(.bg-\[\#181825\]) {
+  background: #f6f7fa;
+  color: #5f6170;
+}
+:global(html:not(.dark)) .body :global(.bg-\[\#181825\]) span {
+  color: #5f6170;
+}
+:global(html:not(.dark)) .body :global(.bg-\[\#181825\]) button {
+  background: #ffffff;
+  border: 1px solid rgba(14, 15, 20, 0.1);
+  color: #3a3c47;
+}
+:global(html:not(.dark)) .body :global(.bg-\[\#181825\]) button:hover {
+  background: #eef0f5;
+  color: #1c1d24;
+}
+:global(html:not(.dark)) .body :global(.bg-\[\#181825\]) svg {
+  color: #5f6170;
+}
+:global(html:not(.dark)) .body pre,
+:global(html:not(.dark)) .body pre code,
+:global(html:not(.dark)) .body :global(.text-slate-100) {
+  color: #24292f;
+  text-shadow: none;
+}
+/* light syntax colours */
+:global(html:not(.dark)) .body pre :global(.token.comment),
+:global(html:not(.dark)) .body pre :global(.token.prolog),
+:global(html:not(.dark)) .body pre :global(.token.doctype),
+:global(html:not(.dark)) .body pre :global(.token.cdata) { color: #6e7781; }
+:global(html:not(.dark)) .body pre :global(.token.punctuation) { color: #57606a; }
+:global(html:not(.dark)) .body pre :global(.token.keyword),
+:global(html:not(.dark)) .body pre :global(.token.atrule),
+:global(html:not(.dark)) .body pre :global(.token.operator) { color: #cf222e; background: none; }
+:global(html:not(.dark)) .body pre :global(.token.string),
+:global(html:not(.dark)) .body pre :global(.token.char),
+:global(html:not(.dark)) .body pre :global(.token.attr-value),
+:global(html:not(.dark)) .body pre :global(.token.template-string) { color: #0a3069; }
+:global(html:not(.dark)) .body pre :global(.token.function),
+:global(html:not(.dark)) .body pre :global(.token.class-name) { color: #8250df; }
+:global(html:not(.dark)) .body pre :global(.token.number),
+:global(html:not(.dark)) .body pre :global(.token.boolean),
+:global(html:not(.dark)) .body pre :global(.token.constant),
+:global(html:not(.dark)) .body pre :global(.token.property),
+:global(html:not(.dark)) .body pre :global(.token.tag),
+:global(html:not(.dark)) .body pre :global(.token.attr-name),
+:global(html:not(.dark)) .body pre :global(.token.builtin) { color: #0550ae; }
+:global(html:not(.dark)) .body pre :global(.token.regex),
+:global(html:not(.dark)) .body pre :global(.token.important),
+:global(html:not(.dark)) .body pre :global(.token.variable) { color: #953800; }
+
+/* ───────── Footer in Poppins on the blog post / author pages only ───────── */
+:global(body):has(.page) :global(footer),
+:global(body):has(.page) :global(footer) * {
+  font-family: Poppins, var(--font-poppins), system-ui, sans-serif !important;
+}
+
+/* Author page article cards: blue lift on hover, like nitrostack.ai/blog */
+.cardLift {
+  transition: border-color 0.5s cubic-bezier(0, 0, 0.2, 1), box-shadow 0.5s cubic-bezier(0, 0, 0.2, 1);
+}
+.cardLift:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(24, 124, 244, 0.18),
+    0 28px 70px -28px rgba(24, 124, 244, 0.6);
+}
+:global(html:not(.dark)) .cardLift:hover {
+  box-shadow:
+    0 0 0 1px rgba(24, 124, 244, 0.15),
+    0 24px 60px -24px rgba(24, 124, 244, 0.45);
+}
+
+/* Author / Published headings: plain text, flush with the row beneath */
+.metaHeading {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--blog-muted);
+}
+
+/* ───────── Table of contents: rail, blue path, ticks ───────── */
+.tocRail {
+  position: absolute;
+  left: 9px;
+  width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
+  pointer-events: none;
+}
+.tocFill {
+  background: var(--signal-blue);
+  transform-origin: top;
+}
+.tocMove {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tocLink {
+  position: relative;
+  display: block;
+  padding-block: 6px;
+  padding-left: 40px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 6px;
+  outline: none;
+}
+.tocLink:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--signal-blue) 60%, transparent);
+  outline-offset: 2px;
+}
+.tocTick {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c);
+  transform-origin: left center;
+  transform: scaleX(var(--s));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+.tocText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--toc-text);
+  opacity: var(--o);
+  transform: translateX(var(--x));
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tocActive .tocText {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.tocLink:hover .tocTick {
+  transform: scaleX(1);
+  background: var(--signal-blue);
+}
+.tocLink:hover .tocText {
+  opacity: 1;
+  color: var(--foreground);
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tocMove,
+  .tocTick,
+  .tocText {
+    transition: none;
+  }
+}
