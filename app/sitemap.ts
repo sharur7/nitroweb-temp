@@ -4,17 +4,25 @@ import {
   listAllBuildSitemapEntries,
 } from '@/sanity/lib/creator-queries';
 import { client } from '@/sanity/lib/client';
-import { caseStudySlugsQuery, eventSlugsQuery, useCaseSlugsQuery } from '@/sanity/queries';
+import {
+  allAuthorsQuery,
+  caseStudySlugsQuery,
+  eventSlugsQuery,
+  postSitemapQuery,
+  useCaseSlugsQuery,
+} from '@/sanity/queries';
 import {
   listAllUniversities,
   listUniversitySubmissions,
 } from '@/lib/hackathon-submissions-api';
+import { competitors } from '@/app/compare/competitors';
+import { authorSlug } from '@/lib/authors';
 
 const BASE_URL = 'https://nitrostack.ai';
 
-// Refresh the generated sitemap hourly so new creators, builds, and submissions
-// are discovered by crawlers without a redeploy.
-export const revalidate = 3600;
+// Refresh the generated sitemap every 10 minutes so new blog posts, creators,
+// builds, and submissions are discovered by crawlers without a redeploy.
+export const revalidate = 600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
@@ -32,10 +40,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/free-pocs`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/free-mcp-poc`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/code-mode`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/mcp-servers`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/mcp-hosting`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE_URL}/compare`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    ...competitors.map((item) => ({
+      url: `${BASE_URL}/compare/${item.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${BASE_URL}/use-cases`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/case-studies`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/events`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/hackathon/quad`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/hackathon`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/cloud/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
@@ -45,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Dynamic routes are best-effort: if a data source is unreachable at build /
   // revalidate time we still emit the static sitemap rather than failing.
-  const [creators, builds, universities, useCaseSlugs, caseStudySlugs, eventSlugs] =
+  const [creators, builds, universities, useCaseSlugs, caseStudySlugs, eventSlugs, posts, authors] =
     await Promise.all([
       listAllCreatorSitemapEntries().catch(() => []),
       listAllBuildSitemapEntries().catch(() => []),
@@ -53,7 +72,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       client.fetch(useCaseSlugsQuery).catch(() => []),
       client.fetch(caseStudySlugsQuery).catch(() => []),
       client.fetch(eventSlugsQuery).catch(() => []),
+      client
+        .fetch<{ slug: string; _updatedAt?: string; publishedAt?: string }[]>(postSitemapQuery)
+        .catch(() => []),
+      client
+        .fetch<{ name?: string; slug?: { current?: string } }[]>(allAuthorsQuery)
+        .catch(() => []),
     ]);
+
+  const blogPostRoutes: MetadataRoute.Sitemap = (posts ?? [])
+    .filter((post) => post?.slug)
+    .map((post) => ({
+      url: `${BASE_URL}/blog/${encodeURIComponent(post.slug)}`,
+      lastModified: post._updatedAt ?? post.publishedAt ?? now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+
+  const authorRoutes: MetadataRoute.Sitemap = (authors ?? [])
+    .map((author) => authorSlug(author))
+    .filter(Boolean)
+    .map((slug) => ({
+      url: `${BASE_URL}/blog/author/${encodeURIComponent(slug)}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    }));
 
   const useCaseRoutes: MetadataRoute.Sitemap = (useCaseSlugs ?? [])
     .filter((item: { slug?: { current?: string } }) => item?.slug?.current)
@@ -135,6 +179,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    ...blogPostRoutes,
+    ...authorRoutes,
     ...useCaseRoutes,
     ...caseStudyRoutes,
     ...eventRoutes,

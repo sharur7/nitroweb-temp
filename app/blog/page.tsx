@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
+import { groq } from 'next-sanity';
 import { client } from '@/sanity/lib/client';
-import { postsQuery, allTagsQuery } from '@/sanity/queries';
 import { BlogListing } from './components/BlogListing';
 import BlogPageShell from './components/BlogPageShell';
 
@@ -55,10 +55,49 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
+/*
+ * Read-only queries used by the blog listing page only.
+ * - Posts fall back to the document's creation date when "Published at" is empty,
+ *   so every card has a date and the newest post is always first.
+ * - Categories come straight from the Sanity "category" documents, so a category
+ *   created in the Studio shows up as a tab on the next revalidation (60s).
+ */
+const blogListingPostsQuery = groq`*[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt, _createdAt) desc) {
+  _id,
+  _createdAt,
+  title,
+  slug,
+  publishedAt,
+  excerpt,
+  mainImage,
+  tags[]->{
+    _id,
+    title,
+    slug
+  },
+  author->{
+    name,
+    image,
+    slug
+  },
+  categories[]->{
+    _id,
+    title,
+    slug
+  }
+}`;
+
+const blogListingCategoriesQuery = groq`*[_type == "category" && defined(title)] | order(title asc) {
+  _id,
+  title,
+  slug,
+  description
+}`;
+
 export default async function BlogPage() {
-    const [posts, allTags] = await Promise.all([
-        client.fetch(postsQuery),
-        client.fetch(allTagsQuery),
+    const [posts, categories] = await Promise.all([
+        client.fetch(blogListingPostsQuery),
+        client.fetch(blogListingCategoriesQuery),
     ]);
 
     return (
@@ -67,24 +106,16 @@ export default async function BlogPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
             />
-            <main className="pt-32 pb-20">
-                {/* Hero Header */}
-                <div className="container mx-auto px-4 text-center mb-16">
-                    <span className="inline-block bg-muted/70 text-foreground/70 border border-border px-4 py-1.5 rounded-full text-sm font-medium font-poppins mb-6">
-                        NitroStack Blog
-                    </span>
-                    <h1 className="text-5xl md:text-7xl font-bold max-w-4xl mx-auto leading-[1.1] mb-6 font-poppins tracking-[-0.04em] text-hero-gradient">
-                        Insights & Updates
-                    </h1>
-                    <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
-                        Tutorials, product updates, and deep dives into the future of AI-native development
-                        with Model Context Protocol.
-                    </p>
+            <main className="relative isolate overflow-hidden pt-36 pb-28 md:pt-44 md:pb-36">
+                {/* Decorative backdrop (blog page only): brand glow, faint dot grid, side light */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+                    <div className="absolute left-1/2 top-[-300px] h-[640px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(24,124,244,0.14),rgba(92,92,255,0.05)_55%,transparent)] blur-2xl dark:bg-[radial-gradient(closest-side,rgba(24,124,244,0.22),rgba(92,92,255,0.07)_55%,transparent)]" />
+                    <div className="absolute inset-x-0 top-0 h-[560px] opacity-60 [background-image:radial-gradient(rgba(127,127,140,0.28)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_0%,black,transparent)] dark:opacity-40" />
+                    <div className="absolute -left-48 top-[820px] size-[560px] rounded-full bg-signal-blue/[0.07] blur-[130px] dark:bg-signal-blue/[0.12]" />
+                    <div className="absolute -right-48 top-[1600px] size-[560px] rounded-full bg-sky-blue/[0.06] blur-[130px] dark:bg-sky-blue/[0.10]" />
                 </div>
-
-                {/* Search + Filters + Results */}
-                <div className="container mx-auto px-4 max-w-7xl">
-                    <BlogListing posts={posts ?? []} allTags={allTags ?? []} />
+                <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
+                    <BlogListing posts={posts ?? []} categories={categories ?? []} />
                 </div>
             </main>
         </BlogPageShell>

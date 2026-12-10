@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import LegacyHackathonSchema from './LegacyHackathonSchema';
 import { motion } from 'framer-motion';
 import {
     CheckCircle,
@@ -389,6 +390,7 @@ export default function HackathonPage() {
 
     return (
         <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
+            <LegacyHackathonSchema />
             <Navbar onContactClick={() => setIsContactOpen(true)} />
 
             <main>

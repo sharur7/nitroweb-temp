@@ -178,7 +178,7 @@ const Hero = () => {
                             }}
                         />
                         <video
-                            src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
+                            src="https://res.cloudinary.com/gzjafmbg/video/upload/v1793689850/NitrostackPromo_1080p.mp4"
                             poster="/assets/nitrostack-banner.png"
                             autoPlay
                             loop
@@ -188,7 +188,7 @@ const Hero = () => {
                             className="relative z-[1] h-full w-full object-cover"
                         >
                             <source
-                                src="https://res.cloudinary.com/pozsrvi8/video/upload/v1791326691/NitrostackPromo_1080p.mp4"
+                                src="https://res.cloudinary.com/gzjafmbg/video/upload/v1793689850/NitrostackPromo_1080p.mp4"
                                 type="video/mp4"
                             />
                             <source

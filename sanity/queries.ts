@@ -28,8 +28,12 @@ export const postQuery = groq`*[_type == "post" && slug.current == $slug][0] {
   _id,
   title,
   slug,
-  publishedAt,
+  "publishedAt": coalesce(publishedAt, _createdAt),
+  _updatedAt,
   excerpt,
+  tldr,
+  faqs[]{_key, question, answer},
+  faqText,
   mainImage,
   body,
   tags[]->{
@@ -39,6 +43,14 @@ export const postQuery = groq`*[_type == "post" && slug.current == $slug][0] {
   },
   rating,
   author->{
+    _id,
+    name,
+    image,
+    slug,
+    bio
+  },
+  coAuthors[]->{
+    _id,
     name,
     image,
     slug,
@@ -56,11 +68,11 @@ export const postSlugsQuery = groq`*[_type == "post" && defined(slug.current)] {
   slug
 }`;
 
-export const relatedPostsQuery = groq`*[_type == "post" && slug.current != $slug && (count(tags[@._ref in $tagIds]) > 0 || count(categories[@._ref in $categoryIds]) > 0)] | order(publishedAt desc) [0...5] {
+export const relatedPostsQuery = groq`*[_type == "post" && slug.current != $slug && (count(tags[@._ref in $tagIds]) > 0 || count(categories[@._ref in $categoryIds]) > 0)] | order(coalesce(publishedAt, _createdAt) desc) [0...5] {
   _id,
   title,
   slug,
-  publishedAt,
+  "publishedAt": coalesce(publishedAt, _createdAt),
   excerpt,
   mainImage,
   tags[]->{
@@ -267,4 +279,38 @@ export const landingPageHighlightsQuery = groq`*[_type == "landingPageHighlight"
   image,
   link,
   order
+}`;
+
+// Published blog posts for /sitemap.xml (drafts excluded), with real
+// modification dates so crawlers re-fetch edited posts.
+export const postSitemapQuery = groq`*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
+  "slug": slug.current,
+  _updatedAt,
+  publishedAt
+}`;
+
+// ---------- Author pages ----------
+
+const authorFields = `
+  _id,
+  name,
+  slug,
+  image,
+  role,
+  bio,
+  social{ x, linkedin, github, website }
+`;
+
+/** All authors (few of them), matched to a URL slug in code so that authors
+ *  without a Sanity slug still get a page via their hyphenated name. */
+export const allAuthorsQuery = groq`*[_type == "author" && defined(name)] | order(name asc) {${authorFields}}`;
+
+export const postsByAuthorQuery = groq`*[_type == "post" && defined(slug.current) && (author._ref == $authorId || $authorId in coAuthors[]._ref)] | order(coalesce(publishedAt, _createdAt) desc) {
+  _id,
+  title,
+  slug,
+  "publishedAt": coalesce(publishedAt, _createdAt),
+  excerpt,
+  mainImage,
+  categories[]->{ _id, title, slug }
 }`;

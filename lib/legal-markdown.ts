@@ -1,8 +1,11 @@
-import { readFileSync } from 'fs';
-import { join } from 'path';
-import { LEGAL_DOCS, type LegalDocKey } from '@/lib/legal';
+import type { LegalDocKey } from '@/lib/legal';
+import dpa from '@/content/legal/dpa.md';
+import privacy from '@/content/legal/privacy-policy.md';
+import terms from '@/content/legal/terms-of-service.md';
+
+// Bundled at build time (see next.config.ts) so no runtime filesystem access is needed (Workers).
+const MARKDOWN: Record<LegalDocKey, string> = { dpa, privacy, terms };
 
 export function readLegalMarkdown(key: LegalDocKey): string {
-  const file = join(process.cwd(), 'content/legal', `${LEGAL_DOCS[key].slug}.md`);
-  return readFileSync(file, 'utf8');
+  return MARKDOWN[key];
 }

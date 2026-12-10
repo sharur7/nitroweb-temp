@@ -13,14 +13,14 @@ const Products = () => {
             <FeatureShowcase
                 eyebrow="Framework"
                 title="NitroStack SDK"
-                description="TypeScript framework for production MCP servers. Declarative decorators, Zod validation, and enterprise auth modules: from first tool to production in minutes."
-                stats={["TypeScript-First", "100% Type-Safe", "Open Source"]}
+                description="TypeScript and Python SDKs for production MCP servers. Declarative tools, Zod or Pydantic validation, and enterprise auth: ship your first MCP tool in minutes."
+                stats={["TypeScript & Python", "Schema Validation", "Open Source"]}
                 reverse={false}
                 steps={[
                     {
                         id: "sdk-1",
                         title: "Declarative API",
-                        text: "@Tool, @Resource, @Prompt decorators with Zod schemas. Full TypeScript inference and automatic JSON schema generation: zero boilerplate, complete type safety."
+                        text: "Define tools, resources, and prompts in TypeScript with Zod, or in Python with Pydantic. Both SDKs generate JSON schemas and validate inputs, so you keep type safety in either language."
                     },
                     {
                         id: "sdk-2",
