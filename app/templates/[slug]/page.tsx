@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { ArrowLeft, Rocket, Copy, Maximize2, X, Loader2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { track } from '@/lib/posthog';
+import { track, trackWebCtaClicked } from '@/lib/posthog';
 
 function isHttpTransport(transport: string): boolean {
   const t = transport?.toLowerCase();
@@ -198,7 +198,16 @@ export default function TemplateDetailPage() {
                   <Link
                     href="/cloud"
                     className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-xl font-semibold border border-border bg-muted/70 text-foreground hover:bg-muted/90 transition-all duration-300 text-lg"
-                    onClick={() => track('core_template_cta_clicked', { template_slug: slug, cta: 'cloud' })}
+                    onClick={() => {
+                      track('core_template_cta_clicked', { template_slug: slug, cta: 'cloud' });
+                      trackWebCtaClicked({
+                        cta_id: `template_detail_${slug}_host_on_cloud`,
+                        destination: 'https://cloud.nitrostack.ai',
+                        source_page: `/templates/${slug}`,
+                        source_section: 'template_detail',
+                        cta_label: 'Host on Nitro Cloud',
+                      });
+                    }}
                   >
                     <Rocket className="h-5 w-5" />
                     Host on Nitro Cloud

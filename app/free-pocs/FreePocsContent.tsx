@@ -14,7 +14,7 @@ import {
   submitFreePocApplication,
   type HasMcpServer,
 } from '@/lib/marketing-api';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -156,14 +156,17 @@ function ApplicationForm() {
         hasMcpServer,
         email,
       });
+      const emailNorm = email.trim().toLowerCase();
+      if (emailNorm) {
+        identifyWebLead(emailNorm, { name: name || undefined });
+      }
       track('free_poc_application_submitted', {
         source_page: '/free-pocs',
         submitted_at: new Date().toISOString(),
-        name,
-        company_name: companyName,
-        company_website: companyWebsite,
+        user_email: emailNorm,
+        has_company_name: Boolean(companyName.trim()),
+        has_company_website: Boolean(companyWebsite.trim()),
         has_mcp_server: hasMcpServer,
-        email,
       });
       sessionStorage.setItem(FREE_POC_SUBMITTED_KEY, '1');
       router.push('/free-pocs/thanks');

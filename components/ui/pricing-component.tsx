@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { track } from '@/lib/posthog';
+import { track, trackWebCtaClicked } from '@/lib/posthog';
+import { isCloudConsoleDestination } from '@/lib/web-cta';
 import type { ModelPricingRow } from '@/lib/model-pricing';
 
 type TabKey = 'compute' | 'requests' | 'platform' | 'security';
@@ -64,6 +66,7 @@ function formatPerM(v?: number): string {
 }
 
 const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
+  const pathname = usePathname() ?? '/cloud/pricing';
   const [activeTab, setActiveTab] = useState<TabKey>('compute');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -631,14 +634,28 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
                     ? 'bg-white text-black hover:bg-white/90'
                     : 'border border-border text-foreground hover:bg-white/[0.03]'
                 )}
-                onClick={() =>
+                onClick={() => {
                   track('biz_pricing_cta_clicked', {
                     plan: plan.name.toLowerCase(),
                     cta_label: plan.cta,
                     destination: plan.ctaHref.includes('/contact') ? 'internal_contact' : 'external_signup',
                     billing_period: 'monthly',
-                  })
-                }
+                  });
+                  if (isCloudConsoleDestination(plan.ctaHref)) {
+                    try {
+                      const url = new URL(plan.ctaHref);
+                      trackWebCtaClicked({
+                        cta_id: `pricing_plan_${plan.name.toLowerCase().replace(/\s+/g, '_')}`,
+                        destination: `${url.origin}${url.pathname}`,
+                        source_page: pathname,
+                        source_section: 'pricing_card',
+                        cta_label: plan.cta,
+                      });
+                    } catch {
+                      /* ignore */
+                    }
+                  }
+                }}
               >
                 {plan.cta}
               </a>
@@ -867,12 +884,30 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
             <a
               href="https://cloud.nitrostack.ai/contact"
               className="rounded-xl border border-border px-4 py-2.5 text-sm hover:bg-white/[0.03] transition-colors"
+              onClick={() =>
+                trackWebCtaClicked({
+                  cta_id: 'pricing_footer_talk_to_sales',
+                  destination: 'https://cloud.nitrostack.ai/contact',
+                  source_page: pathname,
+                  source_section: 'pricing_footer',
+                  cta_label: 'Talk to Sales',
+                })
+              }
             >
               Talk to Sales
             </a>
             <a
               href="https://cloud.nitrostack.ai/auth/login"
               className="rounded-xl bg-white px-4 py-2.5 text-sm text-black hover:bg-white/90 transition-colors"
+              onClick={() =>
+                trackWebCtaClicked({
+                  cta_id: 'pricing_footer_start_free',
+                  destination: 'https://cloud.nitrostack.ai/auth/login',
+                  source_page: pathname,
+                  source_section: 'pricing_footer',
+                  cta_label: 'Start for Free',
+                })
+              }
             >
               Start for Free
             </a>

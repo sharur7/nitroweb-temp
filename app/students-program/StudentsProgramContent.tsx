@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 import {
   PARTNER_LOGO,
   PROGRAM_CONTACT_EMAIL,
@@ -335,23 +335,25 @@ function NominationForm() {
       if (typeof value === 'string') payload[key] = value;
     });
 
+    const email = (payload.email ?? '').trim().toLowerCase();
+    if (email) {
+      identifyWebLead(email, {
+        first_name: payload.first_name?.trim(),
+        last_name: payload.last_name?.trim(),
+        name: [payload.first_name, payload.last_name].filter(Boolean).join(' ').trim() || undefined,
+      });
+    }
+    const message = payload.message ?? '';
     track('students_university_nominated', {
       source_page: '/students-program',
       submitted_at: new Date().toISOString(),
-      // full nomination payload — every field captured as a typed property so
-      // it can be filtered/aggregated inside the PostHog events explorer
-      first_name: payload.first_name ?? '',
-      last_name: payload.last_name ?? '',
-      email: payload.email ?? '',
+      user_email: email,
       year: payload.year ?? '',
-      university: payload.university ?? '',
-      department: payload.department ?? '',
-      country: payload.country ?? '',
-      club: payload.club ?? '',
-      faculty_contact: payload.faculty_contact ?? '',
-      message: payload.message ?? '',
-      // legacy alias kept for downstream insights that already filter on this
       university_name: payload.university ?? '',
+      country: payload.country ?? '',
+      has_club: Boolean((payload.club ?? '').trim()),
+      has_faculty_contact: Boolean((payload.faculty_contact ?? '').trim()),
+      message_length_chars: message.length,
     });
 
     setSubmitted(true);
