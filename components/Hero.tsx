@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ContainerScroll } from './ui/container-scroll-animation';
 import GetDemoModal from './GetDemoModal';
-import { track } from '@/lib/posthog';
+import { track, trackWebCtaClicked } from '@/lib/posthog';
 import { SIGNUP_CTA_LABEL, SIGNUP_CTA_URL } from '@/lib/signup-cta';
 
 /* Concentrated laser beams */
@@ -127,7 +127,21 @@ const Hero = () => {
                             >
                                 <a
                                     href={SIGNUP_CTA_URL}
-                                    onClick={() => track('core_product_cta_clicked', { source_page: '/', source_section: 'hero', cta_label: SIGNUP_CTA_LABEL, destination: 'signup' })}
+                                    onClick={() => {
+                                        track('core_product_cta_clicked', { source_page: '/', source_section: 'hero', cta_label: SIGNUP_CTA_LABEL, destination: 'signup' });
+                                        try {
+                                            const url = new URL(SIGNUP_CTA_URL);
+                                            trackWebCtaClicked({
+                                                cta_id: 'home_hero_signup',
+                                                destination: `${url.origin}${url.pathname}`,
+                                                source_page: '/',
+                                                source_section: 'hero',
+                                                cta_label: SIGNUP_CTA_LABEL,
+                                            });
+                                        } catch {
+                                            /* ignore */
+                                        }
+                                    }}
                                     className="min-h-12 w-full max-w-[22rem] px-6 py-3 text-center text-sm leading-snug sm:w-auto sm:max-w-none sm:px-8 sm:text-base font-semibold rounded-lg bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground active:scale-95 transition-all shadow-xl shadow-foreground/10 dark:bg-white dark:text-black dark:shadow-white/10 font-poppins inline-flex items-center justify-center cursor-pointer"
                                 >
                                     {SIGNUP_CTA_LABEL}

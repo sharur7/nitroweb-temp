@@ -1,5 +1,11 @@
+'use client';
+
 import { ArrowRightIcon, PlusIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { isCloudConsoleDestination, defaultWebCtaIdFromPath } from "@/lib/web-cta";
+import { trackWebCtaClicked } from "@/lib/posthog";
 
 interface CTAButton {
     text: string;
@@ -11,6 +17,9 @@ interface CTAButton {
     rel?: string;
     /** Optional extra classes for this button (e.g. allow a long label to wrap on mobile). */
     className?: string;
+    /** Stable id for `web_cta_clicked` when href is cloud.nitrostack.ai */
+    web_cta_id?: string;
+    web_cta_source_section?: string;
 }
 
 interface CallToActionProps {
@@ -29,11 +38,32 @@ export function CallToAction({
     primaryButton,
     secondaryButton
 }: CallToActionProps) {
+    const pathname = usePathname() ?? '/';
+
     // If buttons array is provided, use it. Otherwise fall back to primary/secondary for compatibility.
     const displayButtons = buttons || [
         secondaryButton || { text: "Contact Sales", href: "#", variant: "outline" },
         primaryButton || { text: "Get Started", href: "#", variant: "default" }
     ].filter(Boolean) as CTAButton[];
+
+    const handleAnchorClick = (
+        href: string,
+        ctaLabel: string,
+        userOnClick: (() => void) | undefined,
+        webCtaId: string | undefined,
+        webCtaSourceSection: string | undefined,
+    ) => {
+        userOnClick?.();
+        if (!isCloudConsoleDestination(href)) return;
+        const url = new URL(href);
+        trackWebCtaClicked({
+            cta_id: webCtaId ?? defaultWebCtaIdFromPath(pathname),
+            destination: `${url.origin}${url.pathname}`,
+            source_page: pathname,
+            source_section: webCtaSourceSection ?? 'cta_strip',
+            cta_label: ctaLabel,
+        });
+    };
 
     return (
         <div className="relative mx-auto flex w-full max-w-4xl flex-col justify-between gap-y-6 border-y bg-[radial-gradient(35%_80%_at_25%_0%,rgb(var(--foreground-rgb,255,255,255)/.08),transparent)] px-4 py-8">
@@ -82,7 +112,20 @@ export function CallToAction({
                             btn.className
                         )}
                     >
-                        <a href={btn.href} onClick={btn.onClick} target={btn.target} rel={btn.rel}>
+                        <a
+                            href={btn.href}
+                            onClick={() =>
+                                handleAnchorClick(
+                                    btn.href,
+                                    btn.text,
+                                    btn.onClick,
+                                    btn.web_cta_id,
+                                    btn.web_cta_source_section,
+                                )
+                            }
+                            target={btn.target}
+                            rel={btn.rel}
+                        >
                             {btn.icon && <span className="mr-2">{btn.icon}</span>}
                             {btn.text}
                             {!btn.icon && idx === displayButtons.length - 1 && <ArrowRightIcon className="size-4 ml-1" />}
@@ -93,6 +136,3 @@ export function CallToAction({
         </div>
     );
 }
-
-// Added cn import since it was used in previous and I should keep it
-import { cn } from "@/lib/utils";

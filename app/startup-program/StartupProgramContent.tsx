@@ -34,7 +34,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -559,18 +559,22 @@ function ApplicationForm() {
       if (typeof value === 'string') payload[key] = value;
     });
 
+    const workEmail = (payload.work_email ?? '').trim().toLowerCase();
+    if (workEmail) {
+      identifyWebLead(workEmail, { name: payload.name?.trim() });
+    }
+    const productDescription = payload.product_description ?? '';
+    const agentUseCase = payload.agent_use_case ?? '';
     track('startup_program_application_submitted', {
       source_page: '/startup-program',
       submitted_at: new Date().toISOString(),
-      name: payload.name ?? '',
-      work_email: payload.work_email ?? '',
-      company: payload.company ?? '',
-      company_website: payload.company_website ?? '',
+      user_email: workEmail,
+      has_company_website: Boolean((payload.company_website ?? '').trim()),
       role: payload.role ?? '',
-      product_description: payload.product_description ?? '',
+      product_description_length_chars: productDescription.length,
       has_api: payload.has_api ?? '',
-      agent_use_case: payload.agent_use_case ?? '',
-      linkedin: payload.linkedin ?? '',
+      agent_use_case_length_chars: agentUseCase.length,
+      has_linkedin: Boolean((payload.linkedin ?? '').trim()),
     });
 
     setSubmitted(true);

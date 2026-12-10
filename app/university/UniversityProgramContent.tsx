@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 import {
   BUILDATHON_PHASES,
   PARTNER_LOGO,
@@ -520,25 +520,28 @@ function UniversityApplicationForm() {
       if (typeof value === 'string') payload[key] = value;
     });
 
+    const email = (payload.email ?? '').trim().toLowerCase();
+    if (email) {
+      identifyWebLead(email, {
+        first_name: payload.first_name?.trim(),
+        last_name: payload.last_name?.trim(),
+        name: [payload.first_name, payload.last_name].filter(Boolean).join(' ').trim() || undefined,
+      });
+    }
+    const message = payload.message ?? '';
     track('university_application_submitted', {
       source_page: '/university',
       submitted_at: new Date().toISOString(),
-      // full form payload — captured field-by-field so PostHog properties stay
-      // queryable and filterable inside the events explorer
-      first_name: payload.first_name ?? '',
-      last_name: payload.last_name ?? '',
-      email: payload.email ?? '',
-      phone: payload.phone ?? '',
+      user_email: email,
       role: payload.role ?? '',
-      university: payload.university ?? '',
-      department: payload.department ?? '',
+      university_name: payload.university ?? '',
       country: payload.country ?? '',
       expected_students: payload.expected_students ?? '',
       format_preference: payload.format ?? '',
       date_window: payload.date_window ?? '',
-      message: payload.message ?? '',
-      // legacy alias kept for downstream insights that already filter on this
-      university_name: payload.university ?? '',
+      message_length_chars: message.length,
+      has_phone: Boolean((payload.phone ?? '').trim()),
+      has_department: Boolean((payload.department ?? '').trim()),
     });
 
     const subject = encodeURIComponent(

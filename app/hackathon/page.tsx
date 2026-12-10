@@ -614,8 +614,24 @@ export default function HackathonPage() {
                         title="Register"
                         description="The build runs for 48 hours. Submissions need a public repo and a live deployment."
                         buttons={[
-                            { text: 'Apply for Register', href: REGISTER_URL, variant: 'default', target: '_blank', rel: 'noopener noreferrer' },
-                            { text: 'Early Access', href: EARLY_ACCESS_URL, variant: 'outline', target: '_blank', rel: 'noopener noreferrer' },
+                            {
+                                text: 'Apply for Register',
+                                href: REGISTER_URL,
+                                variant: 'default',
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                web_cta_id: 'hackathon_page_final_apply_register',
+                                web_cta_source_section: 'hackathon_final_cta',
+                            },
+                            {
+                                text: 'Early Access',
+                                href: EARLY_ACCESS_URL,
+                                variant: 'outline',
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                web_cta_id: 'hackathon_page_final_early_access',
+                                web_cta_source_section: 'hackathon_final_cta',
+                            },
                         ]}
                     />
                 </div>

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FallingPattern } from '@/components/ui/falling-pattern';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 export function AuthPage() {
   const [mode, setMode] = useState<'signup' | 'signin'>('signup');
@@ -25,6 +25,36 @@ export function AuthPage() {
     { label: 'Special Char', met: /[^A-Za-z0-9]/.test(password) },
   ];
   const allPasswordCriteriaMet = passwordChecks.every((c) => c.met);
+
+  const handleSignupEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const emailNorm = email.trim().toLowerCase();
+    if (emailNorm) {
+      identifyWebLead(emailNorm, {
+        first_name: firstName.trim() || undefined,
+        last_name: lastName.trim() || undefined,
+        name: `${firstName} ${lastName}`.trim() || undefined,
+      });
+    }
+    track('core_auth_form_submitted', {
+      flow: 'signup',
+      method: 'email',
+      user_email: emailNorm,
+    });
+  };
+
+  const handleSigninEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const emailNorm = email.trim().toLowerCase();
+    if (emailNorm) {
+      identifyWebLead(emailNorm);
+    }
+    track('core_auth_form_submitted', {
+      flow: 'signin',
+      method: 'email',
+      user_email: emailNorm,
+    });
+  };
 
   return (
     <main className="relative lg:grid lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
@@ -97,7 +127,7 @@ export function AuthPage() {
                 </p>
               </div>
 
-              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); track('core_auth_form_submitted', { flow: 'signup', method: 'email' }); }}>
+              <form className="space-y-4" onSubmit={handleSignupEmailSubmit}>
                 <div>
                   <label className="font-body text-base font-medium text-foreground block mb-2">
                     First Name
@@ -210,7 +240,7 @@ export function AuthPage() {
                 </p>
               </div>
 
-              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); track('core_auth_form_submitted', { flow: 'signin', method: 'email' }); }}>
+              <form className="space-y-4" onSubmit={handleSigninEmailSubmit}>
                 <div>
                   <label className="font-body text-base font-medium text-foreground block mb-2">
                     Email Address

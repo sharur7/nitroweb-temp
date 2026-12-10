@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
 import { ProductMegaDropdown } from '@/components/ui/product-mega-dropdown';
-import { track } from '@/lib/posthog';
+import { track, trackWebCtaClicked } from '@/lib/posthog';
 
 interface NavbarProps {
     onContactClick: () => void;
@@ -32,12 +32,25 @@ export default function Navbar({ onContactClick, withTopTicker = false }: Navbar
     const hoverTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const trackHeaderSignup = React.useCallback(() => {
+        const page = typeof window !== 'undefined' ? window.location.pathname : '/';
         track('core_product_cta_clicked', {
-            source_page: typeof window !== 'undefined' ? window.location.pathname : '/',
+            source_page: page,
             source_section: 'navbar',
             cta_label: HEADER_SIGNUP_LABEL,
             destination: 'signup',
         });
+        try {
+            const url = new URL(HEADER_SIGNUP_URL);
+            trackWebCtaClicked({
+                cta_id: 'navbar_header_signup',
+                destination: `${url.origin}${url.pathname}`,
+                source_page: page,
+                source_section: 'navbar',
+                cta_label: HEADER_SIGNUP_LABEL,
+            });
+        } catch {
+            /* ignore */
+        }
     }, []);
 
     const productItems = React.useMemo(

@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 interface ContactModalProps {
     isOpen: boolean;
@@ -47,13 +47,33 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
                     <form
                         className="p-8 space-y-6 overflow-y-auto max-h-[80vh] font-body"
-                        onSubmit={() => track('core_contact_form_submitted', { form_type: 'modal', source_page: window.location.pathname })}
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            const fd = new FormData(e.currentTarget);
+                            const email = String(fd.get('email') ?? '')
+                                .trim()
+                                .toLowerCase();
+                            const name = String(fd.get('name') ?? '').trim();
+                            if (email) {
+                                identifyWebLead(email, { name: name || undefined });
+                            }
+                            track('core_contact_form_submitted', {
+                                form_type: 'modal',
+                                source_page: window.location.pathname,
+                                submitted_at: new Date().toISOString(),
+                                user_email: email,
+                                has_company_website: Boolean(String(fd.get('website') ?? '').trim()),
+                                country: String(fd.get('country') ?? ''),
+                                company_size: String(fd.get('company_size') ?? ''),
+                            });
+                        }}
                     >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-foreground/60">Company email *</label>
                                 <input
                                     type="email"
+                                    name="email"
                                     placeholder="name@company.com"
                                     className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors"
                                     required
@@ -63,6 +83,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                                 <label className="text-sm font-medium text-foreground/60">Your name *</label>
                                 <input
                                     type="text"
+                                    name="name"
                                     placeholder="John Doe"
                                     className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors"
                                     required
@@ -73,7 +94,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-foreground/60">Country *</label>
-                                <select className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors">
+                                <select name="country" className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors">
                                     <option value="">Select a country</option>
                                     <option value="us">United States</option>
                                     <option value="uk">United Kingdom</option>
@@ -85,6 +106,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                                 <label className="text-sm font-medium text-foreground/60">Company website *</label>
                                 <input
                                     type="url"
+                                    name="website"
                                     placeholder="https://company.com"
                                     className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors"
                                     required
@@ -94,7 +116,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
 
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-foreground/60">Company size *</label>
-                            <select className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors">
+                            <select name="company_size" className="w-full bg-muted/70 border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-signal-blue transition-colors">
                                 <option value="">Select company size</option>
                                 <option value="1-10">1-10 employees</option>
                                 <option value="11-50">11-50 employees</option>

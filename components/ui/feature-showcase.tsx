@@ -14,7 +14,8 @@ import {
     AccordionContent,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
-import { track, trackOutbound } from "@/lib/posthog";
+import { track, trackOutbound, trackWebCtaClicked } from "@/lib/posthog";
+import { isCloudConsoleDestination, defaultWebCtaIdFromPath } from "@/lib/web-cta";
 
 export type TabMedia = {
     value: string;
@@ -87,6 +88,20 @@ export function FeatureShowcase({
             track('core_product_cta_clicked', { product: title.toLowerCase().replace('nitro', '').trim(), cta_label: label, cta_href: href, section: 'products' });
         } else if (href.includes('signup')) {
             trackOutbound('activation_external_signup_clicked', { destination_url: href, source_page: pathname, source_section: 'products', cta_label: label });
+        }
+        if (isCloudConsoleDestination(href)) {
+            try {
+                const url = new URL(href);
+                trackWebCtaClicked({
+                    cta_id: `${defaultWebCtaIdFromPath(pathname)}_products_cloud`,
+                    destination: `${url.origin}${url.pathname}`,
+                    source_page: pathname,
+                    source_section: 'products',
+                    cta_label: label,
+                });
+            } catch {
+                /* ignore */
+            }
         }
     };
 

@@ -27,6 +27,8 @@ const FinalCTA = ({ primary }: FinalCTAProps = {}) => {
                         href: primary?.href ?? "https://cloud.nitrostack.ai/auth/signup",
                         className: primary?.className,
                         variant: "default",
+                        web_cta_id: 'final_cta_get_started',
+                        web_cta_source_section: 'final_cta',
                         onClick: () => track('core_product_cta_clicked', { source_page: window.location.pathname, source_section: 'final_cta', cta_label: primary?.text ?? 'Get Started', destination: 'signup' }),
                     },
                 ]}

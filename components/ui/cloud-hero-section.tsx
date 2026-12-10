@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import DashboardPreview from '@/components/DashboardPreview';
-import { trackOutbound } from '@/lib/posthog';
+import { trackOutbound, trackWebCtaClicked } from '@/lib/posthog';
+import { isCloudConsoleDestination } from '@/lib/web-cta';
 
 /* ─── OrbitingCircles Component ─── */
 export interface OrbitingCirclesProps
@@ -156,7 +157,28 @@ export default function CloudHeroSection({
 
                     {/* CTA Buttons */}
                     <div className="z-20 mt-6 flex w-full max-w-md flex-col items-stretch justify-center gap-3 px-4 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-                        <Link href={ctaPrimary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto">
+                        <Link
+                            href={ctaPrimary.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-full items-center gap-2 sm:w-auto"
+                            onClick={() => {
+                                if (isCloudConsoleDestination(ctaPrimary.href)) {
+                                    try {
+                                        const url = new URL(ctaPrimary.href);
+                                        trackWebCtaClicked({
+                                            cta_id: 'cloud_page_hero_primary',
+                                            destination: `${url.origin}${url.pathname}`,
+                                            source_page: '/cloud',
+                                            source_section: 'hero',
+                                            cta_label: ctaPrimary.text,
+                                        });
+                                    } catch {
+                                        /* ignore */
+                                    }
+                                }
+                            }}
+                        >
                             <Button
                                 size="lg"
                                 className="w-full rounded-xl cursor-pointer bg-foreground text-background hover:bg-[#187CF4] hover:text-primary-foreground dark:bg-white dark:text-black sm:w-auto"
@@ -168,6 +190,20 @@ export default function CloudHeroSection({
                         <Link href={ctaSecondary.href} target="_blank" rel="noopener noreferrer" className="group flex w-full items-center gap-2 sm:w-auto" onClick={() => {
                             if (ctaSecondary.href.includes('/auth/')) {
                                 trackOutbound('activation_external_signup_clicked', { destination_url: ctaSecondary.href, source_page: '/cloud', source_section: 'hero', cta_label: ctaSecondary.text });
+                            }
+                            if (isCloudConsoleDestination(ctaSecondary.href)) {
+                                try {
+                                    const url = new URL(ctaSecondary.href);
+                                    trackWebCtaClicked({
+                                        cta_id: 'cloud_page_hero_secondary',
+                                        destination: `${url.origin}${url.pathname}`,
+                                        source_page: '/cloud',
+                                        source_section: 'hero',
+                                        cta_label: ctaSecondary.text,
+                                    });
+                                } catch {
+                                    /* ignore */
+                                }
                             }
                         }}>
                             <Button size="lg" className="w-full rounded-xl border border-border bg-transparent text-foreground hover:border-[#187CF4] hover:bg-[#187CF4] hover:text-primary-foreground cursor-pointer sm:w-auto">

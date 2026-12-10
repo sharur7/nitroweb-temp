@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, type FormEvent } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
@@ -12,10 +12,40 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Headphones, Lightbulb, BadgeDollarSign, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
-import { track } from '@/lib/posthog';
+import { track, identifyWebLead } from '@/lib/posthog';
 
 export default function EarlyAccessPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+
+  const handleEarlyAccessSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get('email') ?? '')
+      .trim()
+      .toLowerCase();
+    const firstName = String(formData.get('firstName') ?? '').trim();
+    const lastName = String(formData.get('lastName') ?? '').trim();
+    const role = String(formData.get('role') ?? '').trim();
+    const useCase = String(formData.get('useCase') ?? '');
+    const additional = String(formData.get('additional') ?? '');
+    if (email) {
+      identifyWebLead(email, {
+        first_name: firstName || undefined,
+        last_name: lastName || undefined,
+        name: [firstName, lastName].filter(Boolean).join(' ').trim() || undefined,
+      });
+    }
+    track('core_early_access_submitted', {
+      source_page: '/cloud/early-access',
+      submitted_at: new Date().toISOString(),
+      role: role || 'unknown',
+      user_email: email,
+      use_case_length_chars: useCase.length,
+      additional_info_length_chars: additional.length,
+      has_github: Boolean(String(formData.get('github') ?? '').trim()),
+      has_website: Boolean(String(formData.get('website') ?? '').trim()),
+    });
+  };
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
@@ -113,7 +143,7 @@ export default function EarlyAccessPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <form className="space-y-5" onSubmit={() => track('core_early_access_submitted', { role: (document.getElementById('role') as HTMLInputElement)?.value || 'unknown' })}>
+                  <form className="space-y-5" onSubmit={handleEarlyAccessSubmit}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
                         <Label htmlFor="firstName" className="text-foreground/90">
@@ -121,6 +151,7 @@ export default function EarlyAccessPage() {
                         </Label>
                         <Input
                           id="firstName"
+                          name="firstName"
                           placeholder="John"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                           required
@@ -132,6 +163,7 @@ export default function EarlyAccessPage() {
                         </Label>
                         <Input
                           id="lastName"
+                          name="lastName"
                           placeholder="Doe"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                           required
@@ -145,6 +177,7 @@ export default function EarlyAccessPage() {
                       </Label>
                       <Input
                         id="email"
+                        name="email"
                         type="email"
                         placeholder="john@example.com"
                         className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
@@ -157,6 +190,7 @@ export default function EarlyAccessPage() {
                         <Label htmlFor="company" className="text-foreground/90">Company</Label>
                         <Input
                           id="company"
+                          name="company"
                           placeholder="Acme Corp"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
@@ -165,6 +199,7 @@ export default function EarlyAccessPage() {
                         <Label htmlFor="role" className="text-foreground/90">Role</Label>
                         <Input
                           id="role"
+                          name="role"
                           placeholder="Software Engineer"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
@@ -176,6 +211,7 @@ export default function EarlyAccessPage() {
                         <Label htmlFor="github" className="text-foreground/90">GitHub Username</Label>
                         <Input
                           id="github"
+                          name="github"
                           placeholder="johndoe"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
                         />
@@ -184,6 +220,7 @@ export default function EarlyAccessPage() {
                         <Label htmlFor="website" className="text-foreground/90">Website</Label>
                         <Input
                           id="website"
+                          name="website"
                           type="url"
                           placeholder="https://example.com"
                           className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20"
@@ -197,6 +234,7 @@ export default function EarlyAccessPage() {
                       </Label>
                       <Textarea
                         id="useCase"
+                        name="useCase"
                         placeholder="Tell us about your project and how you plan to use NitroCloud..."
                         rows={4}
                         className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20 resize-none"
@@ -211,6 +249,7 @@ export default function EarlyAccessPage() {
                       <Label htmlFor="additional" className="text-foreground/90">Additional Information</Label>
                       <Textarea
                         id="additional"
+                        name="additional"
                         placeholder="Anything else you'd like us to know?"
                         rows={3}
                         className="border-border bg-muted/70 text-foreground placeholder:text-foreground/40 focus-visible:ring-white/20 resize-none"
