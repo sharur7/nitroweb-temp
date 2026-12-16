@@ -1,14 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Poppins } from 'next/font/google';
+import { passPoppins as poppins } from '../fonts/fonts';
 import '../pass/pass.css';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--pass-font-poppins',
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
-});
 
 export const metadata: Metadata = {
   title: 'MoonPack — Push MCP To The Moon × NitroStack',
