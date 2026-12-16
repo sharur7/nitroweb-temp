@@ -37,6 +37,11 @@ function buildFaqs(stats: PlatformStats, includeRequests: boolean) {
         'Create a server with the NitroStack SDK, test tool calls in NitroStudio, then deploy to NitroCloud. Cloud provides push-to-deploy hosting, scale-to-zero, custom domains, and TLS. The documentation covers the first project. Teams that want a guided POC can apply from the free-pocs page or book a call.',
     },
     {
+      question: 'Is NitroStack ready for enterprise use?',
+      answer:
+        'Yes. The SDK ships OAuth 2.1 with PKCE, JWT, and API key auth. NitroCloud encrypts secrets with AES-256 and supports custom domains with TLS. The Enterprise plan adds dedicated nodes, tenant isolation, RBAC and team management, audit logs, data residency options, SOC 2 Type II, a 99.9% uptime SLA, and dedicated onboarding with a shared Slack channel. A DPA is available for procurement.',
+    },
+    {
       question: 'Who uses NitroStack?',
       answer: whoUses,
     },
@@ -65,37 +70,60 @@ export function LandingFaq({ platformStats }: LandingFaqProps) {
   };
 
   return (
-    <section id="faq" className="relative w-full overflow-hidden bg-background py-16 sm:py-24">
+    <section id="faq" className="relative w-full py-20 sm:py-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="relative mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-1.5">
-          <span className="font-poppins text-[11px] font-semibold uppercase tracking-[0.18em] text-[#187CF4] dark:text-[#9BD0FF]">
-            FAQ
-          </span>
+      <div className="relative mx-auto grid w-full max-w-[1140px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">FAQ</p>
+          <h2 className="mt-3 text-balance font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">
+            What should I know before building with NitroStack?
+          </h2>
+          <p className="mt-4 max-w-md font-poppins text-[15px] leading-relaxed text-muted-foreground">
+            What the product is, how it differs from connector catalogs, licensing, enterprise readiness, and how to deploy.
+          </p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Still have a question?{' '}
+            <a
+              href="https://docs.nitrostack.ai/docs/support"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#1366D6] underline-offset-4 hover:underline dark:text-[#7FB8FF]"
+            >
+              Get support
+            </a>{' '}
+            or{' '}
+            <a
+              href="https://discord.gg/QkYesRzU4r"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#1366D6] underline-offset-4 hover:underline dark:text-[#7FB8FF]"
+            >
+              ask on Discord
+            </a>
+            .
+          </p>
         </div>
-        <h2 className="mt-6 text-balance text-center font-poppins text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-4xl md:text-[2.75rem]">
-          What should I know before building with NitroStack?
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center font-poppins text-sm leading-relaxed text-muted-foreground sm:text-base">
-          NitroStack is a production MCP platform: open-source SDK, NitroStudio for testing,
-          and NitroCloud for hosting. The answers below cover what the product is, how it
-          differs from connector catalogs, licensing, and how to deploy. Case studies and use
-          cases on this site show named teams and real servers.
-        </p>
 
-        <div className="mt-12 divide-y divide-border border-y border-border">
-          {faqs.map((item) => (
-            <div key={item.question} className="py-6">
-              <h3 className="font-poppins text-lg font-semibold leading-snug tracking-tight text-foreground">
-                {item.question}
-              </h3>
-              <p className="mt-3 font-poppins text-sm leading-relaxed text-foreground/65 sm:text-[15px]">
+        <div className="divide-y divide-foreground/10 border-y border-border">
+          {faqs.map((item, i) => (
+            <details key={item.question} className="group" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
+                <h3 className="font-poppins text-base! font-normal! leading-snug! tracking-[-0.01em]! text-foreground transition-colors group-hover:text-[#1366D6] sm:text-[17px]!">
+                  {item.question}
+                </h3>
+                <span className="shrink-0 text-foreground/40 transition-transform duration-300 group-open:rotate-180 group-open:text-[#1366D6]">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </summary>
+              <p className="-mt-1 pb-6 pr-10 font-poppins text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
                 {item.answer}
               </p>
-            </div>
+            </details>
           ))}
         </div>
       </div>

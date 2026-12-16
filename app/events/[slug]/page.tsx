@@ -65,7 +65,7 @@ export default async function EventPage({ params }: Props) {
   if (!event) notFound();
 
   return (
-    <PageShell>
+    <PageShell navVariant="enterprise" footerVariant="landing">
       <EventArticle event={event} />
     </PageShell>
   );

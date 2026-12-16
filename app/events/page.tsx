@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { client } from '@/sanity/lib/client';
 import { eventsQuery } from '@/sanity/queries';
 import PageShell from '@/components/PageShell';
+import { BlogBackdrop, GradientTitle, TopGlow, glassControl, surface, surfaceHover } from '@/components/landing/surfaces';
 import { EventsListing } from '@/components/EventsListing';
 import { splitEventsByDate, type SanityEvent } from '@/lib/events';
 
@@ -52,35 +53,36 @@ export default async function EventsPage() {
   const { upcoming, past } = splitEventsByDate(events);
 
   return (
-    <PageShell>
+    <PageShell navVariant="enterprise" footerVariant="landing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <main className="pb-20 pt-32">
-        <div className="container mx-auto mb-16 px-4 text-center">
-          <span className="mb-6 inline-block rounded-full border border-border bg-muted/70 px-4 py-1.5 font-poppins text-sm font-medium text-foreground/70">
-            Events
-          </span>
-          <h1 className="text-hero-gradient mx-auto mb-6 max-w-4xl font-poppins text-4xl font-bold leading-[1.1] tracking-[-0.04em] md:text-6xl">
-            NitroStack events
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-foreground/50">
-            Workshops, talks, and meetups on Model Context Protocol — grouped by month, with upcoming
-            events first.
-          </p>
-        </div>
-        <div className="container mx-auto max-w-7xl px-4">
+      <main className="relative isolate overflow-hidden pb-28 pt-36 md:pb-36 md:pt-44">
+        <BlogBackdrop />
+        <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
+          <header>
+            <GradientTitle>Events</GradientTitle>
+            <p className="mt-5 max-w-xl font-poppins text-[15px] leading-relaxed text-muted-foreground">
+              Workshops, talks, and meetups on Model Context Protocol, grouped by month with upcoming events first.
+            </p>
+          </header>
           <Link
             href="/hackathon/quad"
-            className="group mb-12 flex flex-col gap-5 rounded border border-signal-blue/30 bg-signal-blue/5 p-6 transition-colors hover:border-signal-blue sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className={`group relative mb-16 mt-10 flex flex-col gap-6 overflow-hidden rounded-[22px] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10 ${surface} ${surfaceHover}`}
           >
-            <div>
-              <span className="font-mono text-xs tracking-widest text-signal-blue">FEATURED BUILDATHON · 24–26 NOVEMBER 2026</span>
-              <h2 className="mt-3 font-heading text-2xl font-semibold tracking-tight">Quad × NitroStack</h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">Reimagine a familiar product with MCP. Three days, solo builders, and one working project to show the world.</p>
+            <TopGlow />
+            <div className="relative">
+              <span className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-[11.5px] font-medium text-foreground/85 ${glassControl}`}>
+                <span className="size-1.5 rounded-full bg-[#05A3FD] shadow-[0_0_8px_rgba(5,163,253,0.9)]" />
+                Featured buildathon · 24–26 November 2026
+              </span>
+              <h2 className="mt-5 font-poppins text-[26px]! font-medium! leading-tight! tracking-[-0.02em]! text-foreground">Quad × NitroStack</h2>
+              <p className="mt-2 max-w-xl text-[14.5px] leading-[1.7] text-muted-foreground">Reimagine a familiar product with MCP. Three days, solo builders, and one working project to show the world.</p>
             </div>
-            <span className="flex shrink-0 items-center gap-3 text-sm font-medium">Explore the buildathon <ArrowUpRight className="size-5 text-signal-blue transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+            <span className="relative inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-[#187CF4] px-6 text-sm font-medium text-white shadow-[0_10px_30px_-10px_rgba(24,124,244,0.85)] transition-colors group-hover:bg-[#1565D8] sm:self-auto">
+              Explore the buildathon <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
           </Link>
           <EventsListing upcoming={upcoming} past={past} />
         </div>

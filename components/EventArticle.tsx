@@ -39,7 +39,7 @@ export function EventArticle({ event }: { event: SanityEvent }) {
                 {isOnline ? 'Online' : 'Offline'}
               </span>
             </div>
-            <h1 className="mb-6 break-words font-poppins text-3xl font-bold leading-tight tracking-[-0.04em] text-foreground md:text-4xl lg:text-5xl">
+            <h1 className="mb-6 break-words font-poppins text-3xl! font-normal! leading-tight! tracking-[-0.03em]! text-foreground md:text-4xl! lg:text-5xl!">
               {event.title}
             </h1>
             {event.excerpt ? (

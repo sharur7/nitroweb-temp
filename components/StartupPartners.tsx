@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { Handshake, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface Partner {
   name: string;
@@ -63,38 +63,24 @@ export default function StartupPartners() {
   return (
     <section
       id="startup-partners"
-      className="relative w-full overflow-hidden bg-background py-16 sm:py-24 border-t border-border/40"
+      className="relative w-full overflow-hidden py-20 sm:py-28"
     >
-      {/* Background ambient lighting */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          background:
-            'radial-gradient(60% 50% at 50% 0%, rgba(24,124,244,0.1) 0%, transparent 75%)',
-        }}
-      />
 
-      <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6">
+      <div className="relative mx-auto w-full max-w-[1140px] px-5 sm:px-8">
         {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-3.5 py-1.5 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04]">
-            <Handshake className="h-3.5 w-3.5 text-[#187CF4] dark:text-[#9BD0FF]" aria-hidden />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#187CF4] dark:text-[#9BD0FF]">
-              Our Startup Partners
-            </span>
-          </div>
-          <h2 className="mt-5 font-poppins text-3xl font-bold leading-tight tracking-[-0.03em] text-foreground sm:text-4xl">
+        <div className="max-w-2xl">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">Our startup partners</p>
+          <h2 className="mt-3 font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">
             Backed by ecosystem leaders
           </h2>
-          <p className="mx-auto mt-4 max-w-[48ch] font-poppins text-base leading-relaxed text-foreground/60 dark:text-white/60">
+          <p className="mt-4 max-w-[48ch] font-poppins text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             NitroStack collaborates hand in hand with world-class platforms to power the future of MCP and agentic AI.
           </p>
         </div>
 
         {/* Partners Grid — flex-wrap + justify-center so any incomplete row
              (e.g. 5-column layout with 7 partners) stays centered. */}
-        <div className="mx-auto mt-12 flex flex-wrap justify-center gap-5">
+        <div className="mt-12 flex flex-wrap gap-5">
           {PARTNERS.map((partner) => (
             <a
               key={partner.name}
@@ -102,11 +88,11 @@ export default function StartupPartners() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={partner.name}
-              className="group relative flex w-full flex-col justify-between rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#187CF4]/40 hover:bg-foreground/[0.04] hover:shadow-xl hover:shadow-[#187CF4]/5 sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)] xl:basis-[calc((100%-5rem)/5)] dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-[#05A3FD]/40 dark:hover:bg-white/[0.05]"
+              className="group relative flex w-full flex-col justify-between rounded-lg border border-border bg-card p-5 transition-all duration-300  hover:border-[#187CF4]/40 sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)] xl:basis-[calc((100%-5rem)/5)] dark:hover:border-[#05A3FD]/40"
             >
               <div>
                 {/* Logo Box */}
-                <div className="relative flex h-20 w-full items-center justify-center rounded-xl border border-foreground/5 bg-foreground/[0.03] p-4 transition-all duration-300 group-hover:border-foreground/10 dark:border-white/5 dark:bg-white/[0.03] dark:group-hover:border-white/15">
+                <div className="relative flex h-20 w-full items-center justify-center rounded-md border border-foreground/5 bg-foreground/[0.03] p-4 transition-all duration-300 group-hover:border-foreground/10 dark:border-white/5 dark:bg-white/[0.03] dark:group-hover:border-white/15">
                   <Image
                     src={partner.logo}
                     alt={`${partner.name} logo`}
@@ -119,7 +105,7 @@ export default function StartupPartners() {
                 {/* Partner Info */}
                 <div className="mt-4">
                   <div className="flex items-center justify-between">
-                    <p className="font-poppins text-sm font-semibold text-foreground group-hover:text-[#187CF4] dark:group-hover:text-[#9BD0FF] transition-colors">
+                    <p className="font-poppins text-sm font-semibold text-foreground group-hover:text-[#1366D6] dark:group-hover:text-[#9BD0FF] transition-colors">
                       {partner.name}
                     </p>
                     <ArrowUpRight className="h-4 w-4 text-foreground/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:text-white/40" />

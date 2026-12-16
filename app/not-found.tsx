@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
-import { Button } from '@/components/ui/button';
+import ErrorView from '@/components/errors/ErrorView';
+import { ERROR_CATALOG } from '@/lib/error-catalog';
 import { Home, BookOpen, Layers, Sparkles, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
   description: 'The requested page could not be found. Explore NitroStack documentation, use cases, or templates.',
+  robots: { index: false, follow: true },
 };
 
 const SUGGESTED_LINKS = [
@@ -44,45 +46,7 @@ const SUGGESTED_LINKS = [
 export default function NotFound() {
   return (
     <PageShell>
-      <main className="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-4 pb-24 pt-32 sm:px-6">
-        {/* Subtle background glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-signal-blue/10 blur-[120px]"
-        />
-
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-8 inline-flex items-center gap-3.5 rounded-full border border-border/80 bg-muted/80 px-7 py-3 font-poppins text-base font-bold uppercase tracking-wider text-signal-blue shadow-sm backdrop-blur sm:px-8 sm:py-3.5 sm:text-lg">
-            <span className="text-signal-blue">404 Error</span>
-            <span aria-hidden className="text-foreground/30">•</span>
-            <span className="text-foreground/80 font-semibold">Page Not Found</span>
-          </div>
-
-          <h1 className="font-poppins text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl">
-            Lost in the MCP matrix?
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-foreground/60 sm:text-lg">
-            The page you are looking for does not exist, has been moved, or the link had a typo.
-            Use the links below to find your way back.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="rounded-full bg-[#187CF4] px-6 font-semibold text-white hover:bg-[#1565D8]">
-              <Link href="/">
-                <Home className="mr-2 h-4 w-4" />
-                Back to Home
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full border-border bg-card px-6 font-semibold text-foreground hover:bg-muted">
-              <Link href="https://docs.nitrostack.ai" target="_blank" rel="noopener noreferrer">
-                <BookOpen className="mr-2 h-4 w-4" />
-                Browse Documentation
-              </Link>
-            </Button>
-          </div>
-        </div>
-
+      <ErrorView entry={ERROR_CATALOG[404]}>
         {/* Quick Nav Grid */}
         <div className="relative z-10 mx-auto mt-16 w-full max-w-4xl">
           <h2 className="mb-6 text-center font-poppins text-xs font-bold uppercase tracking-widest text-foreground/40">
@@ -120,7 +84,7 @@ export default function NotFound() {
             ))}
           </div>
         </div>
-      </main>
+      </ErrorView>
     </PageShell>
   );
 }

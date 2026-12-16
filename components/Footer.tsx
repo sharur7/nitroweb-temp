@@ -8,7 +8,7 @@ import { DiscordIcon, XIcon, YoutubeIcon, LinkedinIcon } from '@/components/ui/i
 import { track } from '@/lib/posthog';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
-const data = {
+export const data = {
     brand: {
         name: 'NitroStack',
         description:
@@ -21,7 +21,7 @@ const data = {
     },
 };
 
-const socialLinks = [
+export const socialLinks = [
     { icon: XIcon, label: 'X', href: 'https://x.com/nitrostackai' },
     { icon: Github, label: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
     { icon: DiscordIcon, label: 'Discord', href: 'https://discord.gg/QkYesRzU4r' },
@@ -29,14 +29,14 @@ const socialLinks = [
     { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/company/nitrostack-ai/' },
 ];
 
-const productLinks = [
+export const productLinks = [
     { text: 'NitroStack SDK', href: '/sdk' },
     { text: 'NitroStudio', href: '/studio' },
     { text: 'NitroCloud', href: '/cloud' },
     { text: 'NitroChat', href: '/nitrochat' },
 ];
 
-const resourceLinks = [
+export const resourceLinks = [
     { text: 'Documentation', href: 'https://docs.nitrostack.ai' },
     { text: 'Templates', href: '/templates' },
     { text: 'Use Cases', href: '/use-cases' },
@@ -44,12 +44,12 @@ const resourceLinks = [
     { text: 'Events', href: '/events' },
     { text: 'Creators', href: '/creators' },
     { text: 'Creator Builds', href: '/creator-builds' },
-    { text: 'API Reference', href: '#' },
+    { text: 'API Reference', href: 'https://docs.nitrostack.ai/docs/api-reference' },
     { text: 'Contact us', href: `mailto:${data.contact.email}` },
     { text: 'GitHub', href: 'https://github.com/nitrocloudofficial/nitrostack' },
 ];
 
-const programLinks = [
+export const programLinks = [
     { text: 'University Program', href: '/university' },
     { text: 'Students Program', href: '/students-program' },
     { text: 'Creator Pass', href: '/pass' },

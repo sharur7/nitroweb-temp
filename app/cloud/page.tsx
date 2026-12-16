@@ -1,7 +1,7 @@
 import { client } from '@/sanity/lib/client';
 import { testimonialsByPageQuery, clientLogosQuery } from '@/sanity/queries';
 import { transformTestimonials, transformLogos } from '@/sanity/lib/transforms';
-import CloudPageContent from './CloudPageContent';
+import CloudProductPage from '@/components/product/CloudProductPage';
 
 export const revalidate = 60;
 
@@ -14,5 +14,5 @@ export default async function CloudPage() {
     const testimonials = transformTestimonials(sanityTestimonials);
     const logos = transformLogos(sanityLogos);
 
-    return <CloudPageContent testimonials={testimonials} logos={logos} />;
+    return <CloudProductPage logos={logos} testimonials={testimonials} />;
 }

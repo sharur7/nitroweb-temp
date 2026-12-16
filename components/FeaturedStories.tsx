@@ -78,15 +78,15 @@ function StoryMedia({
 
 function SectionHeader({ collection }: { collection: StoryCollection }) {
   return (
-    <div className="mx-auto max-w-3xl text-center">
+    <div className="max-w-3xl">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-muted/70 px-4 py-1.5"
+        className="flex w-fit items-center"
       >
-        <span className="font-poppins text-[11px] font-semibold uppercase tracking-[0.18em] text-[#187CF4] dark:text-[#9BD0FF]">
+        <span className="font-poppins text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">
           {collection.eyebrow}
         </span>
       </motion.div>
@@ -95,19 +95,10 @@ function SectionHeader({ collection }: { collection: StoryCollection }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
-        className="mt-6 text-balance font-poppins text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-4xl md:text-[2.75rem]"
+        className="mt-4 text-balance font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!"
       >
         {collection.headline}
       </motion.h2>
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
-        className="mx-auto mt-5 max-w-2xl font-poppins text-sm leading-relaxed text-muted-foreground sm:text-base"
-      >
-        {collection.description}
-      </motion.p>
     </div>
   );
 }
@@ -117,7 +108,7 @@ function ViewMoreLink({ collection }: { collection: StoryCollection }) {
     <div className="mt-10 flex justify-center">
       <Link
         href={collection.basePath}
-        className="group inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground text-background px-5 py-2.5 font-poppins text-sm font-semibold transition-all hover:gap-3 hover:opacity-90 dark:bg-white dark:text-black"
+        className="group inline-flex items-center gap-2 rounded-full bg-[#187CF4] text-white px-6 py-2.5 font-poppins text-sm font-medium transition-all hover:gap-3 hover:bg-[#1565D8]"
       >
         {collection.viewMoreLabel}
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -142,19 +133,10 @@ function FeaturedStories({
   return (
     <section
       id={collection.sectionId}
-      className="relative w-full overflow-hidden bg-background py-16 sm:py-24"
+      className="relative w-full overflow-hidden py-20 sm:py-28"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: featured
-            ? 'radial-gradient(70% 50% at 50% 0%, rgba(24,124,244,0.12) 0%, transparent 70%)'
-            : 'radial-gradient(60% 45% at 80% 10%, rgba(5,163,253,0.1) 0%, transparent 65%)',
-        }}
-      />
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+      <div className="relative mx-auto w-full max-w-[1140px] px-5 sm:px-8">
         <SectionHeader collection={collection} />
 
         {collection.kind === 'clientCaseStudy' ? (
@@ -169,7 +151,7 @@ function FeaturedStories({
               >
                 <Link
                   href={storyHref(collection, item.slug.current)}
-                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-all hover:-translate-y-1"
                 >
                   <StoryMedia
                     item={item}
@@ -180,11 +162,11 @@ function FeaturedStories({
                   />
                   <div className="flex flex-1 flex-col p-5">
                     {item.categories?.[0] ? (
-                      <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#187CF4]">
+                      <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#1366D6]">
                         {item.categories[0].title}
                       </span>
                     ) : null}
-                    <h3 className="font-poppins text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#187CF4]">
+                    <h3 className="font-poppins text-[1.15rem]! font-medium! leading-snug! text-foreground transition-colors group-hover:text-[#1366D6]">
                       {item.title}
                     </h3>
                     {item.excerpt ? (
@@ -212,7 +194,7 @@ function FeaturedStories({
             >
               <Link
                 href={storyHref(collection, first.slug.current)}
-                className="group relative flex h-full min-h-[320px] flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm sm:min-h-[420px]"
+                className="group relative flex h-full min-h-[320px] flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card sm:min-h-[420px]"
               >
                 <StoryMedia
                   item={first}
@@ -227,7 +209,7 @@ function FeaturedStories({
                       {first.categories[0].title}
                     </span>
                   ) : null}
-                  <h3 className="font-poppins text-2xl font-bold leading-tight text-white sm:text-3xl">
+                  <h3 className="font-poppins text-2xl! font-normal! leading-tight! text-white sm:text-3xl!">
                     {first.title}
                   </h3>
                   {first.excerpt ? (
@@ -254,7 +236,7 @@ function FeaturedStories({
                 >
                   <Link
                     href={storyHref(collection, item.slug.current)}
-                    className="group flex h-full overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+                    className="group flex h-full overflow-hidden rounded-[1.5rem] border border-border bg-card transition-shadow"
                   >
                     <StoryMedia
                       item={item}
@@ -263,11 +245,11 @@ function FeaturedStories({
                     />
                     <div className="flex flex-1 flex-col justify-center p-5">
                       {item.categories?.[0] ? (
-                        <span className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#187CF4]">
+                        <span className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#1366D6]">
                           {item.categories[0].title}
                         </span>
                       ) : null}
-                      <h3 className="font-poppins text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-[#187CF4]">
+                      <h3 className="font-poppins text-[1.05rem]! font-medium! leading-snug! text-foreground transition-colors group-hover:text-[#1366D6]">
                         {item.title}
                       </h3>
                       {item.excerpt ? (
@@ -293,7 +275,7 @@ function FeaturedStories({
               >
                 <Link
                   href={storyHref(collection, item.slug.current)}
-                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-all hover:-translate-y-1"
                 >
                   <StoryMedia
                     item={item}
@@ -303,11 +285,11 @@ function FeaturedStories({
                   />
                   <div className="flex flex-1 flex-col p-5">
                     {item.categories?.[0] ? (
-                      <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#187CF4]">
+                      <span className="mb-2 inline-block text-[10px] font-bold uppercase tracking-wider text-[#1366D6]">
                         {item.categories[0].title}
                       </span>
                     ) : null}
-                    <h3 className="font-poppins text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#187CF4]">
+                    <h3 className="font-poppins text-[1.15rem]! font-medium! leading-snug! text-foreground transition-colors group-hover:text-[#1366D6]">
                       {item.title}
                     </h3>
                     {item.excerpt ? (
@@ -337,5 +319,6 @@ export function FeaturedCaseStudies({ items }: { items: StoryPreview[] }) {
 }
 
 export function FeaturedUseCases({ items }: { items: StoryPreview[] }) {
-  return <FeaturedStories collection={USE_CASES_COLLECTION} items={items} />;
+  // Landing-page heading; the /use-cases page keeps the collection's own wording.
+  return <FeaturedStories collection={{ ...USE_CASES_COLLECTION, headline: 'MCP servers teams run in production' }} items={items} />;
 }

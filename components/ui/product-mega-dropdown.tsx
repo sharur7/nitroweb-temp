@@ -17,9 +17,19 @@ type ProductMegaDropdownProps = {
     open: boolean;
     items: ProductDropdownItem[];
     onSelect?: () => void;
+    /** Left-panel heading. Defaults to "NitroStack". */
+    title?: string;
+    /** Left-panel copy. Defaults to the product suite blurb. */
+    description?: string;
 };
 
-export function ProductMegaDropdown({ open, items, onSelect }: ProductMegaDropdownProps) {
+export function ProductMegaDropdown({
+    open,
+    items,
+    onSelect,
+    title = "NitroStack",
+    description = "SDK, Studio, cloud infrastructure, and white-label chat in one connected workflow.",
+}: ProductMegaDropdownProps) {
     if (!items.length) return null;
 
     return (
@@ -36,10 +46,10 @@ export function ProductMegaDropdown({ open, items, onSelect }: ProductMegaDropdo
                         <div className="grid gap-0 lg:grid-cols-[200px_minmax(0,1fr)]">
                             <div className="border-b border-border p-6 lg:border-b-0 lg:border-r">
                                 <h3 className="text-2xl font-black tracking-tight text-foreground">
-                                    NitroStack
+                                    {title}
                                 </h3>
                                 <p className="mt-3 text-sm leading-6 text-foreground/55">
-                                    SDK, Studio, cloud infrastructure, and white-label chat in one connected workflow.
+                                    {description}
                                 </p>
                             </div>
 
@@ -54,6 +64,7 @@ export function ProductMegaDropdown({ open, items, onSelect }: ProductMegaDropdo
                                             key={item.name}
                                             href={item.href}
                                             onClick={onSelect}
+                                            {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                             className={[
                                                 "group/item relative flex flex-col p-6 transition-colors",
                                                 "border-border hover:bg-white/[0.06]",

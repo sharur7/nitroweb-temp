@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
+import { BlogBackdrop, GradientTitle, TopGlow, glassControl, surface, surfaceHover } from '@/components/landing/surfaces';
 import { cn } from '@/lib/utils';
 import { track, trackWebCtaClicked } from '@/lib/posthog';
 import { isCloudConsoleDestination } from '@/lib/web-cta';
@@ -533,36 +534,35 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
   };
 
   return (
-    <div className="bg-background text-foreground mt-14 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <div className="relative isolate text-foreground mt-14 min-h-screen">
+      <BlogBackdrop />
+      <div className="mx-auto max-w-[1140px] space-y-24 px-5 py-16 sm:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 tracking-tight">
-            Plans and Pricing
-          </h1>
-          <p className="font-body text-lg text-muted-foreground mb-6">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.14em] text-[#187CF4] dark:text-[#7FB8FF]">Pricing</p>
+          <GradientTitle className="mb-5">Plans and pricing</GradientTitle>
+          <p className="mx-auto mb-6 max-w-lg font-poppins text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             Simple, transparent pricing for every team size. Start free and scale with confidence.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        <div className="!mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}
               className={cn(
-                'relative rounded-2xl border p-6 transition-all duration-300',
-                plan.highlighted
-                  ? 'border-border bg-white/[0.02] md:scale-[1.02] shadow-xl shadow-black/20'
-                  : 'border-white/[0.08] hover:border-border'
+                'relative flex flex-col overflow-hidden rounded-[22px] p-7',
+                surface,
+                surfaceHover,
+                plan.highlighted && 'border-[#187CF4]/40! dark:border-[#187CF4]/40!'
               )}
             >
+              {plan.highlighted && <TopGlow />}
               {plan.highlighted && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                <div className="absolute right-5 top-5">
                   <div className="relative">
-                    <div className="absolute inset-0 bg-muted/90 rounded-full blur-[2px]" />
-                    <div className="relative px-4 py-1.5 bg-white/[0.03] backdrop-blur-sm rounded-full border border-border">
+                    <div className="relative rounded-full bg-[#187CF4] px-3 py-1 shadow-[0_8px_24px_-10px_rgba(24,124,244,0.8)]">
                       <div className="flex items-center gap-1.5">
-                        <span className="inline-block w-1 h-1 rounded-full bg-signal-blue animate-pulse" />
-                        <span className="text-xs font-medium font-body text-foreground/80">
+                        <span className="text-xs font-medium text-white">
                           Most Popular
                         </span>
                       </div>
@@ -572,11 +572,11 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
               )}
 
               <div className="mb-6">
-                <h3 className="font-heading text-xl font-medium text-foreground mb-2">
+                <h3 className="mb-3 font-poppins text-[1.15rem]! font-medium! leading-snug! text-foreground">
                   {plan.name}
                 </h3>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-heading text-4xl font-bold text-foreground">
+                  <span className="font-poppins text-[2.5rem] font-normal leading-none tracking-[-0.03em] text-foreground">
                     {plan.price}
                   </span>
                   {plan.period && plan.price !== '$0' && plan.price !== 'Custom' && (
@@ -596,7 +596,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
                 </p>
               </div>
 
-              <div className="space-y-5 mb-6">
+              <div className="mb-8 flex-1 space-y-5 border-t border-foreground/10 pt-6">
                 {plan.sections.map((section) => (
                   <div key={section.title}>
                     <p className="mb-2 text-[11px] uppercase tracking-wider text-muted-foreground/80 font-medium">
@@ -608,7 +608,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
                           {feature.included === false ? (
                             <Minus className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/60" />
                           ) : (
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal-blue" />
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#187CF4]" />
                           )}
                           <span
                             className={cn(
@@ -629,10 +629,10 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
               <a
                 href={plan.ctaHref}
                 className={cn(
-                  'block w-full py-2.5 px-4 rounded-xl text-sm font-medium font-body text-center transition-colors',
+                  'flex h-11 w-full items-center justify-center rounded-full px-6 font-poppins text-sm font-medium transition-colors',
                   plan.highlighted
-                    ? 'bg-white text-black hover:bg-white/90'
-                    : 'border border-border text-foreground hover:bg-white/[0.03]'
+                    ? 'bg-[#187CF4] text-white shadow-[0_8px_24px_-10px_rgba(24,124,244,0.8)] hover:bg-[#1565D8]'
+                    : cn(glassControl, 'text-foreground hover:text-[#187CF4] dark:hover:text-[#7FB8FF]')
                 )}
                 onClick={() => {
                   track('biz_pricing_cta_clicked', {
@@ -663,7 +663,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
           ))}
         </div>
 
-        <div className="text-center -mt-8">
+        <div className="!mt-6 text-center">
           <p className="font-mono text-xs text-muted-foreground">
             * Overage allowed when usage based billing is enabled.
           </p>
@@ -671,11 +671,11 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
 
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Compare all features</h2>
+            <h2 className="mb-3 font-poppins text-[2rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! sm:text-[2.75rem]!">Compare all features</h2>
             <p className="text-muted-foreground">Every detail, side by side.</p>
           </div>
           <div className="mx-auto w-full max-w-full overflow-x-auto [-webkit-overflow-scrolling:touch] sm:w-fit">
-            <div className="mx-auto grid min-w-[min(100%,36rem)] grid-cols-2 gap-1 rounded-lg border border-border bg-white/[0.02] p-1 sm:inline-flex sm:min-w-0 sm:grid-cols-none">
+            <div className={cn("mx-auto grid min-w-[min(100%,36rem)] grid-cols-2 gap-1 rounded-2xl p-1 sm:inline-flex sm:min-w-0 sm:grid-cols-none sm:rounded-full", glassControl)}>
             {(
               [
                 ['compute', 'Compute'],
@@ -687,8 +687,8 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
               <button
                 key={key}
                 className={cn(
-                  'rounded-md px-3 py-2 text-xs transition-colors sm:px-4 sm:text-sm',
-                  activeTab === key ? 'bg-white text-black' : 'text-muted-foreground hover:text-foreground'
+                  'cursor-pointer rounded-full px-3 py-2 text-xs transition-colors sm:px-4 sm:text-sm',
+                  activeTab === key ? 'bg-[#187CF4] text-white' : 'text-muted-foreground hover:bg-[#187CF4]/10 hover:text-[#187CF4]'
                 )}
                 onClick={() => setActiveTab(key)}
               >
@@ -697,7 +697,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
             ))}
             </div>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div className={cn("overflow-x-auto rounded-[22px]", surface)}>
             <table className="min-w-full border-separate border-spacing-0">
               <thead>
                 <tr>
@@ -749,14 +749,14 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
 
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Overage pricing details</h2>
+            <h2 className="mb-3 font-poppins text-[2rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! sm:text-[2.75rem]!">Overage pricing details</h2>
             <p className="text-muted-foreground">Clear rules for traffic beyond included quotas.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {overageCards.map((card) => (
-              <div key={card.label} className="rounded-2xl border border-border bg-white/[0.02] p-5">
+              <div key={card.label} className={cn("rounded-[22px] p-6", surface)}>
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{card.label}</p>
-                <p className="font-heading text-3xl font-semibold">{card.price}</p>
+                <p className="font-poppins text-3xl font-normal tracking-[-0.03em]">{card.price}</p>
                 <p className="text-sm text-muted-foreground mb-3">{card.unit}</p>
                 <p className="text-sm text-muted-foreground mb-3">{card.note}</p>
                 <div className="space-y-1.5">
@@ -777,12 +777,12 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
 
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Model pricing</h2>
+            <h2 className="mb-3 font-poppins text-[2rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! sm:text-[2.75rem]!">Model pricing</h2>
             <p className="text-muted-foreground">
               Per-million-token USD rates for NitroStudio, NitroChat, and NitroCloud.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div className={cn("overflow-x-auto rounded-[22px]", surface)}>
             <table className="min-w-full border-separate border-spacing-0">
               <thead>
                 <tr>
@@ -842,40 +842,45 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
           </div>
         </section>
 
-        <section className="max-w-3xl mx-auto">
-          <div className="text-center mb-6">
-            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-2">Frequently asked questions</h2>
-            <p className="text-muted-foreground">Everything you need to know before you deploy.</p>
+        <section className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#187CF4] dark:text-[#7FB8FF]">FAQ</p>
+            <h2 className="mt-3 mb-3 font-poppins text-[2rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! sm:text-[2.75rem]!">Frequently asked questions</h2>
+            <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">Everything you need to know before you deploy.</p>
           </div>
-          <div className="divide-y divide-white/10 border-y border-border">
+          <div className="divide-y divide-foreground/10 border-y border-foreground/10">
             {faqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
                 <div key={faq.question}>
                   <button
-                    className="w-full py-4 text-left flex items-center justify-between gap-4"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                    aria-expanded={isOpen}
                   >
-                    <span className="text-sm md:text-base">{faq.question}</span>
+                    <span className="text-[15px] transition-colors group-hover:text-[#187CF4] md:text-base">{faq.question}</span>
                     <span
                       className={cn(
-                        'h-6 w-6 rounded-full border border-border flex items-center justify-center text-xs transition-transform',
-                        isOpen ? 'rotate-45 bg-white text-black' : 'text-muted-foreground'
+                        'shrink-0 transition-transform duration-300',
+                        isOpen ? 'rotate-180 text-[#187CF4]' : 'text-foreground/40'
                       )}
                     >
-                      +
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </span>
                   </button>
-                  {isOpen && <p className="pb-4 text-sm text-muted-foreground leading-6">{faq.answer}</p>}
+                  {isOpen && <p className="-mt-1 pb-6 pr-12 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">{faq.answer}</p>}
                 </div>
               );
             })}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-signal-blue/20 bg-gradient-to-r from-signal-blue/10 to-transparent p-8 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+        <section className={cn("relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-8 sm:p-10 md:flex-row md:items-center md:justify-between", surface)}>
+          <TopGlow />
           <div>
-            <h3 className="font-heading text-2xl font-semibold mb-2">Deploy your first MCP server in minutes.</h3>
+            <h3 className="relative mb-2 font-poppins text-[1.6rem]! font-medium! leading-snug! tracking-[-0.02em]!">Deploy your first MCP server in minutes.</h3>
             <p className="text-muted-foreground">
               No credit card required for Hobby. Upgrade when you are ready or talk to us about Enterprise.
             </p>
@@ -883,7 +888,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
           <div className="flex gap-3">
             <a
               href="https://cloud.nitrostack.ai/contact"
-              className="rounded-xl border border-border px-4 py-2.5 text-sm hover:bg-white/[0.03] transition-colors"
+              className={cn("relative inline-flex h-11 items-center whitespace-nowrap rounded-full px-6 text-sm font-medium transition-colors hover:text-[#187CF4]", glassControl)}
               onClick={() =>
                 trackWebCtaClicked({
                   cta_id: 'pricing_footer_talk_to_sales',
@@ -898,7 +903,7 @@ const Pricing = ({ models = [] }: { models?: ModelPricingRow[] }) => {
             </a>
             <a
               href="https://cloud.nitrostack.ai/auth/login"
-              className="rounded-xl bg-white px-4 py-2.5 text-sm text-black hover:bg-white/90 transition-colors"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-[#187CF4] px-6 text-sm font-medium text-white transition-colors hover:bg-[#1565D8]"
               onClick={() =>
                 trackWebCtaClicked({
                   cta_id: 'pricing_footer_start_free',
