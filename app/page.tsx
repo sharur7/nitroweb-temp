@@ -97,8 +97,6 @@ export default async function Home() {
       {/* Landing page. Content order follows the enterprise positioning brief. */}
       <main className="relative isolate overflow-x-hidden">
         <LandingBackdrop />
-        {/* page frame: hairlines along the content edges */}
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-[1140px] -translate-x-1/2 border-x border-border" />
         {/* 1. Positioning */}
         <LandingHero />
         <LogoRow logos={logos} />

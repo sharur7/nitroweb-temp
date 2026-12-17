@@ -8,7 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { DiscordIcon } from '@/components/ui/icons';
 import { track } from '@/lib/posthog';
 import { cn } from '@/lib/utils';
-import { Container, Eyebrow, Heading, Lead, Section, ghostBtn, primaryBtn } from './primitives';
+import { Container, Eyebrow, Heading, Lead, Section, ghostBtn, primaryBtn, BLUE_WASHES } from './primitives';
 
 const PARTNER_LOGO = '/assets/mcp-to-the-moon_d8y1uj.png';
 const PARTNER_DISCORD_URL = 'https://discord.gg/C25DjtV2R';
@@ -35,7 +35,7 @@ export default function MoonPack() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-lg bg-[var(--l-panel)] p-6 sm:p-10 lg:p-14"
+          className={`relative overflow-hidden rounded-2xl p-5 sm:p-10 lg:p-14 ${BLUE_WASHES[2]}`}
         >
           {/* glass horizon rising behind the stats */}
 

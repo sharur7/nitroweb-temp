@@ -3,201 +3,340 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, X, ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { urlFor } from '@/sanity/lib/client';
-import { Input } from '@/components/ui/input';
-import { Card } from '@/components/ui/card';
 import { getYouTubeVideoId } from '@/lib/youtube';
 import { storyHref, type StoryCollection, type StoryPreview } from '@/lib/sanity-stories';
+import { SKY } from '@/components/landing/GlassOrb';
+import { Eyebrow, Heading, Lead, ghostBtn, glowCard, plainCard } from '@/components/landing/primitives';
+import { track } from '@/lib/posthog';
+import { cn } from '@/lib/utils';
+
+/*
+ * Listing for Use cases and Customers, in the landing design: aligned search
+ * and filter pills (same toolbar as Templates), one featured story, then an
+ * even three-column grid.
+ */
+
+const TOP_FILTERS = 8;
+const PAGE_SIZE = 12;
 
 function coverUrl(item: StoryPreview, square: boolean): string | null {
   if (item.mainImage?.asset) {
-    return square
-      ? urlFor(item.mainImage).width(800).height(800).url()
-      : urlFor(item.mainImage).width(800).auto('format').url();
+    return square ? urlFor(item.mainImage).width(900).height(900).url() : urlFor(item.mainImage).width(1200).auto('format').url();
   }
   const videoId = item.mainVideoLink ? getYouTubeVideoId(item.mainVideoLink) : null;
   return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
 }
 
-export function StoryListing({
-  collection,
-  items,
-}: {
-  collection: StoryCollection;
-  items: StoryPreview[];
-}) {
+/**
+ * Topics inferred from a story's title and summary. Used only when the CMS has
+ * no categories or tags for a story, so the filters are still useful.
+ */
+const TOPIC_RULES: [string, RegExp][] = [
+  ['Healthcare', /clinic|medical|health|x-ray|patient|drug|heart|meal|lab report|wearable|triage/i],
+  ['Security', /secur|threat|spoof|attack|permission|audit|fraud|cryptograph|compliance/i],
+  ['DevOps & SRE', /kubernetes|linux|sre\b|devops|cockroach|devtron|troubleshoot|remediation|breaking change|api diff|openapi/i],
+  ['Finance & insurance', /bank|financ|insurance|claim|quote|quant|trading|billing|licens/i],
+  ['Research & data', /research|literature|review|analytics|report|data|experiment|evidence/i],
+  ['Productivity', /email|meeting|task|calendar|content|cms|career|roadmap|property|legal|intake/i],
+  ['Industrial', /factory|industrial|inspection|simulation|engineering|space/i],
+];
+
+function labelsOf(item: StoryPreview): string[] {
+  const fromCms = [...(item.categories?.map((c) => c.title) ?? []), ...(item.tags?.map((t) => t.title) ?? [])].filter(Boolean);
+  if (fromCms.length > 0) return fromCms;
+  const text = `${item.title} ${item.excerpt ?? ''}`;
+  return TOPIC_RULES.filter(([, re]) => re.test(text)).map(([name]) => name);
+}
+
+const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** Page header: eyebrow, title, intro, and a small stats panel. */
+export function StoryPageHeader({ collection, items }: { collection: StoryCollection; items: StoryPreview[] }) {
+  const topics = new Set(items.flatMap(labelsOf)).size;
+  const latest = items.map((i) => i.publishedAt).filter(Boolean).sort().at(-1);
+  const stats = [
+    { value: items.length, label: collection.plural.toLowerCase() },
+    topics > 0 ? { value: topics, label: 'topics' } : null,
+    latest ? { value: monthFmt.format(new Date(latest)), label: 'latest story' } : { value: 'Live', label: 'in production' },
+  ].filter((x): x is { value: string | number; label: string } => x !== null);
+  return (
+    <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+      <div>
+        <Eyebrow>{collection.eyebrow}</Eyebrow>
+        <Heading as="h1" size="xl" className="mt-4 text-[2.2rem]! sm:text-[2.8rem]! md:text-[3.1rem]!">
+          {collection.listTitle}
+        </Heading>
+        <Lead className="mt-5 max-w-[60ch]">{collection.listDescription}</Lead>
+      </div>
+      <div className={cn('rounded-2xl p-3 sm:p-4', SKY)}>
+        <ul className={cn('grid gap-2 sm:gap-3', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+          {stats.map((s) => (
+            <li key={s.label} className="rounded-xl bg-background/90 px-3 py-4 text-center sm:py-5">
+              <span className="block text-2xl font-medium tabular-nums text-foreground sm:text-3xl">{s.value}</span>
+              <span className="mt-1 block text-xs text-muted-foreground">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function Labels({ item, max = 3 }: { item: StoryPreview; max?: number }) {
+  const labels = labelsOf(item).slice(0, max);
+  if (labels.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {labels.map((l) => (
+        <span key={l} className="rounded-full bg-[#187CF4]/[0.08] px-2.5 py-0.5 text-[11px] text-[#1366D6] dark:bg-white/[0.06] dark:text-[#9BD0FF]">
+          {l}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Cover({ item, square, sizes, className }: { item: StoryPreview; square: boolean; sizes: string; className?: string }) {
+  const image = coverUrl(item, square);
+  return (
+    <div className={cn('relative overflow-hidden rounded-xl bg-[#187CF4]/[0.06] dark:bg-white/[0.04]', className)}>
+      {image ? (
+        <Image src={image} alt={item.mainImage?.alt || item.title} fill sizes={sizes} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">NitroStack</div>
+      )}
+    </div>
+  );
+}
+
+function FeaturedStory({ collection, item }: { collection: StoryCollection; item: StoryPreview }) {
+  const href = storyHref(collection, item.slug?.current);
+  return (
+    <Link
+      href={href}
+      onClick={() => track('story_card_clicked', { collection: collection.basePath, slug: item.slug?.current, position: 'featured' })}
+      className={cn(glowCard, 'group grid grid-cols-1 gap-2 rounded-2xl p-2 md:grid-cols-[1.35fr_1fr]')}
+    >
+      <Cover item={item} square={false} sizes="(min-width: 768px) 60vw, 100vw" className="aspect-[1200/630] md:aspect-auto md:min-h-[320px]" />
+      <div className="flex flex-col justify-center px-4 py-6 md:px-8">
+        <span className="w-fit rounded-full bg-[#187CF4] px-3 py-0.5 text-[11px] font-medium text-white">Featured</span>
+        <h2 className="mt-4 font-poppins text-[1.5rem]! font-medium! leading-snug! tracking-[-0.02em]! text-foreground text-pretty">{item.title}</h2>
+        {item.excerpt ? <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{item.excerpt}</p> : null}
+        <div className="mt-5">
+          <Labels item={item} />
+        </div>
+        <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#1366D6] dark:text-[#7FB8FF]">
+          Read the story <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function StoryCard({ collection, item }: { collection: StoryCollection; item: StoryPreview }) {
+  const href = storyHref(collection, item.slug?.current);
+  const square = collection.imageAspect === 'square';
+  return (
+    <Link
+      href={href}
+      onClick={() => track('story_card_clicked', { collection: collection.basePath, slug: item.slug?.current, position: 'grid' })}
+      className={cn(plainCard, 'group flex h-full flex-col rounded-2xl p-2 transition-all hover:-translate-y-0.5 hover:border-[#187CF4]/40')}
+    >
+      <Cover item={item} square={square} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className={square ? 'aspect-square' : 'aspect-[1200/630]'} />
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+        <Labels item={item} max={2} />
+        <h3 className="mt-3 line-clamp-3 font-poppins text-[1.05rem]! font-medium! leading-snug! text-foreground">{item.title}</h3>
+        {item.excerpt ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{item.excerpt}</p> : null}
+        <div className="mt-auto pt-5">
+          <div className="flex items-center justify-between border-t border-border pt-4">
+            <span className="text-sm font-medium text-[#1366D6] dark:text-[#7FB8FF]">Read the story</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors group-hover:border-[#187CF4] group-hover:bg-[#187CF4] group-hover:text-white">
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function StoryListing({ collection, items }: { collection: StoryCollection; items: StoryPreview[] }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const [showAllFilters, setShowAllFilters] = useState(false);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
-  const tagLabels = useMemo(() => {
-    const fromCategories = items.flatMap((item) => item.categories?.map((c) => c.title) ?? []);
-    const fromTags = items.flatMap((item) => item.tags?.map((t) => t.title) ?? []);
-    return Array.from(new Set([...fromCategories, ...fromTags])).filter(Boolean);
+  // Every category/tag with how many stories use it, most common first.
+  const labelCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of items) for (const l of new Set(labelsOf(item))) counts.set(l, (counts.get(l) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [items]);
 
   const filtered = useMemo(() => {
-    let list = items;
-    if (activeFilter) {
-      list = list.filter(
-        (item) =>
-          item.categories?.some((c) => c.title === activeFilter) ||
-          item.tags?.some((t) => t.title === activeFilter),
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      if (activeFilter && !labelsOf(item).includes(activeFilter)) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.excerpt?.toLowerCase().includes(q) ||
+        item.author?.name.toLowerCase().includes(q) ||
+        labelsOf(item).some((l) => l.toLowerCase().includes(q))
       );
-    }
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.excerpt?.toLowerCase().includes(q) ||
-          item.author?.name.toLowerCase().includes(q) ||
-          item.tags?.some((t) => t.title.toLowerCase().includes(q)) ||
-          item.categories?.some((c) => c.title.toLowerCase().includes(q)),
-      );
-    }
-    return list;
+    });
   }, [items, searchQuery, activeFilter]);
+
+  const isDefault = !activeFilter && !searchQuery.trim();
+  const featured = isDefault && filtered.length > 3 ? filtered[0] : null;
+  const grid = (featured ? filtered.slice(1) : filtered).slice(0, visible);
+  const remaining = (featured ? filtered.length - 1 : filtered.length) - grid.length;
+  const pills = showAllFilters ? labelCounts : labelCounts.slice(0, TOP_FILTERS);
+
+  const pick = (label: string | null) => {
+    setActiveFilter(label);
+    setVisible(PAGE_SIZE);
+    track('story_filter_selected', { collection: collection.basePath, filter: label ?? 'all' });
+  };
 
   if (items.length === 0) {
     return (
-      <div className="py-20 text-center">
-        <p className="text-xl font-medium text-foreground/30">
-          More {collection.plural.toLowerCase()} are on the way.
-        </p>
+      <div className={cn(plainCard, 'rounded-2xl px-6 py-16 text-center')}>
+        <p className="text-lg text-muted-foreground">More {collection.plural.toLowerCase()} are on the way.</p>
       </div>
     );
   }
 
   return (
     <>
-      <div className="relative mb-8">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/30" size={20} />
-        <Input
-          type="text"
-          placeholder={`Search ${collection.plural.toLowerCase()}...`}
+      {/* Toolbar: search, then filter pills on the same left edge */}
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1366D6] dark:text-[#7FB8FF]" />
+        <input
+          type="search"
+          aria-label={`Search ${collection.plural.toLowerCase()}`}
+          placeholder={`Search ${collection.plural.toLowerCase()} by name, industry, or topic…`}
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-14 rounded-2xl border-border bg-muted/70 pl-12 pr-12 text-base text-foreground placeholder:text-foreground/30 focus-visible:ring-signal-blue"
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setVisible(PAGE_SIZE);
+          }}
+          className="h-12 w-full rounded-full border border-border bg-card pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:border-[#187CF4] focus:outline-none focus:ring-2 focus:ring-[#187CF4]/20 [&::-webkit-search-cancel-button]:hidden"
         />
         {searchQuery ? (
           <button
             type="button"
+            aria-label="Clear search"
             onClick={() => setSearchQuery('')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-foreground/30 transition-colors hover:text-foreground"
+            className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            <X size={20} />
+            <X className="h-4 w-4" />
           </button>
         ) : null}
       </div>
 
-      {tagLabels.length > 0 ? (
-        <div className="mb-12 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setActiveFilter(null)}
-            className={`rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-              activeFilter === null
-                ? 'border-foreground bg-foreground text-background dark:border-white dark:bg-white dark:text-black'
-                : 'border-border bg-muted/70 text-foreground/60 hover:bg-muted/90 hover:text-foreground'
-            }`}
-          >
-            All
-          </button>
-          {tagLabels.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setActiveFilter(activeFilter === tag ? null : tag)}
-              className={`rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                activeFilter === tag
-                  ? 'border-foreground bg-foreground text-background dark:border-white dark:bg-white dark:text-black'
-                  : 'border-border bg-muted/70 text-foreground/60 hover:bg-muted/90 hover:text-foreground'
-              }`}
-            >
-              {tag}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      {filtered.length > 0 ? (
-        <section className="py-8">
-          <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
-            {filtered.map((item) => {
-              const href = storyHref(collection, item.slug?.current);
-              const isSquare = collection.imageAspect === 'square';
-              const image = coverUrl(item, isSquare);
+      {labelCounts.length > 0 ? (
+        <nav aria-label="Filter by topic" className="-mx-5 mt-4 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0">
+          <ul className="flex w-max items-center gap-2 sm:w-auto sm:flex-wrap">
+            {[null, ...pills.map(([l]) => l)].map((l) => {
+              const on = activeFilter === l;
+              const count = l ? labelCounts.find(([k]) => k === l)?.[1] : items.length;
               return (
-                <Card
-                  key={item._id}
-                  className="flex w-full min-w-0 max-w-sm flex-[1_1_280px] flex-col overflow-hidden border border-border bg-card/80 shadow-sm transition-shadow hover:shadow-md sm:max-w-[calc(50%-12px)] lg:max-w-[calc(33.333%-17px)] lg:flex-[1_1_300px]"
-                >
-                  <Link href={href} className="block shrink-0">
-                    <div
-                      className={`overflow-hidden border-b border-border ${
-                        isSquare ? 'aspect-square' : 'aspect-[1200/630]'
-                      }`}
-                    >
-                      {image ? (
-                        <Image
-                          src={image}
-                          alt={item.mainImage?.alt || item.title}
-                          width={isSquare ? 800 : 800}
-                          height={isSquare ? 800 : 420}
-                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full min-h-[140px] w-full items-center justify-center bg-muted/70 text-sm text-foreground/30">
-                          No image
-                        </div>
+                <li key={l ?? 'all'}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => pick(on && l ? null : l)}
+                    className={cn(
+                      'inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13px] font-medium transition-colors',
+                      on ? 'border-[#187CF4] bg-[#187CF4] text-white' : 'border-border bg-card text-foreground/75 hover:border-[#187CF4]/50 hover:text-foreground'
+                    )}
+                  >
+                    {l ?? 'All'}
+                    <span
+                      className={cn(
+                        'rounded-full px-1.5 text-[11px] leading-[18px] tabular-nums',
+                        on ? 'bg-white/20 text-white' : 'bg-[#187CF4]/[0.08] text-[#1366D6] dark:text-[#9BD0FF]'
                       )}
-                    </div>
-                  </Link>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="mb-3 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-wider text-foreground/45">
-                      {item.categories?.map((c) => (
-                        <span key={c.slug.current}>{c.title}</span>
-                      ))}
-                      {item.tags?.slice(0, 2).map((t) => (
-                        <span key={t.title}>{t.title}</span>
-                      ))}
-                    </div>
-                    <h3 className="line-clamp-3 font-poppins text-lg font-bold leading-snug text-foreground">
-                      <Link href={href} className="transition-colors hover:text-sky-blue">
-                        {item.title}
-                      </Link>
-                    </h3>
-                    {item.excerpt ? (
-                      <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-foreground/55">
-                        {item.excerpt}
-                      </p>
-                    ) : null}
-                    <Link
-                      href={href}
-                      className="mt-4 inline-flex items-center text-sm font-bold text-foreground hover:text-sky-blue"
                     >
-                      Read more
-                      <ArrowRight className="ml-2 size-4" />
-                    </Link>
-                  </div>
-                </Card>
+                      {count}
+                    </span>
+                  </button>
+                </li>
               );
             })}
-          </div>
-        </section>
-      ) : (
-        <div className="py-20 text-center">
-          <p className="text-xl font-medium text-foreground/30">
-            No {collection.plural.toLowerCase()} found matching your search.
-          </p>
+            {labelCounts.length > TOP_FILTERS ? (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setShowAllFilters((v) => !v)}
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full border border-dashed border-[#187CF4]/40 px-4 text-[13px] font-medium text-[#1366D6] transition-colors hover:border-[#187CF4] dark:text-[#7FB8FF]"
+                >
+                  {showAllFilters ? 'Fewer topics' : `All ${labelCounts.length} topics`}
+                </button>
+              </li>
+            ) : null}
+          </ul>
+        </nav>
+      ) : null}
+
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+        <p className="text-sm text-muted-foreground">
+          <span className="font-medium tabular-nums text-foreground">{filtered.length}</span> {filtered.length === 1 ? collection.singular.toLowerCase() : collection.plural.toLowerCase()}
+          {activeFilter ? (
+            <>
+              {' '}in <span className="text-foreground">{activeFilter}</span>
+            </>
+          ) : null}
+        </p>
+        {!isDefault ? (
           <button
             type="button"
             onClick={() => {
               setSearchQuery('');
-              setActiveFilter(null);
+              pick(null);
             }}
-            className="mt-4 font-bold text-signal-blue hover:underline"
+            className="text-sm font-medium text-[#1366D6] hover:underline dark:text-[#7FB8FF]"
+          >
+            Clear filters
+          </button>
+        ) : null}
+      </div>
+
+      {filtered.length > 0 ? (
+        <>
+          {featured ? (
+            <div className="mt-8">
+              <FeaturedStory collection={collection} item={featured} />
+            </div>
+          ) : null}
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {grid.map((item) => (
+              <li key={item._id}>
+                <StoryCard collection={collection} item={item} />
+              </li>
+            ))}
+          </ul>
+          {remaining > 0 ? (
+            <div className="mt-10 flex justify-center">
+              <button type="button" onClick={() => setVisible((v) => v + PAGE_SIZE)} className={ghostBtn}>
+                Show more ({remaining} left)
+              </button>
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className={cn(plainCard, 'mt-8 rounded-2xl px-6 py-16 text-center')}>
+          <p className="text-muted-foreground">No {collection.plural.toLowerCase()} match your search.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              pick(null);
+            }}
+            className="mt-3 text-sm font-medium text-[#1366D6] hover:underline dark:text-[#7FB8FF]"
           >
             Clear filters
           </button>

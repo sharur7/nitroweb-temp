@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { client } from '@/sanity/lib/client';
 import { useCasesQuery } from '@/sanity/queries';
 import PageShell from '@/components/PageShell';
-import { StoryListing } from '@/components/StoryListing';
+import { StoryListing, StoryPageHeader } from '@/components/StoryListing';
+import { LANDING_KEYFRAMES } from '@/components/landing/keyframes';
+import { Container } from '@/components/landing/primitives';
 import { USE_CASES_COLLECTION, type StoryPreview } from '@/lib/sanity-stories';
 
 export const revalidate = 60;
@@ -52,21 +54,14 @@ export default async function UseCasesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <main className="pb-20 pt-32">
-        <div className="container mx-auto mb-16 px-4 text-center">
-          <span className="mb-6 inline-block rounded-full border border-border bg-muted/70 px-4 py-1.5 font-poppins text-sm font-medium text-foreground/70">
-            {USE_CASES_COLLECTION.eyebrow}
-          </span>
-          <h1 className="text-hero-gradient mx-auto mb-6 max-w-4xl font-poppins text-4xl font-bold leading-[1.1] tracking-[-0.04em] md:text-6xl">
-            {USE_CASES_COLLECTION.listTitle}
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-foreground/50">
-            {USE_CASES_COLLECTION.listDescription}
-          </p>
-        </div>
-        <div className="container mx-auto max-w-7xl px-4">
-          <StoryListing collection={USE_CASES_COLLECTION} items={items} />
-        </div>
+      <style>{LANDING_KEYFRAMES}</style>
+      <main className="relative isolate overflow-x-clip pb-20 pt-28 font-poppins sm:pb-28 sm:pt-36">
+        <Container>
+          <StoryPageHeader collection={USE_CASES_COLLECTION} items={items} />
+          <div className="mt-14 sm:mt-16">
+            <StoryListing collection={USE_CASES_COLLECTION} items={items} />
+          </div>
+        </Container>
       </main>
     </PageShell>
   );

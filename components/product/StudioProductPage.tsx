@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Apple, Bot, Box, FileInput, LayoutGrid, Mic, Monitor, Network, PlayCircle } from 'lucide-react';
-import Testimonials from '@/components/Testimonials';
 import { StudioPanel } from '@/components/landing/panels';
 import { Container, Eyebrow, Heading, Lead, Section, SmartLink, glowCard, plainCard } from '@/components/landing/primitives';
 import type { ReleaseData } from '@/lib/releases';
@@ -171,14 +170,12 @@ function Downloads({ release }: { release: ReleaseData }) {
 
 export default function StudioProductPage({
   release,
-  testimonials,
 }: {
   release: ReleaseData;
-  testimonials?: Array<{ author: { name: string; handle: string; avatar: string }; text: string; href?: string }>;
 }) {
   const data: ProductPageData = { ...DATA, primary: { label: 'Download for free', href: '#download' } };
   return (
-    <ProductPage data={data} afterFeatures={<Testimonials testimonials={testimonials} />}>
+    <ProductPage data={data}>
       <Downloads release={release} />
     </ProductPage>
   );

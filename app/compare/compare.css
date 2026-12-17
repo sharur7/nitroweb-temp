@@ -1,0 +1,94 @@
+/* Compare pages: NitroStack brand palette on top of the Code Mode handbook
+   styles. Blue-tinted lines instead of warm beige, pill buttons, and a dark
+   theme that follows the site toggle. */
+
+.code-mode-page.compare-page {
+  --cm-bg: var(--background);
+  --cm-card: var(--card);
+  --cm-ink: var(--foreground);
+  --cm-muted: var(--muted-foreground);
+  --cm-faint: oklch(0.6 0.03 255);
+  --cm-line: oklch(0.91 0.02 250);
+  --cm-blue: #1366d6;
+  --cm-blue-hover: #0f56b8;
+  --cm-blue-soft: oklch(0.96 0.025 248);
+  --cm-head: oklch(0.975 0.012 248);
+  color-scheme: normal;
+}
+
+.dark .code-mode-page.compare-page {
+  --cm-faint: oklch(0.62 0.03 258);
+  --cm-line: oklch(0.32 0.03 258);
+  --cm-blue: #6fb2ff;
+  --cm-blue-hover: #9bd0ff;
+  --cm-blue-soft: oklch(0.28 0.05 256);
+  --cm-head: oklch(0.24 0.025 260);
+}
+
+.compare-page .cm-btn,
+.compare-page .cm-btn-line {
+  border-radius: 9999px;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.compare-page .cm-btn {
+  background: #1366d6;
+}
+
+.compare-page .cm-btn:hover {
+  background: #0f56b8;
+}
+
+.compare-page .cm-btn-line {
+  background: transparent;
+}
+
+.compare-page th {
+  background: var(--cm-head);
+}
+
+.compare-page .cm-inline,
+.compare-page .cm-chip-meta {
+  color: var(--cm-blue);
+}
+
+.compare-page .cm-directory li,
+.compare-page .cm-switch article,
+.compare-page .cm-benefits li,
+.compare-page .cm-steps,
+.compare-page .cm-table-wrap {
+  border-radius: 1rem;
+}
+
+.compare-page .cm-directory li {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.compare-page .cm-directory li:hover {
+  border-color: color-mix(in srgb, var(--cm-blue) 45%, transparent);
+  transform: translateY(-2px);
+}
+
+/* code-mode.css sets every article to max-width: 100%, which let the main
+   comparison column run edge to edge. Restore the page width (max-w-6xl). */
+.compare-page main > article {
+  max-width: 72rem;
+}
+
+/* Sections built with the landing components opt out of the handbook's link
+   and heading rules (unlayered), falling back to the Tailwind utilities. */
+.compare-page .cm-reset :is(a, h1, h2, h3, p, table, th, td) {
+  color: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  letter-spacing: revert-layer;
+  line-height: revert-layer;
+  margin-top: revert-layer;
+  background: revert-layer;
+  padding: revert-layer;
+  border: revert-layer;
+  text-transform: revert-layer;
+  white-space: revert-layer;
+}

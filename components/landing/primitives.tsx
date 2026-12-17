@@ -15,15 +15,18 @@ import { cn } from '@/lib/utils';
 
 export const BLUE = '#187CF4';
 
+/** Page width shared by the landing chrome (nav, sections, footer, frame lines). */
+export const PAGE_MAX = 'max-w-[1320px]';
+
 export function Container({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn('mx-auto w-full max-w-[1140px] px-5 sm:px-8', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10', className)}>{children}</div>;
 }
 
 export function Section({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn('relative w-full py-20 sm:py-28', className)}>
+    <section id={id} className={cn('relative w-full py-16 sm:py-24 lg:py-28', className)}>
       {/* hairline that opens each section, inside the page frame */}
-      <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-px w-full max-w-[1140px] -translate-x-1/2 bg-border" />
+      <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-px w-full max-w-[1320px] -translate-x-1/2 bg-border" />
       {children}
     </section>
   );
@@ -46,7 +49,10 @@ export function Heading({
     lg: 'text-[1.9rem]! sm:text-[2.4rem]! leading-[1.12]! tracking-[-0.03em]!',
     md: 'text-[1.6rem]! sm:text-[1.9rem]! leading-[1.2]! tracking-[-0.025em]!',
   };
-  return <Tag className={cn('font-poppins font-normal! text-foreground', sizes[size], className)}>{children}</Tag>;
+  // Line height is re-applied after className: a custom text-[size] there would
+  // otherwise make tailwind-merge drop it (font-size utilities reset leading).
+  const leading = { xl: 'leading-[1.08]!', lg: 'leading-[1.12]!', md: 'leading-[1.2]!' };
+  return <Tag className={cn('font-poppins font-normal! text-foreground', sizes[size], className, leading[size])}>{children}</Tag>;
 }
 
 export function Lead({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -88,8 +94,9 @@ export function Pill({ icon: Icon, children }: { icon?: React.ComponentType<{ cl
   );
 }
 
+/** Pill buttons in Poppins, as across NitroStack. */
 export const btnBase =
-  'inline-flex h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-colors';
+  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 font-poppins text-sm font-medium transition-colors';
 /** Solid NitroStack blue. */
 export const primaryBtn = cn(btnBase, 'bg-[#1366D6] text-white hover:bg-[#0F56B8]');
 /** High-contrast neutral (white on dark, black on light). */

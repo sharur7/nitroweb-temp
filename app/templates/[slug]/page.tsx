@@ -6,12 +6,29 @@ import { useParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
-import { getMcpmTemplateBySlug, type TemplateItemFromApi } from '@/lib/mcpm-api';
+import { getMcpmTemplateBySlug, getMcpmTemplates, type TemplateItemFromApi } from '@/lib/mcpm-api';
+import ErrorView from '@/components/errors/ErrorView';
+import NotFoundHelp, { type Suggestion } from '@/components/errors/NotFoundHelp';
+import { ERROR_CATALOG } from '@/lib/error-catalog';
 import { cn } from '@/lib/utils';
 import { ArrowLeft, Rocket, Copy, Maximize2, X, Loader2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { track, trackWebCtaClicked } from '@/lib/posthog';
+
+/** Templates whose name, slug, or categories share words with the missing slug. */
+function similarTemplates(slug: string, all: TemplateItemFromApi[]): Suggestion[] {
+  const terms = slug.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !['mcp', 'server'].includes(w));
+  return all
+    .map((t) => {
+      const hay = `${t.slug} ${t.name} ${t.categories.join(' ')}`.toLowerCase();
+      return { t, score: terms.reduce((n, w) => n + (hay.includes(w) ? 1 : 0), 0) };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(({ t }) => ({ href: `/templates/${t.slug}`, title: t.name, description: t.description.slice(0, 110) }));
+}
 
 function isHttpTransport(transport: string): boolean {
   const t = transport?.toLowerCase();
@@ -28,6 +45,8 @@ export default function TemplateDetailPage() {
   const [codeExpanded, setCodeExpanded] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [failure, setFailure] = useState<'not_found' | 'network' | null>(null);
+  const [similar, setSimilar] = useState<Suggestion[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,11 +58,16 @@ export default function TemplateDetailPage() {
         if (fromApi) {
           track('core_template_detail_viewed', { template_slug: slug, template_name: fromApi.name, categories: fromApi.categories });
         } else {
+          setFailure('not_found');
           track('validation_template_detail_failed', { template_slug: slug, reason: 'not_found' });
+          // Offer the closest templates, falling back to the directory itself.
+          const all = await getMcpmTemplates().catch(() => []);
+          if (!cancelled) setSimilar(similarTemplates(slug, all));
         }
       } catch {
         if (!cancelled) {
           setTemplate(null);
+          setFailure('network');
           track('validation_template_detail_failed', { template_slug: slug, reason: 'network' });
         }
       } finally {
@@ -71,20 +95,45 @@ export default function TemplateDetailPage() {
   }
 
   if (!template) {
+    const network = failure === 'network';
+    const entry = network
+      ? {
+          ...ERROR_CATALOG[503],
+          headline: "We couldn't load this template",
+          summary: 'The template directory did not answer. This is usually temporary.',
+          resolution: [
+            'Try again in a few seconds.',
+            'Check your connection, or turn off ad blockers that block API calls.',
+            'Still failing? The full directory is on the Templates page.',
+          ],
+        }
+      : {
+          ...ERROR_CATALOG[404],
+          headline: "This template isn't in the directory",
+          summary: 'It may have been renamed or removed by its author, or the link has a typo.',
+          resolution: [
+            'Try one of the similar templates above.',
+            'Search the full directory by name, product, or category.',
+            'Building your own instead? Start from the NitroStack SDK.',
+          ],
+        };
     return (
       <div className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-signal-blue selection:text-primary-foreground">
         <Navbar onContactClick={() => setIsContactOpen(true)} />
-        <div className="min-h-screen flex items-center justify-center pt-24">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">Template not found</h1>
-            <Link href="/templates" className="text-foreground/70 hover:text-foreground underline">
-              ← Back to Templates
-            </Link>
-          </div>
-        </div>
+        <ErrorView
+          entry={entry}
+          onRetry={network ? () => window.location.reload() : undefined}
+          suggestion={
+            network ? undefined : (
+              <NotFoundHelp
+                noun="template"
+                items={similar.length > 0 ? similar : [{ href: '/templates', title: 'Browse all templates', description: 'Search 380+ MCP servers by name, product, or category.' }]}
+              />
+            )
+          }
+        />
         <Footer />
         <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
-        <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
       </div>
     );
   }

@@ -2,8 +2,6 @@
 
 import React from 'react';
 import { Activity, Cloud, GitBranch, Globe, KeyRound, RotateCcw, Zap } from 'lucide-react';
-import Testimonials from '@/components/Testimonials';
-import LogoRow from '@/components/landing/LogoRow';
 import { CloudPanel } from '@/components/landing/panels';
 import { Container, Eyebrow, Heading, Lead, Section, SmartLink, contrastBtn, glowCard, plainCard, primaryBtn } from '@/components/landing/primitives';
 import { SIGNUP_CTA_URL } from '@/lib/signup-cta';
@@ -161,23 +159,9 @@ function PricingTeaser() {
   );
 }
 
-export default function CloudProductPage({
-  logos,
-  testimonials,
-}: {
-  logos?: Array<{ src: string; alt: string }>;
-  testimonials?: Array<{ author: { name: string; handle: string; avatar: string }; text: string; href?: string }>;
-}) {
+export default function CloudProductPage() {
   return (
-    <ProductPage
-      data={DATA}
-      afterFeatures={
-        <>
-          <LogoRow logos={logos} />
-          <Testimonials testimonials={testimonials} />
-        </>
-      }
-    >
+    <ProductPage data={DATA}>
       <PricingTeaser />
     </ProductPage>
   );

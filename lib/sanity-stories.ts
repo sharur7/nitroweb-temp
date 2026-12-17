@@ -95,11 +95,28 @@ export const CASE_STUDIES_COLLECTION: StoryCollection = {
   imageAspect: 'wide',
 };
 
-export function storyHref(collection: StoryCollection, slug?: string): string {
-  if (!slug) return collection.basePath;
+/**
+ * Some slugs in the CMS were saved with a leading space or a path prefix
+ * (" /use-cases/foo", "/use-cases/foo"). Strip those so links are clean.
+ */
+export function cleanStorySlug(slug: string): string {
   let clean = slug.trim();
   while (/^(?:\/?(?:use-cases|case-studies)\b|\s+|\/+)/i.test(clean)) {
     clean = clean.replace(/^(?:\/?(?:use-cases|case-studies)\b|\s+|\/+)/i, '').trim();
   }
-  return `${collection.basePath}/${clean}`;
+  return clean;
+}
+
+export function storyHref(collection: StoryCollection, slug?: string): string {
+  if (!slug) return collection.basePath;
+  return `${collection.basePath}/${cleanStorySlug(slug)}`;
+}
+
+/**
+ * Find the slug exactly as stored in the CMS for a clean URL slug, so the
+ * detail query matches even when the stored slug has a stray prefix.
+ */
+export function rawStorySlug(slugs: Array<{ slug?: { current?: string } }> | null | undefined, clean: string): string | null {
+  const hit = (slugs ?? []).find((item) => item?.slug?.current && cleanStorySlug(item.slug.current) === clean);
+  return hit?.slug?.current ?? null;
 }

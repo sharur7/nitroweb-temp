@@ -40,8 +40,9 @@ interface NavbarProps {
     /** Offset nav below the home-page creator program ticker */
     withTopTicker?: boolean;
     /**
-     * "default" — original nav used across the site.
-     * "enterprise" — landing-page nav (Product / Solutions / Resources / Customers / Pricing / Docs + Log in / Sign up).
+     * Kept for compatibility. Every page now gets the same nav:
+     * Product / Solutions / Resources / Customers / Pricing + Log in / Sign up.
+     * Docs lives under Resources, so it is not repeated in the top bar.
      */
     variant?: NavbarVariant;
 }
@@ -69,7 +70,7 @@ const ENTERPRISE_MENUS: NavMenu[] = [
             { name: 'Studio', href: '/studio', description: 'Desktop IDE to run and trace your server.', icon: Box, preview: 'studio' },
             { name: 'Cloud', href: '/cloud', description: 'Managed hosting with push to deploy.', icon: Cloud, preview: 'cloud' },
             { name: 'Chat', href: '/nitrochat', description: 'White-label AI chat for customers.', icon: MessageSquare, preview: 'chat' },
-            { name: 'MCP Workflow', href: '/#platform', description: 'From first tool to production.', icon: Workflow, preview: 'workflow' },
+            { name: 'MCP Workflow', href: '/mcp-workflow', description: 'From first tool to production.', icon: Workflow, preview: 'workflow' },
         ],
     },
     {
@@ -78,7 +79,7 @@ const ENTERPRISE_MENUS: NavMenu[] = [
         layout: 'cards',
         activePaths: ['/use-cases', '/startup-program', '/compare', '/free-pocs'],
         items: [
-            { name: 'Enterprise', href: '/cloud/pricing', description: 'Dedicated nodes, SLAs, RBAC, and audit logs.', icon: Building2, preview: 'enterprise' },
+            { name: 'Enterprise', href: '/#enterprise', description: 'Dedicated nodes, SLAs, RBAC, and audit logs.', icon: Building2, preview: 'enterprise' },
             { name: 'Use cases', href: '/use-cases', description: 'MCP servers teams run in production.', icon: Sparkles, preview: 'usecases' },
             { name: 'Startups', href: '/startup-program', description: 'Credits and support for early teams.', icon: Rocket, preview: 'startups' },
             { name: 'Compare', href: '/compare', description: 'How NitroStack differs from other MCP tools.', icon: Scale, preview: 'compare' },
@@ -100,8 +101,10 @@ const ENTERPRISE_MENUS: NavMenu[] = [
     },
 ];
 
-export default function Navbar({ onContactClick, withTopTicker = false, variant = 'default' }: NavbarProps) {
-    const isEnterprise = variant === 'enterprise';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export default function Navbar({ onContactClick, withTopTicker = false, variant }: NavbarProps) {
+    // One nav across the site (see NavbarProps.variant).
+    const isEnterprise = true;
     const [open, setOpen] = React.useState(false);
     const [openMenu, setOpenMenu] = React.useState<string | null>(null);
     const [mobileOpenMenu, setMobileOpenMenu] = React.useState<string | null>(null);
@@ -161,7 +164,6 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                 ? [
                       { name: 'Customers', href: '/case-studies' },
                       { name: 'Pricing', href: '/cloud/pricing' },
-                      { name: 'Docs', href: 'https://docs.nitrostack.ai' },
                   ]
                 : [
                       { name: 'Pricing', href: '/cloud/pricing' },
@@ -228,7 +230,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
             <nav
                 className={cn(
                     'mx-auto flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6 md:h-14',
-                    isEnterprise ? 'max-w-[1140px] sm:px-8' : 'max-w-6xl'
+                    isEnterprise ? 'max-w-[1320px] sm:px-8' : 'max-w-6xl'
                 )}
             >
                 {/* Brand */}
@@ -241,8 +243,8 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                     </Link>
                 </div>
 
-                {/* Desktop Nav + CTA (center aligned) */}
-                <div className="hidden lg:flex flex-1 items-center justify-center">
+                {/* Desktop tabs, right-aligned next to the CTAs; the logo stays on the left */}
+                <div className="hidden lg:flex flex-1 items-center justify-end">
                     <div className={cn('flex items-center', isEnterprise ? 'gap-1' : 'gap-2')} ref={productMenuRef}>
                         {menus.map((menu) => (
                             <div
@@ -329,20 +331,20 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                     </div>
                 </div>
 
-                <div className="hidden shrink-0 lg:flex lg:items-center lg:justify-end lg:gap-2">
+                <div className="hidden shrink-0 lg:ml-3 lg:flex lg:items-center lg:justify-end lg:gap-2">
                     {isEnterprise ? (
                         <>
                             <a
                                 href="https://cloud.nitrostack.ai/auth/login"
                                 onClick={() => track('navbar_login_clicked', { source_page: pathname, source_section: 'navbar' })}
-                                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-md border border-border px-3.5 font-mono text-[11.5px] uppercase tracking-[0.06em] text-foreground transition-colors hover:border-[#1366D6] hover:text-[#1366D6] xl:flex"
+                                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-[#1366D6] hover:text-[#1366D6] dark:hover:border-[#6FB2FF] dark:hover:text-[#9BD0FF] xl:flex"
                             >
                                 Log in
                             </a>
                             <a
                                 href={HEADER_SIGNUP_URL}
                                 onClick={trackHeaderSignup}
-                                className="flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-md bg-[#1366D6] px-3.5 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#0F56B8]"
+                                className="flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-[#1366D6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#0F56B8]"
                             >
                                 {HEADER_SIGNUP_LABEL}
                             </a>
@@ -410,7 +412,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                     onClick={() => setMobileOpenMenu((prev) => (prev === menu.key ? null : menu.key))}
                                     className={buttonVariants({
                                         variant: 'ghost',
-                                        className: 'justify-start text-lg font-bold text-foreground/80',
+                                        className: 'justify-start rounded-full text-base font-medium text-foreground/85',
                                     })}
                                 >
                                     <span className="inline-flex items-center gap-2">
@@ -452,7 +454,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                 className={buttonVariants({
                                     variant: 'ghost',
                                     className: cn(
-                                        'justify-start text-lg font-bold',
+                                        'justify-start rounded-full text-base font-medium',
                                         isActiveLink(link.href)
                                             ? 'text-[#187CF4] bg-[#187CF4]/10'
                                             : 'text-foreground/80'
@@ -480,27 +482,37 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                     setOpen(false);
                                     setDemoModalOpen(true);
                                 }}
-                                className="flex w-full items-center justify-center rounded-full border border-border px-4 py-5 text-center text-lg font-bold text-foreground transition-colors hover:border-[#187CF4]"
+                                className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center text-[15px] font-medium text-foreground transition-colors hover:border-[#187CF4]"
                             >
-                                Talk to an engineer
+                                Contact sales
                             </button>
                         ) : null}
+                        <a
+                            href="https://cloud.nitrostack.ai/auth/login"
+                            onClick={() => {
+                                track('navbar_login_clicked', { source_page: pathname, source_section: 'navbar_mobile' });
+                                setOpen(false);
+                            }}
+                            className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center text-[15px] font-medium text-foreground transition-colors hover:border-[#187CF4]"
+                        >
+                            Log in
+                        </a>
                         <a
                             href={HEADER_SIGNUP_URL}
                             onClick={() => {
                                 trackHeaderSignup();
                                 setOpen(false);
                             }}
-                            className="flex w-full items-center justify-center rounded-full border border-[#1565D8] bg-[#1565D8] px-4 py-6 text-center text-lg font-bold text-primary-foreground transition-colors hover:bg-[#1255B8]"
+                            className="flex h-12 w-full items-center justify-center rounded-full bg-[#1366D6] px-4 text-center text-[15px] font-medium text-white transition-colors hover:bg-[#0F56B8]"
                         >
                             {HEADER_SIGNUP_LABEL}
                         </a>
                         <GitHubStarLink
-                            className="group flex w-full items-center justify-center space-x-2 rounded-full bg-primary px-4 py-6 text-lg font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-                            iconSize={20}
-                            iconClassName="mr-0 text-primary-foreground group-hover:text-primary-foreground"
-                            labelClassName="text-lg font-bold text-primary-foreground group-hover:text-primary-foreground"
-                            countClassName="text-lg font-bold text-primary-foreground group-hover:text-primary-foreground"
+                            className="group flex h-12 w-full items-center justify-center space-x-2 rounded-full border border-border px-4 text-[15px] font-medium text-foreground transition-colors hover:border-[#187CF4]"
+                            iconSize={18}
+                            iconClassName="mr-0 text-foreground"
+                            labelClassName="text-[15px] font-medium text-foreground"
+                            countClassName="text-[15px] font-medium text-foreground"
                             onClick={() => {
                                 track('activation_github_clicked', { source_page: window.location.pathname, source_section: 'navbar' });
                                 setOpen(false);

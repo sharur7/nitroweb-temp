@@ -32,6 +32,7 @@ export default function PageShell({
         variant={navVariant}
       />
       {navVariant === 'enterprise' ? <SiteMotion>{children}</SiteMotion> : children}
+      {/* One footer across the site; footerVariant is kept for older callers. */}
       {footerVariant === 'landing' ? <LandingFooter /> : <Footer />}
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
       <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />

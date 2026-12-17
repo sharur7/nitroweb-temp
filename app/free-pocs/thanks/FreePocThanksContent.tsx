@@ -5,6 +5,9 @@ import { CheckCircle2 } from 'lucide-react';
 import { FREE_POC_SUBMITTED_KEY } from '@/lib/marketing-api';
 import { track } from '@/lib/posthog';
 import { trackGoogleAdsConversion } from '@/lib/gtag';
+import { LANDING_KEYFRAMES } from '@/components/landing/keyframes';
+import { SKY } from '@/components/landing/GlassOrb';
+import { Heading, Lead } from '@/components/landing/primitives';
 
 export default function FreePocThanksContent() {
   useEffect(() => {
@@ -23,25 +26,19 @@ export default function FreePocThanksContent() {
   }, []);
 
   return (
-    <main className="relative overflow-hidden bg-background text-foreground">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[50vh] w-[120vw] -translate-x-1/2"
-        style={{
-          background:
-            'radial-gradient(50% 50% at 50% 0%, rgba(24,124,244,0.22) 0%, rgba(24,124,244,0.08) 30%, transparent 70%)',
-        }}
-      />
-      <section className="relative flex min-h-[70vh] items-center justify-center px-4 pt-28 pb-20 sm:px-6">
-        <div className="w-full max-w-xl rounded-[2rem] border border-[#05A3FD]/30 bg-gradient-to-br from-[#05A3FD]/10 via-transparent to-transparent p-10 text-center backdrop-blur-md">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-[#05A3FD]" aria-hidden />
-          <h1 className="mt-6 font-poppins text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            You are in.
-          </h1>
-          <p className="mt-4 font-poppins text-sm leading-relaxed text-white/65 sm:text-base">
-            We received your free MCP POC request. Check your email for the Slack
-            invite — that is where we will take it from there.
-          </p>
+    <main className="relative isolate overflow-x-clip font-poppins text-foreground">
+      <style>{LANDING_KEYFRAMES}</style>
+      <section className="relative flex min-h-[70vh] items-center justify-center px-4 pb-20 pt-28 sm:px-6">
+        <div className={`w-full max-w-2xl rounded-2xl p-3 sm:p-6 ${SKY}`}>
+          <div className="rounded-2xl bg-background/95 px-6 py-10 text-center sm:px-12">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[#1366D6] dark:text-[#7FB8FF]" aria-hidden />
+            <Heading as="h1" className="mt-6">
+              You are in
+            </Heading>
+            <Lead className="mx-auto mt-4 max-w-md">
+              We received your free MCP POC request. Check your email for the Slack invite: that is where we will take it from there.
+            </Lead>
+          </div>
         </div>
       </section>
     </main>

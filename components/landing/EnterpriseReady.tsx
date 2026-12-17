@@ -89,7 +89,7 @@ export default function EnterpriseReady() {
                       <span className="block truncate text-foreground/90">{a.what}</span>
                       <span className="block truncate text-muted-foreground">{a.who}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10.5px] text-muted-foreground">{a.when}</span>
+                    <span className="shrink-0 text-[10.5px] tabular-nums text-muted-foreground">{a.when}</span>
                   </li>
                 );
               })}
@@ -124,7 +124,7 @@ export default function EnterpriseReady() {
             }}
             className={primaryBtn}
           >
-            Talk to an engineer
+            Contact sales
           </button>
           <SmartLink href="/cloud/pricing" className={ghostBtn}>
             Compare plans

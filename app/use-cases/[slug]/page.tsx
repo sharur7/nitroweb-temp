@@ -6,6 +6,8 @@ import PageShell from '@/components/PageShell';
 import { StoryArticle } from '@/components/StoryArticle';
 import {
   USE_CASES_COLLECTION,
+  cleanStorySlug,
+  rawStorySlug,
   storyHref,
   type StoryArticle as StoryArticleData,
   type StoryPreview,
@@ -18,7 +20,12 @@ type Props = {
 };
 
 async function getStory(slug: string): Promise<StoryArticleData | null> {
-  return (await client.fetch(useCaseQuery, { slug }).catch(() => null)) as StoryArticleData | null;
+  const direct = (await client.fetch(useCaseQuery, { slug }).catch(() => null)) as StoryArticleData | null;
+  if (direct) return direct;
+  // The stored slug may carry a stray prefix (" /use-cases/…"); match it by its clean form.
+  const raw = rawStorySlug(await client.fetch(useCaseSlugsQuery).catch(() => []), slug);
+  if (!raw || raw === slug) return null;
+  return (await client.fetch(useCaseQuery, { slug: raw }).catch(() => null)) as StoryArticleData | null;
 }
 
 async function getRelated(story: StoryArticleData | null): Promise<StoryPreview[]> {
@@ -40,7 +47,7 @@ export async function generateStaticParams() {
   return (slugs ?? [])
     .filter((item: { slug?: { current?: string } }) => item?.slug?.current)
     .map((item: { slug: { current: string } }) => ({
-      slug: item.slug.current,
+      slug: cleanStorySlug(item.slug.current),
     }));
 }
 

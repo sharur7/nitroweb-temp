@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { BLUE_WASHES } from '@/components/landing/primitives';
 
 interface Partner {
   name: string;
@@ -55,68 +56,54 @@ const PARTNERS: Partner[] = [
 ];
 
 /**
- * "Our Startup Partners" landing page component.
- * Displays partner logos using theme-adaptive Black & White SVG rendering
- * (Solid Black in Light Mode, Pure White in Dark Mode) inside premium glassmorphic tiles.
+ * "Our startup partners": a centred intro, then partner cards on a blue panel.
+ * Rows are centred (4 + 3 on wide screens) so the last row never hangs left.
+ * Logos render solid black in light mode and white in dark mode.
  */
 export default function StartupPartners() {
   return (
-    <section
-      id="startup-partners"
-      className="relative w-full overflow-hidden py-20 sm:py-28"
-    >
-
-      <div className="relative mx-auto w-full max-w-[1140px] px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl">
+    <section id="startup-partners" className="relative w-full overflow-hidden py-16 sm:py-24 lg:py-28">
+      <span aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-px w-full max-w-[1320px] -translate-x-1/2 bg-border" />
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">Our startup partners</p>
           <h2 className="mt-3 font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">
             Backed by ecosystem leaders
           </h2>
-          <p className="mt-4 max-w-[48ch] font-poppins text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            NitroStack collaborates hand in hand with world-class platforms to power the future of MCP and agentic AI.
+          <p className="mx-auto mt-4 max-w-[48ch] font-poppins text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            NitroStack works hand in hand with world-class platforms to power the future of MCP and agentic AI.
           </p>
         </div>
 
-        {/* Partners Grid — flex-wrap + justify-center so any incomplete row
-             (e.g. 5-column layout with 7 partners) stays centered. */}
-        <div className="mt-12 flex flex-wrap gap-5">
-          {PARTNERS.map((partner) => (
-            <a
-              key={partner.name}
-              href={partner.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={partner.name}
-              className="group relative flex w-full flex-col justify-between rounded-lg border border-border bg-card p-5 transition-all duration-300  hover:border-[#187CF4]/40 sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)] xl:basis-[calc((100%-5rem)/5)] dark:hover:border-[#05A3FD]/40"
-            >
-              <div>
-                {/* Logo Box */}
-                <div className="relative flex h-20 w-full items-center justify-center rounded-md border border-foreground/5 bg-foreground/[0.03] p-4 transition-all duration-300 group-hover:border-foreground/10 dark:border-white/5 dark:bg-white/[0.03] dark:group-hover:border-white/15">
-                  <Image
-                    src={partner.logo}
-                    alt={`${partner.name} logo`}
-                    width={160}
-                    height={48}
-                    className="h-9 w-auto max-w-[140px] object-contain brightness-0 dark:invert opacity-75 transition-all duration-300 group-hover:opacity-100 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Partner Info */}
-                <div className="mt-4">
-                  <div className="flex items-center justify-between">
-                    <p className="font-poppins text-sm font-semibold text-foreground group-hover:text-[#1366D6] dark:group-hover:text-[#9BD0FF] transition-colors">
-                      {partner.name}
-                    </p>
-                    <ArrowUpRight className="h-4 w-4 text-foreground/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:text-white/40" />
-                  </div>
-                  <p className="mt-1.5 font-poppins text-xs leading-relaxed text-foreground/60 dark:text-white/60">
-                    {partner.blurb}
-                  </p>
-                </div>
-              </div>
-            </a>
-          ))}
+        <div className={`mt-12 rounded-2xl p-4 sm:p-8 lg:p-10 ${BLUE_WASHES[1]}`}>
+          <ul className="flex flex-wrap justify-center gap-3 sm:gap-5">
+            {PARTNERS.map((partner) => (
+              <li key={partner.name} className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]">
+                <a
+                  href={partner.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={partner.name}
+                  className="group flex h-full flex-col rounded-xl bg-white/85 p-3.5 backdrop-blur sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.1]"
+                >
+                  <span className="flex h-12 items-center justify-center sm:h-16">
+                    <Image
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      width={160}
+                      height={48}
+                      className="h-6 w-auto max-w-[110px] object-contain sm:h-8 sm:max-w-[140px] opacity-80 brightness-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 dark:invert"
+                    />
+                  </span>
+                  <span className="mt-3 flex items-center justify-between border-t border-[#187CF4]/10 pt-3 sm:mt-4 sm:pt-4 dark:border-white/10">
+                    <span className="font-poppins text-sm font-medium text-foreground transition-colors group-hover:text-[#1366D6] dark:group-hover:text-[#9BD0FF]">{partner.name}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#1366D6] opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:text-[#7FB8FF]" />
+                  </span>
+                  <span className="mt-1.5 hidden font-poppins text-xs leading-relaxed text-muted-foreground sm:block">{partner.blurb}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

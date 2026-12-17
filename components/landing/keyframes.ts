@@ -33,7 +33,11 @@ export const LANDING_KEYFRAMES = `
   @keyframes landing-rim { to { transform: rotate(360deg); } }
   .landing-caret { animation: landing-caret 1s steps(1) infinite; }
   @keyframes landing-caret { 50% { opacity: 0; } }
+  .landing-marquee { animation: landing-marquee var(--marquee-dur, 40s) linear infinite; }
+  .landing-marquee-wrap:hover .landing-marquee { animation-play-state: paused; }
+  @keyframes landing-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
+    .landing-marquee { animation: none; }
     .landing-pulse { animation: none; opacity: 0; }
     .landing-beam, .landing-rim, .landing-caret { animation: none; }
   }

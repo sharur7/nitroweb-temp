@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import GetDemoModal from '@/components/GetDemoModal';
 import { track, trackWebCtaClicked } from '@/lib/posthog';
@@ -35,12 +35,41 @@ const HIGHLIGHTS = [
     body: 'OAuth 2.1, RBAC, audit logs, tenant isolation, and a 99.9% uptime SLA on Enterprise.',
   },
 ];
-const STEP_S = 6; // each scene in /assets/landing/product-tour.mp4 lasts 6 seconds
+const STEP_S = 6;
+
+/** The headline's last two words cycle through these. */
+const ENDINGS = ['run on', 'deploy on', 'build on', 'scale on'];
+
+function RotatingEnding() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % ENDINGS.length), 2600);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="relative inline-grid align-baseline">
+      {/* reserve the widest ending so the line never reflows */}
+      <span aria-hidden className="invisible col-start-1 row-start-1 whitespace-nowrap">deploy on</span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={ENDINGS[i]}
+          initial={{ opacity: 0, y: '0.35em' }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: '-0.35em' }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-transparent dark:from-[#6FB2FF] dark:to-[#05A3FD]"
+        >
+          {ENDINGS[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+} // each scene in /assets/landing/product-tour.mp4 lasts 6 seconds
 
 /** Product tour video. Its four 6-second scenes match the step tabs above it. */
 const HeroVideo = React.forwardRef<HTMLVideoElement, { onTime: (t: number) => void }>(function HeroVideo({ onTime }, ref) {
   return (
-    <div className="relative overflow-hidden rounded-md border border-white/40 bg-[var(--l-code)] dark:border-white/10">
+    <div className="relative overflow-hidden rounded-xl border border-white/40 bg-[var(--l-code)] dark:border-white/10">
       <video
         ref={ref}
         poster="/assets/landing/product-tour-poster.jpg"
@@ -108,14 +137,17 @@ export default function LandingHero() {
                 className="h-[36px] w-auto"
               />
             </a>
-            <Heading as="h1" size="xl" className="text-[2.4rem]! sm:text-[3rem]! md:text-[3.4rem]!">
-              Production MCP your company can run on
+            <Heading as="h1" size="xl" className="text-[2.3rem]! sm:text-[3rem]! md:text-[3.4rem]!">
+              <span className="sr-only">Production MCP your company can run on</span>
+              <span aria-hidden>
+                Production MCP your company can <RotatingEnding />
+              </span>
             </Heading>
             <p className="mt-4 max-w-[520px] text-lg leading-snug text-muted-foreground sm:text-xl">
               Turn internal APIs into secure MCP servers for your agents, teams, and customers.
             </p>
           </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
             <a href={SIGNUP_CTA_URL} onClick={onSignup} className={primaryBtn}>
               Start for free
             </a>
@@ -127,7 +159,7 @@ export default function LandingHero() {
               }}
               className={ghostBtn}
             >
-              Talk to an engineer
+              Contact sales
             </button>
           </div>
         </motion.div>
@@ -137,22 +169,22 @@ export default function LandingHero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className={cn('relative mt-12 overflow-hidden rounded-lg px-4 pb-10 pt-6 sm:px-10 sm:pb-14 sm:pt-8 lg:px-20', SKY)}
+          className={cn('relative mt-10 overflow-hidden rounded-2xl px-3 pb-8 pt-5 sm:mt-12 sm:px-10 sm:pb-14 sm:pt-8 lg:px-20', SKY)}
         >
-          <div className="mx-auto flex w-fit items-center gap-1 rounded-md bg-white/80 p-1 backdrop-blur dark:bg-black/30">
+          <div className="mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-white/80 p-1 backdrop-blur dark:bg-black/30">
             {HIGHLIGHTS.map((h, i) => (
               <button
                 key={h.key}
                 type="button"
                 onClick={() => jump(i)}
                 className={cn(
-                  'relative overflow-hidden rounded px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors sm:px-4',
+                  'relative shrink-0 overflow-hidden rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors sm:px-5',
                   i === active ? 'bg-white text-foreground dark:bg-white/15' : 'text-foreground/60 hover:text-foreground'
                 )}
               >
                 {h.label}
                 {i === active ? (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#187CF4]" style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%` }} />
+                  <span className="absolute bottom-0 left-0 h-0.5 rounded-full bg-[#187CF4]" style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%` }} />
                 ) : null}
               </button>
             ))}

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SIGNUP_CTA_URL } from "@/lib/signup-cta";
 import { competitors, getCompetitor, type Advantage } from "../competitors";
-import { Footer, Header } from "../shell";
+import { CompareShell } from "../shell";
+import { SKY } from "@/components/landing/GlassOrb";
+import { Container, Eyebrow, Heading, Lead, ghostBtn, primaryBtn } from "@/components/landing/primitives";
+import { cn } from "@/lib/utils";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -46,26 +50,59 @@ export default async function CompetitorPage({ params }: PageProps) {
   const others = competitors.filter((item) => item.slug !== competitor.slug);
 
   return (
-    <>
-      <Header />
+    <CompareShell>
       <main>
-        <section className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
-          <p className="cm-kicker">{competitor.name} alternative</p>
-          <h1 className="mt-4 max-w-3xl">{competitor.headline}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--cm-muted)]">
-            {competitor.lede}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={SIGNUP_CTA_URL} className="cm-btn">
-              Sign up for NitroStack
-            </a>
-            <a href="/free-pocs" className="cm-btn-line">
-              Request a free POC
-            </a>
-            <a href="/compare" className="cm-btn-line">
-              All comparisons
-            </a>
-          </div>
+        <section className="cm-reset pb-12 pt-12 font-poppins sm:pb-16 sm:pt-16">
+          <Container>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+              <div>
+                <Eyebrow>{competitor.name} alternative</Eyebrow>
+                <Heading as="h1" size="xl" className="mt-4 text-[2.1rem]! sm:text-[2.7rem]! md:text-[3rem]!">
+                  {competitor.headline}
+                </Heading>
+                <Lead className="mt-5 max-w-[54ch]">{competitor.lede}</Lead>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <a href={SIGNUP_CTA_URL} className={primaryBtn}>
+                    Start for free
+                  </a>
+                  <Link href="/free-pocs" className={ghostBtn}>
+                    Request a free POC
+                  </Link>
+                  <Link href="/compare" className={ghostBtn}>
+                    All comparisons
+                  </Link>
+                </div>
+              </div>
+              {/* The first rows of the comparison, as a preview */}
+              <div className={cn("rounded-2xl p-3 sm:p-6", SKY)}>
+                <div className="rounded-xl bg-background/95 p-4">
+                  <div className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-border pb-3 text-xs text-muted-foreground">
+                    <span>NitroStack vs {competitor.name}</span>
+                    <span>Favors</span>
+                  </div>
+                  <ul>
+                    {competitor.rows.slice(0, 5).map((row) => (
+                      <li key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-border py-2.5 last:border-0">
+                        <span className="text-[13px] text-foreground/85">{row.label}</span>
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                            row.advantage === "nitrostack"
+                              ? "bg-[#187CF4] text-white"
+                              : row.advantage === "theirs"
+                                ? "bg-foreground/[0.07] text-foreground/80"
+                                : "bg-[#187CF4]/10 text-[#1366D6] dark:text-[#9BD0FF]"
+                          )}
+                        >
+                          {row.advantage === "nitrostack" ? "NitroStack" : row.advantage === "theirs" ? competitor.name : "Even"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </Container>
         </section>
 
         <article className="mx-auto max-w-6xl px-5 pb-8 lg:px-8">
@@ -211,8 +248,7 @@ export default async function CompetitorPage({ params }: PageProps) {
           </section>
         </article>
       </main>
-      <Footer />
-    </>
+    </CompareShell>
   );
 }
 

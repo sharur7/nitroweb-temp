@@ -282,7 +282,7 @@ function Steps({ d }: { d: ProductPageData }) {
                 return (
                   <li key={s.title} className="relative border-b border-border">
                     <button type="button" onClick={() => setActive(i)} className="flex w-full cursor-pointer items-baseline gap-3 py-4 text-left">
-                      <span className={cn('font-mono text-xs', on ? 'text-[#1366D6]' : 'text-muted-foreground')}>0{i + 1}</span>
+                      <span className={cn('text-xs font-medium tabular-nums', on ? 'text-[#1366D6] dark:text-[#7FB8FF]' : 'text-muted-foreground')}>0{i + 1}</span>
                       <span className={cn('text-[15px] transition-colors', on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}>{s.title}</span>
                     </button>
                     <AnimatePresence initial={false}>
@@ -344,7 +344,7 @@ function Enterprise({ d }: { d: ProductPageData }) {
             <Lead className="mt-4">{d.enterpriseLead}</Lead>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <SmartLink href="/contact" className={primaryBtn}>
-                Talk to our team
+                Contact sales
               </SmartLink>
               <SmartLink href="/cloud/pricing" className={ghostBtn}>
                 See pricing
@@ -485,7 +485,6 @@ export default function ProductPage({ data, children, afterFeatures }: { data: P
     <PageShell navVariant="enterprise" footerVariant="landing">
       <style>{LANDING_KEYFRAMES}</style>
       <main className="relative isolate overflow-x-clip font-poppins">
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-[1140px] -translate-x-1/2 border-x border-border" />
         <Hero d={data} />
         <Statement text={data.statement} />
         <Features d={data} />

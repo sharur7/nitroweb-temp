@@ -64,8 +64,9 @@ export default function Platform() {
   return (
     <Section id="platform">
       <Container>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-0">
-          <div className="lg:border-r lg:border-border lg:pr-10">
+        {/* Text on the right, the live visual on the left (alternates with the rows above). */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.42fr] lg:gap-0">
+          <div className="lg:order-2 lg:border-l lg:border-border lg:pl-10">
             <Eyebrow>The platform</Eyebrow>
             <Heading className="mt-3">From internal API to production MCP</Heading>
             <Lead className="mt-4 max-w-sm">Four products, one workflow. Each step hands off cleanly to the next.</Lead>
@@ -83,7 +84,7 @@ export default function Platform() {
                       }}
                       className="flex w-full cursor-pointer items-baseline gap-3 py-4 text-left"
                     >
-                      <span className={cn('font-mono text-xs', on ? 'text-[#1366D6]' : 'text-muted-foreground')}>{s.step}</span>
+                      <span className={cn('text-xs font-medium tabular-nums', on ? 'text-[#1366D6] dark:text-[#7FB8FF]' : 'text-muted-foreground')}>{s.step}</span>
                       <span className={cn('text-[15px] transition-colors', on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}>
                         {s.name}
                       </span>
@@ -119,7 +120,7 @@ export default function Platform() {
             </ol>
           </div>
 
-          <div className={cn(panel, 'p-4 sm:p-8 lg:ml-10')}>
+          <div className={cn(panel, 'rounded-2xl p-3 sm:p-8 lg:order-1 lg:mr-10')}>
             <div className="relative overflow-hidden rounded-md border border-border bg-white dark:bg-card">
               <div className="flex items-center justify-between border-b border-border bg-foreground/[0.02] px-4 py-2.5">
                 <span className="flex items-center gap-3">
@@ -130,9 +131,9 @@ export default function Platform() {
                   </span>
                   <span className="text-xs text-foreground/75">{current.name}</span>
                 </span>
-                <span className="font-mono text-[11px] text-muted-foreground">{current.step} / 04</span>
+                <span className="text-[11px] tabular-nums text-muted-foreground">{current.step} / 04</span>
               </div>
-              <div className="relative h-[440px] overflow-hidden sm:h-[480px]">
+              <div className="relative h-[420px] overflow-hidden sm:h-[480px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.key}

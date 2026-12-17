@@ -164,7 +164,7 @@ export function TileGrid({
 
 function OrbitChip({ icon: Icon, label, iconClassName, img }: { icon?: IconType; label: string; iconClassName?: string; img?: string }) {
   return (
-    <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/80 py-1 pl-1.5 pr-3 text-xs text-foreground/80 backdrop-blur-md dark:bg-white/[0.06]">
+    <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white py-1 pl-1.5 pr-3 text-xs text-foreground/85 shadow-[0_1px_2px_rgba(19,102,214,0.12)] dark:bg-[oklch(0.3_0.04_258)] dark:text-white/85">
       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-foreground/[0.05]">
         {img ? (
           <span className="relative h-3.5 w-3.5">
@@ -229,9 +229,10 @@ export function OrbitDiagram({ className }: { className?: string }) {
   ];
   return (
     <div className={cn('relative mx-auto aspect-square w-full max-w-[420px]', className)}>
-      <div className="absolute inset-[22%] rounded-full border border-border" />
-      <div className="absolute inset-[5%] rounded-full border border-dashed border-border" />
-      <div className="absolute inset-[36%] rounded-full bg-[radial-gradient(closest-side,rgba(24,124,244,0.18),transparent)]" />
+      {/* Orbit paths: brand blue so they read on the blue panel in light and dark mode. */}
+      <div className="absolute inset-[22%] rounded-full border-[1.5px] border-[#1366D6]/45 dark:border-[#7FB8FF]/55" />
+      <div className="absolute inset-[5%] rounded-full border-[1.5px] border-dashed border-[#1366D6]/40 dark:border-[#7FB8FF]/45" />
+      <div className="absolute inset-[36%] rounded-full bg-[radial-gradient(closest-side,rgba(24,124,244,0.28),transparent)]" />
       <Ring items={inner} radius={28} duration={48} startAngle={-Math.PI / 2} />
       <Ring items={outer} radius={45} duration={72} reverse startAngle={-Math.PI / 3} />
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">

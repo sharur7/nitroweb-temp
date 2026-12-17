@@ -47,7 +47,7 @@ export default function FinalCta() {
                 }}
                 className={ghostBtn}
               >
-                Talk to an engineer
+                Contact sales
               </button>
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">

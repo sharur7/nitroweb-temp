@@ -12,24 +12,29 @@ const FALLBACK = [
   { src: 'https://storage.efferd.com/logo/turso-wordmark.svg', alt: 'Turso' },
 ];
 
-/** "Trusted by" logos in a grid of hairline cells. */
+/**
+ * Customer logos in an endless marquee. The list is rendered twice and slides
+ * left by half its width, so the loop is seamless. Pauses on hover; stays
+ * still for people who prefer reduced motion.
+ */
 export default function LogoRow({ logos }: { logos?: Array<{ src: string; alt: string }> }) {
-  const list = (logos && logos.length > 0 ? logos : FALLBACK).slice(0, 10);
-  const cols = list.length % 5 === 0 ? 'lg:grid-cols-5' : 'lg:grid-cols-4';
+  const list = logos && logos.length > 0 ? logos : FALLBACK;
   return (
-    <section className="relative w-full pb-8 pt-10 sm:pt-14">
+    <section className="relative w-full pb-10 pt-10 sm:pb-14 sm:pt-14">
       <Container>
-        <div className="text-center">
-          <p className="text-base text-foreground">Join the teams putting MCP into production</p>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">Trusted by developers and enterprise teams</p>
-        </div>
+        <p className="text-center text-base text-foreground">Join the teams putting MCP into production</p>
       </Container>
-      <div className="mx-auto mt-8 w-full max-w-[1140px]">
-        <ul className={`grid grid-cols-2 gap-px border-y border-border bg-border sm:grid-cols-4 ${cols}`}>
-          {list.map((logo) => (
-            <li key={logo.alt} className="flex h-24 items-center justify-center bg-background px-6 sm:h-28">
+      <div className="landing-marquee-wrap relative mx-auto mt-8 w-full max-w-[1320px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <ul className="landing-marquee flex w-max items-center" style={{ ['--marquee-dur' as string]: `${Math.max(24, list.length * 4)}s` }}>
+          {[...list, ...list].map((logo, i) => (
+            <li key={`${logo.alt}-${i}`} aria-hidden={i >= list.length} className="flex h-10 shrink-0 items-center px-8 sm:px-12">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo.src} alt={logo.alt} loading="lazy" className="h-6 w-auto max-w-[120px] select-none object-contain opacity-60 brightness-0 dark:invert" />
+              <img
+                src={logo.src}
+                alt={i < list.length ? logo.alt : ''}
+                loading="lazy"
+                className="h-6 w-auto max-w-[130px] select-none object-contain opacity-55 brightness-0 transition-opacity hover:opacity-90 dark:invert"
+              />
             </li>
           ))}
         </ul>

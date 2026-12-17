@@ -9,7 +9,7 @@ import ProductPage, { type ProductPageData } from './ProductPage';
 import { BrandSwatches, GuardChain, StreamingReply } from './visuals';
 
 const DEMO_URL = 'https://nitrochat-mcp-cloud-chat-69853e78-default.app.nitrocloud.ai/';
-const DOCS_URL = 'https://docs.nitrostack.ai/nitrochat';
+const DOCS_URL = 'https://docs.nitrostack.ai/docs/cloud/apps/chat';
 
 const DATA: ProductPageData = {
   key: 'chat',

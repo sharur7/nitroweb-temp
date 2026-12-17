@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MOVED_PAGES } from "./lib/site-pages";
 
 const nextConfig: NextConfig = {
   eslint: {
@@ -11,6 +12,10 @@ const nextConfig: NextConfig = {
   },
   // Enable standalone output for Docker
   output: 'standalone',
+  // Moved and commonly guessed URLs go straight to the right page instead of a 404.
+  async redirects() {
+    return MOVED_PAGES;
+  },
   webpack(config) {
     config.module.rules.push({ test: /\.md$/, type: 'asset/source' });
     return config;

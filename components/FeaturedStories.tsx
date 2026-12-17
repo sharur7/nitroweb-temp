@@ -136,7 +136,7 @@ function FeaturedStories({
       className="relative w-full overflow-hidden py-20 sm:py-28"
     >
 
-      <div className="relative mx-auto w-full max-w-[1140px] px-5 sm:px-8">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 sm:px-8">
         <SectionHeader collection={collection} />
 
         {collection.kind === 'clientCaseStudy' ? (

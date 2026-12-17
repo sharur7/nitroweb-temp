@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../code-mode/code-mode.css";
+import "./compare.css";
 
 const title = "Compare NitroStack";
 const description =
@@ -23,5 +24,6 @@ export default function CompareLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="code-mode-page">{children}</div>;
+  // The handbook styles are scoped inside CompareShell so the site nav and footer keep theirs.
+  return <>{children}</>;
 }
