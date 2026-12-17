@@ -178,7 +178,7 @@ export default function LandingHero() {
                 type="button"
                 onClick={() => jump(i)}
                 className={cn(
-                  'relative shrink-0 overflow-hidden rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors sm:px-5',
+                  'relative shrink-0 overflow-hidden rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors sm:px-5',
                   i === active ? 'bg-white text-foreground dark:bg-white/15' : 'text-foreground/60 hover:text-foreground'
                 )}
               >

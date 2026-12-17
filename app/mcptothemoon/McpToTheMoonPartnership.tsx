@@ -20,7 +20,7 @@ const PARTNER_DISCORD_URL = 'https://discord.gg/C25DjtV2R';
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const discordBtn =
-  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#5865F2] px-6 font-poppins text-sm font-medium text-white transition-colors hover:bg-[#4752C4]';
+  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#5865F2] px-6 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#4752C4] active:scale-[0.98]';
 
 const PILLARS = [
   {
@@ -74,7 +74,7 @@ export default function McpToTheMoonPartnership() {
               </span>
               <Heading as="h1" size="xl" className="mt-6 text-[2.2rem]! sm:text-[2.9rem]! md:text-[3.2rem]!">
                 NitroStack &amp; MCP To The Moon are pushing MCP{' '}
-                <span className="bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-transparent dark:from-[#6FB2FF] dark:to-[#05A3FD]">all the way up</span>
+                <span className="text-[#1366D6] dark:text-[#7FB8FF]">all the way up</span>
               </Heading>
               <Lead className="mt-5 max-w-[54ch]">
                 The{' '}
@@ -239,7 +239,7 @@ export default function McpToTheMoonPartnership() {
       {/* Final CTA */}
       <section className="relative w-full py-16 sm:py-24">
         <Container>
-          <div className={`relative overflow-hidden rounded-2xl px-4 py-14 text-center sm:px-6 sm:py-20 ${SKY}`}>
+          <div className={`relative overflow-hidden rounded-2xl px-4 py-14 text-center sm:px-6 sm:py-20 ${BLUE_WASHES[0]}`}>
             <div className="relative mx-auto max-w-2xl rounded-2xl bg-background/95 px-6 py-10 sm:px-12 sm:py-12">
               <Heading className="mx-auto max-w-xl">Ready to push MCP to the moon?</Heading>
               <Lead className="mx-auto mt-4 max-w-md">Claim your MoonPack to join the program, or jump straight into the NitroStack creator pass.</Lead>

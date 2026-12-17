@@ -5,8 +5,7 @@ import GetDemoModal from '@/components/GetDemoModal';
 import { GitHubStarLink } from '@/components/GitHubStarLink';
 import { track, trackWebCtaClicked } from '@/lib/posthog';
 import { SIGNUP_CTA_URL } from '@/lib/signup-cta';
-import { SKY } from './GlassOrb';
-import { Container, ghostBtn, primaryBtn } from './primitives';
+import { Container, ghostBtn, primaryBtn, BLUE_WASHES } from './primitives';
 
 /** Closing call to action, on a horizon that echoes the hero. */
 export default function FinalCta() {
@@ -14,7 +13,7 @@ export default function FinalCta() {
   return (
     <section className="relative w-full py-20 sm:py-28">
       <Container>
-        <div className={`relative overflow-hidden rounded-lg px-4 py-16 text-center sm:px-6 sm:py-24 ${SKY}`}>
+        <div className={`relative overflow-hidden rounded-2xl px-4 py-16 text-center sm:px-6 sm:py-24 ${BLUE_WASHES[0]}`}>
           {/* soft blue light from the corners */}
           <div className="relative mx-auto max-w-2xl rounded-md bg-background/95 px-6 py-12 sm:px-12">
             <h2 className="mx-auto max-w-2xl font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">

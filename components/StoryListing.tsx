@@ -7,8 +7,7 @@ import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { urlFor } from '@/sanity/lib/client';
 import { getYouTubeVideoId } from '@/lib/youtube';
 import { storyHref, type StoryCollection, type StoryPreview } from '@/lib/sanity-stories';
-import { SKY } from '@/components/landing/GlassOrb';
-import { Eyebrow, Heading, Lead, ghostBtn, glowCard, plainCard } from '@/components/landing/primitives';
+import { Eyebrow, Heading, Lead, ghostBtn, glowCard, plainCard, BLUE_WASHES } from '@/components/landing/primitives';
 import { track } from '@/lib/posthog';
 import { cn } from '@/lib/utils';
 
@@ -56,11 +55,10 @@ const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numer
 export function StoryPageHeader({ collection, items }: { collection: StoryCollection; items: StoryPreview[] }) {
   const topics = new Set(items.flatMap(labelsOf)).size;
   const latest = items.map((i) => i.publishedAt).filter(Boolean).sort().at(-1);
-  const stats = [
-    { value: items.length, label: collection.plural.toLowerCase() },
-    topics > 0 ? { value: topics, label: 'topics' } : null,
-    latest ? { value: monthFmt.format(new Date(latest)), label: 'latest story' } : { value: 'Live', label: 'in production' },
-  ].filter((x): x is { value: string | number; label: string } => x !== null);
+  type Stat = { value: string | number; label: string };
+  const stats: Stat[] = [{ value: items.length, label: collection.plural.toLowerCase() }];
+  if (topics > 0) stats.push({ value: topics, label: 'topics' });
+  stats.push(latest ? { value: monthFmt.format(new Date(latest)), label: 'latest story' } : { value: 'Live', label: 'in production' });
   return (
     <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
       <div>
@@ -70,7 +68,7 @@ export function StoryPageHeader({ collection, items }: { collection: StoryCollec
         </Heading>
         <Lead className="mt-5 max-w-[60ch]">{collection.listDescription}</Lead>
       </div>
-      <div className={cn('rounded-2xl p-3 sm:p-4', SKY)}>
+      <div className={cn('rounded-2xl p-3 sm:p-4', BLUE_WASHES[0])}>
         <ul className={cn('grid gap-2 sm:gap-3', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
           {stats.map((s) => (
             <li key={s.label} className="rounded-xl bg-background/90 px-3 py-4 text-center sm:py-5">

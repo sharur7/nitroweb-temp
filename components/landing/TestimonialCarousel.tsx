@@ -1,5 +1,6 @@
 'use client';
 
+import { ScrollFillText } from './ScrollTone';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -42,7 +43,9 @@ export default function TestimonialCarousel({ testimonials }: { testimonials?: T
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <Eyebrow>What teams say</Eyebrow>
-            <Heading className="mt-3">Built with NitroStack</Heading>
+            <Heading className="mt-3">
+              <ScrollFillText text="See what teams say" />
+            </Heading>
           </div>
           <div className="flex gap-2">
             <button type="button" aria-label="Previous" onClick={() => scroll(-1)} disabled={edge.start} className={arrow}>

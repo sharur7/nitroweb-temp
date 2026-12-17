@@ -171,7 +171,7 @@ export default function LandingFooter() {
             <span className="block text-[15px] font-medium text-foreground">New to NitroStack?</span>
             <span className="mt-0.5 block text-sm text-muted-foreground">Run your first MCP server locally in five minutes with the quickstart.</span>
           </span>
-          <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#1366D6] px-5 text-sm font-medium text-white transition-colors group-hover:bg-[#0F56B8]">
+          <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#1366D6] px-5 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-white transition-colors group-hover:bg-[#0F56B8]">
             Open the quickstart <ArrowUpRight className="h-4 w-4" />
           </span>
         </a>

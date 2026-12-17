@@ -1,3 +1,4 @@
+import { ScrollFillText } from './ScrollTone';
 import React from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { DiscordIcon, LinkedinIcon, XIcon, YoutubeIcon } from '@/components/ui/icons';
@@ -21,7 +22,9 @@ export default function JoinCommunity() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <Eyebrow>Community</Eyebrow>
-            <Heading className="mt-3">Build MCP with thousands of developers</Heading>
+            <Heading className="mt-3">
+              <ScrollFillText text="Build MCP with thousands of developers" />
+            </Heading>
             <Lead className="mt-4 max-w-md">Get early access to releases, share your servers, and shape where Model Context Protocol goes next.</Lead>
             <div className="mt-8 flex items-center gap-2">
               <span className="mr-2 text-sm text-muted-foreground">Follow along</span>

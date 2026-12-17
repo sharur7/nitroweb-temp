@@ -31,6 +31,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
 import { ProductMegaDropdown } from '@/components/ui/product-mega-dropdown';
 import { NavMegaMenu, type MegaMenuConfig } from '@/components/landing/NavMegaMenu';
+import SiteInteractions from '@/components/landing/SiteInteractions';
 import { track, trackWebCtaClicked } from '@/lib/posthog';
 
 export type NavbarVariant = 'default' | 'enterprise';
@@ -337,14 +338,14 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                             <a
                                 href="https://cloud.nitrostack.ai/auth/login"
                                 onClick={() => track('navbar_login_clicked', { source_page: pathname, source_section: 'navbar' })}
-                                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-[#1366D6] hover:text-[#1366D6] dark:hover:border-[#6FB2FF] dark:hover:text-[#9BD0FF] xl:flex"
+                                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-foreground transition-[color,border-color,transform] duration-200 hover:-translate-y-px hover:border-[#1366D6] hover:text-[#1366D6] active:scale-[0.98] dark:hover:border-[#6FB2FF] dark:hover:text-[#9BD0FF] lg:flex"
                             >
                                 Log in
                             </a>
                             <a
                                 href={HEADER_SIGNUP_URL}
                                 onClick={trackHeaderSignup}
-                                className="flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-[#1366D6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#0F56B8]"
+                                className="flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-[#1366D6] px-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-white shadow-[0_6px_16px_-8px_rgba(19,102,214,0.8)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#0F56B8] active:scale-[0.98]"
                             >
                                 {HEADER_SIGNUP_LABEL}
                             </a>
@@ -371,7 +372,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                     <a
                         href={HEADER_SIGNUP_URL}
                         onClick={trackHeaderSignup}
-                        className="hidden min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border border-[#1565D8] bg-[#1565D8] px-4 text-sm font-bold leading-none text-primary-foreground transition-all hover:bg-[#1255B8] sm:flex"
+                        className="hidden h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-[#1366D6] px-4 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#0F56B8] sm:flex"
                     >
                         {HEADER_SIGNUP_LABEL}
                     </a>
@@ -482,7 +483,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                     setOpen(false);
                                     setDemoModalOpen(true);
                                 }}
-                                className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center text-[15px] font-medium text-foreground transition-colors hover:border-[#187CF4]"
+                                className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-foreground transition-colors hover:border-[#187CF4]"
                             >
                                 Contact sales
                             </button>
@@ -493,7 +494,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                 track('navbar_login_clicked', { source_page: pathname, source_section: 'navbar_mobile' });
                                 setOpen(false);
                             }}
-                            className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center text-[15px] font-medium text-foreground transition-colors hover:border-[#187CF4]"
+                            className="flex h-12 w-full items-center justify-center rounded-full border border-border px-4 text-center font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-foreground transition-colors hover:border-[#187CF4]"
                         >
                             Log in
                         </a>
@@ -503,7 +504,7 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                                 trackHeaderSignup();
                                 setOpen(false);
                             }}
-                            className="flex h-12 w-full items-center justify-center rounded-full bg-[#1366D6] px-4 text-center text-[15px] font-medium text-white transition-colors hover:bg-[#0F56B8]"
+                            className="flex h-12 w-full items-center justify-center rounded-full bg-[#1366D6] px-4 text-center font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#0F56B8]"
                         >
                             {HEADER_SIGNUP_LABEL}
                         </a>
@@ -521,6 +522,9 @@ export default function Navbar({ onContactClick, withTopTicker = false, variant 
                     </div>
                 </div>
             </div>
+
+            {/* Scroll reveal, card spotlight and brand cursor for every page (the nav is on all of them). */}
+            <SiteInteractions />
 
             <GetDemoModal
                 open={demoModalOpen}

@@ -164,7 +164,7 @@ function Hero() {
             </span>
             <Heading as="h1" size="xl" className="mt-6 text-[2.3rem]! sm:text-[3rem]! md:text-[3.4rem]!">
               Make your SaaS{' '}
-              <span className="whitespace-nowrap bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-transparent dark:from-[#6FB2FF] dark:to-[#05A3FD]">AI-agent ready</span>
+              <span className="whitespace-nowrap text-[#1366D6] dark:text-[#7FB8FF]">AI-agent ready</span>
             </Heading>
             <Lead className="mt-5 max-w-[52ch]">
               Join NitroStack as a Startup Partner and get a production-ready MCP integration for one of your product workflows. We work with a small number of
@@ -260,7 +260,7 @@ function HowItWorks() {
               className={cn(plainCard, 'rounded-2xl p-6 sm:p-7')}
             >
               <div className="flex items-center justify-between">
-                <span className="bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-4xl font-medium tracking-tight text-transparent">{step.step}</span>
+                <span className="text-4xl font-medium tabular-nums tracking-tight text-[#1366D6] dark:text-[#7FB8FF]">{step.step}</span>
                 <IconChip icon={step.icon} className="rounded-full" />
               </div>
               <CardTitle className="mt-6">{step.title}</CardTitle>
@@ -495,7 +495,7 @@ function FinalCTA() {
   return (
     <section className="relative w-full py-16 sm:py-24">
       <Container>
-        <div className={`relative overflow-hidden rounded-2xl px-4 py-14 text-center sm:px-6 sm:py-20 ${SKY}`}>
+        <div className={`relative overflow-hidden rounded-2xl px-4 py-14 text-center sm:px-6 sm:py-20 ${BLUE_WASHES[0]}`}>
           <div className="relative mx-auto max-w-2xl rounded-2xl bg-background/95 px-6 py-10 sm:px-12 sm:py-12">
             <Heading className="mx-auto max-w-xl">Your product already has the APIs. Let&apos;s make them usable by AI agents.</Heading>
             <Lead className="mx-auto mt-4 max-w-md">Limited cohorts. Real code shipped. A live demo you can share the next day.</Lead>

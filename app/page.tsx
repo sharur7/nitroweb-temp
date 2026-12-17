@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
-import { FeaturedCaseStudies, FeaturedUseCases } from '@/components/FeaturedStories';
+import { FeaturedCaseStudies } from '@/components/FeaturedStories';
 // import { LandingHighlights } from '@/components/LandingHighlights';
 import TestimonialCarousel from '@/components/landing/TestimonialCarousel';
 import StartupPartners from '@/components/StartupPartners';
@@ -22,7 +22,6 @@ import { client } from '@/sanity/lib/client';
 import {
   testimonialsByPageQuery,
   clientLogosQuery,
-  useCasesPreviewQuery,
   caseStudiesPreviewQuery,
   // landingPageHighlightsQuery,
 } from '@/sanity/queries';
@@ -76,7 +75,6 @@ export default async function Home() {
     sanityLogos,
     npmDownloads,
     platformStats,
-    useCases,
     caseStudies,
     // highlights,
   ] = await Promise.all([
@@ -84,7 +82,6 @@ export default async function Home() {
     client.fetch(clientLogosQuery).catch(() => []),
     fetchNitrostackNpmDownloads().catch(() => null),
     fetchPlatformStats().catch(() => null),
-    client.fetch<StoryPreview[]>(useCasesPreviewQuery).catch(() => []),
     client.fetch<StoryPreview[]>(caseStudiesPreviewQuery).catch(() => []),
     // client.fetch<LandingHighlight[]>(landingPageHighlightsQuery).catch(() => []),
   ]);
@@ -112,7 +109,6 @@ export default async function Home() {
         {/* 5. Proof */}
         <ScaleStats npm={npmDownloads} platformStats={platformStats} />
         <FeaturedCaseStudies items={caseStudies ?? []} />
-        <FeaturedUseCases items={useCases ?? []} />
         <TestimonialCarousel testimonials={testimonials} />
         {/* 6. Enterprise */}
         <EnterpriseReady />

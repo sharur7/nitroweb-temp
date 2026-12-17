@@ -166,7 +166,7 @@ export default function TemplatesPage() {
             <ol className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="How to use an MCP server template">
               {STEPS.map((item) => (
                 <li key={item.step} className={cn(plainCard, 'rounded-2xl p-6')}>
-                  <span className="bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-2xl font-medium text-transparent">{item.step}</span>
+                  <span className="text-2xl font-medium tabular-nums text-[#1366D6] dark:text-[#7FB8FF]">{item.step}</span>
                   <CardTitle className="mt-3">{item.title}</CardTitle>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                 </li>

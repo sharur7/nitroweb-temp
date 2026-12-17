@@ -1,3 +1,4 @@
+import { ScrollFillText } from './ScrollTone';
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -78,7 +79,7 @@ export function Intro({ title, lead, eyebrow }: { title: React.ReactNode; lead?:
   return (
     <div className="max-w-2xl">
       {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
-      <Heading>{title}</Heading>
+      <Heading>{typeof title === 'string' ? <ScrollFillText text={title} /> : title}</Heading>
       {lead ? <Lead className="mt-4 max-w-lg">{lead}</Lead> : null}
     </div>
   );
@@ -94,11 +95,14 @@ export function Pill({ icon: Icon, children }: { icon?: React.ComponentType<{ cl
   );
 }
 
-/** Pill buttons in Poppins, as across NitroStack. */
+/**
+ * Pill buttons with the monospace, uppercase label. A light lift on hover and a
+ * press-down on click give each one a tactile feel.
+ */
 export const btnBase =
-  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 font-poppins text-sm font-medium transition-colors';
+  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] [&_svg]:transition-transform [&:hover_svg]:translate-x-0.5';
 /** Solid NitroStack blue. */
-export const primaryBtn = cn(btnBase, 'bg-[#1366D6] text-white hover:bg-[#0F56B8]');
+export const primaryBtn = cn(btnBase, 'bg-[#1366D6] text-white shadow-[0_6px_18px_-8px_rgba(19,102,214,0.7)] hover:bg-[#0F56B8] hover:shadow-[0_10px_24px_-10px_rgba(19,102,214,0.85)]');
 /** High-contrast neutral (white on dark, black on light). */
 export const contrastBtn = cn(btnBase, 'bg-foreground text-background hover:bg-foreground/85');
 /** Outlined. */
@@ -136,36 +140,44 @@ export function ArrowLink({ href, children, className }: { href: string; childre
 }
 
 /**
- * Brand-blue gradient washes for panels. Kept pale in light mode so white
- * tiles and hairlines stay readable; deep blue-charcoal in dark mode.
- * Each one shifts the light source and hue a little so neighbouring panels differ.
+ * Calm surfaces for panels that frame a diagram: a near-flat blue tint with a
+ * faint dot grid (texture, not a colour gradient). The sky gradient is kept
+ * for page heroes only (see GlassOrb.SKY). Three tints vary neighbours subtly.
  */
+const DOTS =
+  '[background-image:radial-gradient(oklch(0.62_0.12_252/0.16)_1px,transparent_1px)] [background-size:18px_18px] ' +
+  'dark:[background-image:radial-gradient(oklch(0.8_0.06_250/0.09)_1px,transparent_1px)]';
 export const BLUE_WASHES = [
-  // Sky: pale at top-left, signal blue pooling bottom-right.
-  'bg-[radial-gradient(in_oklch_ellipse_90%_90%_at_100%_100%,oklch(0.86_0.08_250)_0%,oklch(0.93_0.045_245)_45%,oklch(0.975_0.015_240)_100%)] ' +
-    'dark:bg-[radial-gradient(in_oklch_ellipse_90%_90%_at_100%_100%,oklch(0.38_0.11_256)_0%,oklch(0.28_0.06_258)_50%,oklch(0.235_0.025_262)_100%)]',
-  // Cyan: lighter, from the top-left corner (#05A3FD end of the brand gradient).
-  'bg-[radial-gradient(in_oklch_ellipse_95%_90%_at_0%_0%,oklch(0.88_0.07_230)_0%,oklch(0.94_0.04_238)_45%,oklch(0.975_0.012_245)_100%)] ' +
-    'dark:bg-[radial-gradient(in_oklch_ellipse_95%_90%_at_0%_0%,oklch(0.4_0.1_240)_0%,oklch(0.29_0.055_250)_50%,oklch(0.235_0.025_262)_100%)]',
-  // Indigo: a diagonal fade toward deeper blue.
-  'bg-[linear-gradient(in_oklch_150deg,oklch(0.975_0.012_250)_0%,oklch(0.93_0.04_258)_50%,oklch(0.86_0.075_262)_100%)] ' +
-    'dark:bg-[linear-gradient(in_oklch_150deg,oklch(0.235_0.025_262)_0%,oklch(0.28_0.06_262)_50%,oklch(0.36_0.1_264)_100%)]',
+  `bg-[oklch(0.975_0.012_248)] dark:bg-[oklch(0.225_0.018_260)] ring-1 ring-inset ring-[oklch(0.93_0.02_250)] dark:ring-white/[0.06] ${DOTS}`,
+  `bg-[oklch(0.972_0.014_240)] dark:bg-[oklch(0.225_0.02_255)] ring-1 ring-inset ring-[oklch(0.93_0.02_245)] dark:ring-white/[0.06] ${DOTS}`,
+  `bg-[oklch(0.975_0.012_258)] dark:bg-[oklch(0.225_0.02_262)] ring-1 ring-inset ring-[oklch(0.93_0.02_258)] dark:ring-white/[0.06] ${DOTS}`,
 ] as const;
 
-/** Blue-wash panel: no border, no shadow. */
-export const glowCard = `relative overflow-hidden rounded-lg ${BLUE_WASHES[0]}`;
+/**
+ * Card classes. `ns-card` opts a card into the site-wide scroll reveal and the
+ * cursor spotlight on hover (see components/landing/SiteInteractions.tsx).
+ */
+
+/** Highlighted card: soft blue tint, no gradient. */
+export const glowCard =
+  'ns-card group relative overflow-hidden rounded-lg border border-[#187CF4]/15 bg-[oklch(0.975_0.014_248)] dark:border-[#187CF4]/25 dark:bg-[oklch(0.235_0.025_258)]';
 
 /** Quiet bordered card. */
-export const plainCard = 'relative overflow-hidden rounded-lg border border-border bg-card';
+export const plainCard = 'ns-card group relative overflow-hidden rounded-lg border border-border bg-card';
 
-/** Panel that frames a visual. Pass a wash from BLUE_WASHES to vary neighbours. */
+/** Panel that frames a visual. Pass a tint from BLUE_WASHES to vary neighbours. */
 export const panelBase = 'relative overflow-hidden rounded-lg';
 export const panel = `${panelBase} ${BLUE_WASHES[0]}`;
 
 /** Icon in a small rounded square. */
 export function IconChip({ icon: Icon, className }: { icon: React.ComponentType<{ className?: string }>; className?: string }) {
   return (
-    <span className={cn('flex h-10 w-10 items-center justify-center rounded-md bg-[#187CF4]/10 text-[#1366D6] dark:text-[#7FB8FF]', className)}>
+    <span
+      className={cn(
+        'flex h-10 w-10 items-center justify-center rounded-md bg-[#187CF4]/10 text-[#1366D6] transition-[transform,background-color,color] duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#187CF4] group-hover:text-white dark:text-[#7FB8FF] dark:group-hover:text-white',
+        className
+      )}
+    >
       <Icon className="h-4 w-4" />
     </span>
   );

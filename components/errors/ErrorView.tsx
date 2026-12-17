@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Home, LifeBuoy, RotateCw } from 'lucide-react';
 import { DiscordIcon } from '@/components/ui/icons';
 import { LANDING_KEYFRAMES } from '@/components/landing/keyframes';
-import { SKY } from '@/components/landing/GlassOrb';
-import { Container, Heading, Lead, ghostBtn, plainCard, primaryBtn } from '@/components/landing/primitives';
+import { Container, Heading, Lead, ghostBtn, plainCard, primaryBtn, BLUE_WASHES } from '@/components/landing/primitives';
 import { DISCORD_URL, SUPPORT_EMAIL, type ErrorEntry } from '@/lib/error-catalog';
 import { cn } from '@/lib/utils';
 
@@ -61,7 +60,7 @@ export default function ErrorView({ entry, errorId, onRetry, suggestion, childre
         {suggestion ? <div className="mx-auto mt-12 max-w-3xl">{suggestion}</div> : null}
 
         {/* How to fix it */}
-        <section aria-labelledby="how-to-fix" className={cn('mx-auto mt-10 max-w-3xl rounded-2xl p-1.5', SKY)}>
+        <section aria-labelledby="how-to-fix" className={cn('mx-auto mt-10 max-w-3xl rounded-2xl p-1.5', BLUE_WASHES[0])}>
           <div className="rounded-xl bg-background/95 p-6 sm:p-8">
             <p id="how-to-fix" className="text-sm font-medium text-foreground">
               How to fix it

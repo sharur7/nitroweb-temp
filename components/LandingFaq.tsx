@@ -1,3 +1,4 @@
+import { ScrollFillText } from '@/components/landing/ScrollTone';
 import {
   formatStatForCopy,
   resolvePlatformStats,
@@ -79,7 +80,7 @@ export function LandingFaq({ platformStats }: LandingFaqProps) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">FAQ</p>
           <h2 className="mt-3 text-balance font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">
-            What should I know before building with NitroStack?
+            <ScrollFillText text="What should I know before building with NitroStack?" />
           </h2>
           <p className="mt-4 max-w-md font-poppins text-[15px] leading-relaxed text-muted-foreground">
             What the product is, how it differs from connector catalogs, licensing, enterprise readiness, and how to deploy.

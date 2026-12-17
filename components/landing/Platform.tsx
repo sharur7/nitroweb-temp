@@ -121,13 +121,13 @@ export default function Platform() {
           </div>
 
           <div className={cn(panel, 'rounded-2xl p-3 sm:p-8 lg:order-1 lg:mr-10')}>
-            <div className="relative overflow-hidden rounded-md border border-border bg-white dark:bg-card">
-              <div className="flex items-center justify-between border-b border-border bg-foreground/[0.02] px-4 py-2.5">
+            <div className="relative overflow-hidden rounded-xl border border-border bg-white shadow-[0_30px_70px_-40px_rgba(19,102,214,0.55)] dark:bg-card dark:shadow-[0_30px_70px_-40px_rgba(0,0,0,0.9)]">
+              <div className="flex items-center justify-between border-b border-border bg-[#187CF4]/[0.03] px-4 py-2.5">
                 <span className="flex items-center gap-3">
                   <span className="hidden items-center gap-1.5 sm:flex">
-                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]/80" />
                   </span>
                   <span className="text-xs text-foreground/75">{current.name}</span>
                 </span>

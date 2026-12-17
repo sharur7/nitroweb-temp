@@ -70,7 +70,7 @@ function HeroCopy() {
       </span>
       <Heading as="h1" size="xl" className="mt-6 text-[2.2rem]! sm:text-[2.8rem]! md:text-[3.1rem]!">
         Get a free MCP proof of concept{' '}
-        <span className="bg-gradient-to-r from-[#1366D6] to-[#05A3FD] bg-clip-text text-transparent dark:from-[#6FB2FF] dark:to-[#05A3FD]">for your product</span>
+        <span className="text-[#1366D6] dark:text-[#7FB8FF]">for your product</span>
       </Heading>
       <Lead className="mt-5 max-w-[48ch]">
         Tell us who you are and whether you already have an MCP server. We&apos;ll follow up with a scoped POC that lets agents like ChatGPT and Claude drive your

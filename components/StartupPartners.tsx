@@ -1,3 +1,4 @@
+import { ScrollFillText } from '@/components/landing/ScrollTone';
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
@@ -68,7 +69,7 @@ export default function StartupPartners() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1366D6] dark:text-[#7FB8FF]">Our startup partners</p>
           <h2 className="mt-3 font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!">
-            Backed by ecosystem leaders
+            <ScrollFillText text="Backed by ecosystem leaders" />
           </h2>
           <p className="mx-auto mt-4 max-w-[48ch] font-poppins text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             NitroStack works hand in hand with world-class platforms to power the future of MCP and agentic AI.

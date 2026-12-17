@@ -124,6 +124,7 @@ export function ProductArt({ kind }: { kind: ArtKind }) {
       <rect width="200" height="120" fill={`url(#${id}-p)`} />
       <ellipse cx="100" cy="74" rx="80" ry="40" fill={`url(#${id}-glow)`} />
 
+      <g className="ns-art-float">
       <g data-art-content stroke={EDGE} strokeWidth="0.8" strokeLinejoin="round" transform={FIT[kind]}>
         {kind === 'sdk' ? (
           <g>
@@ -313,6 +314,7 @@ export function ProductArt({ kind }: { kind: ArtKind }) {
             <Cube x={128} y={76} s={16} />
           </g>
         ) : null}
+      </g>
       </g>
     </svg>
   );

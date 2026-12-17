@@ -1,5 +1,6 @@
 'use client';
 
+import { ScrollFillText } from '@/components/landing/ScrollTone';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -97,7 +98,7 @@ function SectionHeader({ collection }: { collection: StoryCollection }) {
         transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
         className="mt-4 text-balance font-poppins text-[1.9rem]! font-normal! leading-[1.12]! tracking-[-0.03em]! text-foreground sm:text-[2.4rem]!"
       >
-        {collection.headline}
+        <ScrollFillText text={collection.headline} />
       </motion.h2>
     </div>
   );
